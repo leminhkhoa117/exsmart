@@ -372,7 +372,7 @@ export default function Layout({ children }) {
           </div>
         ) : null}
 
-        <main className="mx-auto w-full max-w-[1320px] px-4 pb-[calc(72px+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:pb-14 lg:px-8 lg:pt-8">
+        <main className="mx-auto w-full max-w-[1320px] overflow-x-clip px-4 pb-[calc(72px+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:pb-14 lg:px-8 lg:pt-8">
           <div key={location.pathname} className="animate-fade-up">
             {children}
           </div>

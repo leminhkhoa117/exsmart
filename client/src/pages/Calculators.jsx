@@ -496,8 +496,8 @@ function OneRepMax({ defaultWeight, onSave, isSaving }) {
   const table = result?.average ? percent1RMTable(result.average) : [];
 
   return (
-    <div className="grid gap-4 xl:grid-cols-5">
-      <Card className="xl:col-span-2">
+    <div className="grid min-w-0 gap-4 overflow-x-clip xl:grid-cols-5">
+      <Card className="min-w-0 xl:col-span-2">
         <h2 className="flex items-center gap-1 text-base font-semibold text-slate-900 dark:text-white">
           Ước tính 1RM
           <InfoTip label="1RM (one-rep max)">
