@@ -159,7 +159,11 @@ pub fn find_ungrounded_numbers(text: &str, source_texts: &[String]) -> Vec<Strin
             .map(|c| c.len_utf8())
             .sum::<usize>();
         let ctx_start = start.saturating_sub(ctx_start);
-        let ctx_end = (end + 16).min(cleaned.len());
+        let ctx_end = cleaned[end..]
+            .char_indices()
+            .nth(16)
+            .map(|(i, _)| end + i)
+            .unwrap_or(cleaned.len());
         let context = &cleaned[ctx_start..ctx_end.min(cleaned.len())];
         if !is_data_like(&token, context) || is_year(&token) {
             continue;
@@ -215,8 +219,18 @@ pub fn verify_summary(content: &Value, facts: &Value, source_text: &str) -> Veri
     walk_strings_with_path(content, "", &mut |text, path| {
         for (raw_token, start, end) in numeric_tokens_with_index(text) {
             let token = normalize_number(&raw_token);
-            let ctx_start = start.saturating_sub(16);
-            let ctx_end = (end + 16).min(text.len());
+            let back_bytes: usize = text[..start]
+                .chars()
+                .rev()
+                .take(16)
+                .map(|c| c.len_utf8())
+                .sum();
+            let ctx_start = start - back_bytes;
+            let ctx_end = text[end..]
+                .char_indices()
+                .nth(16)
+                .map(|(i, _)| end + i)
+                .unwrap_or(text.len());
             let context = &text[ctx_start..ctx_end];
             if !is_data_like(&token, context) || fact_numbers.contains(&token) || is_year(&token) {
                 continue;

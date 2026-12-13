@@ -157,7 +157,7 @@ async fn papers_and_ssrf() {
     assert_eq!(body["data"]["existed"], true, "body={body}");
     assert_eq!(body["data"]["paper"]["_id"], id, "body={body}");
 
-    let (status, _, body) = call(&app, "GET", "/api/papers?q=mine", Some(&cookie), None).await;
+    let (status, _, body) = call(&app, "GET", "/api/papers?q=Bài", Some(&cookie), None).await;
     assert_eq!(status, StatusCode::OK, "body={body}");
     let papers = body["data"]["papers"]
         .as_array()

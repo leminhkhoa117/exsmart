@@ -157,9 +157,9 @@ pub fn build_multipart(parts: &[MultiPart]) -> (Vec<u8>, String) {
     let mut body: Vec<u8> = Vec::new();
     for part in parts {
         body.extend_from_slice(format!("--{boundary}\r\n").as_bytes());
-        let mut disposition = format!("Content-Disposition: form-data; name=\"{}", part.name);
+        let mut disposition = format!("Content-Disposition: form-data; name=\"{}\"", part.name);
         if let Some(filename) = &part.filename {
-            disposition.push_str(&format!("\"; filename=\"{filename}"));
+            disposition.push_str(&format!("; filename=\"{filename}\""));
         }
         disposition.push_str("\r\n");
         body.extend_from_slice(disposition.as_bytes());
@@ -603,7 +603,7 @@ fn dispatch_content(body: &Value) -> String {
     if all.contains("dịch tài liệu khoa học") {
         return "Đây là bản dịch mẫu của tài liệu khoa học sang tiếng Việt. Nội dung gốc được chuyển ngữ giữ nguyên số liệu và thuật ngữ chuyên môn.".to_string();
     }
-    if all.contains("\"correctIndex\"") || user_content.contains("correctIndex") {
+    if all.contains("correctIndex") {
         return serde_json::to_string(&quiz_json()).unwrap_or_default();
     }
     "Mình nghĩ cấu trúc này giúp khép và xoay trong cánh tay khi tập luyện, bạn nên áp dụng từ từ và giữ kỹ thuật đúng.".to_string()
@@ -808,7 +808,15 @@ pub async fn start_fake_research() -> String {
         }
         Json(json!({ "results": [openalex_work()] }))
     }
-    async fn unpaywall() -> Json<Value> {
+    async fn unpaywall(Path(path): Path<String>) -> Json<Value> {
+        if path.contains("paywall") {
+            return Json(json!({
+                "is_oa": false,
+                "oa_status": "closed",
+                "best_oa_location": null,
+                "oa_locations": [],
+            }));
+        }
         Json(json!({
             "is_oa": true,
             "oa_status": "gold",

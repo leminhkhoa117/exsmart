@@ -124,7 +124,7 @@ async fn search_openalex(
         filters.push(format!("to_publication_date:{to}-12-31"));
     }
     let url = format!(
-        "{}/works?search={}&per-page=6&sort=relevance_score:desc&filter={}&mailto={}",
+        "{}?search={}&per-page=6&sort=relevance_score:desc&filter={}&mailto={}",
         state.config.openalex_base_url.trim().trim_end_matches('/'),
         url_encode_component(query),
         url_encode_component(&filters.join(",")),
@@ -155,7 +155,7 @@ async fn search_crossref(
         filters.push(format!("until-pub-date:{to}-12-31"));
     }
     let url = format!(
-        "{}/works?query.bibliographic={}&rows=6&select=DOI,title,author,container-title,issued,published-print,published-online,volume,issue,page,type,abstract,is-referenced-by-count,URL&filter={}&mailto={}",
+        "{}?query.bibliographic={}&rows=6&select=DOI,title,author,container-title,issued,published-print,published-online,volume,issue,page,type,abstract,is-referenced-by-count,URL&filter={}&mailto={}",
         state.config.crossref_base_url.trim().trim_end_matches('/'),
         url_encode_component(query),
         url_encode_component(&filters.join(",")),

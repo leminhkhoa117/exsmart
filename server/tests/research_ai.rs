@@ -43,7 +43,7 @@ async fn summaries_text_flow_ask_translate_export() {
         .contains("12%"));
     assert_eq!(body["data"]["summary"]["needsReview"], false);
     assert!(body["data"]["summary"].get("facts").is_none(), "facts khong duoc tra ve");
-    assert_eq!(body["data"]["paper"]["doi"], "10.1000/test.1");
+    assert_eq!(body["data"]["summary"]["sourceKind"], "user_text");
 
     // Tao lai cung text -> cache hit 200
     let (status, _, body) = call(
@@ -270,6 +270,7 @@ async fn summaries_apply_gate_and_proposal() {
         Some(&cookie),
         Some(json!({
             "name": "Giáo án test",
+            "daysPerWeek": 1,
             "days": [{ "name": "Ngày 1", "exercises": [{ "name": "Bench press", "muscleGroup": "chest", "sets": 3, "repRange": { "min": 8, "max": 12 }, "targetRir": 2, "restSec": 120 }] }],
         })),
     )

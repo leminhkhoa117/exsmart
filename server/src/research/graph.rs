@@ -100,7 +100,7 @@ async fn get_works_by_ids(
     let mut by_id: std::collections::HashMap<String, Value> = std::collections::HashMap::new();
     for chunk in clean.chunks(50) {
         let url = format!(
-            "{}/works?filter=openalex_id:{}&select={}&per-page={}&{}",
+            "{}?filter=openalex_id:{}&select={}&per-page={}&{}",
             works_base(state),
             url_encode_component(&chunk.join("|")),
             SELECT,
@@ -140,7 +140,7 @@ pub async fn get_graph(
     }
     if kind == "citations" {
         let url = format!(
-            "{}/works?filter=cites:{}&select={}&per-page={}&sort=cited_by_count:desc&{}",
+            "{}?filter=cites:{}&select={}&per-page={}&sort=cited_by_count:desc&{}",
             works_base(state),
             openalex_id,
             SELECT,

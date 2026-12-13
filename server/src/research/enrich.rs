@@ -77,7 +77,7 @@ async fn crossref_search_items(state: &AppState, query: &str, rows: usize) -> Ve
         return Vec::new();
     }
     let url = format!(
-        "{}/works?query.bibliographic={}&rows={}&select=DOI,title,author,container-title,issued,published-print,published-online,volume,issue,page,type&mailto={}",
+        "{}?query.bibliographic={}&rows={}&select=DOI,title,author,container-title,issued,published-print,published-online,volume,issue,page,type&mailto={}",
         state.config.crossref_base_url.trim().trim_end_matches('/'),
         url_encode_component(query),
         rows,
