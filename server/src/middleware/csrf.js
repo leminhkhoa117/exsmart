@@ -10,6 +10,31 @@ function allowedOrigins() {
 }
 
 /**
+ * Ở môi trường dev, cho phép thêm các origin localhost/IP LAN riêng (máy khác
+ * trong cùng mạng mở trang dev từ điện thoại). Production giữ nguyên danh sách
+ * CLIENT_ORIGIN nghiêm ngặt — hostname công cộng không bao giờ qua được đây.
+ */
+function isDevLocalOrigin(origin) {
+  if (env.NODE_ENV === 'production') return false;
+  let hostname;
+  try {
+    hostname = new URL(origin).hostname;
+  } catch {
+    return false;
+  }
+  if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1') return true;
+  const parts = hostname.split('.');
+  if (parts.length !== 4 || !parts.every((p) => /^\d+$/.test(p))) return false;
+  const [a, b] = parts.map(Number);
+  return (
+    (a === 192 && b === 168) ||
+    a === 10 ||
+    (a === 172 && b >= 16 && b <= 31) ||
+    (a === 100 && b >= 64 && b <= 127) // dải CGNAT (Tailscale hay dùng)
+  );
+}
+
+/**
  * Lớp phòng thủ CSRF bổ sung cho cookie SameSite=Lax.
  *
  * Trình duyệt hiện đại luôn gửi Origin cho POST/PATCH/DELETE khác origin; nếu
@@ -23,7 +48,7 @@ export function csrfGuard(req, res, next) {
   const origin = req.get('origin');
   if (origin) {
     const normalized = origin.replace(/\/$/, '');
-    if (!allowedOrigins().includes(normalized)) {
+    if (!allowedOrigins().includes(normalized) && !isDevLocalOrigin(normalized)) {
       return next(new ApiError(403, 'CSRF_BLOCKED', 'Nguồn yêu cầu không hợp lệ'));
     }
     return next();
