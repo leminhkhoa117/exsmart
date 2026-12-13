@@ -430,6 +430,8 @@ pub struct WeekWindowDto {
     pub days: i64,
 }
 
+pub use crate::contract_research::*;
+
 #[cfg(test)]
 mod tests {
     use super::*;

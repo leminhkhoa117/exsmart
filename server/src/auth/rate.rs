@@ -243,6 +243,19 @@ pub async fn barcode_limiter_mw(
     .await
 }
 
+pub async fn ai_limiter_mw(State(state): State<AppState>, req: Request, next: Next) -> Response {
+    limit_guard(
+        state,
+        req,
+        next,
+        "ai",
+        10,
+        60,
+        "Bạn gọi AI quá nhanh, vui lòng chờ một chút.",
+    )
+    .await
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

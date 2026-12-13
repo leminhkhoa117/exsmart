@@ -1,3 +1,7 @@
+pub mod ai;
+pub mod ai_plans;
+pub mod ai_plans_review;
+pub mod ai_review_fallback;
 pub mod doc;
 pub mod foods;
 pub mod gtin;
@@ -7,14 +11,15 @@ pub mod plans;
 pub mod service;
 pub mod validation;
 pub mod validation_plans;
+pub mod validation_suggest;
 
 use std::collections::HashMap;
 
 use axum::{
     body::Bytes,
-    extract::{Json, Path, Query, State},
+    extract::{DefaultBodyLimit, Json, Path, Query, State},
     http::{HeaderValue, StatusCode},
-    response::{IntoResponse, Response},
+    response::IntoResponse,
     routing::{delete, get, post},
     Router,
 };
@@ -36,21 +41,12 @@ use service::{
 };
 use validation::{
     parse_meal_list_query, validate_favorite_create, validate_manual_meal,
-    validate_manual_meal_update, validate_meal_plan_create, validate_meal_plan_suggest,
-    FavoriteCreateInput, ManualMealInput, ManualMealUpdateInput, MealPlanCreateInput,
-    MealPlanSuggestInput,
+    validate_manual_meal_update, validate_meal_plan_create, FavoriteCreateInput, ManualMealInput,
+    ManualMealUpdateInput, MealPlanCreateInput,
 };
 
 fn totals_dto(t: Totals) -> TotalsDto {
     t
-}
-
-fn ai_not_implemented() -> AppError {
-    AppError::coded(
-        StatusCode::NOT_IMPLEMENTED,
-        "NOT_IMPLEMENTED",
-        "Tính năng AI đang được chuyển sang bản Rust ở giai đoạn S6",
-    )
 }
 
 /* Meals */
@@ -135,14 +131,6 @@ pub async fn serve_photo_handler(
     ))
 }
 
-pub async fn create_photo_meal_deferred() -> Response {
-    ai_not_implemented().into_response()
-}
-
-pub async fn estimate_deferred() -> Response {
-    ai_not_implemented().into_response()
-}
-
 /* Meal plans */
 
 pub async fn list_plans_handler(
@@ -199,23 +187,6 @@ pub async fn delete_plan_handler(
     Ok(Json(json!({ "data": { "ok": true } })))
 }
 
-pub async fn suggest_ai_deferred(
-    State(state): State<AppState>,
-    _auth: AuthUser,
-    payload: JsonBody<MealPlanSuggestInput>,
-) -> Result<Response, AppError> {
-    let _ = &state;
-    let (start_date, end_date) = validate_meal_plan_suggest(payload.0?)?;
-    let _range = plan_logic::validate_meal_plan_range(&start_date, &end_date)
-        .map_err(AppError::bad_request)?;
-    if start_date < today_key_vn() {
-        return Err(AppError::bad_request(
-            "Ngày bắt đầu không được trước hôm nay",
-        ));
-    }
-    Ok(ai_not_implemented().into_response())
-}
-
 pub async fn adherence_handler(
     State(state): State<AppState>,
     auth: AuthUser,
@@ -270,26 +241,6 @@ pub async fn reviews_handler(
         "reviews": review_dtos,
         "todayKey": today,
     }})))
-}
-
-pub async fn evaluate_week_deferred(
-    State(state): State<AppState>,
-    auth: AuthUser,
-    Path(id): Path<String>,
-    payload: JsonBody<Value>,
-) -> Result<Response, AppError> {
-    let plan = get_meal_plan(&state, auth.user_id, &id).await?;
-    let week_start = payload
-        .0
-        .as_ref()
-        .ok()
-        .and_then(|v| v.get("weekStart"))
-        .and_then(|v| v.as_str())
-        .unwrap_or("")
-        .to_string();
-    let week = find_week(&plan, Some(&week_start))?;
-    let _stats = adherence_for_plan(&state, &plan, &week).await?;
-    Ok(ai_not_implemented().into_response())
 }
 
 /* Foods */
@@ -354,9 +305,23 @@ pub async fn delete_favorite_handler(
 
 pub fn router(state: AppState) -> Router<AppState> {
     Router::new()
-        .route("/meals", post(create_photo_meal_deferred))
+        .merge(
+            Router::new()
+                .route("/meals", post(ai::create_photo_meal_handler))
+                .layer(DefaultBodyLimit::max(9 * 1024 * 1024))
+                .layer(axum::middleware::from_fn_with_state(
+                    state.clone(),
+                    crate::auth::rate::ai_limiter_mw,
+                )),
+        )
         .route("/meals/manual", post(create_manual_handler))
-        .route("/meals/estimate", post(estimate_deferred))
+        .route(
+            "/meals/estimate",
+            post(ai::estimate_handler).layer(axum::middleware::from_fn_with_state(
+                state.clone(),
+                crate::auth::rate::ai_limiter_mw,
+            )),
+        )
         .route("/meals/summary", get(summary_handler))
         .route("/meals", get(list_meals_handler))
         .route("/meals/{id}/photo", get(serve_photo_handler))
@@ -364,7 +329,13 @@ pub fn router(state: AppState) -> Router<AppState> {
             "/meals/{id}",
             axum::routing::patch(update_meal_handler).delete(delete_meal_handler),
         )
-        .route("/meal-plans/suggest-ai", post(suggest_ai_deferred))
+        .route(
+            "/meal-plans/suggest-ai",
+            post(ai_plans::suggest_ai_handler).layer(axum::middleware::from_fn_with_state(
+                state.clone(),
+                crate::auth::rate::ai_limiter_mw,
+            )),
+        )
         .route(
             "/meal-plans",
             get(list_plans_handler).post(create_plan_handler),
@@ -375,9 +346,15 @@ pub fn router(state: AppState) -> Router<AppState> {
         )
         .route("/meal-plans/{id}/activate", post(activate_plan_handler))
         .route("/meal-plans/{id}/adherence", get(adherence_handler))
+        .route("/meal-plans/{id}/reviews", get(reviews_handler))
         .route(
             "/meal-plans/{id}/reviews",
-            get(reviews_handler).post(evaluate_week_deferred),
+            post(ai_plans_review::evaluate_week_handler).layer(
+                axum::middleware::from_fn_with_state(
+                    state.clone(),
+                    crate::auth::rate::ai_limiter_mw,
+                ),
+            ),
         )
         .route(
             "/foods/barcode/{code}",

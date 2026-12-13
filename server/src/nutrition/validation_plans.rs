@@ -137,7 +137,7 @@ pub struct ValidatedMealPlanCreate {
     pub model: String,
 }
 
-fn validate_preferences(
+pub(crate) fn validate_preferences(
     input: Option<&PreferencesInput>,
     details: &mut Vec<ErrorDetail>,
 ) -> ValidatedPreferences {
@@ -586,3 +586,5 @@ pub fn validate_favorite_create(input: FavoriteCreateInput) -> Result<ValidatedF
         Err(validation(details))
     }
 }
+
+pub use super::validation_suggest::{validate_meal_plan_suggest_full, ValidatedMealPlanSuggest};

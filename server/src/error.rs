@@ -34,6 +34,7 @@ pub enum AppError {
         status: StatusCode,
         code: String,
         message: String,
+        details: Option<Value>,
     },
     /// Loi 5xx khong co chu dich: message khong bao gio ra client (port tu errorHandler.js cu).
     #[error("Lỗi máy chủ nội bộ")]
@@ -117,6 +118,21 @@ impl AppError {
             status,
             code: code.into(),
             message: message.into(),
+            details: None,
+        }
+    }
+
+    pub fn coded_with_details(
+        status: StatusCode,
+        code: impl Into<String>,
+        message: impl Into<String>,
+        details: Value,
+    ) -> Self {
+        AppError::Coded {
+            status,
+            code: code.into(),
+            message: message.into(),
+            details: Some(details),
         }
     }
 
@@ -206,6 +222,12 @@ impl IntoResponse for AppError {
             if let Ok(v) = serde_json::to_value(details) {
                 error_obj.insert("details".to_string(), v);
             }
+        }
+        if let AppError::Coded {
+            details: Some(v), ..
+        } = &self
+        {
+            error_obj.insert("details".to_string(), v.clone());
         }
         let body = json!({ "error": Value::Object(error_obj) });
         (self.status(), Json(body)).into_response()

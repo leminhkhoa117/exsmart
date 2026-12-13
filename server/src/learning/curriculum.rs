@@ -2,8 +2,7 @@ use std::collections::HashMap;
 
 use axum::{
     extract::{Json, Path, Query, State},
-    http::StatusCode,
-    response::{IntoResponse, Response},
+    response::IntoResponse,
     routing::{get, post},
     Router,
 };
@@ -12,6 +11,11 @@ use futures_util::StreamExt;
 use serde_json::json;
 
 use crate::{
+    ai::{
+        client::ChatOptions,
+        quota,
+        sse::{build_sse_response, spawn_chat},
+    },
     app::AppState,
     auth::{extract::AuthUser, service::db, store::now_dt, validation::JsonBody},
     contract::{
@@ -24,6 +28,10 @@ use crate::{
 };
 
 use super::{
+    ai::{
+        answer_lesson_question, build_lesson_messages, generate_quiz, validate_ask,
+        validate_quiz_count, LessonAskInput, QuizAiInput,
+    },
     data::{
         build_tree, bundle, evidence_references, get_lesson, grade_lesson_quiz, lesson_image_url,
         sorted_lessons, Lesson,
@@ -410,36 +418,127 @@ pub async fn submit_quiz(
     }})))
 }
 
-fn ai_not_implemented() -> AppError {
-    AppError::coded(
-        StatusCode::NOT_IMPLEMENTED,
-        "NOT_IMPLEMENTED",
-        "Tính năng AI đang được chuyển sang bản Rust ở giai đoạn S6",
+pub async fn quiz_ai(
+    State(state): State<AppState>,
+    auth: AuthUser,
+    Path(slug): Path<String>,
+    payload: JsonBody<QuizAiInput>,
+) -> Result<impl IntoResponse, AppError> {
+    let lesson = get_lesson_or_404(&slug)?;
+    let count = validate_quiz_count(payload.0?, 3, 8)?;
+    quota::assert_quota(&state, auth.user_id, "quiz").await?;
+    let content = json!({
+        "tldr": lesson.subtitle,
+        "studyType": "Giáo trình PT Brain",
+        "mainResults": lesson
+            .sections
+            .iter()
+            .map(|sec| format!("{}: {}", sec.heading, sec.body))
+            .collect::<Vec<_>>()
+            .join("\n"),
+        "authorsConclusion": lesson.objectives.join("; "),
+        "practicalTakeaways": lesson.apply_box,
+        "glossary": lesson
+            .terms
+            .iter()
+            .map(|t| json!({ "term": t.en, "definition": t.def }))
+            .collect::<Vec<_>>(),
+    });
+    let (quiz, usage, _model) = generate_quiz(&state, &content, count, &lesson.title).await?;
+    quota::record_call(&state, auth.user_id, "quiz", &usage).await?;
+    Ok(Json(json!({ "data": {
+        "lessonSlug": lesson.slug,
+        "quiz": quiz,
+        "quota": quota::usage_value(&state, auth.user_id).await?,
+    }})))
+}
+
+pub async fn ask(
+    State(state): State<AppState>,
+    auth: AuthUser,
+    Path(slug): Path<String>,
+    payload: JsonBody<LessonAskInput>,
+) -> Result<impl IntoResponse, AppError> {
+    let lesson = get_lesson_or_404(&slug)?;
+    let data = validate_ask(payload.0?)?;
+    quota::assert_quota(&state, auth.user_id, "curriculum").await?;
+    let response = answer_lesson_question(
+        &state,
+        lesson,
+        &data.message,
+        &data.history,
+        &lesson.related.evidence,
     )
+    .await?;
+    quota::record_call(&state, auth.user_id, "curriculum", &response.usage).await?;
+    Ok(Json(json!({ "data": {
+        "answer": response.text.trim(),
+        "model": response.model,
+        "usage": response.usage.to_value(),
+        "evidence": crate::ai::prompts::evidence_refs_value(&lesson.related.evidence),
+        "quota": quota::usage_value(&state, auth.user_id).await?,
+    }})))
 }
 
-pub async fn quiz_ai_deferred(Path(slug): Path<String>) -> Result<Response, AppError> {
-    let _lesson = get_lesson_or_404(&slug)?;
-    Ok(ai_not_implemented().into_response())
+pub async fn ask_stream(
+    State(state): State<AppState>,
+    auth: AuthUser,
+    Path(slug): Path<String>,
+    payload: JsonBody<LessonAskInput>,
+) -> Result<impl IntoResponse, AppError> {
+    let lesson = get_lesson_or_404(&slug)?;
+    let data = validate_ask(payload.0?)?;
+    quota::assert_quota(&state, auth.user_id, "curriculum").await?;
+    let messages = build_lesson_messages(
+        lesson,
+        &data.message,
+        &data.history,
+        &lesson.related.evidence,
+    );
+    let opts = ChatOptions {
+        max_tokens: 4000,
+        temperature: 0.35,
+        reasoning_effort: Some("low".to_string()),
+        ..Default::default()
+    };
+    let (delta_rx, done_rx) = spawn_chat(state.clone(), messages, opts);
+    let user_id = auth.user_id;
+    let evidence_ids = lesson.related.evidence.clone();
+    let finalize_state = state.clone();
+    let finalize: crate::ai::sse::Finalizer = Box::new(
+        move |resp: crate::ai::client::ChatResponse| -> crate::ai::sse::FinalizeFuture {
+            let state = finalize_state.clone();
+            let evidence_ids = evidence_ids.clone();
+            Box::pin(async move {
+                quota::record_call(&state, user_id, "curriculum", &resp.usage).await?;
+                Ok(json!({
+                    "answer": resp.text.trim(),
+                    "model": resp.model,
+                    "usage": resp.usage.to_value(),
+                    "evidence": crate::ai::prompts::evidence_refs_value(&evidence_ids),
+                    "quota": quota::usage_value(&state, user_id).await?,
+                }))
+            })
+        },
+    );
+    Ok(build_sse_response(delta_rx, done_rx, finalize))
 }
 
-pub async fn ask_deferred(Path(slug): Path<String>) -> Result<Response, AppError> {
-    let _lesson = get_lesson_or_404(&slug)?;
-    Ok(ai_not_implemented().into_response())
-}
-
-pub async fn ask_stream_deferred(Path(slug): Path<String>) -> Result<Response, AppError> {
-    let _lesson = get_lesson_or_404(&slug)?;
-    Ok(ai_not_implemented().into_response())
-}
-
-pub fn router() -> Router<AppState> {
+pub fn router(state: AppState) -> Router<AppState> {
+    let ai_layer =
+        axum::middleware::from_fn_with_state(state.clone(), crate::auth::rate::ai_limiter_mw);
     Router::new()
         .route("/", get(tree))
         .route("/lessons/{slug}", get(lesson_detail))
         .route("/progress/{slug}", axum::routing::put(mark_progress))
         .route("/lessons/{slug}/quiz", post(submit_quiz))
-        .route("/lessons/{slug}/quiz-ai", post(quiz_ai_deferred))
-        .route("/lessons/{slug}/ask", post(ask_deferred))
-        .route("/lessons/{slug}/ask/stream", post(ask_stream_deferred))
+        .route(
+            "/lessons/{slug}/quiz-ai",
+            post(quiz_ai).layer(ai_layer.clone()),
+        )
+        .route("/lessons/{slug}/ask", post(ask).layer(ai_layer.clone()))
+        .route(
+            "/lessons/{slug}/ask/stream",
+            post(ask_stream).layer(ai_layer),
+        )
 }

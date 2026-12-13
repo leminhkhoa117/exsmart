@@ -1,3 +1,4 @@
+pub mod ai;
 pub mod cardio;
 pub mod doc;
 pub mod health;
@@ -40,14 +41,6 @@ use validation::{
     ApplyChangesInput, ProgramInput, SuggestInput, WorkoutCreateInput, WorkoutUpdateInput,
 };
 
-fn ai_not_implemented() -> AppError {
-    AppError::coded(
-        StatusCode::NOT_IMPLEMENTED,
-        "NOT_IMPLEMENTED",
-        "Tính năng AI đang được chuyển sang bản Rust ở giai đoạn S6",
-    )
-}
-
 pub async fn list_exercises_handler(
     State(state): State<AppState>,
     _auth: AuthUser,
@@ -88,10 +81,6 @@ pub async fn suggest(
         );
     }
     Ok(Json(json!({ "data": data })))
-}
-
-pub async fn ai_suggest_deferred() -> Response {
-    ai_not_implemented().into_response()
 }
 
 pub async fn create(
@@ -213,15 +202,6 @@ pub async fn apply_changes(
     .into_response())
 }
 
-pub async fn evaluate_deferred(
-    State(state): State<AppState>,
-    auth: AuthUser,
-    Path(id): Path<String>,
-) -> Result<Response, AppError> {
-    let _program = get_program(&state, auth.user_id, &id).await?;
-    Ok(ai_not_implemented().into_response())
-}
-
 pub async fn evaluations(
     State(state): State<AppState>,
     auth: AuthUser,
@@ -300,17 +280,25 @@ pub async fn progression(
     ))
 }
 
-pub fn router() -> Router<AppState> {
+pub fn router(state: AppState) -> Router<AppState> {
+    let ai_layer =
+        axum::middleware::from_fn_with_state(state.clone(), crate::auth::rate::ai_limiter_mw);
     Router::new()
         .route("/exercises", get(list_exercises_handler))
         .route("/programs/suggest", post(suggest))
-        .route("/programs/suggest-ai", post(ai_suggest_deferred))
+        .route(
+            "/programs/suggest-ai",
+            post(ai::ai_suggest_handler).layer(ai_layer.clone()),
+        )
         .route("/programs", get(list).post(create))
         .route("/programs/{id}", get(get_one).patch(update).delete(remove))
         .route("/programs/{id}/volume", get(volume))
         .route("/programs/{id}/suggestions", get(suggestions))
         .route("/programs/{id}/apply-changes", post(apply_changes))
-        .route("/programs/{id}/evaluate", post(evaluate_deferred))
+        .route(
+            "/programs/{id}/evaluate",
+            post(ai::evaluate_handler).layer(ai_layer),
+        )
         .route("/programs/{id}/evaluations", get(evaluations))
         .route("/workouts/progression/{exercise}", get(progression))
         .route(

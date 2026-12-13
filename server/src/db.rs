@@ -164,6 +164,35 @@ async fn ensure_learning_events_ttl(database: &Database) -> Result<(), String> {
     Ok(())
 }
 
+async fn ensure_ttl_index(
+    database: &Database,
+    collection_name: &str,
+    field: &str,
+) -> Result<(), String> {
+    let existing = existing_indexes(database, collection_name).await?;
+    let has_ttl = existing.iter().any(|idx| {
+        idx.get("expireAfterSeconds")
+            .and_then(|v| v.as_i64())
+            .is_some()
+            && idx
+                .get_document("key")
+                .map(|k| k.contains_key(field))
+                .unwrap_or(false)
+    });
+    if has_ttl {
+        return Ok(());
+    }
+    let index_name = format!("{field}_1");
+    database
+        .run_command(doc! {
+            "createIndexes": collection_name,
+            "indexes": [{ "key": { field: 1 }, "name": index_name, "expireAfterSeconds": 0 }]
+        })
+        .await
+        .map_err(|e| format!("Tao TTL index {collection_name}.{field} that bai: {e}"))?;
+    Ok(())
+}
+
 pub async fn ensure_indexes(database: &Database) -> Result<(), String> {
     ensure_one(
         database,
@@ -348,6 +377,117 @@ pub async fn ensure_indexes(database: &Database) -> Result<(), String> {
         false,
     )
     .await?;
+
+    ensure_one(
+        database,
+        "aiusages",
+        doc! { "userId": 1, "dateKey": 1 },
+        "user_datekey_unique",
+        true,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "papers",
+        doc! { "userId": 1, "doi": 1 },
+        "user_doi_sparse",
+        false,
+        true,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "papers",
+        doc! { "userId": 1, "pmid": 1 },
+        "user_pmid_sparse",
+        false,
+        true,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "papers",
+        doc! { "userId": 1, "tags": 1 },
+        "user_tags",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "summaries",
+        doc! { "userId": 1, "createdAt": -1 },
+        "user_created",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "summaries",
+        doc! { "userId": 1, "status": 1, "updatedAt": -1 },
+        "user_status_updated",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "summaries",
+        doc! { "userId": 1, "paperId": 1, "cacheKey": 1 },
+        "user_paper_cache",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "summaryjoblocks",
+        doc! { "userId": 1, "cacheKey": 1 },
+        "user_cachekey_unique",
+        true,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "oaverifications",
+        doc! { "doi": 1 },
+        "doi_unique",
+        true,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "bodyassessments",
+        doc! { "userId": 1, "createdAt": -1 },
+        "user_created",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "bodyassessments",
+        doc! { "userId": 1, "dateKey": -1 },
+        "user_datekey_desc",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "planevaluations",
+        doc! { "userId": 1, "programId": 1, "createdAt": -1 },
+        "user_program_created",
+        false,
+        false,
+    )
+    .await?;
+    ensure_ttl_index(database, "summaryjoblocks", "expiresAt").await?;
+    ensure_ttl_index(database, "oaverifications", "expiresAt").await?;
 
     info!("Da dam bao index cho users, sessions");
     Ok(())

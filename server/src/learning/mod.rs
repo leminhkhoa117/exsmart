@@ -1,8 +1,10 @@
+pub mod ai;
 pub mod curriculum;
 pub mod data;
 pub mod data_validate;
 pub mod doc;
 pub mod learning_progress;
+pub mod quizzes;
 pub mod service;
 pub mod sm2;
 pub mod validation;
@@ -13,7 +15,7 @@ use std::collections::HashMap;
 use axum::{
     extract::{Json, Path, Query, State},
     http::StatusCode,
-    response::{IntoResponse, Response},
+    response::IntoResponse,
     routing::{get, patch, post},
     Router,
 };
@@ -564,18 +566,11 @@ pub async fn track_handler(
     Ok(Json(json!({ "data": { "ok": true } })))
 }
 
-pub async fn quizzes_deferred(_auth: AuthUser) -> Response {
-    AppError::coded(
-        StatusCode::NOT_IMPLEMENTED,
-        "NOT_IMPLEMENTED",
-        "Tính năng AI đang được chuyển sang bản Rust ở giai đoạn S6",
-    )
-    .into_response()
-}
-
-pub fn router() -> Router<AppState> {
+pub fn router(state: AppState) -> Router<AppState> {
+    let ai_layer =
+        axum::middleware::from_fn_with_state(state.clone(), crate::auth::rate::ai_limiter_mw);
     Router::new()
-        .nest("/curriculum", curriculum::router())
+        .nest("/curriculum", curriculum::router(state.clone()))
         .route("/flashcards", get(list_cards).post(create_card))
         .route("/flashcards/{id}", patch(update_card).delete(remove_card))
         .route("/flashcards/{id}/review", post(review_card))
@@ -589,5 +584,5 @@ pub fn router() -> Router<AppState> {
         .route("/learning/lessons/{slug}/apply", post(apply_action))
         .route("/learning/dismiss", post(dismiss_handler))
         .route("/learning/track", post(track_handler))
-        .route("/quizzes", post(quizzes_deferred))
+        .route("/quizzes", post(quizzes::quizzes_handler).layer(ai_layer))
 }

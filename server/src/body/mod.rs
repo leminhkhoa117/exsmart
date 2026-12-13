@@ -18,7 +18,7 @@ use serde_json::{json, Value};
 
 use crate::{
     app::AppState,
-    auth::{extract::AuthUser, store::now_dt, validation::JsonBody},
+    auth::{account::get_user, extract::AuthUser, store::now_dt, validation::JsonBody},
     error::AppError,
     files,
 };
@@ -93,14 +93,90 @@ pub async fn download_csv(
     ))
 }
 
-/// PDF xuat bao cao se lam o lat S7 (can thu vien tao PDF + font tieng Viet).
-pub async fn download_pdf() -> axum::response::Response {
-    AppError::coded(
-        StatusCode::NOT_IMPLEMENTED,
-        "NOT_IMPLEMENTED",
-        "Xuất PDF đang được chuyển sang bản Rust ở giai đoạn hoàn thiện",
-    )
-    .into_response()
+fn fmt_num(value: f64) -> String {
+    if value.fract() == 0.0 {
+        format!("{}", value as i64)
+    } else {
+        format!("{value}")
+    }
+}
+
+/// Xuat bao cao Body Log dang PDF (font Noto tieng Viet, dung chung voi Research).
+pub async fn download_pdf(
+    State(state): State<AppState>,
+    auth: AuthUser,
+) -> Result<impl IntoResponse, AppError> {
+    let user = get_user(&state, auth.user_id).await?;
+    let range = service::ParsedRange {
+        from: None,
+        to: None,
+        days: None,
+    };
+    let logs = list_body_logs(&state, auth.user_id, &range).await?;
+    let mut lines: Vec<crate::research::export::PdfLine> = vec![
+        crate::research::export::PdfLine::Title("Báo cáo Body Log — PT Brain".to_string()),
+        crate::research::export::PdfLine::Body(format!(
+            "Người dùng: {} <{}>",
+            user.name, user.email
+        )),
+        crate::research::export::PdfLine::Blank,
+        crate::research::export::PdfLine::Heading("Lịch sử chỉ số".to_string()),
+    ];
+    if logs.is_empty() {
+        lines.push(crate::research::export::PdfLine::Body(
+            "Chưa có bản ghi nào.".to_string(),
+        ));
+    }
+    for log in &logs {
+        let mut parts: Vec<String> = vec![format!(
+            "{}: nặng {} kg",
+            log.date_key,
+            fmt_num(log.weight_kg)
+        )];
+        let measurements = serde_json::to_value(&log.measurements).unwrap_or(Value::Null);
+        if let Some(obj) = measurements.as_object() {
+            for (key, value) in obj {
+                if let Some(num) = value.as_f64() {
+                    if num > 0.0 {
+                        parts.push(format!("{key} {} cm", fmt_num(num)));
+                    }
+                }
+            }
+        }
+        if let Some(pct) = log.body_fat_pct {
+            parts.push(format!("mỡ cơ thể {}%", fmt_num(pct)));
+        }
+        if let Some(hr) = log.resting_hr {
+            parts.push(format!("nhịp tim nghỉ {} bpm", fmt_num(hr)));
+        }
+        if let Some(sleep) = log.sleep_hours {
+            parts.push(format!("ngủ {} h", fmt_num(sleep)));
+        }
+        if let Some(steps) = log.steps {
+            parts.push(format!("{steps} bước"));
+        }
+        if let Some(cal) = log.calories {
+            parts.push(format!("{} kcal", fmt_num(cal)));
+        }
+        if let Some(protein) = log.protein_g {
+            parts.push(format!("đạm {} g", fmt_num(protein)));
+        }
+        lines.push(crate::research::export::PdfLine::Body(parts.join(" · ")));
+    }
+    let pdf = crate::research::export::pdf_bytes_from_lines(&lines)?;
+    Ok((
+        [
+            (
+                axum::http::header::CONTENT_TYPE,
+                HeaderValue::from_static("application/pdf"),
+            ),
+            (
+                axum::http::header::CONTENT_DISPOSITION,
+                HeaderValue::from_static("attachment; filename=\"pt-brain-bodylog.pdf\""),
+            ),
+        ],
+        Bytes::from(pdf),
+    ))
 }
 
 pub async fn upload_photo(
