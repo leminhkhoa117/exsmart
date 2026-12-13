@@ -403,11 +403,6 @@ pub async fn validate_public_url(
     if state.config.research_allow_private_urls {
         return Ok((url.to_string(), Vec::new()));
     }
-    if let Some(port) = url.port() {
-        if port != 80 && port != 443 {
-            return Err(AppError::bad_request("Cổng không được phép"));
-        }
-    }
     let host = url.host_str().unwrap_or("").to_lowercase();
     if host == "localhost" || host.ends_with(".local") || host.ends_with(".internal") {
         return Err(AppError::bad_request("Không cho phép URL nội bộ"));
@@ -420,6 +415,11 @@ pub async fn validate_public_url(
             return Err(AppError::bad_request("Không cho phép URL nội bộ"));
         }
         return Ok((url.to_string(), vec![SocketAddr::new(ip, port)]));
+    }
+    if let Some(explicit_port) = url.port() {
+        if explicit_port != 80 && explicit_port != 443 {
+            return Err(AppError::bad_request("Cổng không được phép"));
+        }
     }
     let addresses: Vec<SocketAddr> = match tokio::net::lookup_host((host.as_str(), port)).await {
         Ok(iter) => iter.collect(),

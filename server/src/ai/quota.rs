@@ -69,7 +69,10 @@ pub async fn assert_quota(
         let filter = doc! {
             "userId": user_id,
             "dateKey": date_key.clone(),
-            kind: { "$lt": limit },
+            "$or": [
+                { kind: { "$lt": limit } },
+                { kind: { "$exists": false } },
+            ],
         };
         let update = doc! {
             "$inc": { kind: 1 },
@@ -113,7 +116,7 @@ pub async fn assert_quota(
         .await?
         .map(|document| kind_value(&document, kind))
         .unwrap_or(limit);
-    Err(quota_exceeded_error(used.max(limit), limit, kind))
+    Err(quota_exceeded_error(used, limit, kind))
 }
 
 /// Ghi token/chi phi cua mot lan goi AI (kind da duoc reservation o assert_quota).
