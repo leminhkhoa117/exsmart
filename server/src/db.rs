@@ -82,8 +82,13 @@ async fn ensure_one(
             .get_document("key")
             .map(|k| {
                 if keys.values().any(|v| v.as_str() == Some("text")) {
-                    // MongoDB bo sung _fts/_ftsx vao key cua text index khi listIndexes.
-                    keys.iter().all(|(field, val)| k.get(field) == Some(val))
+                    // Text index cua MongoDB: key chi co _fts/_ftsx, cac truong nam o "weights".
+                    let weights_match = idx
+                        .get_document("weights")
+                        .map(|w| keys.iter().all(|(field, _)| w.contains_key(field)))
+                        .unwrap_or(false);
+                    weights_match
+                        || keys.iter().all(|(field, val)| k.get(field) == Some(val))
                 } else {
                     k == &keys
                 }
