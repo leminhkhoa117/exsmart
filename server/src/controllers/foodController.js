@@ -25,14 +25,30 @@ export async function listFavorites(req, res) {
  * POST /foods/favorites — lưu/cập nhật một món theo khẩu phần.
  * Trùng (tên + khẩu phần) thì cập nhật số liệu mới nhất thay vì tạo bản trùng.
  */
+function mealTotals(items) {
+  return items.reduce(
+    (sum, item) => ({
+      calories: sum.calories + (Number(item.calories) || 0),
+      proteinG: sum.proteinG + (Number(item.proteinG) || 0),
+      carbsG: sum.carbsG + (Number(item.carbsG) || 0),
+      fatG: sum.fatG + (Number(item.fatG) || 0),
+    }),
+    { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 },
+  );
+}
+
 export async function createFavorite(req, res) {
   const data = foodFavoriteSchema.parse(req.body || {});
+  // Bữa mẫu: tổng kcal/macro luôn tính từ các món con, không tin số client gửi.
+  if (data.kind === 'meal') Object.assign(data, mealTotals(data.items));
   const existing = await FoodFavorite.findOne({
     userId: req.userId,
     name: data.name,
     portion: data.portion,
   });
   if (existing) {
+    existing.kind = data.kind;
+    existing.items = data.items;
     existing.grams = data.grams;
     existing.calories = data.calories;
     existing.proteinG = data.proteinG;

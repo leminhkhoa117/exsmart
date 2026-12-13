@@ -130,6 +130,16 @@ function Progress({ value, max, label, unit, info }) {
   );
 }
 
+/** Tên gợi ý cho một bữa mẫu: ưu tiên mô tả người dùng nhập, không thì món đầu + số món còn lại. */
+function mealFavoriteName(meal) {
+  const desc = String(meal?.description || '').trim();
+  if (desc) return desc.slice(0, 160);
+  const items = meal?.analysis?.items || [];
+  if (!items.length) return 'Bữa ăn đã lưu';
+  const first = String(items[0].name || '').trim() || 'Bữa ăn';
+  return (items.length > 1 ? `${first} +${items.length - 1} món khác` : first).slice(0, 160);
+}
+
 /** Nút đánh dấu một món (kèm khẩu phần hiện tại) vào danh sách thường dùng. */
 function FavoriteBookmarkButton({ saved, disabled, label, onClick }) {
   return (
@@ -397,7 +407,63 @@ export default function NutritionPage() {
     });
   };
 
+  const isMealFavorite = (meal) =>
+    favorites.some((fav) => fav.kind === 'meal' && fav.name === mealFavoriteName(meal));
+
+  const saveMealAsFavorite = (meal) => {
+    const items = (meal.analysis?.items || []).map((item) => ({
+      name: item.name,
+      portion: item.portion || '',
+      grams: null,
+      calories: Number(item.calories) || 0,
+      proteinG: Number(item.proteinG) || 0,
+      carbsG: Number(item.carbsG) || 0,
+      fatG: Number(item.fatG) || 0,
+    }));
+    if (!items.length) return;
+    const totals = items.reduce(
+      (sum, item) => ({
+        calories: sum.calories + item.calories,
+        proteinG: sum.proteinG + item.proteinG,
+        carbsG: sum.carbsG + item.carbsG,
+        fatG: sum.fatG + item.fatG,
+      }),
+      { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 },
+    );
+    saveFavoriteMutation.mutate({
+      name: mealFavoriteName(meal),
+      portion: '',
+      grams: null,
+      kind: 'meal',
+      items,
+      ...totals,
+      source: ['ai', 'manual', 'barcode'].includes(meal.source) ? meal.source : 'manual',
+    });
+  };
+
   const addFavoriteToMeal = (fav) => {
+    if (fav.kind === 'meal' && fav.items?.length) {
+      const rows = fav.items.map((item) => ({
+        name: item.name,
+        portion: item.portion || '',
+        calories: String(item.calories ?? ''),
+        proteinG: String(item.proteinG ?? ''),
+        carbsG: String(item.carbsG ?? ''),
+        fatG: String(item.fatG ?? ''),
+      }));
+      setManualItems((prev) =>
+        prev.some((i) => i.name.trim()) ? [...prev, ...rows] : rows,
+      );
+      setManualFromBarcode(false);
+      setBarcodeMeta(null);
+      setMode('manual');
+      setError(null);
+      useFavoriteMutation.mutate(fav._id);
+      setNotice(
+        `Đã thêm cả bữa "${fav.name}" (${rows.length} món) vào danh sách tự nhập. Điều chỉnh nếu cần rồi lưu bữa.`,
+      );
+      return;
+    }
     const item = {
       name: fav.name,
       portion: fav.portion || '',
@@ -1203,8 +1269,8 @@ export default function NutritionPage() {
         <div className="order-2 space-y-4 xl:order-1">
           {favorites.length > 0 && (
             <Panel
-              title="Món thường dùng"
-              note="Món đã lưu kèm khẩu phần — chạm để thêm lại vào bữa hôm nay."
+              title="Thường dùng"
+              note="Món và bữa đã lưu kèm khẩu phần — chạm để thêm lại vào bữa hôm nay."
             >
               <ul className="divide-y divide-line/70 dark:divide-white/[0.06]">
                 {favorites.map((fav) => (
@@ -1222,6 +1288,7 @@ export default function NutritionPage() {
                         )}
                       </span>
                       <span className="num block text-[11px] text-slate-500 dark:text-slate-400">
+                        {fav.kind === 'meal' ? `Cả bữa · ${fav.items?.length || 0} món · ` : ''}
                         {formatNumber(fav.calories, 0)} kcal · P{formatNumber(fav.proteinG, 0)} C
                         {formatNumber(fav.carbsG, 0)} F{formatNumber(fav.fatG, 0)}
                         {fav.useCount > 0 ? ` · đã dùng ${fav.useCount} lần` : ''}
@@ -1334,6 +1401,15 @@ export default function NutritionPage() {
                         )}
                       </div>
                       <div className="flex items-center gap-0.5">
+                        <FavoriteBookmarkButton
+                          saved={isMealFavorite(meal)}
+                          label={
+                            isMealFavorite(meal)
+                              ? `Cập nhật bữa mẫu "${mealFavoriteName(meal)}"`
+                              : 'Lưu cả bữa này vào thường dùng'
+                          }
+                          onClick={() => saveMealAsFavorite(meal)}
+                        />
                         <button
                           type="button"
                           className="btn-ghost btn-sm"

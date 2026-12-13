@@ -111,3 +111,25 @@ describe('foodFavoriteSchema', () => {
     expect(() => foodFavoriteSchema.parse({ name: 'X', unknownField: 1 })).toThrow();
   });
 });
+
+describe('foodFavoriteSchema — bữa mẫu (kind=meal)', () => {
+  it('nhận cả bữa gồm nhiều món', () => {
+    const parsed = foodFavoriteSchema.parse({
+      name: 'Mì cay + xúc xích',
+      kind: 'meal',
+      portion: '',
+      source: 'ai',
+      items: [
+        { name: 'Mì ăn liền', portion: '1 vắt vừa', calories: 380, proteinG: 8, carbsG: 58, fatG: 13 },
+        { name: 'Xúc xích tiệt trùng', portion: '2 miếng (35g)', grams: 35, calories: 95, proteinG: 4 },
+      ],
+    });
+    expect(parsed.kind).toBe('meal');
+    expect(parsed.items).toHaveLength(2);
+    expect(parsed.items[1].grams).toBe(35);
+  });
+
+  it('bữa mẫu không có món con thì bị chặn', () => {
+    expect(() => foodFavoriteSchema.parse({ name: 'Bữa trống', kind: 'meal', items: [] })).toThrow();
+  });
+});
