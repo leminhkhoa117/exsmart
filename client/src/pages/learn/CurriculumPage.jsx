@@ -310,7 +310,7 @@ export default function CurriculumPage({ onSelectLesson }) {
 
       {/* Signature: dải đo lường kẻ ô — tiến độ học tập */}
       <section className="panel overflow-hidden !p-0" aria-label="Tiến độ học tập">
-        <div className="metric-grid grid grid-cols-2 gap-px bg-line lg:grid-cols-4 dark:bg-white/[0.08]">
+        <div className="metric-grid grid grid-cols-2 gap-px bg-line md:grid-cols-4 dark:bg-white/[0.08]">
           <div className="border-t-2 border-t-pine-600 bg-surface dark:border-t-pine-400">
             <Stat
               label="Bài hoàn thành"
@@ -428,7 +428,7 @@ export default function CurriculumPage({ onSelectLesson }) {
           </div>
           <Link
             to="/learn?tab=flashcards"
-            className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-pine-700 hover:underline dark:text-pine-300"
+            className="-ml-1 mt-2 inline-flex min-h-9 items-center gap-1 px-1 text-[11px] font-semibold text-pine-700 hover:underline dark:text-pine-300"
           >
             <Icon name="cards" className="h-3 w-3" />
             Ôn bằng flashcard

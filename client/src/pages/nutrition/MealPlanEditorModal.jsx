@@ -611,6 +611,7 @@ export default function MealPlanEditorModal({ plan, onClose, onSaved }) {
                             min="0"
                             step="0.1"
                             aria-label={label}
+                            placeholder={label}
                             className="input !px-1.5 !py-1 text-xs"
                             value={food[key]}
                             onChange={(e) =>

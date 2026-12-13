@@ -46,7 +46,7 @@ export default function LessonDrawer({ lesson, surface, onClose }) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="lesson-drawer-title"
-          className="relative flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-line bg-paper shadow-2xl dark:border-white/10 sm:rounded-2xl"
+          className="relative flex max-h-[88dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-line bg-paper shadow-2xl dark:border-white/10 sm:rounded-2xl"
         >
           <div className="h-1 shrink-0 bg-gradient-to-r from-pine-600 via-brand-500 to-teal-400" />
           <div className="flex items-start justify-between gap-3 px-5 pt-4">
@@ -159,7 +159,7 @@ export default function LessonDrawer({ lesson, surface, onClose }) {
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center justify-between gap-3 border-t border-line px-5 py-3 dark:border-white/10">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-line px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 dark:border-white/10">
             <button type="button" className="btn-ghost !px-2 !py-1 text-[12px]" onClick={onClose}>
               Để sau
             </button>

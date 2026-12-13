@@ -541,7 +541,7 @@ function OneRepMax({ defaultWeight, onSave, isSaving }) {
 
         {result && !result.error && (
           <>
-            <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-md border border-line bg-line dark:border-white/[0.08] dark:bg-white/[0.08]">
+            <div className="mt-4 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line min-[430px]:grid-cols-3 dark:border-white/[0.08] dark:bg-white/[0.08]">
               {[
                 [
                   'Epley',
@@ -569,13 +569,13 @@ function OneRepMax({ defaultWeight, onSave, isSaving }) {
                       {description} Công thức: {formula}, với w = mức tạ (kg), rep = số lần lặp.
                     </InfoTip>
                   </p>
-                  <p className="mt-1 text-center font-mono text-[22px] font-medium leading-none tracking-[-0.03em] tabular-nums text-slate-900 dark:text-white">
+                  <p className="mt-1 text-center font-mono text-[18px] font-medium leading-none tracking-[-0.03em] tabular-nums text-slate-900 min-[430px]:text-[22px] dark:text-white">
                     {formatNumber(value, 1)}
                     <span className="ml-0.5 font-sans text-[11px] font-medium text-slate-500 dark:text-slate-400">
                       kg
                     </span>
                   </p>
-                  <p className="mt-1 text-center font-mono text-[11px] leading-tight text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 hidden text-center font-mono text-[11px] leading-tight text-slate-500 min-[430px]:block dark:text-slate-400">
                     {formula}
                   </p>
                 </div>
@@ -613,9 +613,12 @@ function OneRepMax({ defaultWeight, onSave, isSaving }) {
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
           Số rep và RIR gợi ý chỉ mang tính tham khảo, tùy bài tập và trình độ.
         </p>
+        <p className="mt-1 text-[11px] text-slate-500 sm:hidden dark:text-slate-400">
+          Vuốt ngang để xem các cột còn lại (rep/RIR gợi ý).
+        </p>
         <div className="table-scroll mt-3">
           <div className="table-scroll-inner max-h-[420px]">
-            <table className="table-clinical min-w-[560px]">
+            <table className="table-clinical min-w-[560px] max-sm:min-w-[440px]">
             <thead className="sticky top-0 z-10 bg-surface">
               <tr>
                 <th className="px-3 py-2">%1RM</th>

@@ -313,7 +313,7 @@ export default function Layout({ children }) {
               <Icon name="menu" className="h-4 w-4" />
             </button>
 
-            <Link to="/dashboard" className="flex items-center gap-2 md:hidden">
+            <Link to="/dashboard" className="flex min-h-11 items-center gap-2 md:hidden">
               <BrandLogo size={26} />
               <span className="font-display text-[15px] font-semibold text-slate-900 dark:text-white">
                 PT Brain
@@ -398,7 +398,7 @@ export default function Layout({ children }) {
                 to={item.to}
                 aria-current={active ? 'page' : undefined}
                 className={clsx(
-                  'flex flex-col items-center gap-1 py-2 text-[11px] font-medium',
+                  'flex flex-col items-center gap-1 whitespace-nowrap px-1 py-2 text-center text-[11px] font-medium leading-tight',
                   active ? 'text-pine-700 dark:text-pine-300' : 'text-slate-500 dark:text-slate-300',
                 )}
               >

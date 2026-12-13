@@ -176,6 +176,8 @@ The palette is restrained: two neutrals, one working green, two signal colors. C
 
 The shell is fixed: a 248px pine sidebar at ≥1024px, a 64px icon rail from 768–1023px, and a top bar with a drawer plus a five-item bottom navigation below 768px. The content column is capped at 1320px with 32px gutters on desktop and 16px on mobile.
 
+Content breakpoints (not the shell): card grids use `md:grid-cols-2 xl:grid-cols-3`; a fixed side column (≥300px) only engages at `xl` (1280px) because the 248px sidebar eats into the 1024px width; the metric strip goes to 4 columns at `md`. Verify layouts at 320px, 390px, 768px, 1024px and 1440px — 1024px is a trap width, not a desktop shortcut.
+
 The page rhythm is a 4px base with 8/12/16/20/24/32/48 steps. A page opens with a title block separated from the work by a hairline; panels sit 16px apart. Dense data rows are 40–44px tall; forms use 36px controls. On desktop, summary data leads at two-thirds width and the action/log column follows at one-third; on mobile the action panel comes first.
 
 Metadata is always set in mono at 11px, uppercase with 0.1em tracking. Section separation is a hairline, not a new card. Do not nest a bordered container inside another bordered container unless the inner one is a repeatable row or a form group that needs its own boundary.

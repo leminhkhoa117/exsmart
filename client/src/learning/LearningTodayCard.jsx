@@ -107,7 +107,7 @@ export default function LearningTodayCard() {
                   <Link
                     key={item.slug}
                     to={`/learn?lesson=${item.slug}`}
-                    className="max-w-full truncate rounded-md bg-white/60 px-2 py-0.5 text-[11px] font-medium text-pine-800 hover:underline dark:bg-white/[0.06] dark:text-pine-200"
+                    className="inline-flex min-h-9 max-w-full items-center truncate rounded-md bg-white/60 px-2 py-1 text-[11px] font-medium text-pine-800 hover:underline dark:bg-white/[0.06] dark:text-pine-200"
                   >
                     {item.title}
                   </Link>

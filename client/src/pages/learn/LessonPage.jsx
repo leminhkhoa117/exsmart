@@ -1460,7 +1460,7 @@ export default function LessonPage({ slug, onBack }) {
                   <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                     Bài trước · {neighbours.prev.minutes}′
                   </span>
-                  <span className="block truncate text-[13px] font-semibold text-slate-700 dark:text-slate-200">
+                  <span className="block line-clamp-2 text-[13px] font-semibold text-slate-700 dark:text-slate-200">
                     {neighbours.prev.title}
                   </span>
                 </span>
@@ -1478,7 +1478,7 @@ export default function LessonPage({ slug, onBack }) {
                   <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-pine-700 dark:text-pine-300">
                     Bài tiếp theo · {neighbours.next.minutes}′
                   </span>
-                  <span className="block truncate text-[13px] font-semibold text-slate-800 dark:text-slate-100">
+                  <span className="block line-clamp-2 text-[13px] font-semibold text-slate-800 dark:text-slate-100">
                     {neighbours.next.title}
                   </span>
                 </span>
@@ -1497,7 +1497,7 @@ export default function LessonPage({ slug, onBack }) {
                   <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                     Hết giáo trình
                   </span>
-                  <span className="block truncate text-[13px] font-semibold text-slate-700 dark:text-slate-200">
+                  <span className="block line-clamp-2 text-[13px] font-semibold text-slate-700 dark:text-slate-200">
                     Xem lại toàn bộ giáo trình
                   </span>
                 </span>

@@ -48,26 +48,28 @@ export default function ContextLessonCard({
             className,
           )}
         >
-          <Icon name="notebook" className="h-4 w-4 shrink-0 text-pine-700 dark:text-pine-300" />
-          {title && (
-            <span className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-pine-700/80 dark:text-pine-300/80">
-              {title}
-            </span>
-          )}
+          <span className="flex min-w-0 items-center gap-2 max-sm:basis-full">
+            <Icon name="notebook" className="h-4 w-4 shrink-0 text-pine-700 dark:text-pine-300" />
+            {title && (
+              <span className="min-w-0 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-pine-700/80 dark:text-pine-300/80">
+                {title}
+              </span>
+            )}
+          </span>
           <span className="min-w-0 flex-1 text-slate-700 dark:text-slate-200">
             <span className="font-semibold">{lesson.title}</span>
             <span className="text-slate-500 dark:text-slate-400"> · {lesson.reason}</span>
           </span>
           <button
             type="button"
-            className="rounded-md bg-pine-700 px-2 py-1 text-[11px] font-semibold text-white hover:bg-pine-800 dark:bg-pine-500 dark:text-pine-950"
+            className="min-h-9 rounded-md bg-pine-700 px-3 py-2 text-[11px] font-semibold text-white hover:bg-pine-800 dark:bg-pine-500 dark:text-pine-950"
             onClick={() => setOpen(lesson)}
           >
             Học 3 phút
           </button>
           <button
             type="button"
-            className="rounded-md px-1.5 py-1 text-[11px] font-semibold text-slate-500 hover:bg-white/60 dark:text-slate-400"
+            className="inline-flex min-h-9 items-center rounded-md px-2.5 py-2 text-[11px] font-semibold text-slate-500 hover:bg-white/60 dark:text-slate-400"
             onClick={onDismiss}
             aria-label="Bỏ qua gợi ý này 7 ngày"
           >
@@ -95,7 +97,7 @@ export default function ContextLessonCard({
           <button
             type="button"
             onClick={onDismiss}
-            className="text-[11px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+            className="inline-flex min-h-9 items-center px-2 text-[11px] font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
           >
             Bỏ qua 7 ngày
           </button>

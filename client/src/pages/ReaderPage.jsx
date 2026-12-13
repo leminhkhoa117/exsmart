@@ -714,7 +714,7 @@ export default function ReaderPage() {
               variant="inline"
             />
           </div>
-          <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(340px,400px)]">
+          <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
             <div className="min-w-0 space-y-4">
               <SummaryView
                 summary={active.summary}
@@ -783,7 +783,7 @@ export default function ReaderPage() {
             {/* Desktop: bám theo khi cuộn bài. Mobile: thanh chat nổi phía trên bottom nav. */}
             <aside
               aria-label="Hỏi AI về bài này"
-              className="max-lg:fixed max-lg:inset-x-2 max-lg:bottom-[calc(4rem+env(safe-area-inset-bottom))] max-lg:z-40 lg:sticky lg:top-20 lg:self-start"
+              className="max-md:fixed max-md:inset-x-2 max-md:bottom-[calc(4rem+env(safe-area-inset-bottom))] max-md:z-40 xl:sticky xl:top-20 xl:self-start"
             >
               <AskPanel
                 summaryId={active.summary._id}

@@ -148,7 +148,7 @@ export default function Dashboard() {
 
       {/* Signature: ruled measurement strip */}
       <section className="panel overflow-hidden p-0" aria-label="Chỉ số mới nhất">
-        <div className="metric-grid grid grid-cols-2 gap-px bg-line dark:bg-white/[0.08] lg:grid-cols-4">
+        <div className="metric-grid grid grid-cols-2 gap-px bg-line md:grid-cols-4 dark:bg-white/[0.08]">
           <div className="border-t-2 border-t-pine-600 bg-surface dark:border-t-pine-400">
             <Stat
               label="Cân nặng"
@@ -329,7 +329,7 @@ export default function Dashboard() {
                 </p>
                 <Link
                   to={step.to}
-                  className="shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-pine-700 hover:underline dark:text-pine-300"
+                  className="inline-flex min-h-9 shrink-0 items-center gap-1 px-2 shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-pine-700 hover:underline dark:text-pine-300"
                 >
                   {step.action} →
                 </Link>

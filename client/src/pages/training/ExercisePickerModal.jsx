@@ -75,7 +75,7 @@ export default function ExercisePickerModal({
         role="dialog"
         aria-modal="true"
         aria-label="Chọn bài tập"
-        className="flex max-h-[92vh] w-full flex-col rounded-t-lg bg-surface shadow-overlay sm:max-w-3xl sm:rounded-lg"
+        className="flex max-h-[92dvh] w-full flex-col rounded-t-lg bg-surface shadow-overlay sm:max-w-3xl sm:rounded-lg"
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-100 p-4 dark:border-white/[0.06]">
           <div>

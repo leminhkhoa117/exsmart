@@ -249,7 +249,7 @@ export default function ThemeStage({ vars, config, isDark }) {
                   <span className="badge badge-warn">MA7</span>
                 </div>
 
-                <table className="table-clinical mt-2">
+                <div className="table-frame mt-2"><div className="table-frame-inner"><table className="table-clinical">
                   <thead>
                     <tr>
                       <th>Bài</th>
@@ -266,7 +266,7 @@ export default function ThemeStage({ vars, config, isDark }) {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div></div>
 
                 <div className="studio-mini-tabs">
                   <div className="tabbar" role="tablist" aria-label="Mẫu tab">

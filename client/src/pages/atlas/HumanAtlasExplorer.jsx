@@ -342,7 +342,7 @@ function SystemsPanel({
         <div className="flex items-center gap-0.5">
           <button
             type="button"
-            className="hidden rounded-lg p-1 text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 md:inline-flex dark:hover:bg-white/10 dark:hover:text-white"
+            className="hidden min-h-9 min-w-9 place-items-center rounded-lg p-1 text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 md:inline-flex dark:hover:bg-white/10 dark:hover:text-white"
             onClick={onCollapse}
             aria-label="Thu nhỏ bảng hệ cơ quan"
             title="Thu nhỏ bảng hệ cơ quan"
@@ -351,7 +351,7 @@ function SystemsPanel({
           </button>
           <button
             type="button"
-            className="rounded-lg p-1 text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 md:hidden dark:hover:bg-white/10 dark:hover:text-white"
+            className="grid min-h-11 min-w-11 place-items-center rounded-lg p-1 text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 md:hidden dark:hover:bg-white/10 dark:hover:text-white"
             onClick={onClose}
             aria-label="Đóng bảng hệ cơ quan"
           >
@@ -455,7 +455,7 @@ function SearchPanel({ atlas, partsById, query, setQuery, inputRef, results, onC
         />
         <button
           type="button"
-          className="rounded-lg p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
+          className="grid min-h-9 min-w-9 place-items-center rounded-lg p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
           onClick={onClose}
           aria-label="Đóng tìm kiếm"
         >
@@ -509,7 +509,7 @@ function SearchPanel({ atlas, partsById, query, setQuery, inputRef, results, onC
 
 function ViewControls({ view, rotate, explode, onChangeView, onRotate, onReset }) {
   return (
-    <div className="atlas-glass absolute right-3 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-1 rounded-xl p-1 max-md:left-auto max-md:right-3 max-md:top-20 max-md:translate-x-0 max-md:translate-y-0 max-md:flex-col">
+    <div className="atlas-glass absolute right-3 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-1 rounded-xl p-1 max-xl:left-auto max-xl:right-3 max-xl:top-20 max-xl:translate-x-0 max-xl:translate-y-0 max-xl:flex-col">
       {[
         ['three-quarter', '¾', 'Góc 3/4'],
         ['front', 'F', 'Nhìn trước'],
@@ -525,7 +525,7 @@ function ViewControls({ view, rotate, explode, onChangeView, onRotate, onReset }
           disabled={explode > 0.8 && id !== 'front'}
           onClick={() => onChangeView(id)}
           className={clsx(
-            'grid h-8 w-8 place-items-center rounded-lg text-[11px] font-bold transition',
+            'grid h-9 w-9 place-items-center rounded-lg text-[11px] font-bold transition',
             view === id
               ? 'bg-slate-800 text-white shadow-sm dark:bg-white dark:text-slate-900'
               : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white',
@@ -543,7 +543,7 @@ function ViewControls({ view, rotate, explode, onChangeView, onRotate, onReset }
         disabled={explode >= 0.4}
         onClick={onRotate}
         className={clsx(
-          'grid h-8 w-8 place-items-center rounded-lg transition',
+          'grid h-9 w-9 place-items-center rounded-lg transition',
           rotate
             ? 'bg-brand-600 text-white'
             : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white',
@@ -557,7 +557,7 @@ function ViewControls({ view, rotate, explode, onChangeView, onRotate, onReset }
         title="Đặt lại góc nhìn"
         aria-label="Đặt lại góc nhìn"
         onClick={onReset}
-        className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
+        className="grid h-9 w-9 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
       >
         <ResetIcon />
       </button>
@@ -567,10 +567,10 @@ function ViewControls({ view, rotate, explode, onChangeView, onRotate, onReset }
 
 function BottomDock({ explode, onExplode, onReset, onSystems }) {
   return (
-    <div className="atlas-glass absolute bottom-3 left-1/2 z-30 flex w-[min(560px,calc(100%-1.5rem))] -translate-x-1/2 items-center gap-3 rounded-lg px-3 py-2.5">
+    <div className="atlas-glass absolute bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-1/2 z-30 flex w-[min(560px,calc(100%-1.5rem))] -translate-x-1/2 items-center gap-3 rounded-lg px-3 py-2.5">
       <button
         type="button"
-        className="flex shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-1 text-[11px] font-semibold text-slate-500 hover:bg-slate-100 md:hidden dark:text-slate-400 dark:hover:bg-white/10"
+        className="flex shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-1 text-[11px] font-semibold text-slate-500 hover:bg-slate-100 xl:hidden dark:text-slate-400 dark:hover:bg-white/10"
         onClick={onSystems}
         aria-label="Mở bảng hệ cơ quan"
       >
@@ -694,7 +694,7 @@ function DetailPanel({
     .filter((item) => item.vi);
 
   return (
-    <aside className="atlas-glass atlas-detail absolute right-3 top-[4.6rem] z-30 flex max-h-[calc(100%-12rem)] w-[330px] flex-col overflow-hidden rounded-lg max-md:inset-x-3 max-md:bottom-20 max-md:top-auto max-md:max-h-[56%] max-md:w-auto">
+    <aside className="atlas-glass atlas-detail absolute right-3 top-[4.6rem] z-30 flex max-h-[calc(100%-12rem)] w-[330px] flex-col overflow-hidden rounded-lg max-xl:inset-x-3 max-xl:bottom-20 max-xl:top-auto max-xl:max-h-[56%] max-xl:w-auto">
       <div className="h-1 shrink-0" style={{ background: system?.color ?? '#94a3b8' }} />
       <div className="flex items-start justify-between gap-2 px-4 pt-3">
         <div className="min-w-0">
@@ -712,7 +712,7 @@ function DetailPanel({
         </div>
         <button
           type="button"
-          className="rounded-lg p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
+          className="grid min-h-9 min-w-9 place-items-center rounded-lg p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
           onClick={onClose}
           aria-label="Đóng bảng thông tin"
         >
@@ -1361,7 +1361,7 @@ export default function HumanAtlasExplorer({
           ? 'fixed inset-0 z-[80] rounded-none border-0'
           : compact
             ? 'relative h-full min-h-[320px] rounded-none border-0 shadow-none'
-            : 'relative h-[calc(100dvh-255px)] min-h-[480px] rounded-lg border border-slate-200/80 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.45)] dark:border-white/[0.06] sm:min-h-[600px]',
+            : 'relative h-[calc(100dvh-255px)] min-h-[480px] rounded-lg border border-slate-200/80 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.45)] dark:border-white/[0.06] sm:min-h-[min(600px,max(420px,calc(100dvh-255px)))]',
       )}
     >
       {atlas && (
@@ -1449,8 +1449,8 @@ export default function HumanAtlasExplorer({
           <>
             <div
               className={clsx(
-                'absolute left-3 top-[8.2rem] z-30 max-h-[calc(100%-12.5rem)] w-[248px] max-md:inset-x-3 max-md:bottom-20 max-md:top-auto max-md:max-h-[58%] max-md:w-auto',
-                panel === 'systems' ? 'block' : systemsCollapsed ? 'hidden' : 'hidden md:block',
+                'absolute left-3 top-[8.2rem] z-30 max-h-[calc(100%-12.5rem)] w-[248px] max-xl:inset-x-3 max-xl:bottom-20 max-xl:top-auto max-xl:max-h-[58%] max-xl:w-auto',
+                panel === 'systems' ? 'block' : systemsCollapsed ? 'hidden' : 'hidden xl:block',
               )}
             >
               <SystemsPanel
@@ -1470,7 +1470,7 @@ export default function HumanAtlasExplorer({
               <button
                 type="button"
                 onClick={() => setSystemsCollapsed(false)}
-                className="atlas-glass absolute left-3 top-[8.2rem] z-30 hidden items-center gap-2 rounded-xl px-3 py-2 text-[11px] font-semibold text-slate-600 shadow-lg transition hover:bg-white md:flex dark:text-slate-300 dark:hover:bg-white/10"
+                className="atlas-glass absolute left-3 top-[8.2rem] z-30 hidden items-center gap-2 rounded-xl px-3 py-2 text-[11px] font-semibold text-slate-600 shadow-lg transition hover:bg-white xl:flex dark:text-slate-300 dark:hover:bg-white/10"
                 aria-label="Mở lại bảng hệ cơ quan"
                 title="Mở lại bảng hệ cơ quan"
               >
@@ -1506,6 +1506,7 @@ export default function HumanAtlasExplorer({
           onReset={reset}
         />
 
+        {!compact && (
         <p className="pointer-events-none absolute bottom-[5.7rem] left-1/2 z-10 w-[calc(100%-2rem)] -translate-x-1/2 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-500 dark:text-slate-400">
           {state.isolate || state.focusSelection
             ? (chosen?.name ?? 'Cấu trúc đang chọn')
@@ -1515,6 +1516,7 @@ export default function HumanAtlasExplorer({
                 ? 'Các cấu trúc đã tách'
                 : 'Nam trưởng thành · BodyParts3D 4.0'}
         </p>
+        )}
 
         {!compact && (
           <BottomDock

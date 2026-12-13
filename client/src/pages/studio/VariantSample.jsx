@@ -66,7 +66,7 @@ export default function VariantSample({ group }) {
       );
     case 'table':
       return (
-        <table className="table-clinical w-full !text-[8px]">
+        <div className="table-frame"><div className="table-frame-inner"><table className="table-clinical w-full !text-[8px]">
           <thead>
             <tr>
               <th className="!py-1 !pr-1 !text-[7px]">Bài</th>
@@ -83,7 +83,7 @@ export default function VariantSample({ group }) {
               <td className="num !py-1 !pr-1">4 × 10</td>
             </tr>
           </tbody>
-        </table>
+        </table></div></div>
       );
     case 'shell':
       return (

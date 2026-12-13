@@ -133,7 +133,7 @@ export default function NotesPage() {
               }}
             >
               <input
-                className="input w-56 !py-1.5 pl-8 text-xs"
+                className="input w-full min-w-0 !py-1.5 pl-8 text-xs min-[480px]:w-56"
                 placeholder="Tìm toàn văn..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}

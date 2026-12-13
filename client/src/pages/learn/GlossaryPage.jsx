@@ -161,7 +161,7 @@ export default function GlossaryPage() {
             </h2>
             <div className="relative">
               <input
-                className="input w-52 !py-1.5 pl-8 text-xs"
+                className="input w-full min-w-0 !py-1.5 pl-8 text-xs min-[480px]:w-52"
                 placeholder="Tìm thuật ngữ..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}

@@ -450,7 +450,7 @@ export function InfoTip({ label, children, className }) {
         aria-label={`Giải thích chỉ số ${label}`}
         aria-expanded={open}
         aria-describedby={open ? tooltipId : undefined}
-        className="-mx-1 -my-1 grid h-6 w-6 place-items-center rounded-full text-slate-500 dark:text-slate-400 transition-colors hover:text-pine-700 dark:hover:text-pine-300"
+        className="infotip-btn -mx-1 -my-1 grid h-6 w-6 place-items-center rounded-full text-slate-500 dark:text-slate-400 transition-colors hover:text-pine-700 dark:hover:text-pine-300"
         onClick={(event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -688,7 +688,7 @@ export function Modal({ label, labelledBy, onClose, className, children, panelRe
           aria-label={labelledBy ? undefined : label}
           aria-labelledby={labelledBy}
           className={clsx(
-            'max-h-[92vh] w-full overflow-auto rounded-t-lg bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-overlay outline-none focus-visible:ring-0 sm:rounded-lg',
+            'max-h-[92dvh] w-full overflow-auto rounded-t-lg bg-surface p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-overlay outline-none focus-visible:ring-0 sm:rounded-lg',
             className,
           )}
           onMouseDown={(event) => event.stopPropagation()}

@@ -205,7 +205,7 @@ export function DialogProvider({ children }) {
                 </div>
               </div>
 
-              <div className="mt-5 flex justify-end gap-2">
+              <div className="mt-5 flex flex-wrap justify-end gap-2">
                 {dialog.kind !== 'alert' && (
                   <button type="button" className="btn-secondary" onClick={cancel}>
                     {dialog.cancelLabel}

@@ -132,7 +132,7 @@ export default function GlassLab() {
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
         <section
           aria-label="Khu thử vật liệu"
-          className="relative h-[560px] overflow-hidden rounded-lg border border-line bg-slate-900 dark:border-white/10"
+          className="relative h-[440px] overflow-hidden rounded-lg border border-line bg-slate-900 sm:h-[560px] dark:border-white/10"
         >
           <div aria-hidden="true" className="absolute inset-0">
             <div className="lg-lab-bg absolute -inset-[12%] bg-[url('/curriculum/images/anat-2-2-back.png')] bg-cover bg-center" />
@@ -179,7 +179,7 @@ export default function GlassLab() {
             as="div"
             variant="panel"
             optics={{ bezel: 24, refraction: 42, dispersion: 0, specular: 0.5 }}
-            className="absolute bottom-5 left-5 right-5 rounded-xl p-4 text-white md:right-auto md:w-[min(460px,calc(100%-2.5rem))]"
+            className="absolute bottom-24 left-5 right-5 rounded-xl p-4 text-white md:bottom-5 md:right-auto md:w-[min(460px,calc(100%-2.5rem))]"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -211,7 +211,7 @@ export default function GlassLab() {
           </Glass>
         </section>
 
-        <aside className="panel h-fit p-4">
+        <aside className="panel order-first h-fit p-4 xl:order-none">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Trial optics</h2>
             <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400">

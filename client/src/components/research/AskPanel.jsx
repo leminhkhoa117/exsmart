@@ -128,9 +128,9 @@ export default function AskPanel({ summaryId, initialQa = [], sourceChars = 0, f
     <Card
       id="paper-chat"
       className={clsx(
-        'flex scroll-mt-24 flex-col max-lg:p-3 max-lg:shadow-overlay',
-        'lg:max-h-[calc(100dvh-6.5rem)]',
-        collapsed ? 'max-lg:max-h-none' : 'max-lg:max-h-[min(80dvh,640px)]',
+        'flex scroll-mt-24 flex-col max-md:p-3 max-md:shadow-overlay',
+        'xl:max-h-[calc(100dvh-6.5rem)]',
+        collapsed ? 'max-md:max-h-none' : 'max-md:max-h-[min(80dvh,640px)]',
       )}
     >
       {/* Thanh gọn cố định trên mobile: luôn bám theo người dùng khi cuộn bài. */}
@@ -138,7 +138,7 @@ export default function AskPanel({ summaryId, initialQa = [], sourceChars = 0, f
         type="button"
         onClick={() => setCollapsed(false)}
         className={clsx(
-          'w-full items-center gap-2.5 text-left lg:hidden',
+          'w-full items-center gap-2.5 text-left md:hidden',
           collapsed ? 'flex' : 'hidden',
         )}
         aria-label="Mở hội thoại với AI"
@@ -160,7 +160,7 @@ export default function AskPanel({ summaryId, initialQa = [], sourceChars = 0, f
         <Icon name="chevronDown" className="h-4 w-4 rotate-180 text-slate-500 dark:text-slate-400" />
       </button>
 
-      <div className={clsx('flex min-h-0 flex-1 flex-col', collapsed && 'max-lg:hidden')}>
+      <div className={clsx('flex min-h-0 flex-1 flex-col', collapsed && 'max-md:hidden')}>
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-line pb-3 dark:border-white/[0.07]">
           <div className="min-w-0 flex-1">
             <h3 className="font-display text-[17px] font-semibold text-slate-900 dark:text-white">
@@ -177,7 +177,7 @@ export default function AskPanel({ summaryId, initialQa = [], sourceChars = 0, f
           <div className="flex items-center gap-1">
             <button
               type="button"
-              className="btn-ghost !px-2 lg:hidden"
+              className="btn-ghost !px-2 md:hidden"
               onClick={() => setCollapsed(true)}
               aria-label="Thu gọn hội thoại"
             >
@@ -208,7 +208,7 @@ export default function AskPanel({ summaryId, initialQa = [], sourceChars = 0, f
 
         <div
           ref={scrollRef}
-          className="mt-3 min-h-0 flex-1 space-y-2.5 overflow-auto rounded-md border border-line bg-paper-2/50 p-3 max-lg:max-h-[45dvh] dark:border-white/[0.08] dark:bg-white/[0.02]"
+          className="mt-3 min-h-0 flex-1 space-y-2.5 overflow-auto rounded-md border border-line bg-paper-2/50 p-3 max-md:max-h-[45dvh] dark:border-white/[0.08] dark:bg-white/[0.02]"
         >
           {!messages.length && (
             <div className="py-5 text-center text-xs text-slate-500 dark:text-slate-400">

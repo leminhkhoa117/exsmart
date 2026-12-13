@@ -608,7 +608,7 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
                           tabIndex={0}
                           title="Kéo để đổi thứ tự bài (hoặc dùng ↑/↓)"
                           aria-label={`Đổi thứ tự ${exercise.name || `bài ${exIndex + 1}`}`}
-                          className="grid h-7 w-6 shrink-0 cursor-grab touch-none place-items-center rounded text-slate-400 transition-colors hover:bg-paper-2 hover:text-slate-700 focus-visible:ring-2 focus-visible:ring-pine-600/40 active:cursor-grabbing dark:hover:bg-white/[0.06] dark:hover:text-slate-200"
+                          className="grid h-9 w-9 shrink-0 cursor-grab touch-none place-items-center rounded text-slate-400 transition-colors hover:bg-paper-2 hover:text-slate-700 focus-visible:ring-2 focus-visible:ring-pine-600/40 active:cursor-grabbing sm:h-7 sm:w-6 dark:hover:bg-white/[0.06] dark:hover:text-slate-200"
                         >
                           <Icon name="grip" className="h-3.5 w-3.5" />
                         </span>
@@ -626,6 +626,8 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
                       <input
                         type="number"
                         className="input !py-1.5 text-xs"
+                        aria-label="Số set"
+                        placeholder="Set"
                         value={exercise.sets}
                         min="1"
                         max="20"
@@ -634,6 +636,8 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
                       <input
                         type="number"
                         className="input !py-1.5 text-xs"
+                        aria-label="Số rep tối thiểu"
+                        placeholder="Rep min"
                         value={exercise.repRange?.min}
                         min="1"
                         max="30"
@@ -646,6 +650,8 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
                       <input
                         type="number"
                         className="input !py-1.5 text-xs"
+                        aria-label="Số rep tối đa"
+                        placeholder="Rep max"
                         value={exercise.repRange?.max}
                         min="1"
                         max="30"
@@ -658,6 +664,8 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
                       <input
                         type="number"
                         className="input !py-1.5 text-xs"
+                        aria-label="RIR mục tiêu"
+                        placeholder="RIR"
                         value={exercise.targetRir}
                         min="0"
                         max="5"
@@ -668,6 +676,8 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
                       <input
                         type="number"
                         className="input !py-1.5 text-xs"
+                        aria-label="Thời gian nghỉ (giây)"
+                        placeholder="Nghỉ (s)"
                         value={exercise.restSec}
                         min="30"
                         max="300"

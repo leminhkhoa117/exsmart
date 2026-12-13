@@ -768,7 +768,7 @@ export default function Welcome() {
           />
 
           <div className="relative z-10 mx-auto grid w-full max-w-[1280px] items-center gap-10 px-4 pb-8 pt-12 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:px-8 lg:pb-12 lg:pt-20">
-            <div className="max-w-[44rem]">
+            <div className="max-w-[44rem] md:mx-auto lg:mx-0">
               <div className="hero-reveal flex items-center gap-3" style={{ animationDelay: '40ms' }}>
                 <span className="relative flex h-11 w-11 shrink-0 items-center justify-center">
                   <span className="absolute inset-0 rounded-md bg-pine-400/25 blur-md" aria-hidden="true" />
@@ -780,7 +780,7 @@ export default function Welcome() {
               </div>
 
               <h1
-                className="hero-reveal mt-6 max-w-[17ch] font-display text-[36px] leading-[1.04] tracking-[-0.02em] sm:text-[52px] lg:text-[58px]"
+                className="hero-reveal mt-6 max-w-[17ch] font-display text-[36px] leading-[1.04] tracking-[-0.02em] sm:text-[52px] md:max-w-[24ch] lg:max-w-[17ch] lg:text-[58px]"
                 style={{ animationDelay: '110ms' }}
               >
                 Biến nghiên cứu và dữ liệu cơ thể thành một giáo án bạn thực sự hiểu.
@@ -1254,10 +1254,10 @@ export default function Welcome() {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-4 text-[11.5px] text-slate-500 dark:text-slate-400">
-            <a href="#muc-dich" className="hover:text-slate-900 dark:hover:text-white">
+            <a href="#muc-dich" className="inline-flex min-h-9 items-center px-1 hover:text-slate-900 dark:hover:text-white">
               Mục đích
             </a>
-            <a href="#chuc-nang" className="hover:text-slate-900 dark:hover:text-white">
+            <a href="#chuc-nang" className="inline-flex min-h-9 items-center px-1 hover:text-slate-900 dark:hover:text-white">
               Cách hoạt động
             </a>
             {user ? (
@@ -1265,16 +1265,16 @@ export default function Welcome() {
                 type="button"
                 onClick={start}
                 disabled={busy}
-                className="font-semibold text-pine-700 disabled:opacity-60 dark:text-pine-300"
+                className="inline-flex min-h-9 items-center px-1 font-semibold text-pine-700 disabled:opacity-60 dark:text-pine-300"
               >
                 {primaryLabel}
               </button>
             ) : (
               <>
-                <Link to="/login" className="hover:text-slate-900 dark:hover:text-white">
+                <Link to="/login" className="inline-flex min-h-9 items-center px-1 hover:text-slate-900 dark:hover:text-white">
                   Đăng nhập
                 </Link>
-                <Link to="/register" className="font-semibold text-pine-700 dark:text-pine-300">
+                <Link to="/register" className="inline-flex min-h-9 items-center px-1 font-semibold text-pine-700 dark:text-pine-300">
                   Tạo tài khoản
                 </Link>
               </>

@@ -121,7 +121,7 @@ function ProgramDays({ days }) {
                 </ul>
               </div>
             )}
-            <div className="table-frame"><div className="table-frame-inner"><table className="table-clinical min-w-[560px]">
+            <div className="table-frame"><div className="table-frame-inner"><table className="table-clinical min-w-[560px] max-sm:min-w-[440px]">
               <thead className="text-left uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 <tr>
                   <th className="py-1.5">Bài</th>
@@ -386,7 +386,7 @@ export default function PlannerPage() {
                       onClick={() => toggleEquipment(item.value)}
                       aria-pressed={form.equipment.includes(item.value)}
                       className={clsx(
-                        'inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[12px] font-medium transition-colors',
+                        'inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[12px] font-medium transition-colors max-md:h-10',
                         form.equipment.includes(item.value)
                           ? 'border-pine-600 bg-pine-50 text-pine-800 dark:border-pine-400/60 dark:bg-pine-950/50 dark:text-pine-200'
                           : 'border-line bg-surface text-slate-600 hover:border-line-strong dark:border-white/10 dark:bg-transparent dark:text-slate-400 dark:hover:border-white/20',

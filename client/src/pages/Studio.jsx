@@ -76,7 +76,7 @@ function GlassRange({ label, value, onChange, min = 0, max = 1, step = 0.01 }) {
         step={step}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="mt-1 w-full accent-pine-600 dark:accent-pine-400"
+        className="mt-1 w-full py-2 accent-pine-600 dark:accent-pine-400"
       />
     </label>
   );
@@ -459,7 +459,7 @@ export default function Studio() {
                         key={theme.id}
                         type="button"
                         onClick={() => patch('accentOverride', theme.accent)}
-                        className="h-5 w-5 rounded-full border border-black/10 transition-transform hover:scale-110 dark:border-white/20"
+                        className="h-7 w-7 rounded-full border border-black/10 transition-transform hover:scale-110 dark:border-white/20"
                         style={{ background: theme.accent }}
                         title={`Dùng accent ${theme.name}`}
                         aria-label={`Dùng accent ${theme.name}`}

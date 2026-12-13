@@ -7,6 +7,13 @@ import { Icon } from './ui.jsx';
  */
 export default function PwaUpdateBanner() {
   const [visible, setVisible] = useState(false);
+  const [dismissed, setDismissed] = useState(() => {
+    try {
+      return window.sessionStorage.getItem('ptbrain:pwa-banner-dismissed') === '1';
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return undefined;
@@ -23,10 +30,10 @@ export default function PwaUpdateBanner() {
     return () => navigator.serviceWorker.removeEventListener('controllerchange', onControllerChange);
   }, []);
 
-  if (!visible) return null;
+  if (!visible || dismissed) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-4 z-[60] mx-auto flex w-[calc(100%-2rem)] max-w-md items-center gap-3 rounded-lg border border-line bg-surface px-3.5 py-3 shadow-overlay dark:border-white/10">
+    <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-[35] mx-auto flex w-[calc(100%-2rem)] max-w-md items-center gap-3 rounded-lg border border-line bg-surface px-3.5 py-3 shadow-overlay md:bottom-4 dark:border-white/10">
       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-pine-50 text-pine-700 dark:bg-pine-950/50 dark:text-pine-300">
         <Icon name="download" className="h-4 w-4" />
       </span>
@@ -44,6 +51,21 @@ export default function PwaUpdateBanner() {
         onClick={() => window.location.reload()}
       >
         Tải lại
+      </button>
+      <button
+        type="button"
+        className="btn-ghost !p-1.5 shrink-0"
+        aria-label="Đóng thông báo"
+        onClick={() => {
+          setDismissed(true);
+          try {
+            window.sessionStorage.setItem('ptbrain:pwa-banner-dismissed', '1');
+          } catch {
+            /* chỉ mất trạng thái đóng khi tải lại trang */
+          }
+        }}
+      >
+        <Icon name="close" className="h-4 w-4" />
       </button>
     </div>
   );

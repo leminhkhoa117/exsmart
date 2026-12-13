@@ -308,11 +308,21 @@
     @apply h-8 min-w-8 px-2.5 text-[12px];
   }
 
-  /* Mobile: nút chính cao tối thiểu 40px để chạm chắc tay tại phòng gym;
-     .btn-sm giữ 32px cho thao tác phụ trong bảng/modal. */
+  /* Mobile: nút chính cao tối thiểu 44px để chạm chắc tay tại phòng gym;
+     .btn-sm (thao tác phụ trong bảng/modal) tối thiểu 36px. */
   @media (max-width: 767px) {
     .btn:not(.btn-sm) {
       min-height: 44px;
+    }
+    .btn-sm {
+      min-height: 36px;
+    }
+    /* InfoTip: mở rộng vùng chạm lên 44px trên mobile bằng margin âm để
+       giữ nguyên bố cục dòng nhãn (icon vẫn 12px ở giữa). */
+    .infotip-btn {
+      min-width: 44px;
+      min-height: 44px;
+      margin: -10px;
     }
     .input,
     .select {
@@ -342,14 +352,6 @@
     @apply min-h-[76px] leading-relaxed;
   }
 
-  /* iOS Safari tự zoom khi focus vào input <16px; chỉ nâng cỡ chữ trên mobile. */
-  @media (max-width: 639px) {
-    .input,
-    .textarea,
-    .select {
-      font-size: 16px;
-    }
-  }
 
   .select {
     @apply input h-9 appearance-none bg-[length:14px] bg-[right_10px_center] bg-no-repeat pr-8;
@@ -409,7 +411,7 @@
 
   /* ---------- Measurement / protocol rows ---------- */
   .metric-strip {
-    @apply grid grid-cols-2 border-y border-line dark:border-white/[0.08] lg:grid-cols-4;
+    @apply grid grid-cols-2 border-y border-line dark:border-white/[0.08] md:grid-cols-4;
   }
 
   .metric {
@@ -421,7 +423,8 @@
   }
 
   .metric-value {
-    @apply mt-1.5 font-mono text-[30px] font-medium leading-none tracking-[-0.04em] tabular-nums text-slate-900 dark:text-slate-50;
+    @apply mt-1.5 font-mono font-medium leading-none tracking-[-0.04em] tabular-nums text-slate-900 dark:text-slate-50;
+    font-size: clamp(22px, 6vw, 30px);
   }
 
   .metric-unit {
@@ -433,7 +436,8 @@
   }
 
   .stat-value {
-    @apply font-mono text-[26px] font-medium tracking-[-0.04em] tabular-nums text-slate-900 dark:text-white;
+    @apply font-mono font-medium tracking-[-0.04em] tabular-nums text-slate-900 dark:text-white;
+    font-size: clamp(20px, 5vw, 26px);
   }
 
   /* ---------- Data table ---------- */
@@ -471,6 +475,7 @@
   .table-scroll-inner {
     max-height: 420px;
     overflow: auto;
+    overscroll-behavior-x: contain;
     border-radius: inherit;
     scrollbar-gutter: stable;
   }
@@ -498,6 +503,7 @@
 
   .table-frame-inner {
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     border-radius: inherit;
   }
 
@@ -788,5 +794,16 @@
     transform: none !important;
     width: 33.333%;
     opacity: 0.6;
+  }
+}
+
+/* Chống zoom iOS khi focus ô nhập <16px. Rule KHÔNG nằm trong @layer để thắng
+   utility text-xs/text-sm trên từng ô dày đặc (layer utilities thắng components).
+   Chỉ áp dưới 640px; desktop giữ nguyên cỡ chữ của thiết kế. */
+@media (max-width: 639px) {
+  .input,
+  .textarea,
+  .select {
+    font-size: 16px;
   }
 }

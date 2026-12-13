@@ -229,7 +229,7 @@ export default function MuscleChat({ structure, muscle, onClose, onHeaderPointer
               onClick={onClose}
               aria-label="Thu gọn khung chat"
               title="Thu gọn khung chat"
-              className="grid h-7 w-7 place-items-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
+              className="grid h-9 w-9 place-items-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
             >
               <Icon name="chevronDown" className="h-4 w-4" />
             </button>

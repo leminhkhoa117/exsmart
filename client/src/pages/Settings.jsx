@@ -286,7 +286,7 @@ export default function Settings() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => toggleCondition(item.key)}
-                      className={`inline-flex h-7 items-center gap-1 rounded-md border px-2 text-[11px] font-medium transition-colors ${
+                      className={`inline-flex h-7 items-center gap-1 rounded-md border px-2 text-[11px] font-medium transition-colors max-md:h-9 ${
                         active
                           ? 'border-ochre-300 bg-ochre-50 text-ochre-800 dark:border-ochre-700 dark:bg-ochre-900/30 dark:text-ochre-200'
                           : 'border-line text-slate-600 hover:border-line-strong dark:border-white/10 dark:text-slate-400 dark:hover:border-white/20'
@@ -330,12 +330,12 @@ export default function Settings() {
                 role="switch"
                 aria-label="Chế độ tối"
                 aria-checked={isDark}
-                className={`relative h-7 w-12 rounded-full transition ${
+                className={`relative h-7 w-12 rounded-full transition max-md:h-8 ${
                   isDark ? 'bg-brand-600' : 'bg-slate-300 dark:bg-slate-700'
                 }`}
               >
                 <span
-                  className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition ${
+                  className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition max-md:top-1.5 ${
                     isDark ? 'left-6' : 'left-1'
                   }`}
                 />
@@ -359,7 +359,7 @@ export default function Settings() {
                 </div>
                 <Link
                   to="/glass-lab"
-                  className="link shrink-0 text-[11.5px] font-semibold"
+                  className="link inline-flex min-h-9 shrink-0 items-center px-2 text-[11.5px] font-semibold"
                 >
                   Mở Lab
                 </Link>
@@ -376,7 +376,7 @@ export default function Settings() {
                     type="button"
                     onClick={() => glass.setSettings({ transparency: value })}
                     aria-pressed={glass.settings.transparency === value}
-                    className={`rounded px-2 py-1.5 text-[11.5px] font-semibold transition ${
+                    className={`min-h-9 rounded px-2 py-1.5 text-[11.5px] font-semibold transition ${
                       glass.settings.transparency === value
                         ? 'bg-surface text-slate-900 shadow-sm dark:bg-white/[0.12] dark:text-white'
                         : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
@@ -399,7 +399,7 @@ export default function Settings() {
                   step="0.05"
                   value={glass.settings.clarity}
                   onChange={(event) => glass.setSettings({ clarity: Number(event.target.value) })}
-                  className="mt-1.5 w-full accent-pine-600 dark:accent-pine-400"
+                  className="mt-1.5 w-full py-2 accent-pine-600 dark:accent-pine-400"
                 />
               </label>
 
@@ -423,15 +423,15 @@ export default function Settings() {
                   onClick={() =>
                     glass.setSettings({ refraction: !glass.settings.refraction })
                   }
-                  className={`relative h-6 w-10 shrink-0 rounded-full transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                  className={`relative h-6 w-10 shrink-0 rounded-full transition disabled:cursor-not-allowed disabled:opacity-40 max-md:h-8 max-md:w-12 ${
                     glass.settings.refraction && glass.supported
                       ? 'bg-pine-600 dark:bg-pine-400'
                       : 'bg-slate-300 dark:bg-slate-700'
                   }`}
                 >
                   <span
-                    className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow transition ${
-                      glass.settings.refraction && glass.supported ? 'left-5' : 'left-1'
+                    className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow transition max-md:top-2 ${
+                      glass.settings.refraction && glass.supported ? 'left-5 max-md:left-7' : 'left-1'
                     }`}
                   />
                 </button>

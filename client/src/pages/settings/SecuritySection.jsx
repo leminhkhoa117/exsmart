@@ -27,7 +27,7 @@ function SessionRow({ session, onRevoke, busy }) {
           type="button"
           onClick={() => onRevoke(session.id)}
           disabled={busy}
-          className="rounded-md px-2 py-1 text-[11px] font-semibold text-vermilion-600 hover:bg-vermilion-50 disabled:opacity-50 dark:text-vermilion-300 dark:hover:bg-vermilion-950/30"
+          className="inline-flex min-h-9 items-center rounded-md px-2.5 py-2 text-[11px] font-semibold text-vermilion-600 hover:bg-vermilion-50 disabled:opacity-50 dark:text-vermilion-300 dark:hover:bg-vermilion-950/30"
         >
           Thu hồi
         </button>

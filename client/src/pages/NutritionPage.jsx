@@ -786,7 +786,7 @@ export default function NutritionPage() {
                   })}
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline dark:text-brand-400"
+                    className="-ml-2 inline-flex min-h-9 items-center gap-1 rounded-md px-2 py-2 text-xs font-semibold text-brand-600 hover:underline dark:text-brand-400"
                     onClick={() => setEstimateRows((prev) => [...prev, EMPTY_ESTIMATE_ITEM()])}
                   >
                     <Icon name="plus" className="h-3.5 w-3.5" />
@@ -1137,7 +1137,7 @@ export default function NutritionPage() {
                   ))}
                   <button
                     type="button"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline dark:text-brand-400"
+                    className="-ml-2 inline-flex min-h-9 items-center gap-1 rounded-md px-2 py-2 text-xs font-semibold text-brand-600 hover:underline dark:text-brand-400"
                     onClick={() => setManualItems((prev) => [...prev, EMPTY_MANUAL_ITEM()])}
                   >
                     <Icon name="plus" className="h-3.5 w-3.5" />

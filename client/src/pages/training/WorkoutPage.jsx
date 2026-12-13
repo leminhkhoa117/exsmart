@@ -83,14 +83,14 @@ function ExerciseLogger({ item, rows, onChange, onAdd, onRemove }) {
       )}
 
       <div className="mt-3 space-y-1.5">
-        <div className="grid grid-cols-[1fr_1fr_0.8fr_auto] gap-2 px-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)_auto] gap-2 px-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
           <span>Tạ (kg)</span>
           <span>Rep</span>
           <span>RIR</span>
           <span />
         </div>
         {rows.map((row, index) => (
-          <div key={index} className="grid grid-cols-[1fr_1fr_0.8fr_auto] items-center gap-2">
+          <div key={index} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)_auto] items-center gap-2">
             <input
               className="input !py-1.5 text-sm"
               type="number"
