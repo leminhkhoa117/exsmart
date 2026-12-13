@@ -25,3 +25,7 @@ export * from './MealPlan';
 export * from './FoodFavorite';
 export * from './BarcodeProduct';
 export * from './MealPlanAdherence';
+export * from './Paper';
+export * from './Summary';
+export * from './BodyAssessment';
+export * from './AiQuiz';

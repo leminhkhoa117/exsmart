@@ -1,0 +1,153 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "year": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "journal": {
+      "type": "string"
+    },
+    "volume": {
+      "type": "string"
+    },
+    "issue": {
+      "type": "string"
+    },
+    "pages": {
+      "type": "string"
+    },
+    "doi": {
+      "type": "string"
+    },
+    "pmid": {
+      "type": "string"
+    },
+    "pmcid": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "fullTextUrl": {
+      "type": "string"
+    },
+    "pdfUrl": {
+      "type": "string"
+    },
+    "abstract": {
+      "type": "string"
+    },
+    "publicationTypes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidenceLevel": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "sampleSize": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "citationCount": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "isOpenAccess": {
+      "type": "boolean"
+    },
+    "oaStatus": {
+      "type": "string"
+    },
+    "isRetracted": {
+      "type": "boolean"
+    },
+    "journalHIndex": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "double"
+    },
+    "journalImpact2yr": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "double"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "userId",
+    "title",
+    "authors",
+    "journal",
+    "volume",
+    "issue",
+    "pages",
+    "doi",
+    "pmid",
+    "pmcid",
+    "url",
+    "fullTextUrl",
+    "pdfUrl",
+    "abstract",
+    "publicationTypes",
+    "evidenceLevel",
+    "citationCount",
+    "isOpenAccess",
+    "oaStatus",
+    "isRetracted",
+    "tags",
+    "source"
+  ],
+  "description": "Bai bao khoa hoc cua user (Finder/Reader).",
+  "title": "PaperDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

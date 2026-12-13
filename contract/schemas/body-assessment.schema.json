@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "dateKey": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AssessmentImageDto"
+      }
+    },
+    "metrics": true,
+    "analysis": true,
+    "model": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "userId",
+    "dateKey",
+    "goal",
+    "notes",
+    "images",
+    "metrics",
+    "analysis",
+    "model"
+  ],
+  "description": "Danh gia anh co the bang vision AI.",
+  "title": "BodyAssessmentDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AssessmentImageDto": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string"
+        },
+        "view": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "filename",
+        "view"
+      ]
+    }
+  }
+}

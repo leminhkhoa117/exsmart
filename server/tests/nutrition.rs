@@ -201,7 +201,7 @@ async fn meals_flow() {
     .await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
 
-    // AI endpoints chua port (S6) -> 501
+    // S6: estimate goi AI that; test env chua cau hinh AI_API_KEY -> 503
     let (status, _, body) = call(
         &app,
         "POST",
@@ -210,7 +210,7 @@ async fn meals_flow() {
         Some(json!({ "mealType": "lunch", "items": [{ "name": "Phở", "grams": 400 }] })),
     )
     .await;
-    assert_eq!(status, StatusCode::NOT_IMPLEMENTED, "body={body}");
+    assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE, "body={body}");
 
     let (status, _, _) = call(
         &app,
@@ -385,7 +385,8 @@ async fn meal_plans_flow() {
         Some(json!({ "weekStart": "2026-12-01" })),
     )
     .await;
-    assert_eq!(status, StatusCode::NOT_IMPLEMENTED);
+    // S6: chua cau hinh AI key -> review dung fallback theo quy tac, van luu 201
+    assert_eq!(status, StatusCode::CREATED);
 
     let (status, _, _) = call(
         &app,
@@ -404,7 +405,7 @@ async fn meal_plans_flow() {
         Some(json!({ "startDate": "2027-01-01", "endDate": "2027-01-07" })),
     )
     .await;
-    assert_eq!(status, StatusCode::NOT_IMPLEMENTED);
+    assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
 
     let (status, _, _) = call(
         &app,

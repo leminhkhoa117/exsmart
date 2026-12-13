@@ -1,0 +1,225 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "paperId": {
+      "type": "string"
+    },
+    "inputType": {
+      "type": "string"
+    },
+    "basedOn": {
+      "type": "string"
+    },
+    "content": true,
+    "status": {
+      "type": "string"
+    },
+    "progress": {
+      "type": "string"
+    },
+    "error": {
+      "type": "string"
+    },
+    "needsReview": {
+      "type": "boolean"
+    },
+    "reviewedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceText": {
+      "type": "string"
+    },
+    "sourceUrl": {
+      "type": "string"
+    },
+    "sourceKind": {
+      "type": "string"
+    },
+    "pdfHash": {
+      "type": "string"
+    },
+    "pdfPages": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "figureHints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/FigureHintDto"
+      }
+    },
+    "translation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TranslationDto"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "isFavorite": {
+      "type": "boolean"
+    },
+    "savedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "qa": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/QaItemDto"
+      }
+    },
+    "model": {
+      "type": "string"
+    },
+    "promptVersion": {
+      "type": "string"
+    },
+    "cacheKey": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "isLegacy": {
+      "type": "boolean"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "userId",
+    "paperId",
+    "inputType",
+    "basedOn",
+    "content",
+    "status",
+    "progress",
+    "error",
+    "needsReview",
+    "sourceText",
+    "sourceUrl",
+    "sourceKind",
+    "pdfHash",
+    "pdfPages",
+    "figureHints",
+    "tags",
+    "isFavorite",
+    "qa",
+    "model",
+    "promptVersion",
+    "cacheKey",
+    "language",
+    "isLegacy"
+  ],
+  "description": "Ban tom tat bai bao (content la JSON tu do theo schema tom tat PT).",
+  "title": "SummaryDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FigureHintDto": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "caption": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "kind",
+        "page",
+        "caption"
+      ]
+    },
+    "TranslationDto": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "chars": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "text",
+        "model",
+        "chars",
+        "truncated"
+      ]
+    },
+    "QaItemDto": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string"
+        },
+        "answer": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "question",
+        "answer"
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AiQuizQuestionDto"
+      }
+    }
+  },
+  "required": [
+    "title",
+    "questions"
+  ],
+  "description": "Quiz AI sinh tu bai tom tat hoac bai giao trinh.",
+  "title": "AiQuizDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AiQuizQuestionDto": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "correctIndex": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "explanation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "question",
+        "options",
+        "correctIndex",
+        "explanation"
+      ]
+    }
+  }
+}

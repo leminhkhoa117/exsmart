@@ -355,7 +355,7 @@ async fn curriculum_flow() {
     .await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
 
-    // AI deferred tra 501 (S6)
+    // S6: quiz-ai goi AI that; test env chua cau hinh AI_API_KEY -> 503 AI_NOT_CONFIGURED
     let (status, _, body) = call(
         &app,
         "POST",
@@ -364,7 +364,8 @@ async fn curriculum_flow() {
         Some(json!({ "count": 5 })),
     )
     .await;
-    assert_eq!(status, StatusCode::NOT_IMPLEMENTED, "body={body}");
+    assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE, "body={body}");
+    assert_eq!(body["error"]["code"], "AI_NOT_CONFIGURED");
 }
 
 #[tokio::test]
