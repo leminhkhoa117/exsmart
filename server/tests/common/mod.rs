@@ -1,4 +1,5 @@
 //! Helper dung chung cho integration test S6: fake AI/research loopback + setup + call helpers.
+#![allow(dead_code)]
 
 use std::{
     collections::HashMap,
@@ -558,7 +559,7 @@ fn dispatch_content(body: &Value) -> String {
             other => other.to_string(),
         })
         .unwrap_or_default();
-    let all = format!("{body_str}");
+    let all = body_str.to_string();
     if all.contains("EXTRACT_FACTS") {
         return serde_json::to_string(&facts_json()).unwrap_or_default();
     }

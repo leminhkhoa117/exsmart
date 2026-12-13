@@ -582,7 +582,7 @@ async fn muscles_and_assessments() {
     let (status, _, body) = call(&app, "GET", "/api/body-assessments", Some(&cookie), None).await;
     assert_eq!(status, StatusCode::OK, "list assessments: {body}");
     assert!(
-        body["data"]["assessments"].as_array().unwrap().len() >= 1,
+        !body["data"]["assessments"].as_array().unwrap().is_empty(),
         "body={body}"
     );
 
