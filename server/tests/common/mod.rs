@@ -114,7 +114,10 @@ pub async fn call(
     body: Option<Value>,
 ) -> (StatusCode, HeaderMap, Value) {
     let (body_bytes, ct) = match &body {
-        Some(v) => (Some(Body::from(serde_json::to_vec(v).unwrap())), Some("application/json")),
+        Some(v) => (
+            Some(Body::from(serde_json::to_vec(v).unwrap())),
+            Some("application/json"),
+        ),
         None => (None, None),
     };
     let (status, headers, bytes) = call_raw(app, method, path, cookie, body_bytes, ct).await;
@@ -134,15 +137,14 @@ pub async fn call_text(
     body: Option<Value>,
 ) -> (StatusCode, HeaderMap, String) {
     let (body_bytes, ct) = match &body {
-        Some(v) => (Some(Body::from(serde_json::to_vec(v).unwrap())), Some("application/json")),
+        Some(v) => (
+            Some(Body::from(serde_json::to_vec(v).unwrap())),
+            Some("application/json"),
+        ),
         None => (None, None),
     };
     let (status, headers, bytes) = call_raw(app, method, path, cookie, body_bytes, ct).await;
-    (
-        status,
-        headers,
-        String::from_utf8_lossy(&bytes).to_string(),
-    )
+    (status, headers, String::from_utf8_lossy(&bytes).to_string())
 }
 
 pub struct MultiPart {
@@ -181,8 +183,15 @@ pub async fn call_multipart(
     parts: &[MultiPart],
 ) -> (StatusCode, HeaderMap, Value) {
     let (bytes, ct) = build_multipart(parts);
-    let (status, headers, raw) =
-        call_raw(app, "POST", path, Some(cookie), Some(Body::from(bytes)), Some(&ct)).await;
+    let (status, headers, raw) = call_raw(
+        app,
+        "POST",
+        path,
+        Some(cookie),
+        Some(Body::from(bytes)),
+        Some(&ct),
+    )
+    .await;
     let value: Value = if raw.is_empty() {
         Value::Null
     } else {
@@ -231,8 +240,14 @@ pub async fn create_ready_summary(app: &Router, cookie: &str, text: &str) -> Str
 
 pub async fn wait_ready(app: &Router, cookie: &str, id: &str) {
     for _ in 0..=100 {
-        let (status, _, body) =
-            call(app, "GET", &format!("/api/summaries/{id}"), Some(cookie), None).await;
+        let (status, _, body) = call(
+            app,
+            "GET",
+            &format!("/api/summaries/{id}"),
+            Some(cookie),
+            None,
+        )
+        .await;
         assert_eq!(status, StatusCode::OK, "poll summary: {body}");
         if body["data"]["summary"]["status"] == "ready" {
             return;
@@ -251,7 +266,11 @@ pub fn minimal_pdf(page_text: &str) -> Vec<u8> {
     objects.push("<< /Type /Catalog /Pages 2 0 R >>".to_string());
     objects.push("<< /Type /Pages /Kids [3 0 R] /Count 1 >>".to_string());
     objects.push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>".to_string());
-    objects.push(format!("<< /Length {} >>\nstream\n{}\nendstream", content.len(), content));
+    objects.push(format!(
+        "<< /Length {} >>\nstream\n{}\nendstream",
+        content.len(),
+        content
+    ));
     objects.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>".to_string());
     let mut out = String::from("%PDF-1.4\n");
     let mut offsets: Vec<usize> = Vec::new();
@@ -273,7 +292,8 @@ pub fn minimal_pdf(page_text: &str) -> Vec<u8> {
     out.into_bytes()
 }
 
-pub const PNG_1X1_B64: &str = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=";
+pub const PNG_1X1_B64: &str =
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=";
 
 pub fn png_1x1() -> Vec<u8> {
     use base64::{engine::general_purpose::STANDARD, Engine};
@@ -448,13 +468,20 @@ fn generate_plan_json(prompt: &str) -> String {
         .and_then(|v| v.as_array().cloned())
         .map(|arr| {
             arr.iter()
-                .filter_map(|item| item.get("name").and_then(|x| x.as_str()).map(|s| s.to_string()))
+                .filter_map(|item| {
+                    item.get("name")
+                        .and_then(|x| x.as_str())
+                        .map(|s| s.to_string())
+                })
                 .collect()
         })
         .unwrap_or_default();
     let days_per_week = extract_number_after(prompt, "\"daysPerWeek\":").unwrap_or(3.0) as usize;
     let pick = |idx: usize| -> String {
-        names.get(idx % names.len().max(1)).cloned().unwrap_or_else(|| "Bench press".to_string())
+        names
+            .get(idx % names.len().max(1))
+            .cloned()
+            .unwrap_or_else(|| "Bench press".to_string())
     };
     let mut days: Vec<Value> = Vec::new();
     for d in 0..days_per_week.max(1) {
@@ -482,12 +509,21 @@ fn estimate_json(prompt: &str) -> String {
     let mut items: Vec<Value> = Vec::new();
     for line in prompt.lines() {
         let trimmed = line.trim();
-        let Some(rest) = trimmed.split_once(". ") else { continue };
+        let Some(rest) = trimmed.split_once(". ") else {
+            continue;
+        };
         if rest.0.parse::<usize>().is_err() {
             continue;
         }
-        let Some((name, grams_part)) = rest.1.split_once(" — ") else { continue };
-        let grams: f64 = grams_part.trim().trim_end_matches(" g").trim().parse().unwrap_or(100.0);
+        let Some((name, grams_part)) = rest.1.split_once(" — ") else {
+            continue;
+        };
+        let grams: f64 = grams_part
+            .trim()
+            .trim_end_matches(" g")
+            .trim()
+            .parse()
+            .unwrap_or(100.0);
         items.push(json!({
             "name": name.trim(),
             "calories": (grams * 2.0).round(),
@@ -794,8 +830,16 @@ pub async fn start_fake_research() -> String {
             }] }
         }))
     }
-    async fn openalex_work_handler(Path(path): Path<String>, Query(query): Query<HashMap<String, String>>) -> Json<Value> {
-        if query.contains_key("referenced_works") || query.get("select").map(|s| s.contains("referenced_works")).unwrap_or(false) {
+    async fn openalex_work_handler(
+        Path(path): Path<String>,
+        Query(query): Query<HashMap<String, String>>,
+    ) -> Json<Value> {
+        if query.contains_key("referenced_works")
+            || query
+                .get("select")
+                .map(|s| s.contains("referenced_works"))
+                .unwrap_or(false)
+        {
             return Json(json!({ "referenced_works": ["https://openalex.org/W999"] }));
         }
         let _ = path;
@@ -845,7 +889,9 @@ pub async fn start_fake_research() -> String {
         .expect("bind fake research");
     let addr = listener.local_addr().expect("fake research addr");
     tokio::spawn(async move {
-        axum::serve(listener, app).await.expect("fake research serve");
+        axum::serve(listener, app)
+            .await
+            .expect("fake research serve");
     });
     format!("http://{addr}")
 }

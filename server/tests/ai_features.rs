@@ -1,13 +1,17 @@
 mod common;
 
-use axum::{body::Body, http::{HeaderMap, StatusCode}, Router};
+use axum::{
+    body::Body,
+    http::{HeaderMap, StatusCode},
+    Router,
+};
 use serde_json::{json, Value};
 
 use pt_brain_server::app::AppState;
 
 use common::{
-    call, call_raw, call_text, create_ready_summary, long_text, png_1x1, register,
-    research_env, setup, start_fake_ai, start_fake_research, unique_email, FakeAi, MultiPart,
+    call, call_raw, call_text, create_ready_summary, long_text, png_1x1, register, research_env,
+    setup, start_fake_ai, start_fake_research, unique_email, FakeAi, MultiPart,
 };
 
 // build_multipart trong common de quote cua name/filename chua dong nen
@@ -42,8 +46,15 @@ async fn call_multipart_correct(
     parts: &[MultiPart],
 ) -> (StatusCode, HeaderMap, Value) {
     let (bytes, ct) = build_multipart_correct(parts);
-    let (status, headers, raw) =
-        call_raw(app, "POST", path, Some(cookie), Some(Body::from(bytes)), Some(&ct)).await;
+    let (status, headers, raw) = call_raw(
+        app,
+        "POST",
+        path,
+        Some(cookie),
+        Some(Body::from(bytes)),
+        Some(&ct),
+    )
+    .await;
     let value: Value = if raw.is_empty() {
         Value::Null
     } else {
@@ -52,7 +63,9 @@ async fn call_multipart_correct(
     (status, headers, value)
 }
 
-async fn setup_with_fakes(extra: &[(&str, &str)]) -> (AppState, axum::Router, mongodb::Database, FakeAi) {
+async fn setup_with_fakes(
+    extra: &[(&str, &str)],
+) -> (AppState, axum::Router, mongodb::Database, FakeAi) {
     let fake_ai = start_fake_ai().await;
     let base = start_fake_research().await;
     let mut owned: Vec<(String, String)> = vec![("AI_BASE_URL".to_string(), fake_ai.uri.clone())];
@@ -62,7 +75,10 @@ async fn setup_with_fakes(extra: &[(&str, &str)]) -> (AppState, axum::Router, mo
     for (k, v) in extra {
         owned.push((k.to_string(), v.to_string()));
     }
-    let refs: Vec<(&str, &str)> = owned.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
+    let refs: Vec<(&str, &str)> = owned
+        .iter()
+        .map(|(k, v)| (k.as_str(), v.as_str()))
+        .collect();
     let (state, app, database) = setup(&refs).await;
     (state, app, database, fake_ai)
 }
@@ -342,8 +358,7 @@ async fn meal_plan_ai_flow() {
     // Server tu choi review tuan chua co ngay nao thuoc plan tinh den hom nay
     // (counted_days=0 khi cursor > today), nen plan bat dau tu hom nay (VN)
     // thay vi 2027-01-01 co dinh; weekStart o duoi dung bang startDate nay.
-    let plan_start =
-        (chrono::Utc::now() + chrono::Duration::hours(7)).date_naive();
+    let plan_start = (chrono::Utc::now() + chrono::Duration::hours(7)).date_naive();
     let plan_end = plan_start + chrono::Duration::days(13);
     let start_date = plan_start.format("%Y-%m-%d").to_string();
     let end_date = plan_end.format("%Y-%m-%d").to_string();
@@ -375,7 +390,11 @@ async fn meal_plan_ai_flow() {
     let cycle_days = preview["cycleDays"].as_array().expect("cycleDays array");
     assert_eq!(cycle_days.len(), 7, "preview={preview}");
     for day in cycle_days {
-        assert_eq!(day["meals"].as_array().unwrap().len(), 3, "preview={preview}");
+        assert_eq!(
+            day["meals"].as_array().unwrap().len(),
+            3,
+            "preview={preview}"
+        );
     }
 
     // Preview chua totals o tang day/meals (deny_unknown_fields khi tao plan),

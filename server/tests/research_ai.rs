@@ -12,7 +12,9 @@ use common::{
     research_env, setup, start_fake_ai, start_fake_research, unique_email, FakeAi,
 };
 
-async fn setup_with_fakes(extra: &[(&str, &str)]) -> (AppState, axum::Router, mongodb::Database, FakeAi) {
+async fn setup_with_fakes(
+    extra: &[(&str, &str)],
+) -> (AppState, axum::Router, mongodb::Database, FakeAi) {
     let fake_ai = start_fake_ai().await;
     let base = start_fake_research().await;
     let mut owned: Vec<(String, String)> = vec![("AI_BASE_URL".to_string(), fake_ai.uri.clone())];
@@ -22,7 +24,10 @@ async fn setup_with_fakes(extra: &[(&str, &str)]) -> (AppState, axum::Router, mo
     for (k, v) in extra {
         owned.push((k.to_string(), v.to_string()));
     }
-    let refs: Vec<(&str, &str)> = owned.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
+    let refs: Vec<(&str, &str)> = owned
+        .iter()
+        .map(|(k, v)| (k.as_str(), v.as_str()))
+        .collect();
     let (state, app, database) = setup(&refs).await;
     (state, app, database, fake_ai)
 }
@@ -34,7 +39,14 @@ async fn summaries_text_flow_ask_translate_export() {
     let text = long_text();
     let id = create_ready_summary(&app, &cookie, &text).await;
 
-    let (status, _, body) = call(&app, "GET", &format!("/api/summaries/{id}"), Some(&cookie), None).await;
+    let (status, _, body) = call(
+        &app,
+        "GET",
+        &format!("/api/summaries/{id}"),
+        Some(&cookie),
+        None,
+    )
+    .await;
     assert_eq!(status, StatusCode::OK, "body={body}");
     assert_eq!(body["data"]["summary"]["status"], "ready");
     assert!(body["data"]["summary"]["content"]["tldr"]
@@ -42,7 +54,10 @@ async fn summaries_text_flow_ask_translate_export() {
         .unwrap_or("")
         .contains("12%"));
     assert_eq!(body["data"]["summary"]["needsReview"], false);
-    assert!(body["data"]["summary"].get("facts").is_none(), "facts khong duoc tra ve");
+    assert!(
+        body["data"]["summary"].get("facts").is_none(),
+        "facts khong duoc tra ve"
+    );
     assert_eq!(body["data"]["summary"]["sourceKind"], "user_text");
 
     // Tao lai cung text -> cache hit 200
@@ -83,7 +98,14 @@ async fn summaries_text_flow_ask_translate_export() {
     assert!(streamed.contains("event: done"), "streamed={streamed}");
 
     // Lich su QA duoc luu (2 luot)
-    let (_, _, body) = call(&app, "GET", &format!("/api/summaries/{id}"), Some(&cookie), None).await;
+    let (_, _, body) = call(
+        &app,
+        "GET",
+        &format!("/api/summaries/{id}"),
+        Some(&cookie),
+        None,
+    )
+    .await;
     assert_eq!(body["data"]["summary"]["qa"].as_array().unwrap().len(), 2);
 
     // Dich: lan dau chua co, lan hai cached
@@ -109,7 +131,14 @@ async fn summaries_text_flow_ask_translate_export() {
     assert_eq!(body["data"]["cached"], true);
 
     // Export markdown + pdf + citation
-    let (status, _, md) = call_text(&app, "GET", &format!("/api/summaries/{id}/export.md"), Some(&cookie), None).await;
+    let (status, _, md) = call_text(
+        &app,
+        "GET",
+        &format!("/api/summaries/{id}/export.md"),
+        Some(&cookie),
+        None,
+    )
+    .await;
     assert_eq!(status, StatusCode::OK);
     assert!(md.starts_with("# ") && md.contains("12%"), "md={md}");
     let (status, _, pdf_bytes) = call_raw(
@@ -135,14 +164,35 @@ async fn summaries_text_flow_ask_translate_export() {
     assert!(bib.contains("@article"), "bib={bib}");
 
     // Xoa chat
-    let (status, _, _) = call(&app, "DELETE", &format!("/api/summaries/{id}/chat"), Some(&cookie), None).await;
+    let (status, _, _) = call(
+        &app,
+        "DELETE",
+        &format!("/api/summaries/{id}/chat"),
+        Some(&cookie),
+        None,
+    )
+    .await;
     assert_eq!(status, StatusCode::OK);
-    let (_, _, body) = call(&app, "GET", &format!("/api/summaries/{id}"), Some(&cookie), None).await;
+    let (_, _, body) = call(
+        &app,
+        "GET",
+        &format!("/api/summaries/{id}"),
+        Some(&cookie),
+        None,
+    )
+    .await;
     assert_eq!(body["data"]["summary"]["qa"].as_array().unwrap().len(), 0);
 
     // IDOR: user khac khong doc duoc
     let cookie2 = register(&app, &unique_email("summary-other")).await;
-    let (status, _, _) = call(&app, "GET", &format!("/api/summaries/{id}"), Some(&cookie2), None).await;
+    let (status, _, _) = call(
+        &app,
+        "GET",
+        &format!("/api/summaries/{id}"),
+        Some(&cookie2),
+        None,
+    )
+    .await;
     assert_eq!(status, StatusCode::NOT_FOUND);
 }
 
@@ -163,9 +213,19 @@ async fn summaries_doi_paywall_and_resume() {
     assert_eq!(status, StatusCode::ACCEPTED, "body={body}");
     let id = body["data"]["summary"]["_id"].as_str().unwrap().to_string();
     common::wait_ready(&app, &cookie, &id).await;
-    let (_, _, body) = call(&app, "GET", &format!("/api/summaries/{id}"), Some(&cookie), None).await;
+    let (_, _, body) = call(
+        &app,
+        "GET",
+        &format!("/api/summaries/{id}"),
+        Some(&cookie),
+        None,
+    )
+    .await;
     assert_eq!(body["data"]["summary"]["basedOn"], "fulltext");
-    assert_eq!(body["data"]["summary"]["sourceKind"], "open_access_fulltext");
+    assert_eq!(
+        body["data"]["summary"]["sourceKind"],
+        "open_access_fulltext"
+    );
 
     // DOI paywall -> 422 FULLTEXT_REQUIRED kem details
     let (status, _, body) = call(
@@ -300,7 +360,14 @@ async fn summaries_apply_gate_and_proposal() {
     assert_eq!(body["error"]["code"], "SUMMARY_NEEDS_REVIEW");
 
     // Danh dau da doi chieu -> apply duoc, proposal hop le
-    let (status, _, _) = call(&app, "POST", &format!("/api/summaries/{id}/review"), Some(&cookie), Some(Value::Null)).await;
+    let (status, _, _) = call(
+        &app,
+        "POST",
+        &format!("/api/summaries/{id}/review"),
+        Some(&cookie),
+        Some(Value::Null),
+    )
+    .await;
     assert_eq!(status, StatusCode::OK);
     let (status, _, body) = call(
         &app,
@@ -311,7 +378,9 @@ async fn summaries_apply_gate_and_proposal() {
     )
     .await;
     assert_eq!(status, StatusCode::OK, "body={body}");
-    let changes = body["data"]["proposal"]["changes"].as_array().expect("changes");
+    let changes = body["data"]["proposal"]["changes"]
+        .as_array()
+        .expect("changes");
     assert_eq!(changes.len(), 1);
     assert_eq!(changes[0]["field"], "sets");
     assert_eq!(changes[0]["after"], 4);
@@ -354,9 +423,19 @@ async fn summaries_pdf_upload_and_source_range() {
     assert_eq!(status, StatusCode::ACCEPTED, "body={body}");
     let id = body["data"]["summary"]["_id"].as_str().unwrap().to_string();
     common::wait_ready(&app, &cookie, &id).await;
-    let (_, _, body) = call(&app, "GET", &format!("/api/summaries/{id}"), Some(&cookie), None).await;
+    let (_, _, body) = call(
+        &app,
+        "GET",
+        &format!("/api/summaries/{id}"),
+        Some(&cookie),
+        None,
+    )
+    .await;
     assert_eq!(body["data"]["summary"]["sourceKind"], "user_pdf");
-    assert!(!body["data"]["summary"]["pdfHash"].as_str().unwrap_or("").is_empty());
+    assert!(!body["data"]["summary"]["pdfHash"]
+        .as_str()
+        .unwrap_or("")
+        .is_empty());
 
     // Tuan tu toan bo PDF
     let (status, _, bytes) = call_raw(
@@ -388,8 +467,13 @@ async fn summaries_pdf_upload_and_source_range() {
         .and_then(|v| v.to_str().ok())
         .unwrap_or("")
         .to_string();
-    assert!(range_header.starts_with("bytes 0-99/"), "content-range={range_header}");
-    let range_bytes = axum::body::to_bytes(res.into_body(), usize::MAX).await.expect("range body");
+    assert!(
+        range_header.starts_with("bytes 0-99/"),
+        "content-range={range_header}"
+    );
+    let range_bytes = axum::body::to_bytes(res.into_body(), usize::MAX)
+        .await
+        .expect("range body");
     assert_eq!(range_bytes.len(), 100);
 }
 
@@ -424,5 +508,8 @@ async fn summaries_quota_blocks_before_ai() {
     .await;
     assert_eq!(status, StatusCode::TOO_MANY_REQUESTS, "body={body}");
     assert_eq!(body["error"]["code"], "AI_QUOTA_EXCEEDED");
-    assert_eq!(fake.counter.load(std::sync::atomic::Ordering::SeqCst), midway);
+    assert_eq!(
+        fake.counter.load(std::sync::atomic::Ordering::SeqCst),
+        midway
+    );
 }

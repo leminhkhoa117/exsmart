@@ -5,9 +5,13 @@ use serde_json::json;
 
 use pt_brain_server::app::AppState;
 
-use common::{call, register, research_env, setup, start_fake_ai, start_fake_research, unique_email, FakeAi};
+use common::{
+    call, register, research_env, setup, start_fake_ai, start_fake_research, unique_email, FakeAi,
+};
 
-async fn setup_with_fakes(extra: &[(&str, &str)]) -> (AppState, axum::Router, mongodb::Database, FakeAi) {
+async fn setup_with_fakes(
+    extra: &[(&str, &str)],
+) -> (AppState, axum::Router, mongodb::Database, FakeAi) {
     let fake_ai = start_fake_ai().await;
     let base = start_fake_research().await;
     let mut owned: Vec<(String, String)> = vec![("AI_BASE_URL".to_string(), fake_ai.uri.clone())];
@@ -17,7 +21,10 @@ async fn setup_with_fakes(extra: &[(&str, &str)]) -> (AppState, axum::Router, mo
     for (k, v) in extra {
         owned.push((k.to_string(), v.to_string()));
     }
-    let refs: Vec<(&str, &str)> = owned.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
+    let refs: Vec<(&str, &str)> = owned
+        .iter()
+        .map(|(k, v)| (k.as_str(), v.as_str()))
+        .collect();
     let (state, app, database) = setup(&refs).await;
     (state, app, database, fake_ai)
 }
@@ -190,5 +197,8 @@ async fn ssrf_blocked_when_private_urls_disallowed() {
     .await;
     assert_eq!(status, StatusCode::BAD_REQUEST, "body={body}");
     let message = body["error"]["message"].as_str().unwrap_or("");
-    assert!(message.contains("nội bộ"), "error.message={message} body={body}");
+    assert!(
+        message.contains("nội bộ"),
+        "error.message={message} body={body}"
+    );
 }
