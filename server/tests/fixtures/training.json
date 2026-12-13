@@ -1,0 +1,593 @@
+{
+  "source": "shared/training/planner.js + cardio.js, programMetrics/applyChanges trich tu main @ ecba273, sinh boi script trich fixture S3 (2026-12-13)",
+  "cases": [
+    {
+      "name": "split 2 ngay",
+      "function": "suggestSplit",
+      "input": [
+        2
+      ],
+      "expected": "full_body"
+    },
+    {
+      "name": "split 3 ngay",
+      "function": "suggestSplit",
+      "input": [
+        3
+      ],
+      "expected": "full_body"
+    },
+    {
+      "name": "split 4 ngay",
+      "function": "suggestSplit",
+      "input": [
+        4
+      ],
+      "expected": "upper_lower"
+    },
+    {
+      "name": "split 6 ngay",
+      "function": "suggestSplit",
+      "input": [
+        6
+      ],
+      "expected": "ppl"
+    },
+    {
+      "name": "roundToStep 102.4",
+      "function": "roundToStep",
+      "input": [
+        102.4
+      ],
+      "expected": 102.5
+    },
+    {
+      "name": "roundToStep 103.8 buoc 5",
+      "function": "roundToStep",
+      "input": [
+        103.8,
+        5
+      ],
+      "expected": 105
+    },
+    {
+      "name": "progression khong du lieu",
+      "function": "buildProgressionSuggestion",
+      "input": [
+        {
+          "lastSets": [],
+          "repMin": 8,
+          "repMax": 12,
+          "targetRir": 2
+        }
+      ],
+      "expected": {
+        "action": "no_data",
+        "nextWeightKg": null,
+        "message": "Buổi đầu: chọn mức tạ có thể hoàn thành 8-12 rep với RIR 2."
+      }
+    },
+    {
+      "name": "progression tang ta",
+      "function": "buildProgressionSuggestion",
+      "input": [
+        {
+          "lastSets": [
+            {
+              "weightKg": 100,
+              "reps": 12,
+              "rir": 2
+            },
+            {
+              "weightKg": 100,
+              "reps": 12,
+              "rir": 1
+            }
+          ],
+          "repMin": 8,
+          "repMax": 12,
+          "targetRir": 2
+        }
+      ],
+      "expected": {
+        "action": "increase",
+        "nextWeightKg": 102.5,
+        "deltaKg": 2.5,
+        "message": "Tất cả set đạt 12 rep với RIR ≤ 2. Tăng lên 102.5 kg ở buổi sau."
+      }
+    },
+    {
+      "name": "progression bodyweight",
+      "function": "buildProgressionSuggestion",
+      "input": [
+        {
+          "lastSets": [
+            {
+              "weightKg": 0,
+              "reps": 15,
+              "rir": 1
+            }
+          ],
+          "repMin": 8,
+          "repMax": 12,
+          "targetRir": 2
+        }
+      ],
+      "expected": {
+        "action": "add_reps",
+        "nextWeightKg": 0,
+        "deltaKg": 0,
+        "message": "Bài không dùng tạ đã đạt 12 rep với RIR ≤ 2. Thêm 1-2 rep, tăng thời gian giữ, hoặc chuyển sang biến thể khó hơn."
+      }
+    },
+    {
+      "name": "progression chua dat rep",
+      "function": "buildProgressionSuggestion",
+      "input": [
+        {
+          "lastSets": [
+            {
+              "weightKg": 80,
+              "reps": 9,
+              "rir": 2
+            }
+          ],
+          "repMin": 8,
+          "repMax": 12,
+          "targetRir": 2
+        }
+      ],
+      "expected": {
+        "action": "add_reps",
+        "nextWeightKg": 80,
+        "deltaKg": 0,
+        "message": "Chưa đạt 12 rep ở mọi set. Giữ 80 kg và cố thêm rep (8-12) với RIR 2 trước khi tăng tạ.",
+        "workingSets": 1
+      }
+    },
+    {
+      "name": "progression thieu RIR",
+      "function": "buildProgressionSuggestion",
+      "input": [
+        {
+          "lastSets": [
+            {
+              "weightKg": 80,
+              "reps": 12
+            }
+          ],
+          "repMin": 8,
+          "repMax": 12,
+          "targetRir": 2
+        }
+      ],
+      "expected": {
+        "action": "add_reps",
+        "nextWeightKg": 80,
+        "deltaKg": 0,
+        "message": "Chưa ghi RIR nên chưa thể xác nhận mức nỗ lực. Giữ 80 kg và cố thêm rep (8-12) với RIR 2 trước khi tăng tạ.",
+        "workingSets": 1
+      }
+    },
+    {
+      "name": "deload chua tap",
+      "function": "deloadStatus",
+      "input": [
+        {
+          "firstSessionDate": null,
+          "deloadEveryWeeks": 6,
+          "now": "2026-12-13T00:00:00.000Z"
+        }
+      ],
+      "expected": {
+        "suggested": false,
+        "weeks": 0,
+        "message": "Chương trình nhắc deload mỗi 6 tuần. Chưa có buổi tập nào."
+      }
+    },
+    {
+      "name": "deload da toi moc",
+      "function": "deloadStatus",
+      "input": [
+        {
+          "firstSessionDate": "2026-10-04T00:00:00.000Z",
+          "deloadEveryWeeks": 6,
+          "now": "2026-12-13T00:00:00.000Z"
+        }
+      ],
+      "expected": {
+        "suggested": true,
+        "weeks": 10,
+        "message": "Đã 10 tuần tập liên tục. Cân nhắc deload 1 tuần: giảm 40-50% số set, giữ mức tạ."
+      }
+    },
+    {
+      "name": "deload chua toi moc",
+      "function": "deloadStatus",
+      "input": [
+        {
+          "firstSessionDate": "2026-11-29T00:00:00.000Z",
+          "deloadEveryWeeks": 6,
+          "now": "2026-12-13T00:00:00.000Z"
+        }
+      ],
+      "expected": {
+        "suggested": false,
+        "weeks": 2,
+        "message": "Còn 4 tuần nữa đến mốc deload (mỗi 6 tuần)."
+      }
+    },
+    {
+      "name": "deload khong cau hinh",
+      "function": "deloadStatus",
+      "input": [
+        {
+          "firstSessionDate": "2026-11-29T00:00:00.000Z",
+          "deloadEveryWeeks": 0,
+          "now": "2026-12-13T00:00:00.000Z"
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "volumeFromDays",
+      "function": "volumeFromDays",
+      "input": [
+        [
+          {
+            "exercises": [
+              {
+                "muscleGroup": "chest",
+                "sets": 4
+              },
+              {
+                "muscleGroup": "back",
+                "sets": 3
+              }
+            ]
+          },
+          {
+            "exercises": [
+              {
+                "muscleGroup": "chest",
+                "sets": 2
+              },
+              {
+                "muscleGroup": "",
+                "sets": 9
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "chest": 6,
+        "back": 3
+      }
+    },
+    {
+      "name": "cardio chay theo pace",
+      "function": "estimateCardioCalories",
+      "input": [
+        {
+          "activity": "running",
+          "durationMin": 30,
+          "distanceKm": 5,
+          "weightKg": 70,
+          "intensity": "vigorous"
+        }
+      ],
+      "expected": {
+        "activityLabel": "Chạy bộ",
+        "met": 11,
+        "paceMinPerKm": 6,
+        "calories": 385
+      }
+    },
+    {
+      "name": "cardio di bo nhe",
+      "function": "estimateCardioCalories",
+      "input": [
+        {
+          "activity": "walking",
+          "durationMin": 60,
+          "weightKg": 70,
+          "intensity": "light"
+        }
+      ],
+      "expected": {
+        "activityLabel": "Đi bộ",
+        "met": 3,
+        "paceMinPerKm": null,
+        "calories": 210
+      }
+    },
+    {
+      "name": "cardio khong dung cu li",
+      "function": "estimateCardioCalories",
+      "input": [
+        {
+          "activity": "jump_rope",
+          "durationMin": 20,
+          "weightKg": 80
+        }
+      ],
+      "expected": {
+        "activityLabel": "Nhảy dây",
+        "met": 11,
+        "paceMinPerKm": null,
+        "calories": 293
+      }
+    },
+    {
+      "name": "cardio loai sai",
+      "function": "estimateCardioCalories",
+      "input": [
+        {
+          "activity": "bay",
+          "durationMin": 30,
+          "weightKg": 70
+        }
+      ],
+      "error": true,
+      "message": "Loại vận động không hợp lệ: bay"
+    },
+    {
+      "name": "computeProgramMetrics mau",
+      "function": "computeProgramMetrics",
+      "input": [
+        {
+          "days": [
+            {
+              "name": "A",
+              "exercises": [
+                {
+                  "name": "Squat",
+                  "muscleGroup": "quads",
+                  "sets": 4,
+                  "repRange": {
+                    "min": 6,
+                    "max": 10
+                  },
+                  "targetRir": 2
+                },
+                {
+                  "name": "Bench",
+                  "muscleGroup": "chest",
+                  "sets": 4,
+                  "repRange": {
+                    "min": 6,
+                    "max": 10
+                  },
+                  "targetRir": 2
+                }
+              ]
+            },
+            {
+              "name": "B",
+              "exercises": [
+                {
+                  "name": "Row",
+                  "muscleGroup": "back",
+                  "sets": 3,
+                  "repRange": {
+                    "min": 8,
+                    "max": 12
+                  },
+                  "targetRir": 2
+                }
+              ]
+            }
+          ],
+          "daysPerWeek": 3,
+          "deloadEveryWeeks": 6
+        },
+        {}
+      ],
+      "expected": {
+        "score": 58,
+        "grade": "D",
+        "volume": {
+          "quads": 4,
+          "chest": 4,
+          "back": 3
+        },
+        "frequency": {
+          "quads": 1,
+          "chest": 1,
+          "back": 1
+        },
+        "totalSets": 11,
+        "exerciseCount": 3,
+        "days": 2,
+        "daysPerWeek": 3,
+        "avgRir": 2,
+        "avgRepRange": {
+          "min": 7,
+          "max": 11
+        },
+        "compoundRatio": 0,
+        "pushPullRatio": 1.33,
+        "upperLowerRatio": 1.75,
+        "majorMuscles": [
+          {
+            "muscle": "chest",
+            "sets": 4,
+            "frequency": 1
+          },
+          {
+            "muscle": "back",
+            "sets": 3,
+            "frequency": 1
+          },
+          {
+            "muscle": "shoulders",
+            "sets": 0,
+            "frequency": 0
+          },
+          {
+            "muscle": "quads",
+            "sets": 4,
+            "frequency": 1
+          },
+          {
+            "muscle": "hamstrings",
+            "sets": 0,
+            "frequency": 0
+          },
+          {
+            "muscle": "glutes",
+            "sets": 0,
+            "frequency": 0
+          }
+        ],
+        "subscores": [
+          {
+            "key": "volume",
+            "label": "Volume",
+            "score": 28,
+            "weight": 0.3
+          },
+          {
+            "key": "frequency",
+            "label": "Tần suất",
+            "score": 25,
+            "weight": 0.2
+          },
+          {
+            "key": "balance",
+            "label": "Cân bằng",
+            "score": 67,
+            "weight": 0.15
+          },
+          {
+            "key": "effort",
+            "label": "Mức nỗ lực (RIR)",
+            "score": 100,
+            "weight": 0.15
+          },
+          {
+            "key": "recovery",
+            "label": "Hồi phục & deload",
+            "score": 100,
+            "weight": 0.1
+          },
+          {
+            "key": "specificity",
+            "label": "Đặc hiệu mục tiêu",
+            "score": 50,
+            "weight": 0.1
+          },
+          {
+            "key": "progression",
+            "label": "Tiến bộ",
+            "score": 100,
+            "weight": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "applyChangesToDays",
+      "function": "applyChangesToDays",
+      "input": [
+        [
+          {
+            "name": "A",
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 4,
+                "repRange": {
+                  "min": 6,
+                  "max": 10
+                },
+                "targetRir": 2
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "dayName": "A",
+            "exerciseName": "Squat",
+            "field": "sets",
+            "after": 5,
+            "reason": "tang sets"
+          },
+          {
+            "dayName": "A",
+            "exerciseName": "Squat",
+            "field": "repMin",
+            "after": 12,
+            "reason": ""
+          },
+          {
+            "dayName": "KhongCo",
+            "exerciseName": "Squat",
+            "field": "sets",
+            "after": 5,
+            "reason": ""
+          },
+          {
+            "dayName": "A",
+            "exerciseName": "Squat",
+            "field": "targetRir",
+            "after": 9,
+            "reason": ""
+          }
+        ]
+      ],
+      "expected": {
+        "applied": [
+          {
+            "dayName": "A",
+            "exerciseName": "Squat",
+            "field": "sets",
+            "before": 4,
+            "after": 5
+          }
+        ],
+        "skipped": [
+          {
+            "dayName": "A",
+            "exerciseName": "Squat",
+            "field": "repMin",
+            "after": 12,
+            "reason": "repMin > repMax"
+          },
+          {
+            "dayName": "KhongCo",
+            "exerciseName": "Squat",
+            "field": "sets",
+            "after": 5,
+            "reason": "Không tìm thấy ngày/bài"
+          },
+          {
+            "dayName": "A",
+            "exerciseName": "Squat",
+            "field": "targetRir",
+            "after": 9,
+            "reason": "Giá trị ngoài giới hạn"
+          }
+        ],
+        "daysAfter": [
+          {
+            "name": "A",
+            "exercises": [
+              {
+                "name": "Squat",
+                "sets": 5,
+                "repRange": {
+                  "min": 6,
+                  "max": 10
+                },
+                "targetRir": 2
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

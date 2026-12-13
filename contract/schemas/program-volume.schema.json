@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "properties": {
+    "volume": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "status": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/VolumeStatusDto"
+      }
+    },
+    "target": {
+      "$ref": "#/$defs/VolumeTargetDto"
+    },
+    "totalSets": {
+      "type": "number",
+      "format": "double"
+    }
+  },
+  "required": [
+    "volume",
+    "status",
+    "target",
+    "totalSets"
+  ],
+  "description": "Volume cua giao an theo nhom co (GET /programs/:id/volume).",
+  "title": "ProgramVolumeDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "VolumeStatusDto": {
+      "type": "object",
+      "properties": {
+        "muscle": {
+          "type": "string"
+        },
+        "sets": {
+          "type": "number",
+          "format": "double"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "muscle",
+        "sets",
+        "status"
+      ]
+    },
+    "VolumeTargetDto": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number",
+          "format": "double"
+        },
+        "max": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ]
+    }
+  }
+}

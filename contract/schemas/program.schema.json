@@ -1,0 +1,191 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "daysPerWeek": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "split": {
+      "type": "string"
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "days": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ProgramDayDto"
+      }
+    },
+    "status": {
+      "type": "string"
+    },
+    "deloadEveryWeeks": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "userId",
+    "name",
+    "goal",
+    "daysPerWeek",
+    "split",
+    "equipment",
+    "days",
+    "status",
+    "notes"
+  ],
+  "description": "Giao an tap luyen cua user.",
+  "title": "ProgramDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ProgramDayDto": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProgramExerciseDto"
+          }
+        },
+        "cardio": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProgramCardioDto"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "exercises",
+        "cardio"
+      ]
+    },
+    "ProgramExerciseDto": {
+      "type": "object",
+      "properties": {
+        "exerciseId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "muscleGroup": {
+          "type": "string"
+        },
+        "sets": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "repRange": {
+          "$ref": "#/$defs/RepRangeDto"
+        },
+        "targetRir": {
+          "type": "number",
+          "format": "double"
+        },
+        "restSec": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "name",
+        "muscleGroup",
+        "sets",
+        "repRange",
+        "targetRir",
+        "restSec"
+      ]
+    },
+    "RepRangeDto": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "max": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ]
+    },
+    "ProgramCardioDto": {
+      "type": "object",
+      "properties": {
+        "activity": {
+          "type": "string"
+        },
+        "durationMin": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "distanceKm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "intensity": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "activity",
+        "durationMin",
+        "intensity",
+        "notes"
+      ]
+    }
+  }
+}

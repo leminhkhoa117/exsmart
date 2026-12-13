@@ -9,3 +9,4 @@ pub mod error;
 pub mod files;
 pub mod me;
 pub mod middleware;
+pub mod training;

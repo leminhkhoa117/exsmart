@@ -154,6 +154,7 @@ pub fn build_app(state: AppState) -> Router {
         .nest("/me", crate::me::router(state.clone()))
         .nest("/metrics", crate::body::router())
         .nest("/calc", crate::calc::router())
+        .merge(crate::training::router())
         .layer(middleware::from_fn_with_state(
             state.clone(),
             crate::auth::rate::general_limiter_mw,

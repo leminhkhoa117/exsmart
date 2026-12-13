@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "programId": {
+      "type": "string"
+    },
+    "score": {
+      "type": "number",
+      "format": "double"
+    },
+    "grade": {
+      "type": "string"
+    },
+    "content": true,
+    "model": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "userId",
+    "programId",
+    "score",
+    "grade",
+    "content",
+    "model"
+  ],
+  "description": "Mot lan danh gia giao an da luu (noi dung AI se co o S6).",
+  "title": "PlanEvaluationDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

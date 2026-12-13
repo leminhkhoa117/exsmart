@@ -1,0 +1,188 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "dateKey": {
+      "type": "string"
+    },
+    "programId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dayName": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "activity": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "distanceKm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "double"
+    },
+    "intensity": {
+      "type": "string"
+    },
+    "caloriesBurned": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "caloriesSource": {
+      "type": "string"
+    },
+    "sets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/WorkoutSetDto"
+      }
+    },
+    "computed": {
+      "$ref": "#/$defs/ComputedSessionDto"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "durationMin": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "userId",
+    "date",
+    "dateKey",
+    "dayName",
+    "kind",
+    "intensity",
+    "caloriesBurned",
+    "caloriesSource",
+    "sets",
+    "computed",
+    "notes"
+  ],
+  "description": "Mot buoi tap da ghi.",
+  "title": "WorkoutDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "WorkoutSetDto": {
+      "type": "object",
+      "properties": {
+        "exercise": {
+          "type": "string"
+        },
+        "exerciseId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "muscleGroup": {
+          "type": "string"
+        },
+        "weightKg": {
+          "type": "number",
+          "format": "double"
+        },
+        "reps": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "rir": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "rpe": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "exercise",
+        "muscleGroup",
+        "weightKg",
+        "reps",
+        "notes"
+      ]
+    },
+    "ComputedSessionDto": {
+      "type": "object",
+      "properties": {
+        "tonnage": {
+          "type": "number",
+          "format": "double"
+        },
+        "setsByMuscle": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "estimated1RMs": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "calories": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "met": {
+          "type": "number",
+          "format": "double"
+        },
+        "paceMinPerKm": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "tonnage",
+        "setsByMuscle",
+        "estimated1RMs",
+        "calories",
+        "met",
+        "paceMinPerKm"
+      ]
+    }
+  }
+}

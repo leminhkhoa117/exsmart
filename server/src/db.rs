@@ -163,6 +163,34 @@ pub async fn ensure_indexes(database: &Database) -> Result<(), String> {
         false,
     )
     .await?;
+    ensure_one(
+        database,
+        "exercises",
+        doc! { "slug": 1 },
+        "slug_unique",
+        true,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "exercises",
+        doc! { "nameVi": "text", "nameEn": "text" },
+        "text_search",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "workoutsessions",
+        doc! { "userId": 1, "dateKey": 1 },
+        "user_datekey",
+        false,
+        false,
+    )
+    .await?;
+
     info!("Da dam bao index cho users, sessions");
     Ok(())
 }

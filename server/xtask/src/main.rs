@@ -1,8 +1,9 @@
 use std::{fs, path::PathBuf};
 
 use pt_brain_server::contract::{
-    AiUsageResponse, AuthUser, BodyLogDto, CalcHistoryItem, ErrorBody, ErrorDetail, HealthResponse,
-    MetricsSummaryDto, SessionInfo, UserProfile,
+    AiUsageResponse, AuthUser, BodyLogDto, CalcHistoryItem, ErrorBody, ErrorDetail, ExerciseDto,
+    HealthResponse, MetricsSummaryDto, PlanEvaluationDto, ProgramDto, ProgramVolumeDto,
+    SessionInfo, UserProfile, WorkoutDto,
 };
 use schemars::schema_for;
 use ts_rs::TS;
@@ -72,6 +73,31 @@ fn main() {
         "calc-history-item.schema.json",
         schema_for!(CalcHistoryItem).to_value(),
     );
+    write_schema(
+        &root,
+        "exercise.schema.json",
+        schema_for!(ExerciseDto).to_value(),
+    );
+    write_schema(
+        &root,
+        "program.schema.json",
+        schema_for!(ProgramDto).to_value(),
+    );
+    write_schema(
+        &root,
+        "workout.schema.json",
+        schema_for!(WorkoutDto).to_value(),
+    );
+    write_schema(
+        &root,
+        "program-volume.schema.json",
+        schema_for!(ProgramVolumeDto).to_value(),
+    );
+    write_schema(
+        &root,
+        "plan-evaluation.schema.json",
+        schema_for!(PlanEvaluationDto).to_value(),
+    );
 
     let ts_cfg = ts_rs::Config::default();
     let gen_dir = root.join("client/src/api/generated");
@@ -117,6 +143,26 @@ fn main() {
             "CalcHistoryItem",
             CalcHistoryItem::export_to_string(&ts_cfg).expect("export CalcHistoryItem"),
         ),
+        (
+            "Exercise",
+            ExerciseDto::export_to_string(&ts_cfg).expect("export Exercise"),
+        ),
+        (
+            "Program",
+            ProgramDto::export_to_string(&ts_cfg).expect("export Program"),
+        ),
+        (
+            "Workout",
+            WorkoutDto::export_to_string(&ts_cfg).expect("export Workout"),
+        ),
+        (
+            "ProgramVolume",
+            ProgramVolumeDto::export_to_string(&ts_cfg).expect("export ProgramVolume"),
+        ),
+        (
+            "PlanEvaluation",
+            PlanEvaluationDto::export_to_string(&ts_cfg).expect("export PlanEvaluation"),
+        ),
     ] {
         let path = gen_dir.join(format!("{name}.ts"));
         fs::write(&path, content).expect("ghi file TS");
@@ -126,7 +172,7 @@ fn main() {
     let barrel = root.join("client/src/api/generated/index.ts");
     fs::write(
         &barrel,
-        "export * from './HealthResponse';\nexport * from './UserProfile';\nexport * from './ErrorBody';\nexport * from './ErrorDetail';\nexport * from './AuthUser';\nexport * from './SessionInfo';\nexport * from './AiUsageResponse';\nexport * from './BodyLog';\nexport * from './MetricsSummary';\nexport * from './CalcHistoryItem';\n",
+        "export * from './HealthResponse';\nexport * from './UserProfile';\nexport * from './ErrorBody';\nexport * from './ErrorDetail';\nexport * from './AuthUser';\nexport * from './SessionInfo';\nexport * from './AiUsageResponse';\nexport * from './BodyLog';\nexport * from './MetricsSummary';\nexport * from './CalcHistoryItem';\nexport * from './Exercise';\nexport * from './Program';\nexport * from './Workout';\nexport * from './ProgramVolume';\nexport * from './PlanEvaluation';\n",
     )
     .expect("ghi index.ts");
     println!("ts -> {}", barrel.display());

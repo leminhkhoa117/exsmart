@@ -8,3 +8,8 @@ export * from './AiUsageResponse';
 export * from './BodyLog';
 export * from './MetricsSummary';
 export * from './CalcHistoryItem';
+export * from './Exercise';
+export * from './Program';
+export * from './Workout';
+export * from './ProgramVolume';
+export * from './PlanEvaluation';
