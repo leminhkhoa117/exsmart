@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "en": {
+      "type": "string"
+    },
+    "vi": {
+      "type": "string"
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "example": {
+      "type": "string"
+    },
+    "sourcePaperId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "userId",
+    "en",
+    "vi",
+    "explanation",
+    "example",
+    "tags"
+  ],
+  "title": "TermDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

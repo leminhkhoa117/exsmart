@@ -56,6 +56,11 @@ async fn main() -> ExitCode {
     };
     init_tracing(&cfg);
 
+    if let Err(e) = pt_brain_server::learning::data::init() {
+        error!(error = %e, "Du lieu giao trinh khong hop le");
+        return ExitCode::FAILURE;
+    }
+
     let database = match db::connect(&cfg.mongo_uri).await {
         Ok(d) => d,
         Err(e) => {

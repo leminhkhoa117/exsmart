@@ -125,7 +125,31 @@ async fn ensure_one(
     Ok(())
 }
 
-/// Tao idempotent cac index cap do DB cho users/sessions (port tu Mongoose schema cu).
+// Tao TTL index cho learningevents (180 ngay nhu TTL cu).
+async fn ensure_learning_events_ttl(database: &Database) -> Result<(), String> {
+    let existing = existing_indexes(database, "learningevents").await?;
+    let has_ttl = existing.iter().any(|idx| {
+        idx.get("expireAfterSeconds")
+            .and_then(|v| v.as_i64())
+            .is_some()
+            && idx
+                .get_document("key")
+                .map(|k| k.contains_key("createdAt"))
+                .unwrap_or(false)
+    });
+    if has_ttl {
+        return Ok(());
+    }
+    database
+        .run_command(doc! {
+            "createIndexes": "learningevents",
+            "indexes": [{ "key": { "createdAt": 1 }, "name": "createdAt_1", "expireAfterSeconds": 15552000 }]
+        })
+        .await
+        .map_err(|e| format!("Tao TTL index learningevents that bai: {e}"))?;
+    Ok(())
+}
+
 pub async fn ensure_indexes(database: &Database) -> Result<(), String> {
     ensure_one(
         database,
@@ -190,6 +214,71 @@ pub async fn ensure_indexes(database: &Database) -> Result<(), String> {
         false,
     )
     .await?;
+
+    ensure_one(
+        database,
+        "curriculumprogresses",
+        doc! { "userId": 1, "lessonSlug": 1 },
+        "user_lesson_unique",
+        true,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "curriculumprogresses",
+        doc! { "userId": 1, "lastViewedAt": 1 },
+        "user_last_viewed",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "flashcards",
+        doc! { "userId": 1, "dueDate": 1 },
+        "user_due",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "learningevents",
+        doc! { "userId": 1, "type": 1, "surface": 1, "lessonSlug": 1, "createdAt": -1 },
+        "user_type_surface_lesson_created",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "learningevents",
+        doc! { "userId": 1, "createdAt": 1 },
+        "user_created",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "terms",
+        doc! { "userId": 1, "en": 1 },
+        "user_en_unique",
+        true,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "notes",
+        doc! { "userId": 1, "createdAt": -1 },
+        "user_created_desc",
+        false,
+        false,
+    )
+    .await?;
+    ensure_learning_events_ttl(database).await?;
 
     info!("Da dam bao index cho users, sessions");
     Ok(())

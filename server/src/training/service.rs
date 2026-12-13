@@ -86,7 +86,7 @@ pub async fn ensure_exercises_seeded(state: &AppState) -> Result<(), AppError> {
     Ok(())
 }
 
-fn escape_regex(input: &str) -> String {
+pub(crate) fn escape_regex(input: &str) -> String {
     let mut out = String::new();
     for c in input.chars() {
         if matches!(

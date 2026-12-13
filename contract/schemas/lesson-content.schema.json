@@ -1,0 +1,268 @@
+{
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string"
+    },
+    "module": {
+      "type": "string"
+    },
+    "chapter": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "chapterTitle": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number",
+      "format": "double"
+    },
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "minutes": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LessonSectionDto"
+      }
+    },
+    "applyBox": {
+      "type": "string"
+    },
+    "safetyBox": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LessonTermDto"
+      }
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LessonImageDto"
+      }
+    },
+    "quiz": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/QuizQuestionDto"
+      }
+    },
+    "related": {
+      "$ref": "#/$defs/RelatedDto"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LessonSourceDto"
+      }
+    }
+  },
+  "required": [
+    "slug",
+    "module",
+    "chapter",
+    "chapterTitle",
+    "order",
+    "title",
+    "subtitle",
+    "minutes",
+    "objectives",
+    "sections",
+    "applyBox",
+    "terms",
+    "images",
+    "quiz",
+    "related",
+    "sources"
+  ],
+  "description": "Noi dung day du mot bai hoc.",
+  "title": "LessonContentDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "LessonSectionDto": {
+      "type": "object",
+      "properties": {
+        "heading": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "imageUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "heading",
+        "body"
+      ]
+    },
+    "LessonTermDto": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string"
+        },
+        "vi": {
+          "type": "string"
+        },
+        "def": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "en",
+        "vi",
+        "def"
+      ]
+    },
+    "LessonImageDto": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "sourceUrl": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "caption",
+        "source",
+        "sourceUrl",
+        "license",
+        "url"
+      ]
+    },
+    "QuizQuestionDto": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "answer": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "explain": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "q",
+        "choices",
+        "answer",
+        "explain"
+      ]
+    },
+    "RelatedDto": {
+      "type": "object",
+      "properties": {
+        "muscles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "calculators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "muscles",
+        "exercises",
+        "calculators",
+        "conditions",
+        "evidence"
+      ]
+    },
+    "LessonSourceDto": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "url",
+        "license"
+      ]
+    }
+  }
+}

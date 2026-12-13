@@ -20,7 +20,7 @@ Plan gốc: docs/REWRITE_RUST_PLAN.md
 - [x] S1 Auth + Me: email/password + Google OAuth, session đa thiết bị + grace rotation, lockout 5 lần, quên/đặt lại mật khẩu, quản lý phiên, xóa tài khoản (20 collection + file). E2E: health xanh; auth qua UI vào được /dashboard (heading dashboard chờ API metrics của S2). Review bảo mật độc lập: 0 critical; H1 XFF, M1-M4, L1-L7 đã sửa các mục mới phát sinh, mục kế thừa từ Node ghi trong commit.
 - [x] S2 Body metrics + Calculators: engine port shared/calculators (37 golden fixture xanh), metrics list/summary/upsert + export CSV + anh tien trinh (disk/GridFS), calc 14 loai + lich su. Export PDF de S7. E2E auth+health xanh toan bo.
 - [x] S3 Training: seed 110 bai tap (idempotent), programs CRUD + suggest quy tac + volume/apply-changes/suggestions, workouts strength+cardio + progression. suggest-ai/evaluate de S6 (501). Golden fixture planner/cardio/metrics/applchanges.
-- [ ] S4 Learning (curriculum/flashcards/notes/terms/events)
+- [x] S4 Learning: curriculum cay bai/tiendo/quiz cham code (73 bai JSON nhung + validate fail-fast), flashcards SM-2, notes/terms, learning hub recommendations/next/summary/apply/dismiss/track. quiz-ai/ask/stream + /quizzes de S6 (501).
 - [ ] S5 Nutrition (meals tay, meal-plans tay, barcode/favorites) + fake OpenFoodFacts
 - [ ] S6 Research + AI (job nền tóm tắt, SSE ask/chat, vision, quota) + spike PDF trước pipeline
 - [ ] S7 Hoàn thiện: export, backup Mongo (giữ script hiện có), deploy D5, tài liệu vận hành, cắt Node hoàn toàn

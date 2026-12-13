@@ -1,0 +1,193 @@
+{
+  "type": "object",
+  "properties": {
+    "modules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CurriculumModuleDto"
+      }
+    },
+    "overall": {
+      "$ref": "#/$defs/CurriculumOverallDto"
+    },
+    "continueLesson": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lastActivityAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "disclaimer": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "modules",
+    "overall",
+    "disclaimer"
+  ],
+  "title": "CurriculumTreeDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CurriculumModuleDto": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "vi": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        },
+        "blurb": {
+          "type": "string"
+        },
+        "lessonCount": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "minutesTotal": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "completed": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "chapters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ChapterDto"
+          }
+        }
+      },
+      "required": [
+        "key",
+        "vi",
+        "en",
+        "blurb",
+        "lessonCount",
+        "minutesTotal",
+        "completed",
+        "chapters"
+      ]
+    },
+    "ChapterDto": {
+      "type": "object",
+      "properties": {
+        "no": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "title": {
+          "type": "string"
+        },
+        "lessons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LessonMetaProgressDto"
+          }
+        }
+      },
+      "required": [
+        "no",
+        "title",
+        "lessons"
+      ]
+    },
+    "LessonMetaProgressDto": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string"
+        },
+        "module": {
+          "type": "string"
+        },
+        "chapter": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "chapterTitle": {
+          "type": "string"
+        },
+        "order": {
+          "type": "number",
+          "format": "double"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "minutes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "quizCount": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "termCount": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "searchText": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "quizBest": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "slug",
+        "module",
+        "chapter",
+        "chapterTitle",
+        "order",
+        "title",
+        "subtitle",
+        "minutes",
+        "quizCount",
+        "termCount",
+        "searchText",
+        "status",
+        "quizBest"
+      ]
+    },
+    "CurriculumOverallDto": {
+      "type": "object",
+      "properties": {
+        "totalLessons": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "completed": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "percent": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "totalLessons",
+        "completed",
+        "percent"
+      ]
+    }
+  }
+}

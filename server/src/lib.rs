@@ -7,6 +7,7 @@ pub mod contract;
 pub mod db;
 pub mod error;
 pub mod files;
+pub mod learning;
 pub mod me;
 pub mod middleware;
 pub mod training;

@@ -1,0 +1,182 @@
+{
+  "type": "object",
+  "properties": {
+    "continueLesson": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ContinueLessonDto"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reviewDue": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ReviewCandidateDto"
+      }
+    },
+    "totals": {
+      "$ref": "#/$defs/LearningTotalsDto"
+    },
+    "week": {
+      "$ref": "#/$defs/LearningWeekDto"
+    },
+    "streakDays": {
+      "type": "integer",
+      "format": "int64"
+    }
+  },
+  "required": [
+    "reviewDue",
+    "totals",
+    "week",
+    "streakDays"
+  ],
+  "description": "Tong quan hoc tap cua user (GET /learning/summary).",
+  "title": "LearningSummaryDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ContinueLessonDto": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "minutes": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "minutes"
+      ]
+    },
+    "ReviewCandidateDto": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "minutes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "quizBest": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "mastery": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "minutes",
+        "quizBest",
+        "mastery",
+        "reason"
+      ]
+    },
+    "LearningTotalsDto": {
+      "type": "object",
+      "properties": {
+        "completed": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "total": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "masteryAvg": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "appliedActions": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "completed",
+        "total",
+        "masteryAvg",
+        "appliedActions"
+      ]
+    },
+    "LearningWeekDto": {
+      "type": "object",
+      "properties": {
+        "views": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "quizzes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "applies": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "uniqueViewed": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "uniqueApplied": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "appliedLessons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AppliedLessonDto"
+          }
+        }
+      },
+      "required": [
+        "views",
+        "quizzes",
+        "applies",
+        "uniqueViewed",
+        "uniqueApplied",
+        "appliedLessons"
+      ]
+    },
+    "AppliedLessonDto": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "count"
+      ]
+    }
+  }
+}

@@ -1,9 +1,10 @@
 use std::{fs, path::PathBuf};
 
 use pt_brain_server::contract::{
-    AiUsageResponse, AuthUser, BodyLogDto, CalcHistoryItem, ErrorBody, ErrorDetail, ExerciseDto,
-    HealthResponse, MetricsSummaryDto, PlanEvaluationDto, ProgramDto, ProgramVolumeDto,
-    SessionInfo, UserProfile, WorkoutDto,
+    AiUsageResponse, AuthUser, BodyLogDto, CalcHistoryItem, CurriculumTreeDto, ErrorBody,
+    ErrorDetail, ExerciseDto, FlashcardDto, HealthResponse, LearningSummaryDto, LessonContentDto,
+    MetricsSummaryDto, NoteDto, PlanEvaluationDto, ProgramDto, ProgramVolumeDto, RecommendationDto,
+    SessionInfo, TermDto, UserProfile, WorkoutDto,
 };
 use schemars::schema_for;
 use ts_rs::TS;
@@ -99,6 +100,33 @@ fn main() {
         schema_for!(PlanEvaluationDto).to_value(),
     );
 
+    write_schema(
+        &root,
+        "curriculum-tree.schema.json",
+        schema_for!(CurriculumTreeDto).to_value(),
+    );
+    write_schema(
+        &root,
+        "lesson-content.schema.json",
+        schema_for!(LessonContentDto).to_value(),
+    );
+    write_schema(
+        &root,
+        "flashcard.schema.json",
+        schema_for!(FlashcardDto).to_value(),
+    );
+    write_schema(&root, "note.schema.json", schema_for!(NoteDto).to_value());
+    write_schema(&root, "term.schema.json", schema_for!(TermDto).to_value());
+    write_schema(
+        &root,
+        "learning-summary.schema.json",
+        schema_for!(LearningSummaryDto).to_value(),
+    );
+    write_schema(
+        &root,
+        "recommendation.schema.json",
+        schema_for!(RecommendationDto).to_value(),
+    );
     let ts_cfg = ts_rs::Config::default();
     let gen_dir = root.join("client/src/api/generated");
     fs::create_dir_all(&gen_dir).expect("tạo thư mục generated");
@@ -169,10 +197,45 @@ fn main() {
         println!("ts -> {}", path.display());
     }
 
+    for (name, content) in [
+        (
+            "CurriculumTree",
+            CurriculumTreeDto::export_to_string(&ts_cfg).expect("export CurriculumTree"),
+        ),
+        (
+            "LessonContent",
+            LessonContentDto::export_to_string(&ts_cfg).expect("export LessonContent"),
+        ),
+        (
+            "Flashcard",
+            FlashcardDto::export_to_string(&ts_cfg).expect("export Flashcard"),
+        ),
+        (
+            "Note",
+            NoteDto::export_to_string(&ts_cfg).expect("export Note"),
+        ),
+        (
+            "Term",
+            TermDto::export_to_string(&ts_cfg).expect("export Term"),
+        ),
+        (
+            "LearningSummary",
+            LearningSummaryDto::export_to_string(&ts_cfg).expect("export LearningSummary"),
+        ),
+        (
+            "Recommendation",
+            RecommendationDto::export_to_string(&ts_cfg).expect("export Recommendation"),
+        ),
+    ] {
+        let path = gen_dir.join(format!("{name}.ts"));
+        fs::write(&path, content).expect("ghi file TS");
+        println!("ts -> {}", path.display());
+    }
+
     let barrel = root.join("client/src/api/generated/index.ts");
     fs::write(
         &barrel,
-        "export * from './HealthResponse';\nexport * from './UserProfile';\nexport * from './ErrorBody';\nexport * from './ErrorDetail';\nexport * from './AuthUser';\nexport * from './SessionInfo';\nexport * from './AiUsageResponse';\nexport * from './BodyLog';\nexport * from './MetricsSummary';\nexport * from './CalcHistoryItem';\nexport * from './Exercise';\nexport * from './Program';\nexport * from './Workout';\nexport * from './ProgramVolume';\nexport * from './PlanEvaluation';\n",
+        "export * from './HealthResponse';\nexport * from './UserProfile';\nexport * from './ErrorBody';\nexport * from './ErrorDetail';\nexport * from './AuthUser';\nexport * from './SessionInfo';\nexport * from './AiUsageResponse';\nexport * from './BodyLog';\nexport * from './MetricsSummary';\nexport * from './CalcHistoryItem';\nexport * from './Exercise';\nexport * from './Program';\nexport * from './Workout';\nexport * from './ProgramVolume';\nexport * from './PlanEvaluation';\nexport * from './CurriculumTree';\nexport * from './LessonContent';\nexport * from './Flashcard';\nexport * from './Note';\nexport * from './Term';\nexport * from './LearningSummary';\nexport * from './Recommendation';\n",
     )
     .expect("ghi index.ts");
     println!("ts -> {}", barrel.display());

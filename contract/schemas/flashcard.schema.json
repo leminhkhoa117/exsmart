@@ -1,0 +1,73 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "termId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "front": {
+      "type": "string"
+    },
+    "back": {
+      "type": "string"
+    },
+    "sourcePaperId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ease": {
+      "type": "number",
+      "format": "double"
+    },
+    "intervalDays": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "dueDate": {
+      "type": "string"
+    },
+    "reps": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "lapses": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "userId",
+    "front",
+    "back",
+    "ease",
+    "intervalDays",
+    "dueDate",
+    "reps",
+    "lapses"
+  ],
+  "title": "FlashcardDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,138 @@
+{
+  "type": "object",
+  "properties": {
+    "slug": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "module": {
+      "type": "string"
+    },
+    "minutes": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "mastery": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "quizBest": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "keyTakeaways": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "microQuiz": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MicroQuizDto"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RecommendationActionDto"
+      }
+    },
+    "score": {
+      "type": "integer",
+      "format": "int64"
+    }
+  },
+  "required": [
+    "slug",
+    "title",
+    "subtitle",
+    "module",
+    "minutes",
+    "reason",
+    "status",
+    "mastery",
+    "quizBest",
+    "keyTakeaways",
+    "microQuiz",
+    "actions",
+    "score"
+  ],
+  "title": "RecommendationDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "MicroQuizDto": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "answer": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "explain": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "q",
+        "choices",
+        "answer",
+        "explain"
+      ]
+    },
+    "RecommendationActionDto": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "muscle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tab": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ]
+    }
+  }
+}
