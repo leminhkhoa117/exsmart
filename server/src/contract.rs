@@ -126,6 +126,170 @@ pub struct AiUsageResponse {
     pub cost_usd: f64,
 }
 
+/// So do co the (subdocument cua BodyLog).
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct MeasurementsDto {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub waist_cm: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub neck_cm: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hip_cm: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chest_cm: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub arm_cm: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub thigh_cm: Option<f64>,
+}
+
+/// Chi so phai sinh da chot tai thoi diem ghi (snapshot).
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct ComputedDto {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bmi: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub body_fat_navy: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lean_mass_kg: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ffmi: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ffmi_normalized: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bmr: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tdee: Option<f64>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct PhotoDto {
+    pub filename: String,
+    pub note: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub uploaded_at: Option<String>,
+}
+
+/// Mot ban ghi theo doi co the cua mot ngay.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct BodyLogDto {
+    #[serde(rename = "_id")]
+    pub id: String,
+    pub user_id: String,
+    pub date: String,
+    pub date_key: String,
+    pub weight_kg: f64,
+    pub measurements: MeasurementsDto,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub body_fat_pct: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub resting_hr: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sleep_hours: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub steps: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub calories: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub protein_g: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub notes: Option<String>,
+    pub photos: Vec<PhotoDto>,
+    pub computed: ComputedDto,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct WarningDto {
+    pub code: String,
+    pub severity: String,
+    pub message: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct TrendPoint {
+    pub date_key: String,
+    pub weight_kg: f64,
+    pub ma7: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct WeeklyRateDto {
+    pub recent_avg: f64,
+    pub previous_avg: f64,
+    pub weekly_rate_pct: f64,
+    pub weekly_rate_kg: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct SummaryProfile {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub goal: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub height_cm: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sex: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub activity_level: Option<String>,
+}
+
+/// Tong quan theo doi co the cho dashboard (GET /metrics/summary).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct MetricsSummaryDto {
+    pub latest: Option<Box<BodyLogDto>>,
+    pub previous: Option<Box<BodyLogDto>>,
+    pub trend: Vec<TrendPoint>,
+    pub rate: Option<WeeklyRateDto>,
+    pub warnings: Vec<WarningDto>,
+    pub count: i64,
+    pub first_date: Option<String>,
+    pub last_date: Option<String>,
+    pub today_key: String,
+    pub profile: SummaryProfile,
+}
+
+/// Mot muc lich su tinh toan.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct CalcHistoryItem {
+    #[serde(rename = "_id")]
+    pub id: String,
+    pub user_id: String,
+    #[serde(rename = "type")]
+    pub typ: String,
+    #[ts(type = "unknown")]
+    pub inputs: serde_json::Value,
+    #[ts(type = "unknown")]
+    pub outputs: serde_json::Value,
+    pub date: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<String>,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

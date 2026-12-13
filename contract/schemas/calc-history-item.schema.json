@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "inputs": true,
+    "outputs": true,
+    "date": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "userId",
+    "type",
+    "inputs",
+    "outputs",
+    "date"
+  ],
+  "description": "Mot muc lich su tinh toan.",
+  "title": "CalcHistoryItem",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

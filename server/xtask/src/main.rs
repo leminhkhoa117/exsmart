@@ -1,7 +1,8 @@
 use std::{fs, path::PathBuf};
 
 use pt_brain_server::contract::{
-    AiUsageResponse, AuthUser, ErrorBody, ErrorDetail, HealthResponse, SessionInfo, UserProfile,
+    AiUsageResponse, AuthUser, BodyLogDto, CalcHistoryItem, ErrorBody, ErrorDetail, HealthResponse,
+    MetricsSummaryDto, SessionInfo, UserProfile,
 };
 use schemars::schema_for;
 use ts_rs::TS;
@@ -56,6 +57,21 @@ fn main() {
         "ai-usage-response.schema.json",
         schema_for!(AiUsageResponse).to_value(),
     );
+    write_schema(
+        &root,
+        "body-log.schema.json",
+        schema_for!(BodyLogDto).to_value(),
+    );
+    write_schema(
+        &root,
+        "metrics-summary.schema.json",
+        schema_for!(MetricsSummaryDto).to_value(),
+    );
+    write_schema(
+        &root,
+        "calc-history-item.schema.json",
+        schema_for!(CalcHistoryItem).to_value(),
+    );
 
     let ts_cfg = ts_rs::Config::default();
     let gen_dir = root.join("client/src/api/generated");
@@ -89,6 +105,18 @@ fn main() {
             "AiUsageResponse",
             AiUsageResponse::export_to_string(&ts_cfg).expect("export AiUsageResponse"),
         ),
+        (
+            "BodyLog",
+            BodyLogDto::export_to_string(&ts_cfg).expect("export BodyLog"),
+        ),
+        (
+            "MetricsSummary",
+            MetricsSummaryDto::export_to_string(&ts_cfg).expect("export MetricsSummary"),
+        ),
+        (
+            "CalcHistoryItem",
+            CalcHistoryItem::export_to_string(&ts_cfg).expect("export CalcHistoryItem"),
+        ),
     ] {
         let path = gen_dir.join(format!("{name}.ts"));
         fs::write(&path, content).expect("ghi file TS");
@@ -98,7 +126,7 @@ fn main() {
     let barrel = root.join("client/src/api/generated/index.ts");
     fs::write(
         &barrel,
-        "export * from './HealthResponse';\nexport * from './UserProfile';\nexport * from './ErrorBody';\nexport * from './ErrorDetail';\nexport * from './AuthUser';\nexport * from './SessionInfo';\nexport * from './AiUsageResponse';\n",
+        "export * from './HealthResponse';\nexport * from './UserProfile';\nexport * from './ErrorBody';\nexport * from './ErrorDetail';\nexport * from './AuthUser';\nexport * from './SessionInfo';\nexport * from './AiUsageResponse';\nexport * from './BodyLog';\nexport * from './MetricsSummary';\nexport * from './CalcHistoryItem';\n",
     )
     .expect("ghi index.ts");
     println!("ts -> {}", barrel.display());

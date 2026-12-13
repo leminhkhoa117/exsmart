@@ -1,0 +1,406 @@
+{
+  "type": "object",
+  "properties": {
+    "latest": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BodyLogDto"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "previous": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BodyLogDto"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "trend": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TrendPoint"
+      }
+    },
+    "rate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/WeeklyRateDto"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/WarningDto"
+      }
+    },
+    "count": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "firstDate": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lastDate": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "todayKey": {
+      "type": "string"
+    },
+    "profile": {
+      "$ref": "#/$defs/SummaryProfile"
+    }
+  },
+  "required": [
+    "trend",
+    "warnings",
+    "count",
+    "todayKey",
+    "profile"
+  ],
+  "description": "Tong quan theo doi co the cho dashboard (GET /metrics/summary).",
+  "title": "MetricsSummaryDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "BodyLogDto": {
+      "type": "object",
+      "properties": {
+        "_id": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "dateKey": {
+          "type": "string"
+        },
+        "weightKg": {
+          "type": "number",
+          "format": "double"
+        },
+        "measurements": {
+          "$ref": "#/$defs/MeasurementsDto"
+        },
+        "bodyFatPct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "restingHr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "sleepHours": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "steps": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64"
+        },
+        "calories": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "proteinG": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PhotoDto"
+          }
+        },
+        "computed": {
+          "$ref": "#/$defs/ComputedDto"
+        },
+        "createdAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "updatedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "_id",
+        "userId",
+        "date",
+        "dateKey",
+        "weightKg",
+        "measurements",
+        "photos",
+        "computed"
+      ],
+      "description": "Mot ban ghi theo doi co the cua mot ngay."
+    },
+    "MeasurementsDto": {
+      "type": "object",
+      "properties": {
+        "waistCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "neckCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "hipCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "chestCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "armCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "thighCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        }
+      },
+      "description": "So do co the (subdocument cua BodyLog)."
+    },
+    "PhotoDto": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "uploadedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "filename",
+        "note"
+      ]
+    },
+    "ComputedDto": {
+      "type": "object",
+      "properties": {
+        "bmi": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "bodyFatNavy": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "leanMassKg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "ffmi": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "ffmiNormalized": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "bmr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "tdee": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        }
+      },
+      "description": "Chi so phai sinh da chot tai thoi diem ghi (snapshot)."
+    },
+    "TrendPoint": {
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string"
+        },
+        "weightKg": {
+          "type": "number",
+          "format": "double"
+        },
+        "ma7": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "dateKey",
+        "weightKg",
+        "ma7"
+      ]
+    },
+    "WeeklyRateDto": {
+      "type": "object",
+      "properties": {
+        "recentAvg": {
+          "type": "number",
+          "format": "double"
+        },
+        "previousAvg": {
+          "type": "number",
+          "format": "double"
+        },
+        "weeklyRatePct": {
+          "type": "number",
+          "format": "double"
+        },
+        "weeklyRateKg": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "recentAvg",
+        "previousAvg",
+        "weeklyRatePct",
+        "weeklyRateKg"
+      ]
+    },
+    "WarningDto": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "severity": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ]
+    },
+    "SummaryProfile": {
+      "type": "object",
+      "properties": {
+        "goal": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "heightCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "sex": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "activityLevel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

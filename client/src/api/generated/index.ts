@@ -5,3 +5,6 @@ export * from './ErrorDetail';
 export * from './AuthUser';
 export * from './SessionInfo';
 export * from './AiUsageResponse';
+export * from './BodyLog';
+export * from './MetricsSummary';
+export * from './CalcHistoryItem';

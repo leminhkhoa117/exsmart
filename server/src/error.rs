@@ -178,6 +178,13 @@ impl AppError {
     }
 }
 
+impl From<serde_json::Error> for AppError {
+    fn from(err: serde_json::Error) -> Self {
+        tracing::error!(error = %err, "Serialize JSON that bai");
+        AppError::Internal
+    }
+}
+
 impl From<mongodb::error::Error> for AppError {
     fn from(err: mongodb::error::Error) -> Self {
         let is_duplicate = format!("{err}").contains("E11000");

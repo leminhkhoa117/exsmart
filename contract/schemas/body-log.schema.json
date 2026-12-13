@@ -1,0 +1,232 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "dateKey": {
+      "type": "string"
+    },
+    "weightKg": {
+      "type": "number",
+      "format": "double"
+    },
+    "measurements": {
+      "$ref": "#/$defs/MeasurementsDto"
+    },
+    "bodyFatPct": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "double"
+    },
+    "restingHr": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "double"
+    },
+    "sleepHours": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "double"
+    },
+    "steps": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int64"
+    },
+    "calories": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "double"
+    },
+    "proteinG": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "double"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PhotoDto"
+      }
+    },
+    "computed": {
+      "$ref": "#/$defs/ComputedDto"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "userId",
+    "date",
+    "dateKey",
+    "weightKg",
+    "measurements",
+    "photos",
+    "computed"
+  ],
+  "description": "Mot ban ghi theo doi co the cua mot ngay.",
+  "title": "BodyLogDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "MeasurementsDto": {
+      "type": "object",
+      "properties": {
+        "waistCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "neckCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "hipCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "chestCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "armCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "thighCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        }
+      },
+      "description": "So do co the (subdocument cua BodyLog)."
+    },
+    "PhotoDto": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "uploadedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "filename",
+        "note"
+      ]
+    },
+    "ComputedDto": {
+      "type": "object",
+      "properties": {
+        "bmi": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "bodyFatNavy": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "leanMassKg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "ffmi": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "ffmiNormalized": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "bmr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "tdee": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        }
+      },
+      "description": "Chi so phai sinh da chot tai thoi diem ghi (snapshot)."
+    }
+  }
+}
