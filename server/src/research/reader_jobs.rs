@@ -30,27 +30,34 @@ pub(super) async fn acquire_summary_lock(
     state: &AppState,
     user_id: ObjectId,
     cache_key: &str,
-) -> Result<bool, AppError> {
+) -> Result<Option<String>, AppError> {
     if cache_key.is_empty() {
-        return Ok(false);
+        return Ok(None);
     }
+    let owner = uuid::Uuid::new_v4().to_string();
     let now = now_dt();
     let expires = lock_expiry(now);
     let result = summary_locks_coll(&db(state)?)
         .update_one(
             doc! { "userId": user_id, "cacheKey": cache_key, "expiresAt": { "$lte": now } },
             doc! {
-                "$set": { "expiresAt": expires, "updatedAt": now },
+                "$set": { "expiresAt": expires, "updatedAt": now, "owner": owner.clone() },
                 "$setOnInsert": { "createdAt": now },
             },
         )
         .upsert(true)
         .await;
     match result {
-        Ok(update) => Ok(update.upserted_id.is_some() || update.modified_count == 1),
+        Ok(update) => {
+            if update.upserted_id.is_some() || update.modified_count == 1 {
+                Ok(Some(owner))
+            } else {
+                Ok(None)
+            }
+        }
         Err(error) => {
             if format!("{error}").contains("E11000") {
-                Ok(false)
+                Ok(None)
             } else {
                 Err(error.into())
             }
@@ -58,23 +65,32 @@ pub(super) async fn acquire_summary_lock(
     }
 }
 
-pub(super) async fn release_summary_lock(state: &AppState, user_id: ObjectId, cache_key: &str) {
+pub(super) async fn release_summary_lock(
+    state: &AppState,
+    user_id: ObjectId,
+    cache_key: &str,
+    owner: Option<&str>,
+) {
     if cache_key.is_empty() {
         return;
     }
+    let mut filter = doc! { "userId": user_id, "cacheKey": cache_key };
+    if let Some(owner) = owner {
+        filter.insert("owner", owner.to_string());
+    }
     let _ = summary_locks_coll(&db(state).expect("db"))
-        .delete_one(doc! { "userId": user_id, "cacheKey": cache_key })
+        .delete_one(filter)
         .await;
 }
 
-async fn refresh_summary_lock(state: &AppState, user_id: ObjectId, cache_key: &str) {
-    if cache_key.is_empty() {
+async fn refresh_summary_lock(state: &AppState, user_id: ObjectId, cache_key: &str, owner: &str) {
+    if cache_key.is_empty() || owner.is_empty() {
         return;
     }
     let now = now_dt();
     let _ = summary_locks_coll(&db(state).expect("db"))
         .update_one(
-            doc! { "userId": user_id, "cacheKey": cache_key },
+            doc! { "userId": user_id, "cacheKey": cache_key, "owner": owner },
             doc! { "$set": { "expiresAt": lock_expiry(now), "updatedAt": now } },
         )
         .await;
@@ -82,7 +98,9 @@ async fn refresh_summary_lock(state: &AppState, user_id: ObjectId, cache_key: &s
 
 async fn clear_all_summary_locks(state: &AppState) {
     if let Ok(database) = db(state) {
-        let _ = summary_locks_coll(&database).delete_many(doc! {}).await;
+        let _ = summary_locks_coll(&database)
+            .delete_many(doc! { "expiresAt": { "$lte": now_dt() } })
+            .await;
     }
 }
 
@@ -109,6 +127,15 @@ fn bson_to_json(_value: bson::Document) -> Value {
     Value::Null
 }
 
+struct AbortOnDrop(tokio::task::AbortHandle);
+
+impl Drop for AbortOnDrop {
+    fn drop(&mut self) {
+        self.0.abort();
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
 pub(super) fn spawn_summary_job(
     state: AppState,
     summary_id: ObjectId,
@@ -116,6 +143,7 @@ pub(super) fn spawn_summary_job(
     user_id: ObjectId,
     resolved: ResolvedInput,
     cache_key: String,
+    lock_owner: Option<String>,
     precomputed_facts: Option<Value>,
 ) {
     tokio::spawn(async move {
@@ -135,10 +163,12 @@ pub(super) fn spawn_summary_job(
         });
         let heartbeat_state = state.clone();
         let heartbeat_key = cache_key.clone();
+        let heartbeat_owner = lock_owner.clone().unwrap_or_default();
         let heartbeat = tokio::spawn(async move {
             loop {
                 tokio::time::sleep(Duration::from_secs(30)).await;
-                refresh_summary_lock(&heartbeat_state, user_id, &heartbeat_key).await;
+                refresh_summary_lock(&heartbeat_state, user_id, &heartbeat_key, &heartbeat_owner)
+                    .await;
                 if let Ok(database) = db(&heartbeat_state) {
                     let _ = summaries_coll(&database)
                         .update_one(
@@ -149,6 +179,7 @@ pub(super) fn spawn_summary_job(
                 }
             }
         });
+        let _heartbeat_guard = AbortOnDrop(heartbeat.abort_handle());
         let pipeline = summarize_3steps(
             &state,
             &resolved.paper,
@@ -253,9 +284,23 @@ pub(super) fn spawn_summary_job(
                 let _ = quota::record_call(&state, user_id, "summarize", &result.usage).await;
             }
             Ok(Err(error)) => {
+                let _ = quota::record_call(
+                    &state,
+                    user_id,
+                    "summarize",
+                    &crate::ai::client::Usage::default(),
+                )
+                .await;
                 mark_summary_failed(&state, summary_id, &error.message()).await;
             }
             Err(_) => {
+                let _ = quota::record_call(
+                    &state,
+                    user_id,
+                    "summarize",
+                    &crate::ai::client::Usage::default(),
+                )
+                .await;
                 mark_summary_failed(
                     &state,
                     summary_id,
@@ -266,7 +311,7 @@ pub(super) fn spawn_summary_job(
         }
         heartbeat.abort();
         let _ = drain.await;
-        release_summary_lock(&state, user_id, &cache_key).await;
+        release_summary_lock(&state, user_id, &cache_key, lock_owner.as_deref()).await;
     });
 }
 
@@ -377,14 +422,14 @@ pub async fn resume_interrupted_summaries(state: &AppState) -> Result<(usize, us
             failed += 1;
             continue;
         };
-        let locked = if key.is_empty() {
-            true
+        let lock_owner: Option<String> = if key.is_empty() {
+            None
         } else {
             acquire_summary_lock(state, summary.user_id, &key)
                 .await
-                .unwrap_or(false)
+                .unwrap_or(None)
         };
-        if !locked {
+        if !key.is_empty() && lock_owner.is_none() {
             continue;
         }
         let _ = summaries_coll(&database)
@@ -411,6 +456,7 @@ pub async fn resume_interrupted_summaries(state: &AppState) -> Result<(usize, us
             summary.user_id,
             stored,
             key.clone(),
+            lock_owner,
             facts,
         );
         resumed += 1;

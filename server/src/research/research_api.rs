@@ -172,8 +172,11 @@ pub fn router(state: AppState) -> Router<AppState> {
         )
         .route(
             "/research/synthesize",
-            post(synthesize_handler).layer(ai_layer),
+            post(synthesize_handler).layer(ai_layer.clone()),
         )
-        .route("/research/fulltext", get(fulltext_handler))
-        .route("/research/graph", get(graph_handler))
+        .route(
+            "/research/fulltext",
+            get(fulltext_handler).layer(ai_layer.clone()),
+        )
+        .route("/research/graph", get(graph_handler).layer(ai_layer))
 }

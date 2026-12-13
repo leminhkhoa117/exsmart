@@ -137,13 +137,13 @@ async fn post_once(
         .json(body)
         .send()
         .await
-        .map_err(|e| PostError {
+        .map_err(|_e| PostError {
             upstream_status: None,
             finish_reason: None,
             error: AppError::coded(
                 StatusCode::GATEWAY_TIMEOUT,
                 "AI_TIMEOUT",
-                format!("AI không phản hồi kịp: {e}"),
+                "AI không phản hồi kịp. Vui lòng thử lại sau.".to_string(),
             ),
         })?;
     let status = response.status();
@@ -345,11 +345,11 @@ pub async fn chat_completion_stream(
         .json(&body)
         .send()
         .await
-        .map_err(|e| {
+        .map_err(|_e| {
             AppError::coded(
                 StatusCode::GATEWAY_TIMEOUT,
                 "AI_TIMEOUT",
-                format!("AI không phản hồi kịp: {e}"),
+                "AI không phản hồi kịp. Vui lòng thử lại sau.".to_string(),
             )
         })?;
     let status = response.status();
@@ -473,11 +473,14 @@ pub async fn chat_completion_stream(
     let mut finish_reason = String::new();
     let mut tx_dead = false;
     while let Some(chunk) = byte_stream.next().await {
-        let chunk = chunk.map_err(|e| {
+        if tx_dead {
+            break;
+        }
+        let chunk = chunk.map_err(|_e| {
             AppError::coded(
                 StatusCode::GATEWAY_TIMEOUT,
                 "AI_TIMEOUT",
-                format!("AI không phản hồi kịp: {e}"),
+                "AI không phản hồi kịp. Vui lòng thử lại sau.".to_string(),
             )
         })?;
         buffer.push_str(&String::from_utf8_lossy(&chunk));

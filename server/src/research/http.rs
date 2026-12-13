@@ -1,6 +1,6 @@
 //! Fetch research co SSRF guard + tien ich text (port utils/http.js va utils/text.js cu).
 
-use std::net::{IpAddr, Ipv4Addr};
+use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::sync::OnceLock;
 use std::time::Duration;
 
@@ -363,6 +363,20 @@ pub fn is_private_ip(ip: IpAddr) -> bool {
                 return ipv4_private(v4);
             }
             let segs = v6.segments();
+            if segs[0] == 0x0064 && segs[1] == 0xff9b {
+                return true;
+            }
+            if segs[..6].iter().all(|s| *s == 0)
+                && !(segs[6] == 0 && (segs[7] == 0 || segs[7] == 1))
+            {
+                let v4 = Ipv4Addr::new(
+                    (segs[6] >> 8) as u8,
+                    (segs[6] & 0xff) as u8,
+                    (segs[7] >> 8) as u8,
+                    (segs[7] & 0xff) as u8,
+                );
+                return ipv4_private(v4);
+            }
             v6.is_loopback()
                 || v6.is_unspecified()
                 || (segs[0] & 0xfe00) == 0xfc00
@@ -373,8 +387,10 @@ pub fn is_private_ip(ip: IpAddr) -> bool {
     }
 }
 
-/// Chan SSRF: chi http/https toi host public (tru khi config cho phep dung trong test).
-pub async fn assert_public_url(state: &AppState, raw: &str) -> Result<String, AppError> {
+pub async fn validate_public_url(
+    state: &AppState,
+    raw: &str,
+) -> Result<(String, Vec<SocketAddr>), AppError> {
     let url = reqwest::Url::parse(raw).map_err(|_| AppError::bad_request("URL không hợp lệ"))?;
     if url.scheme() != "http" && url.scheme() != "https" {
         return Err(AppError::bad_request("URL không hợp lệ"));
@@ -385,23 +401,28 @@ pub async fn assert_public_url(state: &AppState, raw: &str) -> Result<String, Ap
         ));
     }
     if state.config.research_allow_private_urls {
-        return Ok(url.to_string());
+        return Ok((url.to_string(), Vec::new()));
+    }
+    if let Some(port) = url.port() {
+        if port != 80 && port != 443 {
+            return Err(AppError::bad_request("Cổng không được phép"));
+        }
     }
     let host = url.host_str().unwrap_or("").to_lowercase();
     if host == "localhost" || host.ends_with(".local") || host.ends_with(".internal") {
         return Err(AppError::bad_request("Không cho phép URL nội bộ"));
     }
+    let port = url
+        .port_or_known_default()
+        .unwrap_or(if url.scheme() == "https" { 443 } else { 80 });
     if let Ok(ip) = host.parse::<IpAddr>() {
         if is_private_ip(ip) {
             return Err(AppError::bad_request("Không cho phép URL nội bộ"));
         }
-        return Ok(url.to_string());
+        return Ok((url.to_string(), vec![SocketAddr::new(ip, port)]));
     }
-    let port = url
-        .port_or_known_default()
-        .unwrap_or(if url.scheme() == "https" { 443 } else { 80 });
-    let addresses: Vec<IpAddr> = match tokio::net::lookup_host((host.as_str(), port)).await {
-        Ok(iter) => iter.map(|a| a.ip()).collect(),
+    let addresses: Vec<SocketAddr> = match tokio::net::lookup_host((host.as_str(), port)).await {
+        Ok(iter) => iter.collect(),
         Err(_) => {
             return Err(AppError::coded(
                 axum::http::StatusCode::BAD_GATEWAY,
@@ -410,10 +431,14 @@ pub async fn assert_public_url(state: &AppState, raw: &str) -> Result<String, Ap
             ));
         }
     };
-    if addresses.is_empty() || addresses.iter().any(|ip| is_private_ip(*ip)) {
+    if addresses.is_empty() || addresses.iter().any(|addr| is_private_ip(addr.ip())) {
         return Err(AppError::bad_request("Không cho phép URL nội bộ"));
     }
-    Ok(url.to_string())
+    Ok((url.to_string(), addresses))
+}
+
+pub async fn assert_public_url(state: &AppState, raw: &str) -> Result<String, AppError> {
+    Ok(validate_public_url(state, raw).await?.0)
 }
 
 pub struct FetchedBytes {
@@ -432,7 +457,6 @@ fn no_redirect_client() -> &'static reqwest::Client {
     })
 }
 
-/// Tai noi dung co gioi han dung luong, kiem tra SSRF o tung redirect (cho URL do upstream/nguoi dung cap).
 pub async fn fetch_bytes(
     state: &AppState,
     raw_url: &str,
@@ -443,8 +467,23 @@ pub async fn fetch_bytes(
 ) -> Result<FetchedBytes, AppError> {
     let mut current = raw_url.trim().to_string();
     for _hop in 0..=5 {
-        let checked = assert_public_url(state, &current).await?;
-        let mut request = no_redirect_client()
+        let (checked, addrs) = validate_public_url(state, &current).await?;
+        let client_owned: reqwest::Client;
+        let client: &reqwest::Client = if addrs.is_empty() {
+            no_redirect_client()
+        } else {
+            let host_for_resolve = reqwest::Url::parse(&checked)
+                .ok()
+                .and_then(|u| u.host_str().map(|s| s.to_string()))
+                .unwrap_or_default();
+            client_owned = reqwest::Client::builder()
+                .redirect(reqwest::redirect::Policy::none())
+                .resolve_to_addrs(&host_for_resolve, &addrs)
+                .build()
+                .map_err(|_| AppError::internal())?;
+            &client_owned
+        };
+        let mut request = client
             .get(&checked)
             .header("Accept", accept)
             .header("User-Agent", extra_user_agent.unwrap_or(&user_agent(state)))
@@ -513,30 +552,22 @@ pub async fn fetch_text(
     Ok(String::from_utf8_lossy(&fetched.bytes).to_string())
 }
 
-/// Goi API JSON theo base URL cau hinh (nguon tin cay tu config, khong ap SSRF gac lai).
+/// Goi API JSON: di qua fetch_bytes (SSRF guard + pin DNS theo hop redirect, gioi han 8MB) roi parse.
 pub async fn fetch_json_api(
     state: &AppState,
     url: &str,
     timeout_ms: u64,
 ) -> Result<serde_json::Value, AppError> {
-    let response = state
-        .http_client
-        .get(url)
-        .header("User-Agent", user_agent(state))
-        .header("Accept", "application/json")
-        .timeout(Duration::from_millis(timeout_ms))
-        .send()
-        .await
-        .map_err(|e| AppError::upstream(format!("Không gọi được nguồn nghiên cứu: {e}")))?;
-    if !response.status().is_success() {
-        return Err(AppError::upstream(format!(
-            "Nguồn nghiên cứu trả HTTP {}",
-            response.status().as_u16()
-        )));
-    }
-    response
-        .json::<serde_json::Value>()
-        .await
+    let fetched = fetch_bytes(
+        state,
+        url,
+        8 * 1024 * 1024,
+        "application/json",
+        timeout_ms,
+        None,
+    )
+    .await?;
+    serde_json::from_slice(&fetched.bytes)
         .map_err(|e| AppError::upstream(format!("Nguồn nghiên cứu trả JSON không hợp lệ: {e}")))
 }
 

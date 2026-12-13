@@ -233,6 +233,9 @@ impl Config {
         if cfg.pdf_max_mb == 0 || cfg.pdf_max_mb > 100 {
             errors.push("PDF_MAX_MB phải từ 1 đến 100".to_string());
         }
+        if cfg.research_allow_private_urls && cfg.node_env == "production" {
+            errors.push("RESEARCH_ALLOW_PRIVATE_URLS không được bật ở production".to_string());
+        }
 
         if errors.is_empty() {
             Ok(cfg)

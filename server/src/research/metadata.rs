@@ -266,7 +266,7 @@ pub(super) async fn openalex_by_doi(
     let url = format!(
         "{}/doi:{}?select={}&mailto={}",
         state.config.openalex_base_url.trim().trim_end_matches('/'),
-        normalized,
+        url_encode_component(&normalized),
         OPENALEX_SELECT,
         url_encode_component(&state.config.contact_email)
     );

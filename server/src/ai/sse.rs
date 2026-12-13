@@ -1,4 +1,5 @@
-//! Helper dung chung cho chat SSE: delta tu AI upstream, done/error o cuoi.
+//! Helper dung chung cho chat SSE: AI chay trong task nen rieng, finalize (ghi quota/luu lich su)
+//! chay trong chinh task do nen ke ca khi client da ngat ket noi.
 
 use std::{
     future::Future,
@@ -19,29 +20,34 @@ use super::client::{chat_completion_stream, ChatOptions, ChatResponse};
 pub type FinalizeFuture = Pin<Box<dyn Future<Output = Result<Value, AppError>> + Send>>;
 pub type Finalizer = Box<dyn FnOnce(ChatResponse) -> FinalizeFuture + Send>;
 
-/// Chay AI stream trong nen, tra ve (receiver delta, receiver ket qua cuoi).
-pub fn spawn_chat(
+/// Chay AI stream trong task nen; khi upstream xong, finalize duoc goi ngay trong task
+/// (ghi quota/luu lich su) ke ca khi client da dong ket noi. Ket qua gui qua oneshot de dung stream gui event done.
+pub fn spawn_chat_finalized(
     state: AppState,
     messages: Value,
     opts: ChatOptions,
+    finalize: Finalizer,
 ) -> (
     mpsc::Receiver<String>,
-    oneshot::Receiver<Result<ChatResponse, AppError>>,
+    oneshot::Receiver<Result<Value, AppError>>,
 ) {
     let (delta_tx, delta_rx) = mpsc::channel::<String>(64);
-    let (done_tx, done_rx) = oneshot::channel::<Result<ChatResponse, AppError>>();
+    let (done_tx, done_rx) = oneshot::channel::<Result<Value, AppError>>();
     tokio::spawn(async move {
         let result = chat_completion_stream(&state, messages, &opts, delta_tx).await;
-        let _ = done_tx.send(result);
+        let finalized = match result {
+            Ok(resp) => finalize(resp).await,
+            Err(e) => Err(e),
+        };
+        let _ = done_tx.send(finalized);
     });
     (delta_rx, done_rx)
 }
 
-/// Dung stream SSE tu cac delta da nhan; khi AI xong, goi finalize de ghi quota/luu lich su roi gui event done.
+/// Dung stream SSE tu cac delta da nhan; event done mang payload ma finalize da tao.
 pub fn build_sse_response(
     delta_rx: mpsc::Receiver<String>,
-    done_rx: oneshot::Receiver<Result<ChatResponse, AppError>>,
-    finalize: Finalizer,
+    done_rx: oneshot::Receiver<Result<Value, AppError>>,
 ) -> Sse<impl futures_util::Stream<Item = Result<Event, std::convert::Infallible>>> {
     let partial = Arc::new(Mutex::new(String::new()));
     let partial_tail = Arc::clone(&partial);
@@ -64,10 +70,7 @@ pub fn build_sse_response(
     });
     let tail = stream::once(async move {
         let outcome = match done_rx.await {
-            Ok(Ok(resp)) => match finalize(resp).await {
-                Ok(payload) => Ok(Event::default().event("done").data(payload.to_string())),
-                Err(e) => Err(e),
-            },
+            Ok(Ok(payload)) => Ok(Event::default().event("done").data(payload.to_string())),
             Ok(Err(e)) => Err(e),
             Err(_) => Err(AppError::coded(
                 axum::http::StatusCode::BAD_GATEWAY,

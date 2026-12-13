@@ -138,3 +138,23 @@ pub(super) fn normalize_figures(v: Option<&Value>, hints: &[FigureHintDoc]) -> V
     }
     out
 }
+
+pub(super) fn participants_of(raw: &Value) -> Value {
+    match raw.get("participants") {
+        Some(Value::Number(n)) => json!({
+            "n": n.as_i64().unwrap_or(0),
+            "description": "Không nêu trong bài",
+        }),
+        Some(Value::Object(obj)) => {
+            let d = obj
+                .get("description")
+                .and_then(|x| x.as_str())
+                .unwrap_or("");
+            json!({
+                "n": obj.get("n").and_then(|x| x.as_i64()).unwrap_or(0),
+                "description": if d.trim().is_empty() { "Không nêu trong bài" } else { d },
+            })
+        }
+        _ => json!({ "n": 0, "description": "Không nêu trong bài" }),
+    }
+}

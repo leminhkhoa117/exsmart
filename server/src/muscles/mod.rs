@@ -16,7 +16,7 @@ use crate::{
     ai::{
         client::{chat_completion, ChatOptions},
         quota,
-        sse::{build_sse_response, spawn_chat},
+        sse::{build_sse_response, spawn_chat_finalized},
     },
     app::AppState,
     auth::{account::get_user, extract::AuthUser, store::age_of, validation::JsonBody},
@@ -356,7 +356,9 @@ async fn complete_with_retry(
             temperature: 0.35,
             ..Default::default()
         };
-        return chat_completion(state, messages.clone(), &opts2).await;
+        let mut retried = chat_completion(state, messages.clone(), &opts2).await?;
+        retried.usage.add(&response.usage);
+        return Ok(retried);
     }
     Ok(response)
 }
@@ -409,7 +411,6 @@ pub async fn chat_stream_handler(
         reasoning_effort: Some("low".to_string()),
         ..Default::default()
     };
-    let (delta_rx, done_rx) = spawn_chat(state.clone(), messages, opts);
     let user_id = auth.user_id;
     let finalize_state = state.clone();
     let finalize: crate::ai::sse::Finalizer = Box::new(
@@ -430,7 +431,8 @@ pub async fn chat_stream_handler(
         },
     );
     let _ = StatusCode::OK;
-    Ok(build_sse_response(delta_rx, done_rx, finalize))
+    let (delta_rx, done_rx) = spawn_chat_finalized(state.clone(), messages, opts, finalize);
+    Ok(build_sse_response(delta_rx, done_rx))
 }
 
 pub fn router(state: AppState) -> Router<AppState> {

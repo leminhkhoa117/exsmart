@@ -306,7 +306,9 @@ pub async fn answer_lesson_question(
             temperature: 0.35,
             ..Default::default()
         };
-        return chat_completion(state, messages, &opts2).await;
+        let mut retried = chat_completion(state, messages, &opts2).await?;
+        retried.usage.add(&response.usage);
+        return Ok(retried);
     }
     Ok(response)
 }

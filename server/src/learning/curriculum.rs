@@ -14,7 +14,7 @@ use crate::{
     ai::{
         client::ChatOptions,
         quota,
-        sse::{build_sse_response, spawn_chat},
+        sse::{build_sse_response, spawn_chat_finalized},
     },
     app::AppState,
     auth::{extract::AuthUser, service::db, store::now_dt, validation::JsonBody},
@@ -501,7 +501,6 @@ pub async fn ask_stream(
         reasoning_effort: Some("low".to_string()),
         ..Default::default()
     };
-    let (delta_rx, done_rx) = spawn_chat(state.clone(), messages, opts);
     let user_id = auth.user_id;
     let evidence_ids = lesson.related.evidence.clone();
     let finalize_state = state.clone();
@@ -521,7 +520,8 @@ pub async fn ask_stream(
             })
         },
     );
-    Ok(build_sse_response(delta_rx, done_rx, finalize))
+    let (delta_rx, done_rx) = spawn_chat_finalized(state.clone(), messages, opts, finalize);
+    Ok(build_sse_response(delta_rx, done_rx))
 }
 
 pub fn router(state: AppState) -> Router<AppState> {

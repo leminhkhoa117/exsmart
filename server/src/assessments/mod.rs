@@ -48,55 +48,79 @@ pub fn normalize_analysis(v: &Value) -> Result<Value, String> {
     if overall.is_empty() {
         return Err("AI không trả về nhận xét tổng quan".to_string());
     }
-    let mut out = v.clone();
-    let Some(obj) = out.as_object_mut() else {
-        return Err("AI trả về JSON không hợp lệ".to_string());
-    };
-    obj.insert("overall".to_string(), Value::String(overall.to_string()));
-    if !obj.contains_key("estimatedBodyFat")
-        || obj
-            .get("estimatedBodyFat")
-            .map(|x| !x.is_object())
-            .unwrap_or(false)
-    {
-        obj.insert(
-            "estimatedBodyFat".to_string(),
-            json!({ "rangeMin": Value::Null, "rangeMax": Value::Null, "confidence": "low", "caveat": "" }),
-        );
-    }
-    if !obj.get("physique").map(|x| x.is_object()).unwrap_or(false) {
-        obj.insert(
-            "physique".to_string(),
-            json!({ "summary": "", "muscleBalance": [] }),
-        );
-    }
-    if !obj.get("posture").map(|x| x.is_array()).unwrap_or(false) {
-        obj.insert("posture".to_string(), json!([]));
-    }
-    if !obj.get("goalFit").map(|x| x.is_object()).unwrap_or(false) {
-        obj.insert(
-            "goalFit".to_string(),
-            json!({ "assessment": "", "gaps": [] }),
-        );
-    }
-    for key in [
-        "priorities",
-        "trainingAdjustments",
-        "nutritionAdjustments",
-        "progressTracking",
-        "limitations",
-    ] {
-        if !obj.get(key).map(|x| x.is_array()).unwrap_or(false) {
-            obj.insert(key.to_string(), json!([]));
+    let estimated_body_fat = match v.get("estimatedBodyFat") {
+        Some(Value::Object(obj)) => {
+            let num_or_null = |k: &str| match obj.get(k) {
+                Some(Value::Number(n)) => Value::Number(n.clone()),
+                _ => Value::Null,
+            };
+            let confidence_raw = obj.get("confidence").and_then(|x| x.as_str()).unwrap_or("");
+            json!({
+                "rangeMin": num_or_null("rangeMin"),
+                "rangeMax": num_or_null("rangeMax"),
+                "confidence": match confidence_raw {
+                    "low" | "medium" | "high" => confidence_raw,
+                    _ => "low",
+                },
+                "caveat": obj.get("caveat").and_then(|x| x.as_str()).unwrap_or(""),
+            })
         }
-    }
-    if !obj.contains_key("disclaimer") {
-        obj.insert(
-            "disclaimer".to_string(),
-            Value::String("Chỉ là ước lượng từ ảnh, không thay thế đánh giá y tế.".to_string()),
-        );
-    }
-    Ok(out)
+        _ => {
+            json!({ "rangeMin": Value::Null, "rangeMax": Value::Null, "confidence": "low", "caveat": "" })
+        }
+    };
+    let physique = match v.get("physique") {
+        Some(Value::Object(obj)) => json!({
+            "summary": obj.get("summary").and_then(|x| x.as_str()).unwrap_or(""),
+            "muscleBalance": jsonx::str_array(obj.get("muscleBalance")),
+        }),
+        _ => json!({ "summary": "", "muscleBalance": [] }),
+    };
+    let posture: Vec<Value> = v
+        .get("posture")
+        .and_then(|x| x.as_array())
+        .map(|arr| {
+            arr.iter()
+                .filter(|item| item.is_object())
+                .map(|item| {
+                    let confidence_raw = jsonx::get_str(item, "confidence");
+                    json!({
+                        "observation": jsonx::get_str(item, "observation"),
+                        "implication": jsonx::get_str(item, "implication"),
+                        "confidence": match confidence_raw {
+                            "low" | "medium" | "high" => confidence_raw,
+                            _ => "low",
+                        },
+                    })
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let goal_fit = match v.get("goalFit") {
+        Some(Value::Object(obj)) => json!({
+            "assessment": obj.get("assessment").and_then(|x| x.as_str()).unwrap_or(""),
+            "gaps": jsonx::str_array(obj.get("gaps")),
+        }),
+        _ => json!({ "assessment": "", "gaps": [] }),
+    };
+    let disclaimer_raw = jsonx::get_str(v, "disclaimer").trim();
+    Ok(json!({
+        "overall": overall,
+        "estimatedBodyFat": estimated_body_fat,
+        "physique": physique,
+        "posture": posture,
+        "goalFit": goal_fit,
+        "priorities": jsonx::str_array(v.get("priorities")),
+        "trainingAdjustments": jsonx::str_array(v.get("trainingAdjustments")),
+        "nutritionAdjustments": jsonx::str_array(v.get("nutritionAdjustments")),
+        "progressTracking": jsonx::str_array(v.get("progressTracking")),
+        "limitations": jsonx::str_array(v.get("limitations")),
+        "disclaimer": if disclaimer_raw.is_empty() {
+            "Chỉ là ước lượng từ ảnh, không thay thế đánh giá y tế."
+        } else {
+            disclaimer_raw
+        },
+    }))
 }
 
 struct UploadedPhoto {
@@ -223,6 +247,7 @@ pub async fn create_handler(
         );
         let mut last_error = String::new();
         let mut done: Option<(Value, crate::ai::client::ChatResponse)> = None;
+        let mut total_usage = crate::ai::client::Usage::default();
         for _attempt in 0..=1 {
             let opts = crate::ai::client::ChatOptions {
                 json: true,
@@ -238,6 +263,7 @@ pub async fn create_handler(
             let response =
                 vision_completion(&state, &system_prompt(&goal), &text, &vision_images, &opts)
                     .await?;
+            total_usage.add(&response.usage);
             match jsonx::parse_json_loose(&response.text).and_then(|v| normalize_analysis(&v)) {
                 Ok(analysis) => {
                     done = Some((analysis, response));
@@ -253,7 +279,7 @@ pub async fn create_handler(
                 format!("AI trả về đánh giá không hợp lệ: {last_error}"),
             ));
         };
-        quota::record_call(&state, auth.user_id, "vision", &response.usage).await?;
+        quota::record_call(&state, auth.user_id, "vision", &total_usage).await?;
         let now = now_dt();
         let new_doc = BodyAssessmentDoc {
             id: ObjectId::new(),
@@ -308,7 +334,7 @@ pub async fn list_handler(
     Ok(Json(json!({ "data": { "assessments": dtos } })))
 }
 
-pub async fn evidence_handler() -> Result<impl IntoResponse, AppError> {
+pub async fn evidence_handler(_auth: AuthUser) -> Result<impl IntoResponse, AppError> {
     let bundle = crate::learning::data::bundle().map_err(|_| AppError::internal())?;
     let items: Vec<Value> = bundle
         .evidence

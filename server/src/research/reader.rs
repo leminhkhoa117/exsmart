@@ -143,7 +143,7 @@ async fn fail_if_stale(state: &AppState, summary: &mut SummaryDoc) -> Result<boo
         )
         .await?;
     if let Some(key) = &summary.cache_key {
-        release_summary_lock(state, summary.user_id, key).await;
+        release_summary_lock(state, summary.user_id, key, None).await;
     }
     Ok(true)
 }
@@ -301,10 +301,10 @@ pub async fn create_summary_for_user(
         }
     }
     // Lay khoa job; neu bi chan thi doi ngan va kiem tra lai cache.
-    let mut locked = false;
+    let mut locked_owner: Option<String> = None;
     for _attempt in 0..10 {
-        if acquire_summary_lock(state, user.id, &cache_key).await? {
-            locked = true;
+        if let Some(owner) = acquire_summary_lock(state, user.id, &cache_key).await? {
+            locked_owner = Some(owner);
             break;
         }
         tokio::time::sleep(Duration::from_millis(200)).await;
@@ -318,7 +318,7 @@ pub async fn create_summary_for_user(
             }
         }
     }
-    if !locked {
+    if locked_owner.is_none() {
         return Err(AppError::conflict(
             "Bài này đang được xử lý, vui lòng thử lại sau vài giây",
         ));
@@ -328,11 +328,11 @@ pub async fn create_summary_for_user(
         existing = find_latest_summary(state, user.id, &cache_key).await?;
         if let Some(doc) = &existing {
             if doc.status.is_empty() || doc.status == "ready" {
-                release_summary_lock(state, user.id, &cache_key).await;
+                release_summary_lock(state, user.id, &cache_key, locked_owner.as_deref()).await;
                 return response_for_summary(state, doc.clone(), true, false).await;
             }
             if doc.status == "processing" {
-                release_summary_lock(state, user.id, &cache_key).await;
+                release_summary_lock(state, user.id, &cache_key, locked_owner.as_deref()).await;
                 return response_for_summary(state, doc.clone(), false, true).await;
             }
         }
@@ -364,6 +364,7 @@ pub async fn create_summary_for_user(
                         user.id,
                         stored_resolved,
                         cache_key.clone(),
+                        locked_owner.clone(),
                         facts,
                     );
                     return response_for_summary(state, reset, false, true).await;
@@ -439,6 +440,7 @@ pub async fn create_summary_for_user(
             user.id,
             resolved.clone(),
             cache_key.clone(),
+            locked_owner.clone(),
             None,
         );
         Ok(CreateOutcome {
@@ -453,7 +455,7 @@ pub async fn create_summary_for_user(
         Ok(outcome) => Ok(outcome),
         Err(error) => {
             if !job_started {
-                release_summary_lock(state, user.id, &cache_key).await;
+                release_summary_lock(state, user.id, &cache_key, locked_owner.as_deref()).await;
             }
             Err(error)
         }
@@ -496,12 +498,12 @@ pub async fn retry_summary_for_user(
         ));
     }
     let lock_key = summary.cache_key.clone().unwrap_or_default();
-    let locked = if lock_key.is_empty() {
-        true
+    let locked_owner: Option<String> = if lock_key.is_empty() {
+        None
     } else {
         acquire_summary_lock(state, user_id, &lock_key).await?
     };
-    if !locked {
+    if !lock_key.is_empty() && locked_owner.is_none() {
         return Err(AppError::conflict(
             "Bài này đang được xử lý, vui lòng chờ thêm",
         ));
@@ -561,6 +563,7 @@ pub async fn retry_summary_for_user(
             user_id,
             stored,
             lock_key.clone(),
+            locked_owner.clone(),
             facts,
         );
         Ok(current)
@@ -569,7 +572,7 @@ pub async fn retry_summary_for_user(
         Ok(doc) => Ok(doc),
         Err(error) => {
             if !job_started && !lock_key.is_empty() {
-                release_summary_lock(state, user_id, &lock_key).await;
+                release_summary_lock(state, user_id, &lock_key, locked_owner.as_deref()).await;
             }
             Err(error)
         }

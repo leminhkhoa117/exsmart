@@ -218,6 +218,7 @@ pub async fn estimate_handler(
         if description.trim().is_empty() { "không có" } else { description.trim() }
     );
     let mut last_error = String::new();
+    let mut total_usage = crate::ai::client::Usage::default();
     for attempt in 0..=1 {
         let user_content = if attempt == 0 {
             context.clone()
@@ -239,6 +240,7 @@ pub async fn estimate_handler(
             { "role": "user", "content": user_content },
         ]);
         let response = chat_completion(&state, messages, &opts).await?;
+        total_usage.add(&response.usage);
         let parsed = jsonx::parse_json_loose(&response.text).and_then(|v| {
             let analysis = parse_analysis(&v)?;
             if analysis.items.len() != items.len() {
@@ -285,7 +287,7 @@ pub async fn estimate_handler(
                     "caveats": analysis.caveats,
                     "disclaimer": analysis.disclaimer,
                 });
-                quota::record_call(&state, auth.user_id, "vision", &response.usage).await?;
+                quota::record_call(&state, auth.user_id, "vision", &total_usage).await?;
                 return Ok(Json(json!({ "data": {
                     "analysis": analysis_value,
                     "model": response.model,
@@ -445,6 +447,7 @@ pub async fn create_photo_meal_handler(
             }
         );
         let mut last_error = String::new();
+        let mut total_usage = crate::ai::client::Usage::default();
         let mut result: Option<(MealAnalysisDoc, crate::ai::client::ChatResponse)> = None;
         for attempt in 0..=1 {
             let text = if attempt == 0 {
@@ -466,6 +469,7 @@ pub async fn create_photo_meal_handler(
                 &opts,
             )
             .await?;
+            total_usage.add(&response.usage);
             match jsonx::parse_json_loose(&response.text).and_then(|v| parse_analysis(&v)) {
                 Ok(analysis) => {
                     result = Some((analysis, response));
@@ -481,7 +485,7 @@ pub async fn create_photo_meal_handler(
                 format!("AI trả về dữ liệu bữa ăn không hợp lệ: {last_error}"),
             ));
         };
-        quota::record_call(&state, auth.user_id, "vision", &response.usage).await?;
+        quota::record_call(&state, auth.user_id, "vision", &total_usage).await?;
         let now = now_dt();
         let doc = MealDoc {
             id: ObjectId::new(),

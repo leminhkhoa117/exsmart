@@ -45,7 +45,7 @@ async fn resolve_openalex_id(state: &AppState, doi_or_id: &str) -> Result<String
     let url = format!(
         "{}/doi:{}?select=id&{}",
         works_base(state),
-        doi,
+        url_encode_component(&doi),
         mailto_param(state)
     );
     let data = fetch_json_api(state, &url, TIMEOUT_MS).await?;

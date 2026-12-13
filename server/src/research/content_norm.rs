@@ -4,6 +4,7 @@ use serde_json::{json, Map, Value};
 
 use crate::ai::jsonx;
 
+use super::access::evidence_level_from_types;
 use super::doc::{FigureHintDoc, PaperMeta};
 
 fn s(v: &Value, key: &str) -> String {
@@ -151,28 +152,10 @@ fn normalize_results(v: Option<&Value>) -> Vec<Value> {
 
 use super::content_norm_extra::{normalize_figures, normalize_glossary, normalize_self_check};
 
-fn participants_of(raw: &Value) -> Value {
-    match raw.get("participants") {
-        Some(Value::Number(n)) => json!({
-            "n": n.as_i64().unwrap_or(0),
-            "description": "Không nêu trong bài",
-        }),
-        Some(Value::Object(obj)) => {
-            let d = obj
-                .get("description")
-                .and_then(|x| x.as_str())
-                .unwrap_or("");
-            json!({
-                "n": obj.get("n").and_then(|x| x.as_i64()).unwrap_or(0),
-                "description": if d.trim().is_empty() { "Không nêu trong bài" } else { d },
-            })
-        }
-        _ => json!({ "n": 0, "description": "Không nêu trong bài" }),
-    }
-}
+use super::content_norm_extra::participants_of;
 
-fn evidence_level_of(raw: &Value) -> Value {
-    let (level, explanation) = match raw.get("evidenceLevel") {
+fn evidence_level_of(raw: &Value, facts: &Value) -> Value {
+    let (ai_level, explanation) = match raw.get("evidenceLevel") {
         Some(Value::Number(n)) => (n.as_i64().unwrap_or(5), String::new()),
         Some(Value::Object(obj)) => (
             obj.get("level").and_then(|x| x.as_i64()).unwrap_or(5),
@@ -183,6 +166,16 @@ fn evidence_level_of(raw: &Value) -> Value {
         ),
         _ => (5, String::new()),
     };
+    // Khong tin tuyet doi muc do AI tu khai: neu thiet ke trong facts suy ra duoc muc ro rang thi dung muc do do.
+    let design_text = facts
+        .pointer("/study/design/value")
+        .and_then(|v| v.as_str())
+        .unwrap_or("");
+    let code_level = evidence_level_from_types(&[
+        design_text.to_string(),
+        jsonx::get_str(raw, "studyType").to_string(),
+    ]);
+    let level = if code_level < 5 { code_level } else { ai_level };
     json!({ "level": level.clamp(1, 5), "explanation": explanation })
 }
 
@@ -289,7 +282,7 @@ pub fn normalize_content(
             "relevance": axis_of(axes_raw.get("relevance")),
         }),
     );
-    out_obj.insert("evidenceLevel".to_string(), evidence_level_of(raw));
+    out_obj.insert("evidenceLevel".to_string(), evidence_level_of(raw, facts));
     out_obj.insert("participants".to_string(), participants_of(raw));
 
     let with_default = |key: &str| -> String {

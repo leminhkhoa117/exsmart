@@ -6,7 +6,7 @@ use axum::{
     response::IntoResponse,
     Json,
 };
-use serde_json::json;
+use serde_json::{json, Value};
 use tokio::sync::{mpsc, oneshot};
 
 use crate::{
@@ -104,8 +104,7 @@ pub async fn ask_stream_handler(
     let summary_id = summary.id;
     let user_id = auth.user_id;
     let (delta_tx, delta_rx) = mpsc::channel::<String>(64);
-    let (done_tx, done_rx) =
-        oneshot::channel::<Result<crate::ai::client::ChatResponse, AppError>>();
+    let (done_tx, done_rx) = oneshot::channel::<Result<Value, AppError>>();
     let spawn_state = state.clone();
     let spawn_question = question.clone();
     tokio::spawn(async move {
@@ -118,33 +117,26 @@ pub async fn ask_stream_handler(
             delta_tx,
         )
         .await;
-        let _ = done_tx.send(result);
-    });
-    let finalize_state = state.clone();
-    let finalize_question = question.clone();
-    let finalize_content = summary.content.clone();
-    let finalize_source = summary.source_text.clone();
-    let finalize: crate::ai::sse::Finalizer = Box::new(
-        move |resp: crate::ai::client::ChatResponse| -> crate::ai::sse::FinalizeFuture {
-            let state = finalize_state.clone();
-            let question = finalize_question.clone();
-            let content = finalize_content.clone();
-            let source = finalize_source.clone();
-            Box::pin(async move {
+        let finalized = match result {
+            Ok(resp) => {
                 let answer = resp.text.trim().to_string();
-                append_qa(&state, user_id, summary_id, &question, &answer).await?;
-                quota::record_call(&state, user_id, "ask", &resp.usage).await?;
-                Ok(json!({
-                    "answer": answer,
-                    "usage": resp.usage.to_value(),
-                    "model": resp.model,
-                    "verification": qa_verification(&answer, &content, &source, 0),
-                    "quota": quota::usage_value(&state, user_id).await?,
-                }))
-            })
-        },
-    );
-    Ok(crate::ai::sse::build_sse_response(
-        delta_rx, done_rx, finalize,
-    ))
+                match append_qa(&spawn_state, user_id, summary_id, &spawn_question, &answer).await {
+                    Ok(()) => {
+                        let _ = quota::record_call(&spawn_state, user_id, "ask", &resp.usage).await;
+                        Ok(json!({
+                            "answer": answer,
+                            "usage": resp.usage.to_value(),
+                            "model": resp.model,
+                            "verification": qa_verification(&answer, &content, &source_text, 0),
+                            "quota": quota::usage_value(&spawn_state, user_id).await.unwrap_or(Value::Null),
+                        }))
+                    }
+                    Err(e) => Err(e),
+                }
+            }
+            Err(e) => Err(e),
+        };
+        let _ = done_tx.send(finalized);
+    });
+    Ok(crate::ai::sse::build_sse_response(delta_rx, done_rx))
 }

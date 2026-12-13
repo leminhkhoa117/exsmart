@@ -370,10 +370,12 @@ pub async fn ai_suggest_handler(
     });
     let mut result =
         generate_plan_proposal(&state, &profile, &params, &conditions, &condition_notes).await?;
-    if let Some(usage_value) = result.get("usage").filter(|u| !u.is_null()) {
-        let usage = usage_from_value(usage_value);
-        quota::record_call(&state, auth.user_id, "apply", &usage).await?;
-    }
+    let usage = result
+        .get("usage")
+        .filter(|u| !u.is_null())
+        .map(usage_from_value)
+        .unwrap_or_default();
+    quota::record_call(&state, auth.user_id, "apply", &usage).await?;
     if let Value::Object(obj) = &mut result {
         if let Some(name) = &params.name {
             obj.insert("name".to_string(), Value::String(name.clone()));

@@ -3,8 +3,9 @@
 use axum::{
     extract::{Path, Query, State},
     http::StatusCode,
+    middleware,
     response::IntoResponse,
-    routing::get,
+    routing::{get, post},
     Json, Router,
 };
 use bson::{doc, oid::ObjectId};
@@ -309,8 +310,12 @@ pub async fn remove_handler(
     Ok(Json(json!({ "data": { "ok": true } })))
 }
 
-pub fn router() -> Router<AppState> {
+pub fn router(state: AppState) -> Router<AppState> {
+    let ai_layer = middleware::from_fn_with_state(state.clone(), crate::auth::rate::ai_limiter_mw);
     Router::new()
-        .route("/papers", get(list_handler).post(create_handler))
+        .route(
+            "/papers",
+            post(create_handler).layer(ai_layer).get(list_handler),
+        )
         .route("/papers/{id}", get(get_one_handler).delete(remove_handler))
 }

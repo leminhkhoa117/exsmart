@@ -409,6 +409,7 @@ pub async fn find_research(
         }
         Value::Object(obj)
     };
+    quota::record_call(state, user_id, "search", &usage).await?;
     if eligible.is_empty() {
         return Ok(json!({
             "question": input.question,
@@ -469,7 +470,6 @@ pub async fn find_research(
             value
         })
         .collect();
-    quota::record_call(state, user_id, "search", &usage).await?;
     let _ = &mut queries;
     let _ = &mut usage;
     let _ = &mut model;

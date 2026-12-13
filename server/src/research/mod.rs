@@ -44,6 +44,6 @@ use crate::app::AppState;
 pub fn router(state: AppState) -> Router<AppState> {
     Router::new()
         .merge(summaries::router(state.clone()))
-        .merge(papers::router())
+        .merge(papers::router(state.clone()))
         .merge(research_api::router(state))
 }

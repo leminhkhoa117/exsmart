@@ -1,7 +1,7 @@
 //! Handlers REST cho summaries (port summaryController.js cu).
 
 use axum::{
-    extract::{FromRequest, Multipart, Path, Request, State},
+    extract::{DefaultBodyLimit, FromRequest, Multipart, Path, Request, State},
     http::{header, StatusCode},
     middleware,
     response::IntoResponse,
@@ -176,6 +176,12 @@ pub async fn create_handler(
         }
         match file_bytes {
             Some(bytes) => {
+                if bytes.len() > (state.config.pdf_max_mb as usize) * 1024 * 1024 {
+                    return Err(AppError::bad_request(format!(
+                        "File PDF quá lớn (tối đa {}MB)",
+                        state.config.pdf_max_mb
+                    )));
+                }
                 let parsed = parse_pdf_async(&bytes, &file_name).await?;
                 let title = fields
                     .title
@@ -190,7 +196,7 @@ pub async fn create_handler(
             None => validate_create_fields(fields)?,
         }
     } else {
-        let bytes = axum::body::to_bytes(request.into_body(), usize::MAX)
+        let bytes = axum::body::to_bytes(request.into_body(), 2 * 1024 * 1024)
             .await
             .map_err(|_| {
                 AppError::validation(vec![validation_detail("body", "Body không hợp lệ")])
@@ -397,11 +403,14 @@ pub use super::summaries_translate::translate_handler;
 pub fn router(state: AppState) -> Router<AppState> {
     let ai_layer = middleware::from_fn_with_state(state.clone(), crate::auth::rate::ai_limiter_mw);
     Router::new()
-        .route(
-            "/summaries",
-            post(create_handler)
-                .layer(ai_layer.clone())
-                .get(list_handler),
+        .route("/summaries", get(list_handler))
+        .merge(
+            Router::new()
+                .route("/summaries", post(create_handler))
+                .layer(DefaultBodyLimit::max(
+                    (state.config.pdf_max_mb as usize + 2) * 1024 * 1024,
+                ))
+                .layer(ai_layer.clone()),
         )
         .route("/summaries/{id}/export.md", get(export_markdown_handler))
         .route("/summaries/{id}/export.pdf", get(export_pdf_handler))
