@@ -32,3 +32,9 @@ Lưu ý: số liệu loopback, DB gần như rỗng — chỉ dùng để so sá
 
 - Thời gian job tóm tắt PDF và chi phí AI mỗi tác vụ: đo ở S6 với cùng fixture PDF, qua fake upstream (không gọi AI thật) — ghi thêm vào file này khi S6 xong.
 - Latency của các endpoint còn lại: đo thêm bằng chính script này (mở rộng danh sách endpoint) khi lát đó xong.
+
+## Cập nhật S6 (2026-12-13)
+
+- Job tóm tắt với fake AI loopback: ready ngay trong lần poll đầu (thực tế phụ thuộc AI thật, timeout cấu hình AI_TIMEOUT_MS=180s/lượt, trần job 15 phút). Đo với AI thật để chốt chi phí ở môi trường production.
+- Mỗi job tóm tắt ghi usage vào aiusages (tokensIn/tokensOut/costUsd cộng dồn từ facts+writer+repair); quota chặn trước khi gọi AI theo từng kind/người dùng/ngày.
+- PDF: pdf-extract theo trang (marker [[page N]]), giới hạn 150 trang / PDF_MAX_MB; xuất PDF bằng printpdf + NotoSans nhúng.
