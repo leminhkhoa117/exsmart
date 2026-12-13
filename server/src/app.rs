@@ -2,7 +2,7 @@ use std::{sync::Arc, time::Instant};
 
 use axum::{
     extract::{Request, State},
-    http::{HeaderValue, Method, StatusCode},
+    http::{HeaderName, HeaderValue, Method, StatusCode},
     middleware,
     response::{IntoResponse, Response},
     routing::get,
@@ -15,6 +15,7 @@ use tower_http::{
     catch_panic::CatchPanicLayer,
     compression::CompressionLayer,
     cors::{AllowOrigin, CorsLayer},
+    set_header::SetResponseHeaderLayer,
     trace::TraceLayer,
 };
 
@@ -27,6 +28,20 @@ pub struct AppState {
     pub config: Arc<Config>,
     pub db: Option<Database>,
     pub started_at: Instant,
+    pub http_client: reqwest::Client,
+    pub rate_limiter: Arc<crate::auth::rate::RateLimiter>,
+}
+
+impl AppState {
+    pub fn new(config: Arc<Config>, db: Option<Database>) -> Self {
+        AppState {
+            config,
+            db,
+            started_at: Instant::now(),
+            http_client: reqwest::Client::new(),
+            rate_limiter: Arc::new(crate::auth::rate::RateLimiter::new()),
+        }
+    }
 }
 
 fn now_iso() -> String {
@@ -87,6 +102,25 @@ fn catch_panic(err: Box<dyn std::any::Any + Send>) -> Response {
     AppError::internal().into_response()
 }
 
+fn redact_uri_query(uri: &str) -> String {
+    let Some((path, query)) = uri.split_once('?') else {
+        return uri.to_string();
+    };
+    let parts: Vec<String> = query
+        .split('&')
+        .map(|kv| {
+            let key = kv.split('=').next().unwrap_or("");
+            let lk = key.to_lowercase();
+            if lk == "token" || lk == "code" || lk == "state" {
+                format!("{key}=[redacted]")
+            } else {
+                kv.to_string()
+            }
+        })
+        .collect();
+    format!("{path}?{}", parts.join("&"))
+}
+
 pub fn build_app(state: AppState) -> Router {
     let cors = CorsLayer::new()
         .allow_origin(AllowOrigin::list(
@@ -116,6 +150,12 @@ pub fn build_app(state: AppState) -> Router {
         .route("/health", get(health))
         .route("/health/live", get(live))
         .route("/ready", get(ready))
+        .nest("/auth", crate::auth::router(state.clone()))
+        .nest("/me", crate::me::router(state.clone()))
+        .layer(middleware::from_fn_with_state(
+            state.clone(),
+            crate::auth::rate::general_limiter_mw,
+        ))
         .layer(middleware::from_fn_with_state(state.clone(), csrf_guard));
 
     Router::new()
@@ -123,7 +163,28 @@ pub fn build_app(state: AppState) -> Router {
         .fallback(not_found_fallback)
         .layer(CatchPanicLayer::custom(catch_panic))
         .layer(CompressionLayer::new())
-        .layer(TraceLayer::new_for_http())
+        .layer(TraceLayer::new_for_http().make_span_with(
+            |request: &axum::http::Request<axum::body::Body>| {
+                tracing::debug_span!(
+                    "request",
+                    method = %request.method(),
+                    uri = %redact_uri_query(&request.uri().to_string()),
+                    version = ?request.version()
+                )
+            },
+        ))
         .layer(cors)
+        .layer(SetResponseHeaderLayer::overriding(
+            HeaderName::from_static("x-content-type-options"),
+            HeaderValue::from_static("nosniff"),
+        ))
+        .layer(SetResponseHeaderLayer::overriding(
+            HeaderName::from_static("referrer-policy"),
+            HeaderValue::from_static("strict-origin-when-cross-origin"),
+        ))
+        .layer(SetResponseHeaderLayer::overriding(
+            HeaderName::from_static("x-frame-options"),
+            HeaderValue::from_static("DENY"),
+        ))
         .with_state(state)
 }

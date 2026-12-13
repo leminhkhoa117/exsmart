@@ -1,6 +1,8 @@
 use std::{fs, path::PathBuf};
 
-use pt_brain_server::contract::{ErrorBody, ErrorDetail, HealthResponse, UserProfile};
+use pt_brain_server::contract::{
+    AiUsageResponse, AuthUser, ErrorBody, ErrorDetail, HealthResponse, SessionInfo, UserProfile,
+};
 use schemars::schema_for;
 use ts_rs::TS;
 
@@ -39,6 +41,21 @@ fn main() {
         "error-detail.schema.json",
         schema_for!(ErrorDetail).to_value(),
     );
+    write_schema(
+        &root,
+        "auth-user.schema.json",
+        schema_for!(AuthUser).to_value(),
+    );
+    write_schema(
+        &root,
+        "session-info.schema.json",
+        schema_for!(SessionInfo).to_value(),
+    );
+    write_schema(
+        &root,
+        "ai-usage-response.schema.json",
+        schema_for!(AiUsageResponse).to_value(),
+    );
 
     let ts_cfg = ts_rs::Config::default();
     let gen_dir = root.join("client/src/api/generated");
@@ -60,6 +77,18 @@ fn main() {
             "ErrorDetail",
             ErrorDetail::export_to_string(&ts_cfg).expect("export ErrorDetail"),
         ),
+        (
+            "AuthUser",
+            AuthUser::export_to_string(&ts_cfg).expect("export AuthUser"),
+        ),
+        (
+            "SessionInfo",
+            SessionInfo::export_to_string(&ts_cfg).expect("export SessionInfo"),
+        ),
+        (
+            "AiUsageResponse",
+            AiUsageResponse::export_to_string(&ts_cfg).expect("export AiUsageResponse"),
+        ),
     ] {
         let path = gen_dir.join(format!("{name}.ts"));
         fs::write(&path, content).expect("ghi file TS");
@@ -67,12 +96,9 @@ fn main() {
     }
 
     let barrel = root.join("client/src/api/generated/index.ts");
-    if let Some(parent) = barrel.parent() {
-        fs::create_dir_all(parent).expect("tạo thư mục generated");
-    }
     fs::write(
         &barrel,
-        "export * from './HealthResponse';\nexport * from './UserProfile';\nexport * from './ErrorBody';\nexport * from './ErrorDetail';\n",
+        "export * from './HealthResponse';\nexport * from './UserProfile';\nexport * from './ErrorBody';\nexport * from './ErrorDetail';\nexport * from './AuthUser';\nexport * from './SessionInfo';\nexport * from './AiUsageResponse';\n",
     )
     .expect("ghi index.ts");
     println!("ts -> {}", barrel.display());

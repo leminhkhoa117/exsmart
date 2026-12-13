@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "current": {
+      "type": "boolean"
+    },
+    "device": {
+      "type": "string"
+    },
+    "userAgent": {
+      "type": "string"
+    },
+    "ip": {
+      "type": "string"
+    },
+    "remember": {
+      "type": "boolean"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lastUsedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "expiresAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "current",
+    "device",
+    "userAgent",
+    "ip",
+    "remember"
+  ],
+  "description": "Thong tin mot phien dang nhap theo thiet bi (GET /me/sessions).",
+  "title": "SessionInfo",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

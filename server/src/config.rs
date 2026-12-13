@@ -34,6 +34,7 @@ pub struct Config {
     pub contact_email: String,
     pub openfoodfacts_user_agent: String,
     pub pdf_max_mb: u64,
+    pub upload_dir: String,
 }
 
 fn get<'a>(env: &'a HashMap<String, String>, key: &str, def: &'a str) -> String {
@@ -175,7 +176,27 @@ impl Config {
             contact_email: get(env, "CONTACT_EMAIL", "dev@example.com"),
             openfoodfacts_user_agent: get(env, "OPENFOODFACTS_USER_AGENT", ""),
             pdf_max_mb: parse_num::<u64>(env, "PDF_MAX_MB", 20, &mut errors),
+            upload_dir: get(env, "UPLOAD_DIR", "uploads"),
         };
+
+        if cfg.refresh_token_ttl_days == 0 {
+            errors.push("REFRESH_TOKEN_TTL_DAYS phải là số dương".to_string());
+        }
+        if cfg.session_refresh_ttl_hours == 0 {
+            errors.push("SESSION_REFRESH_TTL_HOURS phải là số dương".to_string());
+        }
+        if cfg.password_reset_ttl_minutes == 0 {
+            errors.push("PASSWORD_RESET_TTL_MINUTES phải là số dương".to_string());
+        }
+        if cfg.ai_timeout_ms == 0 {
+            errors.push("AI_TIMEOUT_MS phải là số dương".to_string());
+        }
+        if cfg.ai_daily_limit_per_user == 0 {
+            errors.push("AI_DAILY_LIMIT_PER_USER phải là số dương".to_string());
+        }
+        if cfg.pdf_max_mb == 0 || cfg.pdf_max_mb > 100 {
+            errors.push("PDF_MAX_MB phải từ 1 đến 100".to_string());
+        }
 
         if errors.is_empty() {
             Ok(cfg)

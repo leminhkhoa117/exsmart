@@ -27,6 +27,14 @@ pub enum AppError {
     Conflict { code: String, message: String },
     #[error("{0}")]
     Upstream(String),
+    #[error("{0}")]
+    RateLimited(String),
+    #[error("{status} {code}: {message}")]
+    Coded {
+        status: StatusCode,
+        code: String,
+        message: String,
+    },
     /// Loi 5xx khong co chu dich: message khong bao gio ra client (port tu errorHandler.js cu).
     #[error("Lỗi máy chủ nội bộ")]
     Internal,
@@ -100,6 +108,18 @@ impl AppError {
         AppError::Upstream(message.into())
     }
 
+    pub fn rate_limited(message: impl Into<String>) -> Self {
+        AppError::RateLimited(message.into())
+    }
+
+    pub fn coded(status: StatusCode, code: impl Into<String>, message: impl Into<String>) -> Self {
+        AppError::Coded {
+            status,
+            code: code.into(),
+            message: message.into(),
+        }
+    }
+
     pub fn internal() -> Self {
         AppError::Internal
     }
@@ -113,6 +133,8 @@ impl AppError {
             AppError::NotFound(_) => StatusCode::NOT_FOUND,
             AppError::Conflict { .. } => StatusCode::CONFLICT,
             AppError::Upstream(_) => StatusCode::BAD_GATEWAY,
+            AppError::RateLimited(_) => StatusCode::TOO_MANY_REQUESTS,
+            AppError::Coded { status, .. } => *status,
             AppError::Internal => StatusCode::INTERNAL_SERVER_ERROR,
         }
     }
@@ -126,6 +148,8 @@ impl AppError {
             AppError::NotFound(_) => "NOT_FOUND",
             AppError::Conflict { code, .. } => code,
             AppError::Upstream(_) => "UPSTREAM_UNAVAILABLE",
+            AppError::RateLimited(_) => "RATE_LIMITED",
+            AppError::Coded { code, .. } => code,
             AppError::Internal => "INTERNAL_ERROR",
         }
     }
@@ -137,7 +161,9 @@ impl AppError {
             AppError::Unauthorized(m)
             | AppError::CsrfBlocked(m)
             | AppError::NotFound(m)
-            | AppError::Upstream(m) => m.clone(),
+            | AppError::Upstream(m)
+            | AppError::RateLimited(m) => m.clone(),
+            AppError::Coded { message, .. } => message.clone(),
             AppError::Conflict { message, .. } => message.clone(),
             AppError::Internal => "Lỗi máy chủ, vui lòng thử lại sau.".to_string(),
         }

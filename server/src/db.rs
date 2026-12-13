@@ -40,10 +40,19 @@ pub async fn ping_ok(database: &Database) -> bool {
 }
 
 async fn existing_indexes(database: &Database, collection: &str) -> Result<Vec<Document>, String> {
-    let reply = database
+    let reply = match database
         .run_command(doc! { "listIndexes": collection })
         .await
-        .map_err(|e| format!("listIndexes {collection} that bai: {e}"))?;
+    {
+        Ok(r) => r,
+        Err(e) => {
+            // Collection chua ton tai (DB moi) -> chua co index nao.
+            if format!("{e}").contains("NamespaceNotFound") {
+                return Ok(Vec::new());
+            }
+            return Err(format!("listIndexes {collection} that bai: {e}"));
+        }
+    };
     let cursor = reply.get_document("cursor").cloned().unwrap_or_default();
     let batch = cursor.get_array("firstBatch").cloned().unwrap_or_default();
     let mut out = Vec::new();

@@ -1,0 +1,89 @@
+{
+  "type": "object",
+  "properties": {
+    "dateKey": {
+      "type": "string"
+    },
+    "summarize": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "translate": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "ask": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "search": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "synthesize": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "apply": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "quiz": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "vision": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "mealplan": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "muscle": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "curriculum": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "limit": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "tokensIn": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "tokensOut": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "costUsd": {
+      "type": "number",
+      "format": "double"
+    }
+  },
+  "required": [
+    "dateKey",
+    "summarize",
+    "translate",
+    "ask",
+    "search",
+    "synthesize",
+    "apply",
+    "quiz",
+    "vision",
+    "mealplan",
+    "muscle",
+    "curriculum",
+    "limit",
+    "tokensIn",
+    "tokensOut",
+    "costUsd"
+  ],
+  "description": "Muc do dung AI hom nay cua user (GET /me/ai-usage).",
+  "title": "AiUsageResponse",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,4 +1,4 @@
-use std::{collections::HashMap, sync::Arc, time::Instant};
+use std::{collections::HashMap, sync::Arc};
 
 use axum::{
     body::to_bytes,
@@ -12,11 +12,7 @@ use tower::ServiceExt;
 
 fn test_state() -> AppState {
     let cfg = Config::from_map(&HashMap::new()).expect("config mặc định hợp lệ");
-    AppState {
-        config: Arc::new(cfg),
-        db: None,
-        started_at: Instant::now(),
-    }
+    AppState::new(Arc::new(cfg), None)
 }
 
 async fn body_string(res: axum::response::Response) -> String {

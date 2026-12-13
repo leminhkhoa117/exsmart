@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 
-function Invoke-Cargo([string]$CargoArgs) {
+function Invoke-Cargo([string]$CargoArgs, [string[]]$DockerExtra = @()) {
     Write-Host "== cargo $CargoArgs" -ForegroundColor Cyan
     $dockerArgs = @(
         'run', '--rm',
@@ -15,13 +15,16 @@ function Invoke-Cargo([string]$CargoArgs) {
         '-w', '/repo/server', 'rust:1-slim',
         'sh', '-c', "rustup component add clippy rustfmt >/dev/null 2>&1; $CargoArgs"
     )
-    & docker @dockerArgs
+    & docker @dockerArgs @DockerExtra
     if ($LASTEXITCODE -ne 0) { throw "cargo failed: $CargoArgs" }
 }
 
 Invoke-Cargo "cargo fmt --check"
 Invoke-Cargo "cargo clippy --all-targets -- -D warnings"
-Invoke-Cargo "cargo test"
+Write-Host "== dung Mongo test (docker compose)" -ForegroundColor Cyan
+docker compose up -d mongo-test | Out-Null
+docker compose up mongo-test-init | Out-Null
+Invoke-Cargo "cargo test" -DockerExtra @('--network', 'pt-brain_default', '-e', 'TEST_MONGO_URI=mongodb://mongo-test:27017/pt-brain-test?replicaSet=rs0')
 
 Write-Host "== codegen freshness (xtask)" -ForegroundColor Cyan
 Invoke-Cargo "cargo run --quiet -p xtask"

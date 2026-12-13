@@ -62,6 +62,70 @@ pub struct UserProfile {
     pub condition_notes: String,
 }
 
+/// User da loc bo thong tin nhay cam, dung cho moi response auth (tuong duong toSafeJSON cu).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct AuthUser {
+    #[serde(rename = "_id")]
+    pub id: String,
+    pub email: String,
+    pub has_password: bool,
+    pub google_linked: bool,
+    pub email_verified: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub avatar_url: Option<String>,
+    pub name: String,
+    pub profile: UserProfile,
+    pub onboarding_required: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<String>,
+}
+
+/// Thong tin mot phien dang nhap theo thiet bi (GET /me/sessions).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct SessionInfo {
+    pub id: String,
+    pub current: bool,
+    pub device: String,
+    pub user_agent: String,
+    pub ip: String,
+    pub remember: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_used_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expires_at: Option<String>,
+}
+
+/// Muc do dung AI hom nay cua user (GET /me/ai-usage).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct AiUsageResponse {
+    pub date_key: String,
+    pub summarize: i64,
+    pub translate: i64,
+    pub ask: i64,
+    pub search: i64,
+    pub synthesize: i64,
+    pub apply: i64,
+    pub quiz: i64,
+    pub vision: i64,
+    pub mealplan: i64,
+    pub muscle: i64,
+    pub curriculum: i64,
+    pub limit: i64,
+    pub tokens_in: i64,
+    pub tokens_out: i64,
+    pub cost_usd: f64,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

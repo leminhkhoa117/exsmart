@@ -1,4 +1,4 @@
-use std::{process::ExitCode, sync::Arc, time::Instant};
+use std::{process::ExitCode, sync::Arc};
 
 use pt_brain_server::{
     app::{build_app, AppState},
@@ -76,11 +76,7 @@ async fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
 
-    let state = AppState {
-        config: Arc::new(cfg.clone()),
-        db: Some(database),
-        started_at: Instant::now(),
-    };
+    let state = AppState::new(Arc::new(cfg.clone()), Some(database));
     let app = build_app(state);
 
     let addr = format!("0.0.0.0:{}", cfg.port);
@@ -95,9 +91,12 @@ async fn main() -> ExitCode {
         "PT Brain API (Rust) dang chay tai http://localhost:{}",
         cfg.port
     );
-    match axum::serve(listener, app)
-        .with_graceful_shutdown(shutdown_signal())
-        .await
+    match axum::serve(
+        listener,
+        app.into_make_service_with_connect_info::<std::net::SocketAddr>(),
+    )
+    .with_graceful_shutdown(shutdown_signal())
+    .await
     {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {

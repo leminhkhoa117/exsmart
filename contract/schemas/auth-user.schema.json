@@ -1,0 +1,129 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "hasPassword": {
+      "type": "boolean"
+    },
+    "googleLinked": {
+      "type": "boolean"
+    },
+    "emailVerified": {
+      "type": "boolean"
+    },
+    "avatarUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "profile": {
+      "$ref": "#/$defs/UserProfile"
+    },
+    "onboardingRequired": {
+      "type": "boolean"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "email",
+    "hasPassword",
+    "googleLinked",
+    "emailVerified",
+    "name",
+    "profile",
+    "onboardingRequired"
+  ],
+  "description": "User da loc bo thong tin nhay cam, dung cho moi response auth (tuong duong toSafeJSON cu).",
+  "title": "AuthUser",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "UserProfile": {
+      "type": "object",
+      "properties": {
+        "sex": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "birthDate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "heightCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "weightKg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "activityLevel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "goal": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "experience": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "units": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "healthConditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "conditionNotes": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "description": "Ho so ca nhan cua user (subset cua profile trong User cu). Mo rong dan o lat S1."
+    }
+  }
+}

@@ -17,7 +17,7 @@ Plan gốc: docs/REWRITE_RUST_PLAN.md
 - [x] Xoá server/ Node khỏi nhánh (228 file, giữ lại tests/fixtures) sau khi fixture đã trích; graphify update
 
 ## Lát dọc (mỗi lát: unit + integration Mongo thật + browser journey + đọc độc lập nếu nhạy cảm)
-- [ ] S1 Auth + Me (Google OAuth ở cuối lát)
+- [x] S1 Auth + Me: email/password + Google OAuth, session đa thiết bị + grace rotation, lockout 5 lần, quên/đặt lại mật khẩu, quản lý phiên, xóa tài khoản (20 collection + file). E2E: health xanh; auth qua UI vào được /dashboard (heading dashboard chờ API metrics của S2). Review bảo mật độc lập: 0 critical; H1 XFF, M1-M4, L1-L7 đã sửa các mục mới phát sinh, mục kế thừa từ Node ghi trong commit.
 - [ ] S2 Body metrics + Calculators
 - [ ] S3 Training (exercises/programs/workouts)
 - [ ] S4 Learning (curriculum/flashcards/notes/terms/events)
