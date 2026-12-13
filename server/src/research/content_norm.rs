@@ -149,45 +149,7 @@ fn normalize_results(v: Option<&Value>) -> Vec<Value> {
         .unwrap_or_default()
 }
 
-fn normalize_figures(v: Option<&Value>, hints: &[FigureHintDoc]) -> Vec<Value> {
-    let mut out: Vec<Value> = Vec::new();
-    if let Some(arr) = v.and_then(|x| x.as_array()) {
-        for item in arr.iter().take(12) {
-            let kind_raw = jsonx::get_str(item, "kind");
-            out.push(json!({
-                "label": jsonx::get_str(item, "label"),
-                "kind": if kind_raw == "table" { "table" } else { "figure" },
-                "title": jsonx::get_str(item, "title"),
-                "caption": jsonx::get_str(item, "caption"),
-                "explanation": jsonx::get_str(item, "explanation"),
-                "whatToLookFor": jsonx::get_str(item, "whatToLookFor"),
-                "page": jsonx::get_i64(item, "page").max(0),
-            }));
-        }
-    }
-    for hint in hints {
-        let exists = out.iter().any(|f| {
-            jsonx::get_str(f, "label") == hint.label && jsonx::get_i64(f, "page") == hint.page
-        });
-        if !exists {
-            out.push(json!({
-                "label": hint.label,
-                "kind": hint.kind,
-                "title": "",
-                "caption": hint.caption,
-                "explanation": "",
-                "whatToLookFor": "",
-                "page": hint.page,
-            }));
-        }
-        if out.len() >= 12 {
-            break;
-        }
-    }
-    out
-}
-
-use super::content_norm_extra::{normalize_glossary, normalize_self_check};
+use super::content_norm_extra::{normalize_figures, normalize_glossary, normalize_self_check};
 
 fn participants_of(raw: &Value) -> Value {
     match raw.get("participants") {

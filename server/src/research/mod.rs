@@ -23,15 +23,19 @@ pub mod finder_landscape;
 pub mod graph;
 pub mod http;
 pub mod metadata;
+pub mod oa_candidates;
 pub mod papers;
 pub mod pdf;
+pub mod pdf_fetch;
 pub mod pipeline;
 pub mod reader;
 pub mod reader_admin;
 pub mod research_api;
 pub mod summaries;
+pub mod summaries_list;
 pub mod summaries_translate;
 pub mod synthesize;
+pub mod text_chunks;
 
 use axum::Router;
 
