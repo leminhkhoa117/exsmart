@@ -87,8 +87,7 @@ async fn ensure_one(
                         .get_document("weights")
                         .map(|w| keys.iter().all(|(field, _)| w.contains_key(field)))
                         .unwrap_or(false);
-                    weights_match
-                        || keys.iter().all(|(field, val)| k.get(field) == Some(val))
+                    weights_match || keys.iter().all(|(field, val)| k.get(field) == Some(val))
                 } else {
                     k == &keys
                 }
