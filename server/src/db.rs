@@ -78,7 +78,17 @@ async fn ensure_one(
 ) -> Result<(), String> {
     let existing = existing_indexes(database, collection_name).await?;
     for idx in &existing {
-        let same_keys = idx.get_document("key").map(|k| k == &keys).unwrap_or(false);
+        let same_keys = idx
+            .get_document("key")
+            .map(|k| {
+                if keys.values().any(|v| v.as_str() == Some("text")) {
+                    // MongoDB bo sung _fts/_ftsx vao key cua text index khi listIndexes.
+                    keys.iter().all(|(field, val)| k.get(field) == Some(val))
+                } else {
+                    k == &keys
+                }
+            })
+            .unwrap_or(false);
         if same_keys {
             let is_unique = idx.get_bool("unique").unwrap_or(false);
             let is_sparse = idx.get_bool("sparse").unwrap_or(false);
