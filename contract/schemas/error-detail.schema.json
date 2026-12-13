@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "path": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "path",
+    "message"
+  ],
+  "description": "Loi chi tiet cho mot truong du lieu khong hop le (thay cho zod issues cu).",
+  "title": "ErrorDetail",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

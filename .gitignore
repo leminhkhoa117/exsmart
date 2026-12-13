@@ -27,6 +27,8 @@ tmp/
 backups/
 mongo-dump/
 
+server/target/
+
 # Playwright
 playwright-report/
 test-results/

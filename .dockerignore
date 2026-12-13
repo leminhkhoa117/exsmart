@@ -10,3 +10,6 @@ graphify-out
 .env.*
 !.env.example
 *.log
+server/target
+server/node_modules
+target

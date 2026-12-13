@@ -30,14 +30,15 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'node server/src/index.js',
+      // Rewrite Rust: chay server qua docker compose (PORT env duoc compose doc qua ${PORT:-4000}).
+      command: 'docker compose up server',
       url: `${apiURL}/api/health`,
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,
       env: {
         NODE_ENV: 'development',
         PORT: String(E2E_API_PORT),
-        MONGO_URI: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/pt-brain-e2e',
+        SERVER_MONGO_URI: process.env.SERVER_MONGO_URI || 'mongodb://mongo:27017/pt-brain-e2e?replicaSet=rs0',
         CLIENT_ORIGIN: baseURL,
         APP_PUBLIC_URL: baseURL,
         SERVE_CLIENT: 'false',

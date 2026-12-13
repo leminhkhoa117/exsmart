@@ -11,3 +11,12 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+
+## Backend Rust (rewrite/backend)
+
+- server/ la crate Rust pt-brain-server (Axum 0.8 + driver mongodb 3.11), giu nguyen MongoDB va database hien tai.
+- May dev khong co linker MSVC nen cargo chay trong Docker: lenh gate duy nhat la scripts/verify.ps1 (hoac npm run verify).
+- Index tao idempotent luc khoi dong trong server/src/db.rs; unique index drift thi fail-fast.
+- Contract sinh tu dong: cargo run -p xtask (trong container) sinh contract/schemas/*.json va client/src/api/generated/*.ts; commit ca file sinh, gate kiem tra freshness.
+- Khong tao thu muc legacy/: code Node cu chi con o git history tren nhanh main.
+- Sau moi thay doi code: graphify update .

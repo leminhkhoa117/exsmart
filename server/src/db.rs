@@ -1,0 +1,238 @@
+use std::time::Duration;
+
+use mongodb::{
+    bson::{doc, Document},
+    error::Error as MongoError,
+    options::IndexOptions,
+    Client, Database, IndexModel,
+};
+use tokio::time::timeout;
+use tracing::info;
+
+/// Ket noi MongoDB bang MONGO_URI hien tai (giu nguyen database/collections cu theo D1).
+pub async fn connect(uri: &str) -> Result<Database, String> {
+    let client = Client::with_uri_str(uri)
+        .await
+        .map_err(|e: MongoError| format!("Khong tao duoc Mongo client: {e}"))?;
+    let database = client
+        .default_database()
+        .unwrap_or_else(|| client.database("pt-brain"));
+    let ping = timeout(
+        Duration::from_secs(10),
+        database.run_command(doc! { "ping": 1 }),
+    )
+    .await
+    .map_err(|_| "Ping MongoDB qua 10s o luc khoi dong".to_string())?
+    .map_err(|e: MongoError| format!("Khong ket noi duoc MongoDB: {e}"))?;
+    let _ = ping;
+    Ok(database)
+}
+
+pub async fn ping_ok(database: &Database) -> bool {
+    matches!(
+        timeout(
+            Duration::from_secs(2),
+            database.run_command(doc! { "ping": 1 })
+        )
+        .await,
+        Ok(Ok(_))
+    )
+}
+
+async fn existing_indexes(database: &Database, collection: &str) -> Result<Vec<Document>, String> {
+    let reply = database
+        .run_command(doc! { "listIndexes": collection })
+        .await
+        .map_err(|e| format!("listIndexes {collection} that bai: {e}"))?;
+    let cursor = reply.get_document("cursor").cloned().unwrap_or_default();
+    let batch = cursor.get_array("firstBatch").cloned().unwrap_or_default();
+    let mut out = Vec::new();
+    for item in batch.iter() {
+        if let Some(d) = item.as_document() {
+            out.push(d.clone());
+        }
+    }
+    Ok(out)
+}
+
+/// Dam bao co dung mot index voi keys + unique/sparse mong muon (du keu ten).
+/// - Da co index cung keys va cung flags (bat ky ten nao) -> bo qua (truong hop DB cu cua Mongoose).
+/// - Co index cung keys nhung khac flags -> Err drift, khoi dong fail-fast.
+/// - Chua co -> tao moi voi ten chuan.
+async fn ensure_one(
+    database: &Database,
+    collection_name: &str,
+    keys: Document,
+    name: &str,
+    unique: bool,
+    sparse: bool,
+) -> Result<(), String> {
+    let existing = existing_indexes(database, collection_name).await?;
+    for idx in &existing {
+        let same_keys = idx.get_document("key").map(|k| k == &keys).unwrap_or(false);
+        if same_keys {
+            let is_unique = idx.get_bool("unique").unwrap_or(false);
+            let is_sparse = idx.get_bool("sparse").unwrap_or(false);
+            if is_unique == unique && is_sparse == sparse {
+                info!(
+                    collection = collection_name,
+                    index = idx.get_str("name").unwrap_or("?"),
+                    "Index da ton tai dung spec, giu nguyen"
+                );
+                return Ok(());
+            }
+            return Err(format!(
+                "Index drift tren {collection_name} (keys={keys:?}): co index {} unique={is_unique} sparse={is_sparse}, can unique={unique} sparse={sparse}",
+                idx.get_str("name").unwrap_or("?")
+            ));
+        }
+    }
+    let options = match (unique, sparse) {
+        (true, true) => IndexOptions::builder()
+            .name(name.to_string())
+            .unique(true)
+            .sparse(true)
+            .build(),
+        (true, false) => IndexOptions::builder()
+            .name(name.to_string())
+            .unique(true)
+            .build(),
+        (false, true) => IndexOptions::builder()
+            .name(name.to_string())
+            .sparse(true)
+            .build(),
+        (false, false) => IndexOptions::builder().name(name.to_string()).build(),
+    };
+    database
+        .collection::<Document>(collection_name)
+        .create_index(IndexModel::builder().keys(keys).options(options).build())
+        .await
+        .map_err(|e| format!("Tao index {name} tren {collection_name} that bai: {e}"))?;
+    info!(
+        collection = collection_name,
+        index = name,
+        "Da tao index moi"
+    );
+    Ok(())
+}
+
+/// Tao idempotent cac index cap do DB cho users/sessions (port tu Mongoose schema cu).
+pub async fn ensure_indexes(database: &Database) -> Result<(), String> {
+    ensure_one(
+        database,
+        "users",
+        doc! { "email": 1 },
+        "email_unique",
+        true,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "users",
+        doc! { "googleId": 1 },
+        "googleId_unique_sparse",
+        true,
+        true,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "sessions",
+        doc! { "tokenHash": 1 },
+        "tokenHash_unique",
+        true,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "sessions",
+        doc! { "userId": 1, "expiresAt": 1 },
+        "user_expires",
+        false,
+        false,
+    )
+    .await?;
+    info!("Da dam bao index cho users, sessions");
+    Ok(())
+}
+
+/// $jsonSchema validator cho collection chinh (bu phan nao khoi khong co FK/CHECK nhu quan he).
+/// users dung validationAction=warn trong M0 de khong vo du lieu cu truoc khi audit o S1;
+/// sessions dung error vi moi document ghi tu app moi deu tuan thu schema.
+pub async fn apply_validators(database: &Database) -> Result<(), String> {
+    let user_validator = doc! {
+        "$jsonSchema": {
+            "bsonType": "object",
+            "required": ["email", "name"],
+            "properties": {
+                "email": { "bsonType": "string", "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+                "name": { "bsonType": "string" },
+                "hasPassword": { "bsonType": "bool" },
+                "googleLinked": { "bsonType": "bool" },
+                "emailVerified": { "bsonType": "bool" },
+            }
+        }
+    };
+    database
+        .run_command(doc! {
+            "collMod": "users",
+            "validator": user_validator,
+            "validationLevel": "moderate",
+            "validationAction": "warn"
+        })
+        .await
+        .map_err(|e| format!("Ap validator users that bai: {e}"))?;
+
+    let session_validator = doc! {
+        "$jsonSchema": {
+            "bsonType": "object",
+            "required": ["userId", "tokenHash", "expiresAt"],
+            "properties": {
+                "tokenHash": { "bsonType": "string" },
+                "remember": { "bsonType": "bool" },
+                "authVersion": { "bsonType": ["int", "long", "double"] },
+            }
+        }
+    };
+    database
+        .run_command(doc! {
+            "collMod": "sessions",
+            "validator": session_validator,
+            "validationLevel": "moderate",
+            "validationAction": "error"
+        })
+        .await
+        .map_err(|e| format!("Ap validator sessions that bai: {e}"))?;
+
+    info!("Da ap $jsonSchema validator cho users (warn) va sessions (error)");
+    Ok(())
+}
+
+/// Backfill nhe luc khoi dong nhu config/db.js cu (idempotent, chi update document con thieu).
+pub async fn backfill_users(database: &Database) -> Result<(), String> {
+    let users = database.collection::<Document>("users");
+    let r1 = users
+        .update_many(
+            doc! { "passwordHash": { "$exists": true }, "hasPassword": { "$ne": true } },
+            doc! { "$set": { "hasPassword": true } },
+        )
+        .await
+        .map_err(|e| format!("Backfill hasPassword that bai: {e}"))?;
+    let r2 = users
+        .update_many(
+            doc! { "googleId": { "$exists": true }, "googleLinked": { "$ne": true } },
+            doc! { "$set": { "googleLinked": true } },
+        )
+        .await
+        .map_err(|e| format!("Backfill googleLinked that bai: {e}"))?;
+    if r1.modified_count > 0 || r2.modified_count > 0 {
+        info!(
+            has_password = r1.modified_count,
+            google_linked = r2.modified_count,
+            "Backfill users luc khoi dong"
+        );
+    }
+    Ok(())
+}

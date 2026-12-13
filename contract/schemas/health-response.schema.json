@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "service": {
+      "type": "string"
+    },
+    "db": {
+      "type": "string"
+    },
+    "uptimeSec": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    },
+    "time": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "ok",
+    "service",
+    "db",
+    "uptimeSec",
+    "time"
+  ],
+  "description": "Payload cua GET /api/health va /api/ready (giu dinh dang cu).",
+  "title": "HealthResponse",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

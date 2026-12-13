@@ -11,10 +11,10 @@ Plan gốc: docs/REWRITE_RUST_PLAN.md
 - [ ] P6 Dựng khung verify theo plan khi bắt đầu M0
 
 ## M0 kho gọn
-- [ ] Crate Axum tối thiểu: config, tracing, health/live/ready, AppError, CSRF guard
-- [ ] MongoDB driver + db/indexes cho users/sessions (giữ DB hiện tại), codegen schemars+ts-rs
-- [ ] docker-compose bản Rust, scripts/verify, cập nhật AGENTS.md
-- [ ] Xoá server/ Node khỏi nhánh sau khi fixture đã trích; graphify update
+- [x] Crate Axum tối thiểu: config, tracing, health/live/ready, AppError, CSRF guard — server container healthy, curl đúng envelope cũ
+- [x] MongoDB driver + db/indexes cho users/sessions (giữ DB hiện tại), codegen schemars+ts-rs — index cũ nhận diện đúng spec, $jsonSchema validator đã áp (users warn, sessions error)
+- [x] docker-compose bản Rust (mongo+test replica set rs0, init idempotent), scripts/verify.ps1 + check-bounds, cập nhật AGENTS.md
+- [x] Xoá server/ Node khỏi nhánh (228 file, giữ lại tests/fixtures) sau khi fixture đã trích; graphify update
 
 ## Lát dọc (mỗi lát: unit + integration Mongo thật + browser journey + đọc độc lập nếu nhạy cảm)
 - [ ] S1 Auth + Me (Google OAuth ở cuối lát)

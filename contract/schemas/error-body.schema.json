@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "details": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/$defs/ErrorDetail"
+      }
+    }
+  },
+  "required": [
+    "code",
+    "message"
+  ],
+  "description": "Body loi chuan: { \"error\": { code, message, details? } } — giu nguyen envelope client dang dung.",
+  "title": "ErrorBody",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "ErrorDetail": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "message"
+      ],
+      "description": "Loi chi tiet cho mot truong du lieu khong hop le (thay cho zod issues cu)."
+    }
+  }
+}
