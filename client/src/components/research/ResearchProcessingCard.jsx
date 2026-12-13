@@ -52,7 +52,7 @@ export default function ResearchProcessingCard({
           <div className="h-1.5 overflow-hidden rounded-full bg-pine-100 dark:bg-pine-900/50">
             <span className="research-scan block h-full w-1/3 rounded-full bg-pine-600 dark:bg-pine-300" />
           </div>
-          <div className="mt-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+          <div className="mt-2 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
             <span>Thường 3–8 phút</span>
             <span>Tối đa 15 phút</span>
           </div>

@@ -77,7 +77,6 @@ export default function GlossaryPage() {
   return (
     <div>
       <PageHeader
-        title="Từ điển cá nhân"
         subtitle="Thuật ngữ lấy từ các bản tóm tắt. Sửa được, có ví dụ, và tạo flashcard ôn tập."
         actions={
           <span className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
@@ -97,7 +96,7 @@ export default function GlossaryPage() {
         </Alert>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <Card>
           <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
             {editingId ? 'Sửa thuật ngữ' : 'Thêm thuật ngữ'}
@@ -155,7 +154,7 @@ export default function GlossaryPage() {
           </div>
         </Card>
 
-        <Card className="lg:col-span-2">
+        <Card className="xl:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
               Danh sách thuật ngữ
@@ -180,7 +179,7 @@ export default function GlossaryPage() {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                      {term.en} <span className="font-normal text-slate-500">· {term.vi}</span>
+                      {term.en} <span className="font-normal text-slate-500 dark:text-slate-400">· {term.vi}</span>
                     </p>
                     {term.explanation && (
                       <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">

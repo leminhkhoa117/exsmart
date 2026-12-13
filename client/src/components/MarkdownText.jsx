@@ -57,7 +57,7 @@ export default function MarkdownText({ children, className, compact = false }) {
             </h4>
           ),
           h4: ({ children: content }) => (
-            <h4 className="mb-1 mt-2 text-xs font-bold uppercase tracking-wide text-slate-500 first:mt-0">
+            <h4 className="mb-1 mt-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400 first:mt-0">
               {content}
             </h4>
           ),

@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import { Badge, Icon, PageHeader, Panel } from '../components/ui.jsx';
 import Glass from '../glass/Glass.jsx';
 import { SMALL_GLASS_OPTICS } from '../glass/config.js';
-import { useTheme } from '../hooks/useTheme.jsx';
+import { ensureStudioFonts, useTheme } from '../hooks/useTheme.jsx';
 import { buildBaseVars, buildStudioVars } from '../theme/apply.js';
 import {
   COMPONENT_GROUPS,
@@ -65,7 +65,7 @@ function clockLabel() {
 function GlassRange({ label, value, onChange, min = 0, max = 1, step = 0.01 }) {
   return (
     <label className="block">
-      <span className="flex items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+      <span className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
         <span>{label}</span>
         <span>{Number(value).toFixed(step < 1 ? 2 : 0)}</span>
       </span>
@@ -90,12 +90,12 @@ function GlassComponentRow({ definition, value, onChange }) {
           <span className="block text-[12.5px] font-semibold text-slate-800 dark:text-slate-100">
             {definition.label}
           </span>
-          <span className="block text-[10.5px] text-slate-500 dark:text-slate-400">
+          <span className="block text-[11px] text-slate-500 dark:text-slate-400">
             {definition.note}
           </span>
         </span>
         <span className="flex shrink-0 items-center gap-1.5">
-          <span className="rounded-full border border-line px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.06em] text-slate-500 dark:border-white/10 dark:text-slate-400">
+          <span className="rounded-full border border-line px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-slate-500 dark:border-white/10 dark:text-slate-400">
             {getGlassShapeLabel(value.shape)}
           </span>
           <Icon
@@ -113,6 +113,7 @@ function GlassComponentRow({ definition, value, onChange }) {
           <button
             type="button"
             role="switch"
+            aria-label={`Bật Liquid Glass cho ${definition.label}`}
             aria-checked={value.enabled}
             onClick={() => onChange('enabled', !value.enabled)}
             className={`relative h-6 w-10 shrink-0 rounded-full transition ${
@@ -128,7 +129,7 @@ function GlassComponentRow({ definition, value, onChange }) {
         </div>
 
         <label className="block">
-          <span className="label !mb-1 !text-[9.5px]">Variant</span>
+          <span className="label !mb-1 !text-[11px]">Variant</span>
           <select
             className="select !h-8 !text-[11px]"
             value={value.variant}
@@ -143,7 +144,7 @@ function GlassComponentRow({ definition, value, onChange }) {
         </label>
 
         <label className="block">
-          <span className="label !mb-1 !text-[9.5px]">Kiểu dáng</span>
+          <span className="label !mb-1 !text-[11px]">Kiểu dáng</span>
           <select
             className="select !h-8 !text-[11px]"
             value={value.shape}
@@ -158,7 +159,7 @@ function GlassComponentRow({ definition, value, onChange }) {
         </label>
 
         <label className="block sm:col-span-2">
-          <span className="label !mb-1 !text-[9.5px]">Lens</span>
+          <span className="label !mb-1 !text-[11px]">Lens</span>
           <select
             className="select !h-8 !text-[11px]"
             value={value.lens}
@@ -187,6 +188,11 @@ export default function Studio() {
   const [tab, setTab] = useState('theme');
   const [family, setFamily] = useState('all');
   const [status, setStatus] = useState('');
+
+  // Xem trước các cặp font Studio cần font thật; tải lười khi mở trang này.
+  useEffect(() => {
+    ensureStudioFonts();
+  }, []);
 
   useEffect(() => {
     setDraft(normalizeCustomization(customization));
@@ -566,7 +572,7 @@ export default function Studio() {
 
               <div className="mt-4 rounded-lg border border-line bg-paper-2/40 px-3 py-2.5 text-[11.5px] leading-relaxed text-slate-500 dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-slate-400">
                 Hiệu ứng nền, texture và con trỏ chỉ là lớp trang trí — không chặn thao tác. Nếu hệ
-                điều hành bật <span className="font-mono text-[10.5px]">prefers-reduced-motion</span>,
+                điều hành bật <span className="font-mono text-[11px]">prefers-reduced-motion</span>,
                 chuyển động tự giảm về gần như đứng yên.
               </div>
             </>
@@ -709,7 +715,7 @@ export default function Studio() {
                         optics={SMALL_GLASS_OPTICS}
                         className="min-w-[142px] flex-1 rounded-lg px-3 py-2.5"
                       >
-                        <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] opacity-70">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-70">
                           {sample.label}
                         </p>
                         <p className="mt-1 text-[12px] font-semibold">{sample.note}</p>

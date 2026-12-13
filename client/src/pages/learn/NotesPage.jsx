@@ -69,7 +69,6 @@ export default function NotesPage() {
   return (
     <div>
       <PageHeader
-        title="Sổ tay kiến thức"
         subtitle="Ghi chú và takeaway từ các bài nghiên cứu. Tìm kiếm toàn văn."
         actions={
           <span className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
@@ -89,7 +88,7 @@ export default function NotesPage() {
         </Alert>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <Card>
           <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Ghi chú mới</h2>
           <div className="mt-3 space-y-3">
@@ -121,7 +120,7 @@ export default function NotesPage() {
           </div>
         </Card>
 
-        <Card className="lg:col-span-2">
+        <Card className="xl:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
               Tất cả ghi chú

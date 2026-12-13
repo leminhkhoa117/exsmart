@@ -218,8 +218,8 @@ export default function BodyLog() {
         }
       />
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="md:col-span-2 xl:col-span-2">
           <Card>
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
               <div>
@@ -250,9 +250,9 @@ export default function BodyLog() {
             ) : (
               <form onSubmit={onSubmit} className="space-y-6" noValidate>
                 <section className="border-t border-line pt-5 dark:border-white/[0.08]">
-                  <h3 className="mb-3 font-display text-[17px] font-semibold text-slate-900 dark:text-slate-100">
+                  <h2 className="mb-3 font-display text-[17px] font-semibold text-slate-900 dark:text-slate-100">
                     Chỉ số chính
-                  </h3>
+                  </h2>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <NumField
                       label="Cân nặng (kg) *"
@@ -278,9 +278,9 @@ export default function BodyLog() {
                 </section>
 
                 <section className="border-t border-line pt-5 dark:border-white/[0.08]">
-                  <h3 className="mb-1 font-display text-[17px] font-semibold text-slate-900 dark:text-slate-100">
+                  <h2 className="mb-1 font-display text-[17px] font-semibold text-slate-900 dark:text-slate-100">
                     Số đo (cm)
-                  </h3>
+                  </h2>
                   <p className="mb-3 text-xs text-slate-500 dark:text-slate-400">
                     Cần vòng cổ + vòng bụng (nữ thêm vòng mông) để tính % mỡ US Navy.
                   </p>
@@ -299,9 +299,9 @@ export default function BodyLog() {
                 </section>
 
                 <section className="border-t border-line pt-5 dark:border-white/[0.08]">
-                  <h3 className="mb-3 font-display text-[17px] font-semibold text-slate-900 dark:text-slate-100">
+                  <h2 className="mb-3 font-display text-[17px] font-semibold text-slate-900 dark:text-slate-100">
                     Lối sống &amp; dinh dưỡng
-                  </h3>
+                  </h2>
                   <div className="grid gap-3 sm:grid-cols-3">
                     {LIFESTYLE.map(({ key, label, step }) => (
                       <NumField
@@ -352,9 +352,9 @@ export default function BodyLog() {
 
         <div className="space-y-4">
           <Card>
-            <h3 className="font-display text-[16px] font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-[16px] font-semibold text-slate-900 dark:text-slate-100">
               Chỉ số đã tính
-            </h3>
+            </h2>
             {computed && Object.keys(computed).length ? (
               <dl className="mt-2 divide-y divide-line dark:divide-white/[0.07]">
                 {[
@@ -427,9 +427,9 @@ export default function BodyLog() {
           </Card>
 
           <Card>
-            <h3 className="font-display text-[16px] font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-[16px] font-semibold text-slate-900 dark:text-slate-100">
               Ảnh tiến độ
-            </h3>
+            </h2>
             <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
               Ảnh chỉ bạn xem (yêu cầu đăng nhập). Hãy lưu cân nặng trước khi thêm ảnh.
             </p>
@@ -497,7 +497,7 @@ export default function BodyLog() {
                     </a>
                     <button
                       type="button"
-                      className="absolute right-1 top-1 rounded-full bg-slate-950/60 p-1 text-white opacity-0 transition group-hover:opacity-100"
+                      className="absolute right-1 top-1 rounded-full bg-slate-950/60 p-1.5 text-white transition hover:bg-slate-950/80 focus-visible:opacity-100 md:opacity-0 md:group-hover:opacity-100"
                       onClick={() => {
                         dialog
                           .confirm({
@@ -522,7 +522,7 @@ export default function BodyLog() {
           </Card>
 
           <Card>
-            <h3 className="card-title">30 ngày gần nhất</h3>
+            <h2 className="card-title">30 ngày gần nhất</h2>
             <div className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
               {recentLogs.length ? (
                 recentLogs

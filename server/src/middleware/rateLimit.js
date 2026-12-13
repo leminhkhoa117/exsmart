@@ -61,6 +61,17 @@ export const calcLimiter = rateLimit({
   skip,
 });
 
+// Tra cứu mã vạch: chủ yếu tốn quota upstream (OFF 15 req/phút/IP phía server)
+// nên cache đã lọc phần lớn; giới hạn này chỉ chặn vòng lặp quét tay bất thường.
+export const barcodeLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 30,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: json('Bạn tra mã vạch quá nhanh, vui lòng chờ một chút.'),
+  skip,
+});
+
 // Dùng cho các endpoint gọi AI (Giai đoạn 2+)
 export const aiLimiter = rateLimit({
   windowMs: 60 * 1000,

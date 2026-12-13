@@ -70,7 +70,6 @@ export default function FlashcardsPage() {
   return (
     <div>
       <PageHeader
-        title="Flashcard"
         subtitle="Ôn tập ngắt quãng theo SM-2. Thẻ đến hạn sẽ xuất hiện đầu tiên."
         actions={
           <div className="flex items-center gap-2">
@@ -129,8 +128,8 @@ export default function FlashcardsPage() {
         </Card>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="xl:col-span-2">
           {dueQuery.isLoading ? (
             <Card>
               <Spinner />

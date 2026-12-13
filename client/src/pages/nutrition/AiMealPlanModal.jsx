@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Alert, Card, Field, Icon, Spinner, Portal } from '../../components/ui.jsx';
+import { Alert, Card, Field, Icon, Modal, Spinner } from '../../components/ui.jsx';
 import { useDialog } from '../../components/DialogProvider.jsx';
 import MarkdownText from '../../components/MarkdownText.jsx';
 import { aiSuggestMealPlan, createMealPlan } from '../../api/mealPlans.js';
@@ -187,14 +187,7 @@ export default function AiMealPlanModal({ onClose, onSaved }) {
   };
 
   return (
-    <Portal>
-      <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 sm:items-center sm:p-4">
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="AI đề xuất kế hoạch ăn uống"
-          className="max-h-[94vh] w-full overflow-auto rounded-t-lg bg-surface p-5 shadow-overlay sm:max-w-3xl sm:rounded-lg"
-        >
+    <Modal label="AI đề xuất kế hoạch ăn uống" onClose={onClose} className="sm:max-w-3xl">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="mt-1 font-display text-[20px] font-semibold text-slate-900 dark:text-white">
@@ -516,8 +509,6 @@ export default function AiMealPlanModal({ onClose, onSaved }) {
               </div>
             </>
           )}
-        </div>
-      </div>
-    </Portal>
+    </Modal>
   );
 }

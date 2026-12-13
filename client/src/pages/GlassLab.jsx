@@ -25,7 +25,7 @@ function RangeControl({ item, value, onChange }) {
         <span className="text-[12px] font-medium text-slate-700 dark:text-slate-200">
           {item.label}
         </span>
-        <span className="font-mono text-[10.5px] text-slate-500 dark:text-slate-400">
+        <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
           {Number(value).toFixed(item.step < 1 ? 2 : 0)}
           {item.suffix || ''}
         </span>
@@ -155,7 +155,7 @@ export default function GlassLab() {
               optics={{ bezel: 18, refraction: 26, dispersion: 0, specular: 0.6 }}
               className="max-w-[290px] rounded-xl p-4 text-white"
             >
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">
                 floating toolbar
               </p>
               <p className="mt-1 font-display text-xl font-semibold">Liquid Glass</p>
@@ -183,14 +183,14 @@ export default function GlassLab() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/60">
                   panel · content over glass
                 </p>
                 <p className="mt-1 font-display text-lg font-semibold">
                   Nội dung chảy bên dưới
                 </p>
               </div>
-              <span className="rounded-full border border-white/25 px-2 py-0.5 font-mono text-[10px] text-white/75">
+              <span className="rounded-full border border-white/25 px-2 py-0.5 font-mono text-[11px] text-white/75">
                 {params.profile}
               </span>
             </div>
@@ -214,7 +214,7 @@ export default function GlassLab() {
         <aside className="panel h-fit p-4">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Trial optics</h2>
-            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">
+            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400">
               live
             </span>
           </div>
@@ -232,7 +232,7 @@ export default function GlassLab() {
           <label className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3 text-[12px] font-medium text-slate-700 dark:border-white/[0.08] dark:text-slate-200">
             <span>
               Fixed frost override
-              <span className="mt-0.5 block text-[10.5px] font-normal text-slate-500 dark:text-slate-400">
+              <span className="mt-0.5 block text-[11px] font-normal text-slate-500 dark:text-slate-400">
                 Tắt lens để so sánh fallback.
               </span>
             </span>
@@ -258,7 +258,7 @@ export default function GlassLab() {
             </select>
           </label>
 
-          <p className="mt-4 text-[10.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="mt-4 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
             Copy JSON rồi hard-code vào <code>DEFAULT_GLASS_OPTICS</code> hoặc optics của
             từng surface. Slider không lưu vào localStorage.
           </p>

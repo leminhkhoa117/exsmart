@@ -63,6 +63,7 @@ Repo đã có `render.yaml` (Blueprint).
 | `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET` | Render tự sinh trong `render.yaml` |
 | `AI_API_KEY` | key OpenCode Go (chỉ ở backend) |
 | `CONTACT_EMAIL` | email liên hệ Crossref/Unpaywall |
+| `OPENFOODFACTS_USER_AGENT` | Tùy chọn; để trống thì ghép từ `CONTACT_EMAIL` cho tra cứu mã vạch (Open Food Facts). Collection `foodcaches`/`foodfavorites` tự tạo khi chạy, không cần migration. |
 | `PDF_MAX_MB` | `20` |
 | `SENTRY_DSN` / `VITE_SENTRY_DSN` | Tùy chọn; để trống để tắt Sentry. Xem `docs/MONITORING.md` |
 

@@ -22,7 +22,7 @@ export default function LearningTodayCard() {
         <div className="px-4 py-4 sm:px-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
+              <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
                 <Icon name="notebook" className="h-3.5 w-3.5" />
                 Học hôm nay
               </p>
@@ -38,7 +38,7 @@ export default function LearningTodayCard() {
                 <p className="font-mono text-[17px] font-semibold tabular-nums text-slate-800 dark:text-slate-100">
                   {data.streakDays}
                 </p>
-                <p className="font-mono text-[9.5px] uppercase tracking-wide text-slate-400 dark:text-slate-500">
+                <p className="font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
                   ngày streak
                 </p>
               </div>
@@ -99,7 +99,7 @@ export default function LearningTodayCard() {
 
           {data.week.appliedLessons?.length > 0 && (
             <div className="mt-2 border-t border-pine-200/50 pt-2 dark:border-pine-900/40">
-              <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                 Đã áp dụng tuần này
               </p>
               <div className="mt-1 flex flex-wrap gap-1.5">
@@ -107,7 +107,7 @@ export default function LearningTodayCard() {
                   <Link
                     key={item.slug}
                     to={`/learn?lesson=${item.slug}`}
-                    className="max-w-full truncate rounded-md bg-white/60 px-2 py-0.5 text-[10.5px] font-medium text-pine-800 hover:underline dark:bg-white/[0.06] dark:text-pine-200"
+                    className="max-w-full truncate rounded-md bg-white/60 px-2 py-0.5 text-[11px] font-medium text-pine-800 hover:underline dark:bg-white/[0.06] dark:text-pine-200"
                   >
                     {item.title}
                   </Link>

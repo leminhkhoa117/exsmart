@@ -60,6 +60,9 @@ services:
         value: "30"
       - key: CONTACT_EMAIL
         sync: false
+      # User-Agent cho Open Food Facts (tra cứu mã vạch). Để trống = ghép từ CONTACT_EMAIL.
+      - key: OPENFOODFACTS_USER_AGENT
+        sync: false
       - key: PDF_MAX_MB
         value: "20"
       # Monitoring tùy chọn: để trống SENTRY_DSN/VITE_SENTRY_DSN để tắt.

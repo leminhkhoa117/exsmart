@@ -40,7 +40,7 @@ export default function MuscleAtlasModal({ slug, onClose }) {
       >
         <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-4 py-3 dark:border-white/10 sm:px-5">
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400 dark:text-slate-500">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
               Human Atlas 3D
             </p>
             <h2 className="mt-0.5 truncate text-base font-bold text-slate-900 dark:text-white">

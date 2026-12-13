@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
-import { Alert, Field, Icon, Spinner, Portal } from '../../components/ui.jsx';
+import { Alert, Field, Icon, Modal, Spinner } from '../../components/ui.jsx';
 import { createMealPlan, updateMealPlan } from '../../api/mealPlans.js';
 import { getErrorMessage } from '../../api/client.js';
 import { addDaysKey, daysBetween, formatDateKey, todayKey } from '../../lib/date.js';
@@ -274,14 +274,7 @@ export default function MealPlanEditorModal({ plan, onClose, onSaved }) {
   const selectedDay = draft.cycleDays[dayIndex];
 
   return (
-    <Portal>
-      <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 sm:items-center sm:p-4">
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Sửa kế hoạch ăn uống"
-          className="max-h-[94vh] w-full overflow-auto rounded-t-lg bg-surface p-5 shadow-overlay sm:max-w-4xl sm:rounded-lg"
-        >
+    <Modal label="Sửa kế hoạch ăn uống" onClose={onClose} className="sm:max-w-4xl">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="mt-1 font-display text-[20px] font-semibold text-slate-900 dark:text-white">
@@ -680,8 +673,6 @@ export default function MealPlanEditorModal({ plan, onClose, onSaved }) {
               {formatDateKey(draft.startDate, true)} → {formatDateKey(draft.endDate, true)}
             </span>
           </div>
-        </div>
-      </div>
-    </Portal>
+    </Modal>
   );
 }

@@ -99,7 +99,7 @@ export default function SynthesizeFullTextCard({ summaries = [] }) {
             </Alert>
           ) : null}
           {mutation.data.papers?.length ? (
-            <p className="mt-2 text-[10px] leading-relaxed text-emerald-800/70 dark:text-emerald-200/60">
+            <p className="mt-2 text-[11px] leading-relaxed text-emerald-800/70 dark:text-emerald-200/60">
               Nguồn: {mutation.data.papers.map((paper) => `[${paper.id}] ${paper.title}`).join(' · ')}
             </p>
           ) : null}

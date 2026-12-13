@@ -146,10 +146,6 @@ export default function Dashboard() {
         </div>
       )}
 
-      <div className="mb-4">
-        <LearningTodayCard />
-      </div>
-
       {/* Signature: ruled measurement strip */}
       <section className="panel overflow-hidden p-0" aria-label="Chỉ số mới nhất">
         <div className="metric-grid grid grid-cols-2 gap-px bg-line dark:bg-white/[0.08] lg:grid-cols-4">
@@ -211,9 +207,13 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+      <div className="mt-4">
+        <LearningTodayCard />
+      </div>
+
+      <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <Panel
-          className="lg:col-span-2"
+          className="xl:col-span-2"
           title="Xu hướng cân nặng"
           note="Đường liền là cân nặng; đường nét đứt là trung bình trượt 7 ngày."
           actions={<Badge>90 ngày</Badge>}
@@ -321,7 +321,7 @@ export default function Dashboard() {
                 key={step.text}
                 className="flex items-start gap-3 px-4 py-3 transition-colors hover:bg-paper-2/40 sm:px-5 dark:hover:bg-white/[0.015]"
               >
-                <span className="mt-0.5 rounded bg-paper-2 px-1.5 py-0.5 font-mono text-[10.5px] tabular-nums text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
+                <span className="mt-0.5 rounded bg-paper-2 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <p className="min-w-0 flex-1 text-[12.5px] leading-relaxed text-slate-600 dark:text-slate-300">

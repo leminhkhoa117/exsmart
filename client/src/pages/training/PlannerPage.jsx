@@ -121,7 +121,7 @@ function ProgramDays({ days }) {
                 </ul>
               </div>
             )}
-            <table className="table-clinical min-w-full">
+            <div className="table-frame"><div className="table-frame-inner"><table className="table-clinical min-w-[560px]">
               <thead className="text-left uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 <tr>
                   <th className="py-1.5">Bài</th>
@@ -143,17 +143,17 @@ function ProgramDays({ days }) {
                     <td className="py-1.5 font-medium text-slate-700 dark:text-slate-200">
                       {exercise.name}
                     </td>
-                    <td className="py-1.5 text-slate-500">
+                    <td className="py-1.5 text-slate-500 dark:text-slate-400">
                       {MUSCLE_LABELS_VI[exercise.muscleGroup] || exercise.muscleGroup}
                     </td>
-                    <td className="py-1.5 text-slate-500">
+                    <td className="py-1.5 text-slate-500 dark:text-slate-400">
                       {exercise.sets} × {exercise.repRange.min}-{exercise.repRange.max}
                     </td>
-                    <td className="py-1.5 text-slate-500">{exercise.targetRir}</td>
+                    <td className="py-1.5 text-slate-500 dark:text-slate-400">{exercise.targetRir}</td>
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div></div>
           </div>
         </details>
       ))}
@@ -247,7 +247,6 @@ export default function PlannerPage() {
   return (
     <div>
       <PageHeader
-        title="Giáo án"
         subtitle="Tạo giáo án theo quy tắc hoặc để AI đề xuất, đếm volume theo nhóm cơ và cảnh báo thiếu/quá nhiều."
         actions={
           <div className="flex flex-wrap items-center gap-2">
@@ -465,7 +464,7 @@ export default function PlannerPage() {
         </Panel>
       )}
 
-      <div className={clsx('grid gap-4', programs.length > 0 && 'lg:grid-cols-3')}>
+      <div className={clsx('grid gap-4', programs.length > 0 && 'md:grid-cols-2 xl:grid-cols-3')}>
         <Panel
           className={clsx(programs.length > 0 && 'lg:col-span-1')}
           title="Giáo án của bạn"
@@ -509,7 +508,7 @@ export default function PlannerPage() {
         </Panel>
 
         {programs.length > 0 && (
-          <Panel className="lg:col-span-2">
+          <Panel className="xl:col-span-2">
             {!selectedId && (
               <EmptyState
                 icon="clipboard"
@@ -577,7 +576,7 @@ export default function PlannerPage() {
                       mức tham khảo cho người tập trung cấp.
                     </InfoTip>
                   </p>
-                  <p className="num text-[11px] text-slate-500">{totalSets} set/tuần</p>
+                  <p className="num text-[11px] text-slate-500 dark:text-slate-400">{totalSets} set/tuần</p>
                 </div>
                 <div className="mt-2">
                   <VolumeBars volume={volume} />

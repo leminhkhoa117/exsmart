@@ -79,6 +79,7 @@ function NavItem({ item, active, onClick, rail = false }) {
       to={item.to}
       onClick={onClick}
       title={rail ? item.label : undefined}
+      aria-label={rail ? item.label : undefined}
       aria-current={active ? 'page' : undefined}
       className={clsx(
         'group relative flex h-9 items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium transition-all duration-150',
@@ -96,7 +97,6 @@ function NavItem({ item, active, onClick, rail = false }) {
         )}
       />
       {!rail && <span className="truncate">{item.label}</span>}
-      {!rail && active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-pine-300" />}
     </Link>
   );
 }
@@ -129,7 +129,7 @@ function SidebarContent({ onNavigate, rail = false, onCollapse, onExpand }) {
             title="Thu gọn thanh điều hướng"
             aria-label="Thu gọn thanh điều hướng"
             aria-expanded="true"
-            className="ml-auto hidden h-7 w-7 shrink-0 place-items-center rounded text-white/40 transition-colors hover:bg-white/[0.06] hover:text-white lg:grid"
+            className="ml-auto hidden h-7 w-7 shrink-0 place-items-center rounded text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white lg:grid"
           >
             <Icon name="chevronRight" className="h-4 w-4 rotate-180" />
           </button>
@@ -167,7 +167,7 @@ function SidebarContent({ onNavigate, rail = false, onCollapse, onExpand }) {
             title="Mở rộng thanh điều hướng"
             aria-label="Mở rộng thanh điều hướng"
             aria-expanded="false"
-            className="mb-1 hidden h-9 w-full items-center justify-center rounded-md text-white/40 transition-colors hover:bg-white/[0.05] hover:text-white lg:flex"
+            className="mb-1 hidden h-9 w-full items-center justify-center rounded-md text-white/65 transition-colors hover:bg-white/[0.05] hover:text-white lg:flex"
           >
             <Icon name="chevronRight" className="h-4 w-4" />
           </button>
@@ -199,7 +199,7 @@ function SidebarContent({ onNavigate, rail = false, onCollapse, onExpand }) {
             <>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[12px] font-medium text-white/90">{user?.name}</span>
-                <span className="sidebar-user-email block truncate text-[11px] text-white/40">{user?.email}</span>
+                <span className="sidebar-user-email block truncate text-[11px] text-white/60">{user?.email}</span>
               </span>
               <button
                 type="button"
@@ -209,7 +209,7 @@ function SidebarContent({ onNavigate, rail = false, onCollapse, onExpand }) {
                   logout();
                   navigate('/login');
                 }}
-                className="grid h-7 w-7 place-items-center rounded text-white/40 transition-colors hover:bg-white/[0.06] hover:text-white"
+                className="grid h-9 w-9 place-items-center rounded text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white"
               >
                 <Icon name="logout" className="h-3.5 w-3.5" />
               </button>
@@ -229,6 +229,10 @@ export default function Layout({ children }) {
     ? Boolean(headerConfig?.enabled)
     : (customization?.components?.header || 'glass') === 'glass';
   const HeaderShell = liquidHeader ? Glass : 'header';
+  // Bottom-nav chỉ dùng kính khi Liquid bật và component này được bật; chế độ
+  // Standard mặc định nền đặc để chữ luôn đọc rõ trên mọi nội dung cuộn qua.
+  const liquidBottomNav = liquidMaterial && Boolean(customization?.glassComponents?.bottomNav?.enabled);
+  const BottomNavShell = liquidBottomNav ? Glass : 'nav';
   const { offline } = useAuth();
   const location = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -317,7 +321,7 @@ export default function Layout({ children }) {
             </Link>
 
             <div className="hidden min-w-0 items-center gap-2 md:flex">
-              <span className="header-crumb rounded bg-paper-2 px-2 py-0.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-pine-700 dark:bg-white/[0.06] dark:text-pine-300">
+              <span className="header-crumb rounded bg-paper-2 px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-pine-700 dark:bg-white/[0.06] dark:text-pine-300">
                 {section}
               </span>
               {activeLabel && (
@@ -368,7 +372,7 @@ export default function Layout({ children }) {
           </div>
         ) : null}
 
-        <main className="mx-auto w-full max-w-[1320px] px-4 pb-28 pt-6 sm:px-6 lg:px-8 lg:pb-14 lg:pt-8">
+        <main className="mx-auto w-full max-w-[1320px] px-4 pb-[calc(72px+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:pb-14 lg:px-8 lg:pt-8">
           <div key={location.pathname} className="animate-fade-up">
             {children}
           </div>
@@ -376,12 +380,12 @@ export default function Layout({ children }) {
       </div>
 
       {/* Mobile bottom nav */}
-      <Glass
-        as="nav"
+      <BottomNavShell
+        {...(liquidBottomNav
+          ? { as: 'nav', variant: 'panel', optics: BOTTOM_NAV_GLASS_OPTICS }
+          : {})}
         aria-label="Điều hướng nhanh"
-        variant="panel"
-        optics={BOTTOM_NAV_GLASS_OPTICS}
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line pb-[env(safe-area-inset-bottom)] md:hidden dark:border-white/[0.08]"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden dark:border-white/[0.08] dark:bg-surface-deep/95"
       >
         <div className="mx-auto grid max-w-md grid-cols-5">
           {MOBILE_NAV.map((item) => {
@@ -395,7 +399,7 @@ export default function Layout({ children }) {
                 aria-current={active ? 'page' : undefined}
                 className={clsx(
                   'flex flex-col items-center gap-1 py-2 text-[11px] font-medium',
-                  active ? 'text-pine-700 dark:text-pine-300' : 'text-slate-500 dark:text-slate-400 dark:text-slate-500',
+                  active ? 'text-pine-700 dark:text-pine-300' : 'text-slate-500 dark:text-slate-300',
                 )}
               >
                 <Icon name={item.icon} className="h-[18px] w-[18px]" />
@@ -404,7 +408,7 @@ export default function Layout({ children }) {
             );
           })}
         </div>
-      </Glass>
+      </BottomNavShell>
 
       {/* Mobile drawer */}
       {drawerOpen && (
@@ -424,7 +428,7 @@ export default function Layout({ children }) {
             <button
               type="button"
               onClick={() => setDrawerOpen(false)}
-              className="absolute right-2 top-3 z-10 grid h-8 w-8 place-items-center rounded text-white/60 hover:bg-white/[0.08] hover:text-white"
+              className="absolute right-2 top-2 z-10 grid h-10 w-10 place-items-center rounded text-white/75 hover:bg-white/[0.08] hover:text-white"
               aria-label="Đóng menu"
             >
               <Icon name="close" className="h-4 w-4" />

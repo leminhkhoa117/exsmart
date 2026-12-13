@@ -126,8 +126,8 @@ export const manualMealSchema = z
     mealType: z.enum(['breakfast', 'lunch', 'dinner', 'snack']).default('lunch'),
     description: z.string().max(1000).optional().default(''),
     notes: z.string().max(2000).optional().default(''),
-    // 'ai' = số do AI ước tính (người dùng có thể đã sửa), 'manual' = tự nhập hoàn toàn.
-    source: z.enum(['ai', 'manual']).default('manual'),
+    // 'ai' = AI ước tính, 'manual' = tự nhập, 'barcode' = tra mã vạch (người dùng có thể sửa gam).
+    source: z.enum(['ai', 'manual', 'barcode']).default('manual'),
     confidence: z.enum(['low', 'medium', 'high']).optional(),
     assumptions: z.array(z.string().trim().max(300)).max(10).optional(),
     items: z.array(mealItemSchema).min(1, 'Cần ít nhất 1 món').max(30),

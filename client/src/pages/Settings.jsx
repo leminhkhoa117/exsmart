@@ -182,8 +182,8 @@ export default function Settings() {
         </Alert>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <Card id="profile-card" className="scroll-mt-20 lg:col-span-2">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <Card id="profile-card" className="scroll-mt-20 md:col-span-2 xl:col-span-2">
           <h2 className="text-base font-semibold text-slate-900 dark:text-white">Hồ sơ cá nhân</h2>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             Giới tính, ngày sinh, chiều cao và cân nặng được dùng để tính BMR, TDEE, % mỡ và FFMI.
@@ -263,7 +263,7 @@ export default function Settings() {
               </Field>
             </div>
 
-            <div className="rounded-lg border border-slate-200 p-3.5 dark:border-slate-800">
+            <div className="border-t border-line pt-4 dark:border-white/[0.08]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
@@ -328,6 +328,7 @@ export default function Settings() {
                 type="button"
                 onClick={toggle}
                 role="switch"
+                aria-label="Chế độ tối"
                 aria-checked={isDark}
                 className={`relative h-7 w-12 rounded-full transition ${
                   isDark ? 'bg-brand-600' : 'bg-slate-300 dark:bg-slate-700'
@@ -387,7 +388,7 @@ export default function Settings() {
               </div>
 
               <label className="mt-3 block">
-                <span className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+                <span className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
                   <span>Độ trong</span>
                   <span>{Math.round(glass.settings.clarity * 100)}%</span>
                 </span>
@@ -416,6 +417,7 @@ export default function Settings() {
                 <button
                   type="button"
                   role="switch"
+                  aria-label="Thấu kính khúc xạ"
                   aria-checked={glass.settings.refraction && glass.supported}
                   disabled={!glass.supported}
                   onClick={() =>
@@ -448,7 +450,7 @@ export default function Settings() {
                   {currentTheme.name} · chọn bảng màu, hiệu ứng và biến thể component
                 </span>
               </span>
-              <Icon name="arrowRight" className="h-4 w-4 shrink-0 text-slate-400" />
+              <Icon name="arrowRight" className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
             </Link>
           </Card>
 
@@ -482,7 +484,7 @@ export default function Settings() {
                   Token: {(aiUsage.tokensIn + aiUsage.tokensOut).toLocaleString('vi-VN')} · Chi phí
                   hôm nay: ${Number(aiUsage.costUsd || 0).toFixed(4)}
                 </p>
-                <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-500">
+                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                   Mỗi loại có quota riêng, làm mới theo ngày (UTC+7).
                 </p>
               </div>

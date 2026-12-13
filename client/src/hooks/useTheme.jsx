@@ -65,7 +65,22 @@ function persistBootVars(customization) {
   }
 }
 
+const STUDIO_FONT_URL =
+  'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap';
+
+/** Tải lười các cặp font của Theme Studio (6 họ) — người dùng mặc định Journal không phải trả chi phí này. */
+export function ensureStudioFonts() {
+  if (typeof document === 'undefined') return;
+  if (document.getElementById('ts-studio-fonts')) return;
+  const link = document.createElement('link');
+  link.id = 'ts-studio-fonts';
+  link.rel = 'stylesheet';
+  link.href = STUDIO_FONT_URL;
+  document.head.appendChild(link);
+}
+
 function applyRoot(customization, mode) {
+  if (customization.typeId && customization.typeId !== 'journal') ensureStudioFonts();
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
   const vars = buildStudioVars(customization, mode);

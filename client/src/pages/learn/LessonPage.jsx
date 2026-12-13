@@ -181,12 +181,12 @@ function LessonImage({ image }) {
             loading="lazy"
             className="mx-auto max-h-[300px] sm:max-h-[380px] lg:max-h-[420px] w-auto max-w-full rounded-md object-contain"
           />
-          <span className="mt-1.5 flex items-center justify-center gap-1 text-[10px] font-medium uppercase tracking-wide text-slate-400 opacity-0 transition-opacity group-hover:opacity-100 dark:text-slate-500">
+          <span className="mt-1.5 flex items-center justify-center gap-1 text-[11px] font-medium uppercase tracking-wide text-slate-500 opacity-0 transition-opacity group-hover:opacity-100 dark:text-slate-400">
             <Icon name="search" className="h-3 w-3" />
             Bấm để phóng to
           </span>
         </button>
-        <figcaption className="mx-auto mt-1.5 max-w-[480px] text-center text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
+        <figcaption className="mx-auto mt-1.5 max-w-[480px] text-center text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
           <span className="font-medium text-slate-500 dark:text-slate-400">{image.caption}</span>
           {image.source && (
             <>
@@ -252,7 +252,7 @@ function LessonImage({ image }) {
             <span className="mx-1 h-4 w-px bg-white/15" />
             <button
               type="button"
-              className="grid h-7 w-7 place-items-center rounded text-[10px] font-bold text-white/70 transition hover:bg-white/15 hover:text-white"
+              className="grid h-7 w-7 place-items-center rounded text-[11px] font-bold text-white/70 transition hover:bg-white/15 hover:text-white"
               onClick={resetZoom}
               title="Vừa màn hình (0)"
             >
@@ -299,7 +299,7 @@ function LessonImage({ image }) {
             <p className="text-[11px] leading-relaxed text-white/50">
               {image.caption}
               <br />
-              <span className="text-[10px] text-white/30">
+              <span className="text-[11px] text-white/30">
                 Cuộn chuột để zoom · Kéo để di chuyển · Esc để đóng
               </span>
             </p>
@@ -333,7 +333,7 @@ function RelatedRow({ lesson, evidence }) {
         <h3 className="text-sm font-bold text-slate-900 dark:text-white">Kết nối với app</h3>
         {related.muscles.length > 0 && (
           <div>
-            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Xem cơ trong mô hình 3D
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -353,7 +353,7 @@ function RelatedRow({ lesson, evidence }) {
         )}
       {related.exercises.length > 0 && (
         <div>
-          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Bài tập liên quan (thư viện 110 bài)
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -372,7 +372,7 @@ function RelatedRow({ lesson, evidence }) {
       )}
       {related.calculators.length > 0 && (
         <div>
-          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Máy tính áp dụng ngay
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -392,7 +392,7 @@ function RelatedRow({ lesson, evidence }) {
       )}
       {related.conditions.length > 0 && (
         <div>
-          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Bệnh nền / chấn thương liên quan
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -410,7 +410,7 @@ function RelatedRow({ lesson, evidence }) {
       )}
       {evidence.length > 0 && (
         <div>
-          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Nghiên cứu trong thư viện bằng chứng
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -537,7 +537,7 @@ function TermsCard({ terms }) {
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                   {term.en}
                 </p>
                 <p className="mt-0.5 font-display text-[14.5px] font-semibold leading-snug text-slate-800 dark:text-slate-100">
@@ -666,7 +666,7 @@ function QuizSection({ lesson }) {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-pine-200 bg-pine-50/60 px-4 py-3 dark:border-pine-800/60 dark:bg-pine-950/30">
             <p className="font-mono text-[30px] font-semibold leading-none tabular-nums text-pine-700 dark:text-pine-300">
               {correctCount}
-              <span className="text-[18px] text-slate-400 dark:text-slate-500">
+              <span className="text-[18px] text-slate-500 dark:text-slate-400">
                 /{graded.total}
               </span>
             </p>
@@ -678,7 +678,7 @@ function QuizSection({ lesson }) {
                     ? 'Được hơn nửa — làm lại để chắc tay.'
                     : 'Đáng làm lại một lượt sau khi đọc lại các phần liên quan.'}
               </p>
-              <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-wide text-slate-400 dark:text-slate-500">
+              <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 Điểm tốt nhất: {graded.quizBest}% · lần làm: {graded.quizAttempts}
               </p>
             </div>
@@ -758,7 +758,7 @@ function QuizSection({ lesson }) {
                     >
                       <span
                         className={clsx(
-                          'grid h-5 w-5 shrink-0 place-items-center rounded text-[10px] font-extrabold',
+                          'grid h-5 w-5 shrink-0 place-items-center rounded text-[11px] font-extrabold',
                           isCorrect
                             ? 'bg-emerald-600 text-white'
                             : isWrong
@@ -836,7 +836,7 @@ function QuizSection({ lesson }) {
           )}
         </button>
         {!graded && answeredCount < questions.length && (
-          <span className="text-[11px] text-slate-400 dark:text-slate-500">
+          <span className="text-[11px] text-slate-500 dark:text-slate-400">
             Còn {questions.length - answeredCount} câu chưa chọn.
           </span>
         )}
@@ -845,7 +845,7 @@ function QuizSection({ lesson }) {
       {aiQuestions.length > 0 && (
         <div className="space-y-3 border-t border-line pt-3 dark:border-white/[0.08]">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Bộ câu hỏi AI bổ sung
             </p>
             {aiSubmitted && (
@@ -1222,7 +1222,7 @@ export default function LessonPage({ slug, onBack }) {
           title={`Ôn tập: ${lesson.title}`}
           subtitle="Chế độ ôn tập chỉ hiện quiz cuối bài — làm lại để kiểm tra trí nhớ thay vì đọc lại từ đầu."
           meta={
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
               <span className="font-mono">
                 {lesson.quiz.length} câu quiz · {lesson.minutes} phút
               </span>
@@ -1267,7 +1267,7 @@ export default function LessonPage({ slug, onBack }) {
           title={lesson.title}
           subtitle={lesson.subtitle}
           meta={
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
               <span className="inline-flex items-center gap-1">
                 <Icon name="book" className="h-3.5 w-3.5" />
                 {MODULE_LABELS[lesson.module]}
@@ -1454,10 +1454,10 @@ export default function LessonPage({ slug, onBack }) {
               >
                 <Icon
                   name="arrowUpRight"
-                  className="h-4 w-4 shrink-0 rotate-[-135deg] text-slate-400 transition-transform group-hover:-translate-x-0.5 group-hover:translate-y-0.5"
+                  className="h-4 w-4 shrink-0 rotate-[-135deg] text-slate-500 dark:text-slate-400 transition-transform group-hover:-translate-x-0.5 group-hover:translate-y-0.5"
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                     Bài trước · {neighbours.prev.minutes}′
                   </span>
                   <span className="block truncate text-[13px] font-semibold text-slate-700 dark:text-slate-200">
@@ -1475,7 +1475,7 @@ export default function LessonPage({ slug, onBack }) {
                 className="group flex min-w-0 items-center gap-3 rounded-lg border border-pine-200 bg-pine-50/60 px-4 py-3 text-right transition-colors hover:border-pine-300 hover:bg-pine-50 dark:border-pine-800/60 dark:bg-pine-950/30 dark:hover:border-pine-700"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-pine-700 dark:text-pine-300">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-pine-700 dark:text-pine-300">
                     Bài tiếp theo · {neighbours.next.minutes}′
                   </span>
                   <span className="block truncate text-[13px] font-semibold text-slate-800 dark:text-slate-100">
@@ -1494,14 +1494,14 @@ export default function LessonPage({ slug, onBack }) {
                 className="group flex min-w-0 items-center justify-end gap-3 rounded-lg border border-line bg-surface px-4 py-3 text-right transition-colors hover:border-line-strong hover:bg-paper-2 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/20 dark:hover:bg-white/[0.05]"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
+                  <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                     Hết giáo trình
                   </span>
                   <span className="block truncate text-[13px] font-semibold text-slate-700 dark:text-slate-200">
                     Xem lại toàn bộ giáo trình
                   </span>
                 </span>
-                <Icon name="notebook" className="h-4 w-4 shrink-0 text-slate-400" />
+                <Icon name="notebook" className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
               </button>
             )}
           </nav>

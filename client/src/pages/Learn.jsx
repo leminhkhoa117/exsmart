@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
-import { Segmented } from '../components/ui.jsx';
+import { PageHeader, Segmented } from '../components/ui.jsx';
 import KeepAliveTabs from '../components/KeepAliveTabs.jsx';
 import GlossaryPage from './learn/GlossaryPage.jsx';
 import FlashcardsPage from './learn/FlashcardsPage.jsx';
@@ -66,6 +66,7 @@ export default function Learn() {
     <div>
       {/* Ẩn nhưng vẫn mounted: đóng bài học quay lại đúng state tab cũ. */}
       <div className={lessonOpen ? 'hidden' : undefined}>
+        <PageHeader title={TABS.find((t) => t.value === tab)?.label} />
         <div className="mb-4 overflow-x-auto">
           <Segmented options={TABS} value={tab} onChange={change} />
         </div>

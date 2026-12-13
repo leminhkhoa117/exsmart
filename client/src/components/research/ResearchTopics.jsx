@@ -48,7 +48,7 @@ export default function ResearchTopics({ onSelect, disabled = false }) {
               {topic.tags.slice(0, 3).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                  className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-500 dark:bg-slate-800 dark:text-slate-400"
                 >
                   {tag}
                 </span>

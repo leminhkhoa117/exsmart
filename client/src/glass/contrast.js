@@ -299,9 +299,13 @@ export function attachContrast(element, options = {}) {
   let interval = 0;
   let observer = null;
   let resizeObserver = null;
+  let intersectionObserver = null;
+  // Chỉ đo mẫu nền khi bề mặt thật sự nằm trong viewport; bề mặt ngoài màn hình
+  // không cần sample mỗi 1500ms (tiết kiệm layout read liên tục khi cuộn dài).
+  let visible = typeof IntersectionObserver === 'undefined';
 
   function evaluate() {
-    if (destroyed || !element.isConnected) return;
+    if (destroyed || !visible || !element.isConnected) return;
     if (document.visibilityState === 'hidden') return;
 
     const rect = element.getBoundingClientRect();
@@ -349,6 +353,16 @@ export function attachContrast(element, options = {}) {
     resizeObserver = new ResizeObserver(evaluate);
     resizeObserver.observe(element);
   }
+  if (typeof IntersectionObserver !== 'undefined') {
+    intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? false;
+        if (visible) evaluate();
+      },
+      { threshold: 0 },
+    );
+    intersectionObserver.observe(element);
+  }
   if (intervalMs > 0) interval = setInterval(evaluate, intervalMs);
 
   evaluate();
@@ -361,6 +375,7 @@ export function attachContrast(element, options = {}) {
       if (interval) clearInterval(interval);
       observer?.disconnect();
       resizeObserver?.disconnect();
+      intersectionObserver?.disconnect();
       window.removeEventListener('resize', evaluate);
       window.removeEventListener('scroll', scheduleScroll);
       document.removeEventListener('visibilitychange', onVisibility);

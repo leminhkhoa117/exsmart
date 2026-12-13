@@ -244,7 +244,7 @@ function LandingHeader({ user, isDark, onToggleTheme, onStart, busy, primaryLabe
         <a href="#top" className="flex min-w-0 items-center gap-2.5">
           <img src="/logo-mark.png" alt="" className="h-9 w-9 rounded-md" />
           <span className="font-display text-[17px] font-semibold tracking-[-0.01em]">PT Brain</span>
-          <span className="hidden font-mono text-[9px] uppercase tracking-[0.18em] text-pine-300/70 sm:inline">
+          <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-pine-300/70 sm:inline">
             Evidence-based
           </span>
         </a>
@@ -315,7 +315,7 @@ function PageShell({ icon, kicker, badge = 'Dữ liệu mẫu', children }) {
             {kicker}
           </span>
         </div>
-        <span className="shrink-0 rounded-full border border-ochre-300/25 bg-ochre-400/10 px-2 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.1em] text-ochre-200">
+        <span className="shrink-0 rounded-full border border-ochre-300/25 bg-ochre-400/10 px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ochre-200">
           {badge}
         </span>
       </div>
@@ -329,12 +329,12 @@ function DashboardMock() {
     <PageShell icon="dashboard" kicker="PT Brain / Hôm nay">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/45">Cân nặng</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/45">Cân nặng</p>
           <p className="mt-1 font-display text-[32px] leading-none">
             72,4 <span className="text-[13px] font-normal text-white/50">kg</span>
           </p>
         </div>
-        <span className="rounded-full border border-pine-300/25 bg-pine-400/10 px-2 py-1 font-mono text-[9px] text-pine-200">
+        <span className="rounded-full border border-pine-300/25 bg-pine-400/10 px-2 py-1 font-mono text-[11px] text-pine-200">
           MA7 · -0,3 kg
         </span>
       </div>
@@ -362,13 +362,13 @@ function DashboardMock() {
         <div className="rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
           <p className="font-mono text-[8.5px] uppercase tracking-[0.1em] text-white/45">Volume tuần</p>
           <p className="mt-1 font-display text-[18px] leading-none">
-            14 <span className="text-[10px] font-normal text-white/50">set</span>
+            14 <span className="text-[11px] font-normal text-white/50">set</span>
           </p>
         </div>
         <div className="rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
           <p className="font-mono text-[8.5px] uppercase tracking-[0.1em] text-white/45">Giấc ngủ</p>
           <p className="mt-1 font-display text-[18px] leading-none">
-            7h 20 <span className="text-[10px] font-normal text-white/50">/ đêm</span>
+            7h 20 <span className="text-[11px] font-normal text-white/50">/ đêm</span>
           </p>
         </div>
       </div>
@@ -419,14 +419,14 @@ function ResearchMock() {
           </p>
           <span className="font-mono text-[8px] text-pine-200">Đang đọc</span>
         </div>
-        <p className="mt-1.5 text-[10.5px] leading-relaxed text-white/65">
+        <p className="mt-1.5 text-[11px] leading-relaxed text-white/65">
           10–20 set/nhóm cơ/tuần cho hypertrophy; tăng dần volume và giữ kỹ thuật.
         </p>
         <div className="mt-2 flex gap-1.5">
-          <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 font-mono text-[7.5px] text-white/45">
+          <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 font-mono text-[11px] text-white/45">
             Mức 1
           </span>
-          <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 font-mono text-[7.5px] text-white/45">
+          <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 font-mono text-[11px] text-white/45">
             Open access
           </span>
         </div>
@@ -436,7 +436,7 @@ function ResearchMock() {
         <p className="font-mono text-[8.5px] uppercase tracking-[0.1em] text-white/45">
           Hỏi đáp trên bài
         </p>
-        <p className="mt-1 text-[10.5px] text-white/70">“Tôi nên tăng volume thế nào?”</p>
+        <p className="mt-1 text-[11px] text-white/70">“Tôi nên tăng volume thế nào?”</p>
         <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
           <span className="research-scan block h-full w-1/3 rounded-full bg-pine-300" />
         </div>
@@ -482,10 +482,10 @@ function TrainingMock() {
             className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-2"
           >
             <div className="min-w-0">
-              <p className="truncate text-[10.5px] text-white/80">{name}</p>
+              <p className="truncate text-[11px] text-white/80">{name}</p>
               <p className="font-mono text-[8px] text-white/35">{sets}</p>
             </div>
-            <span className="shrink-0 font-mono text-[9px] text-pine-200">{load}</span>
+            <span className="shrink-0 font-mono text-[11px] text-pine-200">{load}</span>
           </div>
         ))}
       </div>
@@ -539,7 +539,7 @@ function NutritionMock() {
               ['Fat', '72 g', 'w-[52%]'],
             ].map(([label, value, width]) => (
               <div key={label}>
-                <div className="flex justify-between font-mono text-[7.5px] text-white/40">
+                <div className="flex justify-between font-mono text-[11px] text-white/40">
                   <span>{label}</span>
                   <span>{value}</span>
                 </div>
@@ -565,7 +565,7 @@ function NutritionMock() {
             <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-pine-200/75">
               {meal}
             </span>
-            <span className="truncate text-[10px] text-white/65">{text}</span>
+            <span className="truncate text-[11px] text-white/65">{text}</span>
           </div>
         ))}
       </div>
@@ -580,7 +580,7 @@ function LearnMock() {
         <p className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-white/45">
           Tiến độ module
         </p>
-        <span className="font-mono text-[9px] text-pine-200">72%</span>
+        <span className="font-mono text-[11px] text-pine-200">72%</span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
         <span className="block h-full w-[72%] rounded-full bg-pine-300" />
@@ -594,10 +594,10 @@ function LearnMock() {
           Vì sao tăng volume quá nhanh dễ làm giảm hiệu suất?
         </p>
         <div className="mt-2 flex gap-1.5">
-          <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 font-mono text-[7.5px] text-white/45">
+          <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 font-mono text-[11px] text-white/45">
             Lật thẻ
           </span>
-          <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 font-mono text-[7.5px] text-white/45">
+          <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 font-mono text-[11px] text-white/45">
             Ôn hôm nay
           </span>
         </div>
@@ -774,7 +774,7 @@ export default function Welcome() {
                   <span className="absolute inset-0 rounded-md bg-pine-400/25 blur-md" aria-hidden="true" />
                   <img src="/logo-mark.png" alt="" className="relative h-11 w-11 rounded-md" />
                 </span>
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-pine-300">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-pine-300">
                   PT Brain · Evidence-based training
                 </span>
               </div>
@@ -855,7 +855,7 @@ export default function Welcome() {
 
               <div className="mt-3 flex items-center justify-between gap-3">
                 <p
-                  className="font-mono text-[9.5px] uppercase tracking-[0.13em] text-white/50"
+                  className="font-mono text-[11px] uppercase tracking-[0.13em] text-white/50"
                   aria-live="polite"
                 >
                   Trang {activePage + 1} / {PAGE_META.length} ·{' '}
@@ -876,7 +876,7 @@ export default function Welcome() {
               </div>
               <p
                 id="hero-stack-help"
-                className="mt-1.5 text-center font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/50"
+                className="mt-1.5 text-center font-mono text-[11px] uppercase tracking-[0.12em] text-white/50"
               >
                 Nhấn để lật trang · kéo để ném thẻ
                 <span className="sr-only">
@@ -889,7 +889,7 @@ export default function Welcome() {
           <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-2 border-t border-white/10 sm:grid-cols-4">
             {HERO_STATS.map(([label, value]) => (
               <div key={label} className="border-r border-white/10 px-4 py-3.5 last:border-r-0 sm:px-6">
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-pine-300/75">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-pine-300/75">
                   {label}
                 </p>
                 <p className="mt-1 text-[12px] font-medium text-white/88">{value}</p>
@@ -909,9 +909,6 @@ export default function Welcome() {
           className="mx-auto grid w-full max-w-[1280px] scroll-mt-24 gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:px-8 lg:py-24"
         >
           <div>
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
-              Mục đích
-            </p>
             <h2 className="mt-3 max-w-[22ch] font-display text-[30px] leading-[1.1] tracking-[-0.02em] text-slate-900 dark:text-white sm:text-[38px]">
               Một nơi để trả lời: “Tôi nên tập gì, ăn gì và đo gì tiếp theo?”
             </h2>
@@ -956,7 +953,7 @@ export default function Welcome() {
               intro={false}
               className="mx-auto"
             />
-            <p className="mt-3 text-center font-mono text-[9.5px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+            <p className="mt-3 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
               Vòng lặp 4 pha · Đọc → Hiểu → Áp dụng → Đo lại
             </p>
           </div>
@@ -969,7 +966,7 @@ export default function Welcome() {
                 <h2 className="font-display text-[28px] leading-tight tracking-[-0.015em] text-slate-900 dark:text-white sm:text-[34px]">
                   Vòng lặp huấn luyện 4 pha
                 </h2>
-                <span className="rounded-full border border-pine-200 bg-pine-50 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-pine-700 dark:border-pine-800 dark:bg-pine-950/40 dark:text-pine-300">
+                <span className="rounded-full border border-pine-200 bg-pine-50 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-pine-700 dark:border-pine-800 dark:bg-pine-950/40 dark:text-pine-300">
                   Chu trình khép kín
                 </span>
               </div>
@@ -980,7 +977,7 @@ export default function Welcome() {
                     key={label}
                     className="rounded-xl border border-line bg-surface px-3 py-3 dark:border-white/10 dark:bg-white/[0.03]"
                   >
-                    <span className="font-mono text-[10px] text-pine-600 dark:text-pine-300">
+                    <span className="font-mono text-[11px] text-pine-600 dark:text-pine-300">
                       0{index + 1}
                     </span>
                     <p className="mt-1 text-[13px] font-semibold text-slate-800 dark:text-slate-100">
@@ -991,7 +988,7 @@ export default function Welcome() {
               </ol>
 
               <div className="mt-5 rounded-xl border border-pine-200/80 bg-pine-50/60 p-4 dark:border-pine-800/50 dark:bg-pine-950/20">
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-pine-700 dark:text-pine-300">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-pine-700 dark:text-pine-300">
                   Ví dụ một vòng lặp thực tế
                 </p>
                 <p className="mt-1.5 text-[12px] leading-relaxed text-slate-600 dark:text-slate-300">
@@ -1033,7 +1030,7 @@ export default function Welcome() {
                 pauseOnHover
                 className="h-full w-full"
               />
-              <div className="pointer-events-none absolute inset-x-1 bottom-0 flex justify-between font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+              <div className="pointer-events-none absolute inset-x-1 bottom-0 flex justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
                 <span>Tự xoay</span>
                 <span>04 phase loop</span>
               </div>
@@ -1047,10 +1044,7 @@ export default function Welcome() {
         >
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4 dark:border-white/10">
             <div>
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
-                Cách hoạt động
-              </p>
-              <h2 className="mt-2 font-display text-[30px] leading-[1.1] tracking-[-0.02em] text-slate-900 dark:text-white sm:text-[36px]">
+              <h2 className="font-display text-[30px] leading-[1.1] tracking-[-0.02em] text-slate-900 dark:text-white sm:text-[36px]">
                 Bốn bước để biến dữ liệu thành tiến bộ
               </h2>
             </div>
@@ -1087,7 +1081,7 @@ export default function Welcome() {
                       style={{ background: STEP_BACKGROUNDS[index] }}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-white/75">
+                        <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-white/75">
                           Bước {step.number}
                         </span>
                         <span className="grid h-8 w-8 place-items-center rounded-md border border-white/12 bg-white/[0.06] text-pine-200">
@@ -1113,10 +1107,7 @@ export default function Welcome() {
           <div className="mt-16">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4 dark:border-white/10">
               <div>
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
-                  Module
-                </p>
-                <h2 className="mt-2 font-display text-[30px] leading-[1.1] tracking-[-0.02em] text-slate-900 dark:text-white sm:text-[36px]">
+                <h2 className="font-display text-[30px] leading-[1.1] tracking-[-0.02em] text-slate-900 dark:text-white sm:text-[36px]">
                   Sáu module, một vòng lặp
                 </h2>
               </div>
@@ -1149,7 +1140,7 @@ export default function Welcome() {
                 </div>
 
                 <div className="flex flex-col justify-center border-t border-white/10 p-6 lg:border-l lg:border-t-0 lg:p-8">
-                  <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-pine-300/75">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-pine-300/75">
                     Module 0{activeFeature + 1} / 06
                   </p>
                   <div className="mt-3 flex items-center gap-3">
@@ -1164,7 +1155,7 @@ export default function Welcome() {
                     {feature.text}
                   </p>
                   <FeatureArt type={feature.art} className="mt-6 text-pine-200/70" />
-                  <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.12em] text-white/35">
+                  <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.12em] text-white/35">
                     {activeFeature + 1} / {FEATURES.length} · kéo hoặc ← → để đổi
                   </p>
                 </div>
@@ -1218,7 +1209,7 @@ export default function Welcome() {
             >
               <div className="absolute inset-0 z-[2] flex flex-col justify-between bg-[linear-gradient(145deg,#f5f6f2_0%,#e8e5db_100%)] p-5 text-slate-900 dark:bg-[linear-gradient(145deg,#101612_0%,#171f1b_100%)] dark:text-white">
                 <div>
-                  <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
                     Ba bước đầu tiên
                   </p>
                   <div className="mt-3 space-y-2.5">
@@ -1227,7 +1218,7 @@ export default function Welcome() {
                         key={number}
                         className="grid grid-cols-[26px_minmax(0,1fr)] gap-2 border-b border-line/80 pb-2.5 last:border-0 last:pb-0 dark:border-white/10"
                       >
-                        <span className="pt-0.5 font-mono text-[10px] font-semibold text-pine-600 dark:text-pine-300">
+                        <span className="pt-0.5 font-mono text-[11px] font-semibold text-pine-600 dark:text-pine-300">
                           {number}
                         </span>
                         <div>
@@ -1240,7 +1231,7 @@ export default function Welcome() {
                     ))}
                   </div>
                 </div>
-                <p className="mt-4 text-[10.5px] leading-relaxed text-slate-500 dark:text-slate-400">
+                <p className="mt-4 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
                   Chỉ số và gợi ý chỉ mang tính ước lượng, không thay thế bác sĩ, PT hoặc chuyên gia
                   dinh dưỡng. Bản tóm tắt AI có thể sai — hãy đối chiếu bài gốc với kết luận quan
                   trọng.
@@ -1258,7 +1249,7 @@ export default function Welcome() {
             <span className="font-display text-[14px] font-semibold text-slate-900 dark:text-white">
               PT Brain
             </span>
-            <span className="hidden font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 sm:inline">
+            <span className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 sm:inline">
               Evidence-based coaching
             </span>
           </div>
@@ -1289,7 +1280,7 @@ export default function Welcome() {
               </>
             )}
           </div>
-          <p className="w-full font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500 sm:w-auto">
+          <p className="w-full font-mono text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 sm:w-auto">
             PT Brain · 2026
           </p>
         </div>

@@ -79,7 +79,7 @@ export default function Login() {
         {googleEnabled && (
           <>
             <GoogleAuthButton remember={remember} />
-            <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
+            <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
               <span className="h-px flex-1 bg-line dark:bg-white/10" />
               hoặc
               <span className="h-px flex-1 bg-line dark:bg-white/10" />

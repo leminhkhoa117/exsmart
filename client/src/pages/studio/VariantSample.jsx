@@ -12,7 +12,7 @@ export default function VariantSample({ group }) {
     case 'card':
       return (
         <div className="panel w-full p-2.5">
-          <p className="font-display text-[10px] font-semibold text-slate-900 dark:text-slate-50">
+          <p className="font-display text-[11px] font-semibold text-slate-900 dark:text-slate-50">
             Buổi tập A
           </p>
           <div className="mt-2 h-1.5 w-3/4 rounded-sm bg-slate-200 dark:bg-white/10" />
@@ -23,19 +23,19 @@ export default function VariantSample({ group }) {
       return (
         <div className="block w-full">
           <span className="label !mb-1 !text-[8px]">Cân nặng</span>
-          <div className="input flex !h-7 items-center !text-[10px]">72,4 kg</div>
+          <div className="input flex !h-7 items-center !text-[11px]">72,4 kg</div>
         </div>
       );
     case 'tabs':
       return (
         <div className="tabbar" role="tablist" aria-label="Mẫu tab">
-          <span className="tab tab-active !h-7 !px-2 !text-[9px]" role="tab" aria-selected="true">
+          <span className="tab tab-active !h-7 !px-2 !text-[11px]" role="tab" aria-selected="true">
             Tuần
           </span>
-          <span className="tab !h-7 !px-2 !text-[9px]" role="tab" aria-selected="false">
+          <span className="tab !h-7 !px-2 !text-[11px]" role="tab" aria-selected="false">
             Tháng
           </span>
-          <span className="tab !h-7 !px-2 !text-[9px]" role="tab" aria-selected="false">
+          <span className="tab !h-7 !px-2 !text-[11px]" role="tab" aria-selected="false">
             Năm
           </span>
         </div>

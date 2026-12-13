@@ -28,7 +28,7 @@ export default function AuthShell({ title, subtitle, children, footer }) {
 
           <div className="flex flex-1 items-center">
             <div className="w-full py-10">
-              <h1 className="font-display text-[30px] font-semibold leading-tight tracking-[-0.02em] text-slate-900 dark:text-white">
+              <h1 className="page-title">
                 {title}
               </h1>
               <p className="mt-2 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
@@ -59,7 +59,7 @@ export default function AuthShell({ title, subtitle, children, footer }) {
         <div className="hero-noise pointer-events-none absolute inset-0" aria-hidden="true" />
 
         <div className="relative">
-          <h2 className="max-w-[380px] font-display text-[34px] font-semibold leading-[1.15] tracking-[-0.02em]">
+          <h2 className="max-w-[380px] font-display text-[27px] font-semibold leading-[1.2] tracking-[-0.02em]">
             Bằng chứng, con số và giáo án trong cùng một cuốn sổ.
           </h2>
           <p className="mt-4 max-w-[360px] text-[13px] leading-relaxed text-white/70">

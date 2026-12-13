@@ -157,7 +157,7 @@ export default function AskPanel({ summaryId, initialQa = [], sourceChars = 0, f
               : 'Chạm để hỏi về số liệu, phương pháp, cách áp dụng'}
           </span>
         </span>
-        <Icon name="chevronDown" className="h-4 w-4 rotate-180 text-slate-400 dark:text-slate-500" />
+        <Icon name="chevronDown" className="h-4 w-4 rotate-180 text-slate-500 dark:text-slate-400" />
       </button>
 
       <div className={clsx('flex min-h-0 flex-1 flex-col', collapsed && 'max-lg:hidden')}>

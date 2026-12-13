@@ -15,7 +15,7 @@ export default function Heatmap({ logs = [], weeks = 8 }) {
       <div className="grid grid-cols-8 gap-1.5 sm:gap-2">
         {columns.map((week, wi) => (
           <div key={wi} className="flex flex-col gap-1.5">
-            <span className="font-mono text-[10px] text-slate-400 dark:text-slate-500">
+            <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
               {week[0]?.slice(8, 10)}/{week[0]?.slice(5, 7)}
             </span>
             <div className="grid grid-cols-1 gap-1">

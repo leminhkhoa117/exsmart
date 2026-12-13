@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { Alert, Card, Icon, Spinner } from '../../components/ui.jsx';
+import { Alert, Card, Icon, Modal, Spinner } from '../../components/ui.jsx';
 import MarkdownText from '../../components/MarkdownText.jsx';
 import { evaluateProgram } from '../../api/training.js';
 import { getErrorMessage } from '../../api/client.js';
@@ -37,13 +37,7 @@ export default function PlanEvaluationModal({ program, onClose }) {
   });
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 sm:items-center sm:p-4">
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Đánh giá giáo án"
-        className="max-h-[94vh] w-full overflow-auto rounded-t-lg bg-surface p-5 shadow-overlay sm:max-w-3xl sm:rounded-lg"
-      >
+    <Modal label="Đánh giá giáo án" onClose={onClose} className="sm:max-w-3xl">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="mt-1 font-display text-[20px] font-semibold text-slate-900 dark:text-white">
@@ -235,8 +229,7 @@ export default function PlanEvaluationModal({ program, onClose }) {
             </div>
           </>
         )}
-      </div>
-    </div>
+    </Modal>
   );
 }
 

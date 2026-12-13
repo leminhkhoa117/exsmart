@@ -40,7 +40,7 @@ export default function MasteryRing({ value = 0, size = 52, label = 'Mastery' })
         </text>
       </svg>
       <div className="min-w-0">
-        <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
+        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
           {label}
         </p>
         <p className="text-[11px] text-slate-500 dark:text-slate-400">

@@ -1,4 +1,4 @@
-import { Alert, Card, Icon, InfoTip, Portal } from '../../components/ui.jsx';
+import { Alert, Card, Icon, InfoTip, Modal } from '../../components/ui.jsx';
 import MarkdownText from '../../components/MarkdownText.jsx';
 import { formatDateKey } from '../../lib/date.js';
 import { formatNumber, GOAL_LABELS } from '../../lib/format.js';
@@ -38,14 +38,7 @@ export default function MealPlanDetailModal({
   const isActive = plan.status === 'active' && phase.status !== 'ended';
 
   return (
-    <Portal>
-      <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 sm:items-center sm:p-4">
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={plan?.name || 'Chi tiết kế hoạch ăn uống'}
-          className="max-h-[94vh] w-full overflow-auto rounded-t-lg bg-surface p-5 shadow-overlay sm:max-w-3xl sm:rounded-lg"
-        >
+    <Modal label={plan?.name || 'Chi tiết kế hoạch ăn uống'} onClose={onClose} className="sm:max-w-3xl">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="mt-1 font-display text-[20px] font-semibold text-slate-900 dark:text-white">{plan.name}</h2>
@@ -179,8 +172,6 @@ export default function MealPlanDetailModal({
               Xóa plan
             </button>
           </div>
-        </div>
-      </div>
-    </Portal>
+    </Modal>
   );
 }

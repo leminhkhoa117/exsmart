@@ -396,7 +396,6 @@ export default function WorkoutPage() {
   return (
     <div>
       <PageHeader
-        title="Log buổi tập"
         subtitle="Ghi tạ hoặc cardio (chạy bộ, bơi, đạp xe...). Hệ thống so với buổi trước, gợi ý tăng tạ và ước tính calo theo MET."
       />
 
@@ -451,8 +450,8 @@ export default function WorkoutPage() {
       </div>
 
       {mode === 'cardio' ? (
-        <div className="grid gap-4 lg:grid-cols-3">
-          <Card className="lg:col-span-2">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <Card className="xl:col-span-2">
             <h2 className="text-base font-semibold text-slate-900 dark:text-white">
               Ghi buổi vận động
             </h2>
@@ -462,7 +461,7 @@ export default function WorkoutPage() {
             </p>
 
             {plannedCardio.length > 0 && (
-              <div className="mt-3 rounded-lg border border-brand-200 bg-brand-50/60 p-2.5 dark:border-brand-900 dark:bg-brand-950/30">
+              <div className="mt-3 rounded-lg bg-brand-50/60 p-2.5 dark:bg-brand-950/30">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300">
                   Cardio trong plan hôm nay
                 </p>
@@ -742,8 +741,8 @@ export default function WorkoutPage() {
               <Spinner />
             </Card>
           ) : (
-            <div className="grid gap-4 lg:grid-cols-3">
-              <div className="space-y-3 lg:col-span-2">
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              <div className="space-y-3 xl:col-span-2">
                 {suggestions.map((item) => (
                   <ExerciseLogger
                     key={item.name}
@@ -880,7 +879,7 @@ export default function WorkoutPage() {
                           </p>
                           <p className="text-slate-500 dark:text-slate-400">{workout.dayName || 'Buổi tập'}</p>
                         </div>
-                        <span className="text-slate-500">
+                        <span className="text-slate-500 dark:text-slate-400">
                           {formatNumber(workout.computed?.tonnage, 0)} kg
                         </span>
                       </div>

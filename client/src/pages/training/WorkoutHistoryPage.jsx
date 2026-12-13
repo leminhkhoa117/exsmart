@@ -49,7 +49,6 @@ export default function WorkoutHistoryPage() {
   return (
     <div>
       <PageHeader
-        title="Danh sách buổi tập"
         subtitle="Toàn bộ buổi tập đã ghi, tonnage và chi tiết từng set. Bấm vào buổi để xem lại."
         actions={
           <Link to="/training?tab=workout" className="btn-primary">
@@ -222,11 +221,11 @@ export default function WorkoutHistoryPage() {
                                 <td className="py-1.5 font-medium text-slate-700 dark:text-slate-200">
                                   {set.exercise}
                                 </td>
-                                <td className="py-1.5 text-slate-500">{set.muscleGroup}</td>
-                                <td className="py-1.5 text-slate-500">
+                                <td className="py-1.5 text-slate-500 dark:text-slate-400">{set.muscleGroup}</td>
+                                <td className="py-1.5 text-slate-500 dark:text-slate-400">
                                   {formatNumber(set.weightKg, 1)} kg × {set.reps}
                                 </td>
-                                <td className="py-1.5 text-slate-500">{set.rir ?? '—'}</td>
+                                <td className="py-1.5 text-slate-500 dark:text-slate-400">{set.rir ?? '—'}</td>
                               </tr>
                             ))}
                           </tbody>

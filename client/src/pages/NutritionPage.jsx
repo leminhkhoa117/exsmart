@@ -25,6 +25,15 @@ import {
   updateMeal,
 } from '../api/vision.js';
 import { listMealPlans } from '../api/mealPlans.js';
+import {
+  deleteFavorite,
+  getBarcodeProduct,
+  listFavorites,
+  saveFavorite,
+  markFavoriteUsed,
+} from '../api/foods.js';
+import BarcodeScanner from './nutrition/BarcodeScanner.jsx';
+import { defaultGramsForProduct, scaleNutrients, validateGtin } from './nutrition/barcode.js';
 import { fetchSummary } from '../api/metrics.js';
 import { getErrorMessage } from '../api/client.js';
 import { compressImage } from '../lib/images.js';
@@ -45,6 +54,7 @@ const MEAL_TYPES = [
 const ENTRY_MODES = [
   { value: 'photo', label: 'AI đọc ảnh' },
   { value: 'estimate', label: 'AI tính calo' },
+  { value: 'barcode', label: 'Quét mã vạch' },
   { value: 'manual', label: 'Tự nhập calo' },
 ];
 
@@ -120,6 +130,25 @@ function Progress({ value, max, label, unit, info }) {
   );
 }
 
+/** Nút đánh dấu một món (kèm khẩu phần hiện tại) vào danh sách thường dùng. */
+function FavoriteBookmarkButton({ saved, disabled, label, onClick }) {
+  return (
+    <button
+      type="button"
+      className={`btn-ghost !p-1.5 shrink-0 ${
+        saved ? 'text-pine-700 dark:text-pine-300' : 'text-slate-500 dark:text-slate-400'
+      }`}
+      disabled={disabled}
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      aria-pressed={saved}
+    >
+      <Icon name={saved ? 'bookmarkFill' : 'bookmark'} className="h-4 w-4" />
+    </button>
+  );
+}
+
 export default function NutritionPage() {
   const dialog = useDialog();
   const { user } = useAuth();
@@ -133,6 +162,14 @@ export default function NutritionPage() {
   const [mode, setMode] = useState('photo');
   const [estimateRows, setEstimateRows] = useState(() => [EMPTY_ESTIMATE_ITEM()]);
   const [manualItems, setManualItems] = useState(() => [EMPTY_MANUAL_ITEM()]);
+  const [scannerOpen, setScannerOpen] = useState(false);
+  const [barcodeProduct, setBarcodeProduct] = useState(null);
+  const [barcodeGrams, setBarcodeGrams] = useState('100');
+  const [barcodeCodeInput, setBarcodeCodeInput] = useState('');
+  const [barcodeError, setBarcodeError] = useState(null);
+  const [barcodeMeta, setBarcodeMeta] = useState(null);
+  const [lastBarcodeCode, setLastBarcodeCode] = useState('');
+  const [manualFromBarcode, setManualFromBarcode] = useState(false);
   const [estimateMeta, setEstimateMeta] = useState(null);
   const [error, setError] = useState(null);
   const [notice, setNotice] = useState(null);
@@ -147,6 +184,8 @@ export default function NutritionPage() {
     queryFn: () => fetchSummary(90),
   });
   const mealPlansQuery = useQuery({ queryKey: ['meal-plans'], queryFn: listMealPlans });
+  const favoritesQuery = useQuery({ queryKey: ['food-favorites'], queryFn: listFavorites });
+  const favorites = favoritesQuery.data?.favorites || [];
 
   const meals = mealsQuery.data?.meals || [];
   const totals = summaryQuery.data?.totals || { calories: 0, proteinG: 0, carbsG: 0, fatG: 0 };
@@ -240,6 +279,144 @@ export default function NutritionPage() {
     onError: (err) => setError(getErrorMessage(err)),
   });
 
+  const lookupBarcode = useMutation({
+    mutationFn: (gtin) => getBarcodeProduct(gtin),
+    onSuccess: (data, gtin) => {
+      if (!data?.found) {
+        setBarcodeProduct(null);
+        setBarcodeError({
+          kind: 'notfound',
+          message: `Chưa tìm thấy sản phẩm với mã ${gtin} trong Open Food Facts. Hãy nhập tay số liệu trên bao bì, hoặc chụp ảnh món ăn để AI ước tính.`,
+        });
+        return;
+      }
+      setBarcodeProduct(data);
+      setBarcodeGrams(String(defaultGramsForProduct(data)));
+      setBarcodeError(null);
+    },
+    onError: (err) => {
+      setBarcodeProduct(null);
+      setBarcodeError({ kind: 'network', message: getErrorMessage(err) });
+    },
+  });
+
+  const handleBarcodeDetected = (gtin) => {
+    setScannerOpen(false);
+    setBarcodeError(null);
+    setLastBarcodeCode(gtin);
+    lookupBarcode.mutate(gtin);
+  };
+
+  const submitManualCode = (event) => {
+    event.preventDefault();
+    const { ok, code, message } = validateGtin(barcodeCodeInput);
+    if (!ok) {
+      setBarcodeError({ kind: 'invalid', message });
+      return;
+    }
+    handleBarcodeDetected(code);
+  };
+
+  const scaledBarcode = useMemo(
+    () => (barcodeProduct ? scaleNutrients(barcodeProduct.per100g, barcodeGrams) : null),
+    [barcodeProduct, barcodeGrams],
+  );
+
+  const addBarcodeToManual = () => {
+    if (!barcodeProduct || !scaledBarcode) return;
+    const grams = Number(barcodeGrams);
+    if (!grams || grams <= 0) {
+      setBarcodeError({ kind: 'invalid', message: 'Nhập khối lượng đã ăn (gam) lớn hơn 0.' });
+      return;
+    }
+    const displayName = [barcodeProduct.brand, barcodeProduct.name].filter(Boolean).join(' · ').slice(0, 160);
+    const item = {
+      name: displayName,
+      portion: `${grams} g`,
+      calories: String(round1(scaledBarcode.calories)),
+      proteinG: String(scaledBarcode.proteinG),
+      carbsG: String(scaledBarcode.carbsG),
+      fatG: String(scaledBarcode.fatG),
+    };
+    setManualItems((prev) => (prev.some((i) => i.name.trim()) ? [...prev, item] : [item]));
+    setBarcodeMeta({
+      gtin: barcodeProduct.gtin,
+      sourceLabel: barcodeProduct.source === 'openfoodfacts' ? 'Open Food Facts' : 'tra cứu mã vạch',
+    });
+    setManualFromBarcode(true);
+    setMode('manual');
+    setError(null);
+    setNotice('Đã thêm món từ mã vạch vào danh sách tự nhập. Kiểm tra, sửa số liệu rồi bấm "Lưu bữa ăn".');
+  };
+
+  const invalidateFavorites = () =>
+    queryClient.invalidateQueries({ queryKey: ['food-favorites'] });
+
+  const saveFavoriteMutation = useMutation({
+    mutationFn: (payload) => saveFavorite(payload),
+    onSuccess: () => {
+      invalidateFavorites();
+      setNotice('Đã lưu vào "Món thường dùng". Ngày sau mở trang này là chọn lại được ngay.');
+      setError(null);
+    },
+    onError: (err) => setError(getErrorMessage(err)),
+  });
+
+  const deleteFavoriteMutation = useMutation({
+    mutationFn: (id) => deleteFavorite(id),
+    onSuccess: () => {
+      invalidateFavorites();
+      setNotice('Đã xoá khỏi món thường dùng.');
+    },
+    onError: (err) => setError(getErrorMessage(err)),
+  });
+
+  const useFavoriteMutation = useMutation({
+    mutationFn: (id) => markFavoriteUsed(id),
+    onSuccess: () => invalidateFavorites(),
+  });
+
+  const isFavorite = (name, portion) =>
+    favorites.some(
+      (fav) =>
+        fav.name.toLowerCase() === String(name || '').trim().toLowerCase() &&
+        (fav.portion || '') === String(portion || '').trim(),
+    );
+
+  const saveItemAsFavorite = ({ name, portion, grams, calories, proteinG, carbsG, fatG, source }) => {
+    if (!String(name || '').trim()) return;
+    saveFavoriteMutation.mutate({
+      name: String(name).trim(),
+      portion: String(portion || '').trim(),
+      grams: grams != null && Number(grams) > 0 ? Number(grams) : null,
+      calories: Number(calories) || 0,
+      proteinG: Number(proteinG) || 0,
+      carbsG: Number(carbsG) || 0,
+      fatG: Number(fatG) || 0,
+      source: source || 'manual',
+    });
+  };
+
+  const addFavoriteToMeal = (fav) => {
+    const item = {
+      name: fav.name,
+      portion: fav.portion || '',
+      calories: String(fav.calories ?? ''),
+      proteinG: String(fav.proteinG ?? ''),
+      carbsG: String(fav.carbsG ?? ''),
+      fatG: String(fav.fatG ?? ''),
+    };
+    setManualItems((prev) => (prev.some((i) => i.name.trim()) ? [...prev, item] : [item]));
+    setManualFromBarcode(false);
+    setBarcodeMeta(null);
+    setMode('manual');
+    setError(null);
+    useFavoriteMutation.mutate(fav._id);
+    setNotice(
+      `Đã thêm "${fav.name}"${fav.portion ? ` (${fav.portion})` : ''} vào danh sách tự nhập. Điều chỉnh nếu cần rồi lưu bữa.`,
+    );
+  };
+
   const saveMeal = useMutation({
     mutationFn: ({ list, source }) => {
       const valid = list.filter((item) => item.name.trim());
@@ -254,6 +431,14 @@ export default function NutritionPage() {
           ? {
               confidence: estimateMeta.confidence,
               assumptions: estimateMeta.assumptions.slice(0, 8),
+            }
+          : {}),
+        ...(source === 'barcode'
+          ? {
+              confidence: 'high',
+              assumptions: [
+                `Tra mã vạch ${barcodeMeta?.gtin || ''} trên ${barcodeMeta?.sourceLabel || 'Open Food Facts'} (số liệu trên 100 g theo nhãn nhà sản xuất).`,
+              ],
             }
           : {}),
         items: valid.map((item) => ({
@@ -272,6 +457,11 @@ export default function NutritionPage() {
     onSuccess: (_data, variables) => {
       if (variables.source === 'ai') setEstimateRows([EMPTY_ESTIMATE_ITEM()]);
       else setManualItems([EMPTY_MANUAL_ITEM()]);
+      if (variables.source === 'barcode') {
+        setManualFromBarcode(false);
+        setBarcodeMeta(null);
+        setBarcodeProduct(null);
+      }
       setEstimateMeta(null);
       setDescription('');
       setNotes('');
@@ -388,9 +578,9 @@ export default function NutritionPage() {
 
       <MealPlanCard />
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
         <Panel
-          className="order-1 lg:order-2 lg:sticky lg:top-20 lg:self-start"
+          className="order-1 xl:order-2 xl:sticky xl:top-20 xl:self-start"
           title="Ghi bữa ăn"
           note="AI đọc ảnh, AI tính calo từ tên món + khối lượng, hoặc tự nhập calo."
         >
@@ -524,6 +714,26 @@ export default function NutritionPage() {
                             maxLength={160}
                             onChange={(e) => updateEstimateItem(index, 'name', e.target.value)}
                           />
+                          <FavoriteBookmarkButton
+                            saved={isFavorite(
+                              item.name,
+                              Number(item.grams) > 0 ? `${item.grams} g` : item.portion,
+                            )}
+                            disabled={!item.name.trim() || !hasMacros}
+                            label={`Lưu "${item.name || 'món này'}" kèm khẩu phần vào thường dùng`}
+                            onClick={() =>
+                              saveItemAsFavorite({
+                                name: item.name,
+                                portion: Number(item.grams) > 0 ? `${item.grams} g` : item.portion,
+                                grams: Number(item.grams) || null,
+                                calories: item.calories,
+                                proteinG: item.proteinG,
+                                carbsG: item.carbsG,
+                                fatG: item.fatG,
+                                source: 'ai',
+                              })
+                            }
+                          />
                           <button
                             type="button"
                             className="btn-ghost !p-1.5 text-rose-500"
@@ -549,7 +759,7 @@ export default function NutritionPage() {
                           </span>
                         </label>
                         {hasMacros && (
-                          <div className="grid grid-cols-4 gap-1.5">
+                          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                             {[
                               ['calories', 'kcal'],
                               ['proteinG', 'P (g)'],
@@ -587,7 +797,7 @@ export default function NutritionPage() {
                 {estimateMeta && (
                   <div className="rounded-md border border-brand-200/70 bg-brand-50/60 p-2.5 dark:border-brand-900/60 dark:bg-brand-950/30">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.06em] text-brand-700 dark:text-brand-300">
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-brand-700 dark:text-brand-300">
                         AI ước tính · tin cậy {estimateMeta.confidence}
                       </span>
                       <span className="num text-[11px] font-semibold text-slate-600 dark:text-slate-300">
@@ -669,6 +879,183 @@ export default function NutritionPage() {
                   sửa từng dòng trước khi lưu.
                 </p>
               </>
+            ) : mode === 'barcode' ? (
+              <>
+                <div className="space-y-3">
+                  <p className="text-[12px] leading-relaxed text-slate-500 dark:text-slate-400">
+                    Quét mã vạch trên bao bì để tra kcal và macro theo nhãn nhà sản xuất, rồi nhập
+                    khối lượng đã ăn. Không tìm thấy mã thì nhập tay hoặc chụp ảnh món ăn.
+                  </p>
+                  <button
+                    type="button"
+                    className="btn-primary w-full"
+                    onClick={() => setScannerOpen(true)}
+                  >
+                    <Icon name="camera" className="h-4 w-4" />
+                    Quét bằng camera
+                  </button>
+                  <form onSubmit={submitManualCode} className="space-y-2">
+                    <Field label="Hoặc nhập mã vạch">
+                      <input
+                        className="input num"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        placeholder="VD: 8934673605823"
+                        value={barcodeCodeInput}
+                        maxLength={20}
+                        aria-invalid={barcodeError?.kind === 'invalid' ? true : undefined}
+                        aria-describedby={barcodeError?.kind === 'invalid' ? 'barcode-panel-error' : undefined}
+                        onChange={(e) => setBarcodeCodeInput(e.target.value)}
+                      />
+                    </Field>
+                    <button
+                      type="submit"
+                      className="btn-secondary w-full"
+                      disabled={lookupBarcode.isPending || !barcodeCodeInput.trim()}
+                    >
+                      {lookupBarcode.isPending ? (
+                        <Spinner className="h-4 w-4" />
+                      ) : (
+                        <Icon name="search" className="h-4 w-4" />
+                      )}
+                      {lookupBarcode.isPending ? 'Đang tra cứu…' : 'Tra cứu mã vạch'}
+                    </button>
+                  </form>
+
+                  {barcodeError && (
+                    <div className="space-y-2">
+                      <Alert
+                        tone={barcodeError.kind === 'notfound' ? 'warning' : 'danger'}
+                        title={
+                          barcodeError.kind === 'notfound'
+                            ? 'Chưa tìm thấy sản phẩm'
+                            : barcodeError.kind === 'invalid'
+                              ? 'Mã vạch chưa đúng'
+                              : 'Chưa tra cứu được'
+                        }
+                      >
+                        <span id="barcode-panel-error">{barcodeError.message}</span>
+                      </Alert>
+                      {barcodeError.kind === 'network' && lastBarcodeCode && (
+                        <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            className="btn-secondary"
+                            disabled={lookupBarcode.isPending}
+                            onClick={() => lookupBarcode.mutate(lastBarcodeCode)}
+                          >
+                            <Icon name="refresh" className="h-4 w-4" />
+                            Thử tra lại
+                          </button>
+                        </div>
+                      )}
+                      {barcodeError.kind === 'notfound' && (
+                        <div className="flex flex-wrap gap-2">
+                          <button type="button" className="btn-secondary" onClick={() => setMode('manual')}>
+                            <Icon name="edit" className="h-4 w-4" />
+                            Tự nhập món này
+                          </button>
+                          <button type="button" className="btn-secondary" onClick={() => setMode('photo')}>
+                            <Icon name="camera" className="h-4 w-4" />
+                            Chụp ảnh để AI ước tính
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {barcodeProduct && scaledBarcode && (
+                    <div className="space-y-3 rounded-md border border-line p-3 dark:border-white/[0.08]">
+                      <div className="flex gap-3">
+                        {barcodeProduct.imageUrl && (
+                          <img
+                            src={barcodeProduct.imageUrl}
+                            alt=""
+                            referrerPolicy="no-referrer"
+                            className="h-16 w-16 shrink-0 rounded-md border border-line object-cover dark:border-white/[0.08]"
+                          />
+                        )}
+                        <div className="min-w-0">
+                          <p className="font-display text-[16px] font-semibold leading-snug text-slate-900 dark:text-slate-100">
+                            {barcodeProduct.name}
+                          </p>
+                          {barcodeProduct.brand && (
+                            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                              {barcodeProduct.brand}
+                            </p>
+                          )}
+                          <div className="mt-1.5 flex flex-wrap gap-1.5">
+                            <Badge tone="pine">
+                              {barcodeProduct.source === 'openfoodfacts' ? 'Open Food Facts' : 'Mã vạch'}
+                            </Badge>
+                            {barcodeProduct.quantityText && <Badge>{barcodeProduct.quantityText}</Badge>}
+                          </div>
+                        </div>
+                        <FavoriteBookmarkButton
+                          saved={isFavorite(
+                            [barcodeProduct.brand, barcodeProduct.name].filter(Boolean).join(' · '),
+                            `${Number(barcodeGrams) || 0} g`,
+                          )}
+                          disabled={!scaledBarcode}
+                          label="Lưu món này kèm khẩu phần đã ăn vào thường dùng"
+                          onClick={() =>
+                            saveItemAsFavorite({
+                              name: [barcodeProduct.brand, barcodeProduct.name]
+                                .filter(Boolean)
+                                .join(' · '),
+                              portion: `${Number(barcodeGrams) || 0} g`,
+                              grams: Number(barcodeGrams) || null,
+                              calories: scaledBarcode.calories,
+                              proteinG: scaledBarcode.proteinG,
+                              carbsG: scaledBarcode.carbsG,
+                              fatG: scaledBarcode.fatG,
+                              source: 'barcode',
+                            })
+                          }
+                        />
+                      </div>
+                      <p className="num text-[12px] text-slate-600 dark:text-slate-300">
+                        Trên 100 g:{' '}
+                        <b className="text-slate-900 dark:text-white">
+                          {formatNumber(barcodeProduct.per100g.kcal, 0)} kcal
+                        </b>{' '}
+                        · P {formatNumber(barcodeProduct.per100g.proteinG, 1)} g · C{' '}
+                        {formatNumber(barcodeProduct.per100g.carbsG, 1)} g · F{' '}
+                        {formatNumber(barcodeProduct.per100g.fatG, 1)} g
+                      </p>
+                      <Field label="Đã ăn (g)">
+                        <input
+                          type="number"
+                          inputMode="decimal"
+                          min="1"
+                          max="5000"
+                          step="0.1"
+                          className="input num sm:max-w-[180px]"
+                          value={barcodeGrams}
+                          onChange={(e) => setBarcodeGrams(e.target.value)}
+                        />
+                      </Field>
+                      <p className="num text-[13px] text-slate-600 dark:text-slate-300">
+                        Sẽ nạp:{' '}
+                        <b className="text-slate-900 dark:text-white">
+                          {formatNumber(scaledBarcode.calories, 1)} kcal
+                        </b>{' '}
+                        · P {formatNumber(scaledBarcode.proteinG, 1)} g · C{' '}
+                        {formatNumber(scaledBarcode.carbsG, 1)} g · F{' '}
+                        {formatNumber(scaledBarcode.fatG, 1)} g
+                      </p>
+                      <button type="button" className="btn-primary w-full" onClick={addBarcodeToManual}>
+                        <Icon name="check" className="h-4 w-4" />
+                        Thêm vào danh sách tự nhập
+                      </button>
+                      <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                        Dữ liệu dinh dưỡng: Open Food Facts (CC BY-SA), theo nhãn nhà sản xuất. Món sẽ
+                        nằm trong danh sách “Tự nhập calo” để bạn sửa trước khi lưu.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </>
             ) : (
               <>
                 <div className="space-y-2">
@@ -691,6 +1078,23 @@ export default function NutritionPage() {
                           maxLength={160}
                           onChange={(e) => updateManualItem(index, 'name', e.target.value)}
                         />
+                        <FavoriteBookmarkButton
+                          saved={isFavorite(item.name, item.portion)}
+                          disabled={!item.name.trim() || item.calories === ''}
+                          label={`Lưu "${item.name || 'món này'}" kèm khẩu phần vào thường dùng`}
+                          onClick={() =>
+                            saveItemAsFavorite({
+                              name: item.name,
+                              portion: item.portion,
+                              grams: null,
+                              calories: item.calories,
+                              proteinG: item.proteinG,
+                              carbsG: item.carbsG,
+                              fatG: item.fatG,
+                              source: manualFromBarcode ? 'barcode' : 'manual',
+                            })
+                          }
+                        />
                         <button
                           type="button"
                           className="btn-ghost !p-1.5 text-rose-500"
@@ -707,7 +1111,7 @@ export default function NutritionPage() {
                         maxLength={120}
                         onChange={(e) => updateManualItem(index, 'portion', e.target.value)}
                       />
-                      <div className="grid grid-cols-4 gap-1.5">
+                      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                         {[
                           ['calories', 'kcal'],
                           ['proteinG', 'P (g)'],
@@ -770,7 +1174,12 @@ export default function NutritionPage() {
                     saveMeal.isPending ||
                     !manualItems.some((item) => item.name.trim() && item.calories !== '')
                   }
-                  onClick={() => saveMeal.mutate({ list: manualItems, source: 'manual' })}
+                  onClick={() =>
+                      saveMeal.mutate({
+                        list: manualItems,
+                        source: manualFromBarcode ? 'barcode' : 'manual',
+                      })
+                    }
                 >
                   {saveMeal.isPending ? (
                     <Spinner className="h-4 w-4 text-white" />
@@ -787,7 +1196,51 @@ export default function NutritionPage() {
           </div>
         </Panel>
 
-        <div className="order-2 space-y-4 lg:order-1">
+        {scannerOpen && (
+          <BarcodeScanner onClose={() => setScannerOpen(false)} onDetected={handleBarcodeDetected} />
+        )}
+
+        <div className="order-2 space-y-4 xl:order-1">
+          {favorites.length > 0 && (
+            <Panel
+              title="Món thường dùng"
+              note="Món đã lưu kèm khẩu phần — chạm để thêm lại vào bữa hôm nay."
+            >
+              <ul className="divide-y divide-line/70 dark:divide-white/[0.06]">
+                {favorites.map((fav) => (
+                  <li key={fav._id} className="flex items-center gap-1 py-1">
+                    <button
+                      type="button"
+                      className="min-w-0 flex-1 rounded-md px-2 py-2 text-left transition-colors hover:bg-paper-2 dark:hover:bg-white/[0.04]"
+                      aria-label={`Thêm ${fav.name} vào bữa hiện tại`}
+                      onClick={() => addFavoriteToMeal(fav)}
+                    >
+                      <span className="block truncate text-[13px] font-medium text-slate-800 dark:text-slate-100">
+                        {fav.name}
+                        {fav.portion && (
+                          <span className="text-slate-500 dark:text-slate-400"> · {fav.portion}</span>
+                        )}
+                      </span>
+                      <span className="num block text-[11px] text-slate-500 dark:text-slate-400">
+                        {formatNumber(fav.calories, 0)} kcal · P{formatNumber(fav.proteinG, 0)} C
+                        {formatNumber(fav.carbsG, 0)} F{formatNumber(fav.fatG, 0)}
+                        {fav.useCount > 0 ? ` · đã dùng ${fav.useCount} lần` : ''}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-ghost !p-1.5 shrink-0 text-rose-500"
+                      aria-label={`Xóa ${fav.name} khỏi món thường dùng`}
+                      onClick={() => deleteFavoriteMutation.mutate(fav._id)}
+                    >
+                      <Icon name="trash" className="h-3.5 w-3.5" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          )}
+
           <Panel
             title="Tổng hôm nay"
             note={`${formatDateKey(date, true)} · ${summaryQuery.data?.meals || 0} bữa · mục tiêu ${GOAL_LABELS[goal]}${
@@ -866,7 +1319,9 @@ export default function NutritionPage() {
                           <Badge tone={meal.source === 'manual' ? 'neutral' : 'pine'}>
                             {meal.source === 'manual'
                               ? 'Tự nhập'
-                              : `AI · ${CONFIDENCE_LABEL[meal.analysis?.confidence] || 'tin cậy thấp'}`}
+                              : meal.source === 'barcode'
+                                ? `Mã vạch · ${CONFIDENCE_LABEL[meal.analysis?.confidence] || 'tin cậy thấp'}`
+                                : `AI · ${CONFIDENCE_LABEL[meal.analysis?.confidence] || 'tin cậy thấp'}`}
                           </Badge>
                           <span className="num text-[11px] text-slate-500 dark:text-slate-400">
                             {formatNumber(meal.analysis?.totals?.calories, 0)} kcal
@@ -939,10 +1394,33 @@ export default function NutritionPage() {
                                   <span className="text-slate-500 dark:text-slate-400"> · {item.portion}</span>
                                 ) : null}
                               </span>
-                              <span className="num shrink-0 text-[11px] text-slate-500 dark:text-slate-400">
-                                {formatNumber(item.calories, 0)} kcal · P
-                                {formatNumber(item.proteinG, 0)} C{formatNumber(item.carbsG, 0)} F
-                                {formatNumber(item.fatG, 0)}
+                              <span className="flex shrink-0 items-center gap-1">
+                                <span className="num text-[11px] text-slate-500 dark:text-slate-400">
+                                  {formatNumber(item.calories, 0)} kcal · P
+                                  {formatNumber(item.proteinG, 0)} C{formatNumber(item.carbsG, 0)} F
+                                  {formatNumber(item.fatG, 0)}
+                                </span>
+                                <FavoriteBookmarkButton
+                                  saved={isFavorite(item.name, item.portion || '')}
+                                  label={`Lưu "${item.name}" kèm khẩu phần vào thường dùng`}
+                                  onClick={() =>
+                                    saveItemAsFavorite({
+                                      name: item.name,
+                                      portion: item.portion || '',
+                                      grams: null,
+                                      calories: item.calories,
+                                      proteinG: item.proteinG,
+                                      carbsG: item.carbsG,
+                                      fatG: item.fatG,
+                                      source:
+                                        meal.source === 'barcode'
+                                          ? 'barcode'
+                                          : meal.source === 'ai'
+                                            ? 'ai'
+                                            : 'manual',
+                                    })
+                                  }
+                                />
                               </span>
                             </div>
                           ))}

@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
-import { Alert, Icon, Portal, Spinner } from '../../components/ui.jsx';
+import { Alert, Icon, Modal, Portal, Spinner } from '../../components/ui.jsx';
 import ExercisePickerModal from './ExercisePickerModal.jsx';
 import { updateProgram, createProgram } from '../../api/training.js';
 import { getErrorMessage } from '../../api/client.js';
@@ -52,7 +52,7 @@ function DayInsertRow({ index, active, dragging, onInsert }) {
           'relative z-10 inline-flex h-7 w-7 items-center justify-center rounded-full border bg-surface transition-all hover:border-pine-600 hover:text-pine-700 dark:hover:border-pine-400 dark:hover:text-pine-300',
           active
             ? 'border-pine-600 text-pine-700 opacity-100 dark:border-pine-400 dark:text-pine-300'
-            : 'border-line text-slate-400 opacity-80 hover:opacity-100 dark:border-white/15 dark:text-slate-500',
+            : 'border-line text-slate-500 opacity-80 hover:opacity-100 dark:border-white/15 dark:text-slate-400',
         )}
       >
         <Icon name="plus" className="h-3.5 w-3.5" />
@@ -443,20 +443,8 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
   });
 
   return (
-    <Portal>
-      <div
-        className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 sm:items-center sm:p-4"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) onClose();
-        }}
-        role="dialog"
-        aria-modal="true"
-        aria-label={draft.name || 'Sửa giáo án'}
-      >
-      <div
-        ref={panelRef}
-        className="max-h-[94vh] w-full overflow-auto rounded-t-lg bg-surface p-5 shadow-overlay sm:max-w-4xl sm:rounded-lg"
-      >
+    <>
+    <Modal label={draft.name || 'Sửa giáo án'} onClose={onClose} className="sm:max-w-4xl" panelRef={panelRef}>
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="mt-1 font-display text-[20px] font-semibold text-slate-900 dark:text-white">
@@ -521,7 +509,7 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
             )}
           >
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="w-5 shrink-0 font-mono text-[11px] tabular-nums text-slate-400 dark:text-slate-500">
+              <span className="w-5 shrink-0 font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
                 {String(dayIndex + 1).padStart(2, '0')}
               </span>
               <span
@@ -836,8 +824,9 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
             Hủy
           </button>
         </div>
-      </div>
+    </Modal>
 
+    <Portal>
       <ExercisePickerModal
         open={Boolean(picker)}
         onClose={closePicker}
@@ -854,8 +843,8 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
           setPicker(null);
         }}
       />
-      </div>
     </Portal>
+    </>
   );
 }
 

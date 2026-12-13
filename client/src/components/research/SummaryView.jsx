@@ -82,7 +82,7 @@ function splitLabel(value = '') {
 function Label({ type }) {
   if (!type || !LABEL_TEXT[type]) return null;
   return (
-    <span className={clsx('badge shrink-0 !px-1.5 !py-0.5 !text-[9px]', LABEL_STYLES[type])}>
+    <span className={clsx('badge shrink-0 !px-1.5 !py-0.5 !text-[11px]', LABEL_STYLES[type])}>
       {LABEL_TEXT[type]}
     </span>
   );
@@ -103,7 +103,7 @@ function Info({ label, children, glossary = [] }) {
   if (!children) return null;
   return (
     <div className="p-3.5">
-      <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+      <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
         {label}
       </p>
       <p className="mt-1 whitespace-pre-wrap text-[13.5px] leading-relaxed text-slate-800 dark:text-slate-200">
@@ -123,7 +123,7 @@ function Section({ title, step, children, hint }) {
     <section className="mt-6 border-t border-line pt-5 dark:border-white/[0.08]">
       <div className="flex items-center gap-2.5">
         {step ? (
-          <span className="rounded bg-pine-50 px-1.5 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums text-pine-700 dark:bg-pine-950/60 dark:text-pine-300">
+          <span className="rounded bg-pine-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-pine-700 dark:bg-pine-950/60 dark:text-pine-300">
             {String(step).padStart(2, '0')}
           </span>
         ) : null}
@@ -187,10 +187,10 @@ function EvidenceAxes({ axes, fallbackLevel }) {
         return (
           <div key={key} className="p-3.5">
             <div className="flex items-center justify-between gap-2">
-              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
                 {AXIS_TEXT[key]}
               </p>
-              <span className={clsx('badge !px-1.5 !py-0.5 !text-[10px]', RATING_STYLES[axis.rating])}>
+              <span className={clsx('badge !px-1.5 !py-0.5 !text-[11px]', RATING_STYLES[axis.rating])}>
                 {axis.rating}
               </span>
             </div>
@@ -213,14 +213,14 @@ function MechanismDiagram() {
   ];
   return (
     <div className="mt-3 rounded-md border border-dashed border-brand-300 bg-brand-50/45 p-3 dark:border-brand-800 dark:bg-brand-950/20">
-      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-brand-700 dark:text-brand-300">
+      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-700 dark:text-brand-300">
         Sơ đồ minh hoạ — dây mắc nối tiếp
       </p>
       <div className="mt-2 grid grid-cols-2 items-stretch gap-2 sm:grid-cols-4">
         {steps.map((step, index) => (
           <div key={step.label} className="relative rounded border border-line bg-surface px-2.5 py-2 text-center dark:border-white/[0.08] dark:bg-slate-900">
             <p className="text-[11px] font-semibold text-slate-800 dark:text-slate-100">{step.label}</p>
-            <p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">{step.detail}</p>
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{step.detail}</p>
             {index < steps.length - 1 ? (
               <span className="absolute -right-1.5 top-1/2 hidden -translate-y-1/2 text-brand-500 sm:block">
                 →
@@ -229,7 +229,7 @@ function MechanismDiagram() {
           </div>
         ))}
       </div>
-      <p className="mt-2 text-[10px] italic text-slate-500 dark:text-slate-400">
+      <p className="mt-2 text-[11px] italic text-slate-500 dark:text-slate-400">
         Không theo tỉ lệ. Mũi tên là chiều truyền lực khi kéo, không phải chiều tạ chạy.
       </p>
     </div>
@@ -250,7 +250,7 @@ function ResultCard({ item, index, glossary }) {
           </p>
           {item.plainMeaning && (
             <div className="mt-2 rounded border border-line/70 bg-surface px-3 py-2 dark:border-white/[0.06] dark:bg-white/[0.025]">
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
                 Nghĩa là gì trong phòng tập
               </p>
               <p className="mt-0.5 text-[13px] leading-relaxed text-slate-700 dark:text-slate-200">
@@ -259,7 +259,7 @@ function ResultCard({ item, index, glossary }) {
             </div>
           )}
           <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
               Số liệu gốc
             </span>
             <span className="font-mono text-[11.5px] leading-relaxed text-amber-800 dark:text-amber-300">
@@ -267,7 +267,7 @@ function ResultCard({ item, index, glossary }) {
             </span>
           </div>
           <div className="mt-2 flex flex-wrap items-start gap-2">
-            <span className={clsx('badge !px-1.5 !py-0.5 !text-[10px]', RATING_STYLES[certainty.rating])}>
+            <span className={clsx('badge !px-1.5 !py-0.5 !text-[11px]', RATING_STYLES[certainty.rating])}>
               Mức chắc chắn: {certainty.rating}
             </span>
             {certainty.reason ? (
@@ -286,7 +286,7 @@ function ApplicationItem({ text, glossary }) {
   const parsed = splitLabel(text);
   return (
     <li className="flex items-start gap-2">
-      <span className="mt-1 text-[10px] text-slate-400">▸</span>
+      <span className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">▸</span>
       <span className="min-w-0">
         <LabeledText text={parsed.text} type={parsed.type || 'ai'} glossary={glossary} />
       </span>
@@ -537,7 +537,7 @@ export default function SummaryView({
           <ol className="space-y-2">
             {quickLines.map((line, index) => (
               <li key={`${line}-${index}`} className="flex gap-2.5">
-                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded bg-pine-100 font-mono text-[10px] font-semibold text-pine-700 dark:bg-pine-950 dark:text-pine-300">
+                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded bg-pine-100 font-mono text-[11px] font-semibold text-pine-700 dark:bg-pine-950 dark:text-pine-300">
                   {index + 1}
                 </span>
                 <LabeledText text={line} glossary={glossary} />
@@ -549,7 +549,7 @@ export default function SummaryView({
         )}
         {c.quickRead?.readyForPt ? (
           <div className="mt-3 rounded-md border border-brand-200 bg-brand-50/60 p-3 dark:border-brand-900/60 dark:bg-brand-950/30">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-700 dark:text-brand-300">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-700 dark:text-brand-300">
               Dùng được cho PT chưa?
             </p>
             <p className="mt-1 text-[13px] leading-relaxed text-brand-900 dark:text-brand-100">
@@ -589,7 +589,7 @@ export default function SummaryView({
 
         {hasMechanism ? (
           <div className="mt-4 rounded-md border border-line bg-paper-2/30 p-3.5 dark:border-white/[0.08] dark:bg-white/[0.02]">
-            <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
               Cơ chế can thiệp
             </p>
             {c.mechanism.summary ? (
@@ -601,7 +601,7 @@ export default function SummaryView({
               <ol className="mt-2 space-y-1.5">
                 {c.mechanism.steps.map((step, index) => (
                   <li key={`${step}-${index}`} className="flex gap-2 text-[13px]">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded bg-paper-2 font-mono text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded bg-paper-2 font-mono text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                       {index + 1}
                     </span>
                     <LabeledText text={step} glossary={glossary} />
@@ -628,7 +628,7 @@ export default function SummaryView({
       <Section title="Kết quả" step="5">
         {c.resultsOverview ? (
           <div className="rounded-md border border-brand-200/70 bg-brand-50/60 p-3.5 dark:border-brand-900/60 dark:bg-brand-950/30">
-            <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-brand-700 dark:text-brand-300">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-700 dark:text-brand-300">
               Đọc nhanh
             </p>
             <p className="mt-1 text-[13px] leading-relaxed text-brand-900 dark:text-brand-100">
@@ -661,7 +661,7 @@ export default function SummaryView({
 
       <Section title="Tác giả diễn giải" step="6">
         <div className="rounded-md border border-line bg-paper-2/40 p-3.5 dark:border-white/[0.08] dark:bg-white/[0.02]">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
             Kết luận của tác giả
           </p>
           <p className="mt-1 text-[13px] leading-relaxed">
@@ -681,7 +681,7 @@ export default function SummaryView({
             <ul className="mt-1.5 space-y-1.5">
               {c.authorsView.interpretations.map((item, index) => (
                 <li key={`${item}-${index}`} className="flex gap-2">
-                  <span className="mt-1 text-[10px] text-slate-400">▸</span>
+                  <span className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">▸</span>
                   <LabeledText text={item} type="author" glossary={glossary} />
                 </li>
               ))}
@@ -697,7 +697,7 @@ export default function SummaryView({
             <ul className="mt-1.5 space-y-1.5">
               {c.authorsView.applications.map((item, index) => (
                 <li key={`${item}-${index}`} className="flex gap-2">
-                  <span className="mt-1 text-[10px] text-slate-400">▸</span>
+                  <span className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">▸</span>
                   <LabeledText text={item} type="author" glossary={glossary} />
                 </li>
               ))}
@@ -721,7 +721,7 @@ export default function SummaryView({
             <ul className="mt-3 space-y-1.5">
               {c.conclusion.points.map((point, index) => (
                 <li key={`${point}-${index}`} className="flex gap-2">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded bg-pine-100 font-mono text-[10px] font-semibold text-pine-700 dark:bg-pine-950 dark:text-pine-300">
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded bg-pine-100 font-mono text-[11px] font-semibold text-pine-700 dark:bg-pine-950 dark:text-pine-300">
                     ✓
                   </span>
                   <span className="text-[13px] leading-relaxed">
@@ -738,7 +738,7 @@ export default function SummaryView({
         <Section title="Hạn chế" step="8">
           <div className="grid gap-2.5 sm:grid-cols-2">
             <div className="rounded-md border border-amber-200 bg-amber-50/50 p-3.5 dark:border-amber-900/60 dark:bg-amber-950/20">
-              <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-amber-800 dark:text-amber-300">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-800 dark:text-amber-300">
                 Tác giả nêu
               </p>
               <ul className="mt-1.5 space-y-1.5">
@@ -753,7 +753,7 @@ export default function SummaryView({
               </ul>
             </div>
             <div className="rounded-md border border-violet-200 bg-violet-50/50 p-3.5 dark:border-violet-900/60 dark:bg-violet-950/20">
-              <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-violet-800 dark:text-violet-300">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-violet-800 dark:text-violet-300">
                 AI nhận thấy
               </p>
               <ul className="mt-1.5 space-y-1.5">
@@ -782,10 +782,10 @@ export default function SummaryView({
               const items = applications[group.key] || [];
               return (
                 <div key={group.key} className={clsx('rounded-md border p-3.5', group.tone)}>
-                  <p className={clsx('font-mono text-[10.5px] font-bold uppercase tracking-[0.08em]', group.heading)}>
+                  <p className={clsx('font-mono text-[11px] font-bold uppercase tracking-[0.08em]', group.heading)}>
                     {group.title}
                   </p>
-                  <p className="mt-0.5 text-[10.5px] text-slate-500 dark:text-slate-400">{group.note}</p>
+                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{group.note}</p>
                   {items.length ? (
                     <ul className="mt-2 space-y-1.5">
                       {items.map((item, index) => (
@@ -838,7 +838,7 @@ export default function SummaryView({
           </p>
           {c.benefitSignals?.flags?.length ? (
             <>
-              <p className="mt-2 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-amber-800 dark:text-amber-300">
+              <p className="mt-2 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-amber-800 dark:text-amber-300">
                 Dấu hiệu cần lưu ý
               </p>
               <ul className="mt-1 space-y-1">
@@ -949,7 +949,7 @@ export default function SummaryView({
                   >
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                        {term.en} <span className="font-normal text-slate-500">· {term.vi}</span>
+                        {term.en} <span className="font-normal text-slate-500 dark:text-slate-400">· {term.vi}</span>
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">{term.explanation}</p>
                       {term.example ? (

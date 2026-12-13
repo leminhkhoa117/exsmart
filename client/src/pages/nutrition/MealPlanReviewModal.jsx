@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, Card, Icon, InfoTip, Spinner, Portal } from '../../components/ui.jsx';
+import { Alert, Card, Icon, InfoTip, Modal, Spinner } from '../../components/ui.jsx';
 import MarkdownText from '../../components/MarkdownText.jsx';
 import {
   evaluateMealPlanWeek,
@@ -166,14 +166,7 @@ export default function MealPlanReviewModal({ plan, onClose }) {
   }, [stats]);
 
   return (
-    <Portal>
-      <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 sm:items-center sm:p-4">
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Đánh giá tuần · ${plan?.name || ''}`}
-          className="max-h-[94vh] w-full overflow-auto rounded-t-lg bg-surface p-5 shadow-overlay sm:max-w-3xl sm:rounded-lg"
-        >
+    <Modal label={`Đánh giá tuần · ${plan?.name || ''}`} onClose={onClose} className="sm:max-w-3xl">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="mt-1 font-display text-[20px] font-semibold text-slate-900 dark:text-white">{plan.name}</h2>
@@ -193,7 +186,7 @@ export default function MealPlanReviewModal({ plan, onClose }) {
           )}
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500">Chọn tuần:</span>
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Chọn tuần:</span>
             <select
               className="select max-w-md !py-1.5 text-xs"
               value={weekStart}
@@ -283,10 +276,10 @@ export default function MealPlanReviewModal({ plan, onClose }) {
                         <td className="px-3 py-2 font-medium text-slate-700 dark:text-slate-200">
                           {formatDateKey(row.dateKey)}
                         </td>
-                        <td className="px-3 py-2 text-slate-500">
+                        <td className="px-3 py-2 text-slate-500 dark:text-slate-400">
                           {formatNumber(row.planned.calories, 0)} kcal
                         </td>
-                        <td className="px-3 py-2 text-slate-500">
+                        <td className="px-3 py-2 text-slate-500 dark:text-slate-400">
                           {formatNumber(row.actual.calories, 0)} kcal
                         </td>
                         <td className="px-3 py-2">
@@ -304,7 +297,7 @@ export default function MealPlanReviewModal({ plan, onClose }) {
                             {row.logged ? formatSigned(row.calorieDeltaPct, 0, '%') : '—'}
                           </span>
                         </td>
-                        <td className="px-3 py-2 text-slate-500">
+                        <td className="px-3 py-2 text-slate-500 dark:text-slate-400">
                           {row.logged
                             ? `${formatNumber(row.actual.proteinG, 0)}/${formatNumber(row.planned.proteinG, 0)} g`
                             : `—/${formatNumber(row.planned.proteinG, 0)} g`}
@@ -337,7 +330,7 @@ export default function MealPlanReviewModal({ plan, onClose }) {
                       <span className="font-semibold text-slate-600 dark:text-slate-300">
                         {item.label}
                       </span>
-                      <span className="text-slate-500">
+                      <span className="text-slate-500 dark:text-slate-400">
                         Plan {formatNumber(item.planned.calories, 0)} · Thực tế{' '}
                         {formatNumber(item.actual.calories, 0)} kcal
                       </span>
@@ -398,8 +391,6 @@ export default function MealPlanReviewModal({ plan, onClose }) {
               </span>
             )}
           </div>
-        </div>
-      </div>
-    </Portal>
+    </Modal>
   );
 }

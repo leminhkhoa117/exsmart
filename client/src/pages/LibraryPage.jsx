@@ -131,7 +131,6 @@ export default function LibraryPage() {
   return (
     <div>
       <PageHeader
-        title="Thư viện nghiên cứu"
         subtitle="Mọi bài đã phân tích đều được lưu tự động. Ghim (★) để đánh dấu bài quan trọng và tìm lại nhanh."
         actions={
           <div className="flex flex-wrap items-center gap-2">
@@ -195,7 +194,7 @@ export default function LibraryPage() {
           </div>
           <div className="relative">
             <input
-              className="input w-64 !py-1.5 pl-8 text-xs"
+              className="input w-[min(16rem,calc(100vw-5rem))] !py-1.5 pl-8 text-xs"
               placeholder="Tìm theo tiêu đề, DOI, tag, tóm tắt..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}

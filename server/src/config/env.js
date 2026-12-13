@@ -65,6 +65,9 @@ const schema = z.object({
 
   // Email liên hệ cho Crossref/Unpaywall (polite pool) và User-Agent
   CONTACT_EMAIL: z.string().email().default('dev@example.com'),
+  // User-Agent riêng cho Open Food Facts (mặc định ghép từ CONTACT_EMAIL).
+  // Dạng khuyến nghị của OFF: AppName/Version (ContactEmail)
+  OPENFOODFACTS_USER_AGENT: z.string().trim().optional().default(''),
   PDF_MAX_MB: z.coerce.number().int().positive().max(100).default(20),
 });
 

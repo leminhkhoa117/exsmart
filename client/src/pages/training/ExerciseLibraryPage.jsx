@@ -35,7 +35,6 @@ export default function ExerciseLibraryPage() {
   return (
     <div>
       <PageHeader
-        title="Thư viện bài tập"
         subtitle={`${all.length} bài tập với tên Việt/Anh, nhóm cơ và dụng cụ. Dùng khi chỉnh sửa giáo án.`}
       />
 

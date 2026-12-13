@@ -72,7 +72,7 @@ function TermHint({ term, label }) {
           aria-label={`Giải thích thuật ngữ ${term.en}`}
           className="absolute bottom-full left-0 z-40 mb-1.5 block w-72 max-w-[min(20rem,80vw)] rounded-lg border border-line bg-surface p-3 text-left shadow-overlay dark:border-white/15"
         >
-          <span className="block font-mono text-[10px] font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300">
+          <span className="block font-mono text-[11px] font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300">
             {term.en}
           </span>
           <span className="mt-0.5 block text-[13px] font-semibold text-slate-900 dark:text-white">

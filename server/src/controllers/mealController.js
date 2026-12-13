@@ -236,6 +236,15 @@ export async function createManual(req, res) {
     analysis.caveats = ['Ước tính từ khẩu phần, có thể lệch do cách chế biến và nguyên liệu.'];
     analysis.disclaimer = 'Đây là ước lượng dinh dưỡng, không phải phép đo chính xác.';
   }
+  if (data.source === 'barcode') {
+    analysis.confidence = data.confidence || 'high';
+    analysis.assumptions = data.assumptions?.length
+      ? data.assumptions
+      : ['Số liệu tra theo mã vạch trên bao bì (Open Food Facts), quy đổi theo khối lượng đã ăn.'];
+    analysis.caveats = [
+      'Số liệu do nhà sản xuất/cộng đồng cung cấp cho từng đợt sản phẩm; đối chiếu nhãn bao bì nếu thấy chênh lệch.',
+    ];
+  }
   const meal = await Meal.create({
     userId: req.userId,
     dateKey: data.dateKey || todayKeyVN(),

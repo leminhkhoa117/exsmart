@@ -55,7 +55,6 @@ export default function QuizPage() {
   return (
     <div>
       <PageHeader
-        title="Quiz ôn tập"
         subtitle="AI tạo 5 câu trắc nghiệm từ một bài đã tóm tắt. Làm bài, xem giải thích và kiểm tra mức hiểu."
         actions={
           <span className="badge bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">

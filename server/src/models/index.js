@@ -19,3 +19,5 @@ export { MealPlanReview } from './MealPlanReview.js';
 export { PlanEvaluation } from './PlanEvaluation.js';
 export { CurriculumProgress } from './CurriculumProgress.js';
 export { LearningEvent } from './LearningEvent.js';
+export { FoodCache } from './FoodCache.js';
+export { FoodFavorite } from './FoodFavorite.js';

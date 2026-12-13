@@ -51,7 +51,7 @@ export default function LessonDrawer({ lesson, surface, onClose }) {
           <div className="h-1 shrink-0 bg-gradient-to-r from-pine-600 via-brand-500 to-teal-400" />
           <div className="flex items-start justify-between gap-3 px-5 pt-4">
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
                 Học 3 phút · {lesson.minutes} phút đọc đầy đủ
               </p>
               <h2
@@ -85,7 +85,7 @@ export default function LessonDrawer({ lesson, surface, onClose }) {
               <ul className="mt-2 space-y-2">
                 {(lesson.keyTakeaways || []).map((item, index) => (
                   <li key={item} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-700 dark:text-slate-200">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-pine-600 text-[10px] font-bold text-white">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-pine-600 text-[11px] font-bold text-white">
                       {index + 1}
                     </span>
                     {item}

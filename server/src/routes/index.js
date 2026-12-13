@@ -20,6 +20,7 @@ import mealPlanRoutes from './mealPlans.js';
 import muscleRoutes from './muscles.js';
 import curriculumRoutes from './curriculum.js';
 import learningRoutes from './learning.js';
+import foodRoutes from './foods.js';
 
 const router = Router();
 
@@ -71,5 +72,6 @@ router.use('/meal-plans', mealPlanRoutes);
 router.use('/muscles', muscleRoutes);
 router.use('/curriculum', curriculumRoutes);
 router.use('/learning', learningRoutes);
+router.use('/foods', foodRoutes);
 
 export default router;

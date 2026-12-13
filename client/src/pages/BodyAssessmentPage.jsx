@@ -115,7 +115,7 @@ export default function BodyAssessmentPage() {
         </Alert>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <Card className="lg:col-span-1">
           <h2 className="font-display text-[16px] font-semibold text-slate-900 dark:text-white">Ảnh &amp; mục tiêu</h2>
           <div className="mt-3 space-y-3">
@@ -137,7 +137,7 @@ export default function BodyAssessmentPage() {
                   <span className="block font-medium text-slate-700 dark:text-slate-200">
                     {files.length ? `${files.length} ảnh đã chọn` : 'Chọn tối đa 4 ảnh'}
                   </span>
-                  <span className="block text-[11px] text-slate-400">
+                  <span className="block text-[11px] text-slate-500 dark:text-slate-400">
                     Trước / nghiêng / sau · JPG, PNG, WebP
                   </span>
                 </span>
@@ -212,7 +212,7 @@ export default function BodyAssessmentPage() {
           </div>
         </Card>
 
-        <div className="space-y-4 lg:col-span-2">
+        <div className="space-y-4 xl:col-span-2">
           {!analysis && (
             <Card className="py-12 text-center">
               <Icon name="activity" className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />
@@ -374,7 +374,7 @@ export default function BodyAssessmentPage() {
       {history.length > 0 && (
         <Card className="mt-4">
           <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Lịch sử đánh giá</h2>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {history.map((item) => (
               <button
                 key={item._id}
@@ -382,7 +382,7 @@ export default function BodyAssessmentPage() {
                 onClick={() => setResult({ assessment: item, evidence: [] })}
                 className="rounded-xl border border-slate-200 p-3 text-left transition hover:border-brand-300 dark:border-slate-800 dark:hover:border-brand-800"
               >
-                <p className="text-xs font-semibold text-slate-500">
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                   {formatDateKey(item.dateKey, true)} · {GOAL_LABELS[item.goal]}
                 </p>
                 <p className="mt-1 text-sm font-bold text-slate-800 dark:text-slate-100">

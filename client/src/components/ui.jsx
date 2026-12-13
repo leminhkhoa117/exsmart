@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { cloneElement, isValidElement, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import clsx from 'clsx';
 
@@ -287,6 +287,14 @@ const ICONS = {
       <circle cx="12" cy="13" r="3.2" />
     </>
   ),
+  bookmark: <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />,
+  bookmarkFill: (
+    <path
+      d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
   body: (
     <>
       <circle cx="12" cy="4" r="2" />
@@ -317,7 +325,7 @@ export function Icon({ name, className = 'h-4 w-4', strokeWidth = 1.7 }) {
 
 export function Card({ className, children, ...props }) {
   return (
-    <div className={clsx('panel p-5', className)} {...props}>
+    <div className={clsx('panel p-4 sm:p-5', className)} {...props}>
       {children}
     </div>
   );
@@ -348,11 +356,11 @@ export function Panel({ title, note, actions, children, className, bodyClassName
   );
 }
 
-export function PageHeader({ title, subtitle, actions, meta }) {
+export function PageHeader({ title, subtitle, actions, meta, as: Heading = 'h1' }) {
   return (
     <div className="page-head">
       <div className="min-w-0">
-        <h1 className="page-title">{title}</h1>
+        {title && <Heading className="page-title">{title}</Heading>}
         {subtitle && <p className="page-sub">{subtitle}</p>}
         {meta && <div className="page-meta">{meta}</div>}
       </div>
@@ -392,8 +400,10 @@ export function Stat({ label, value, unit, hint, tone = 'default', icon, info })
  */
 export function InfoTip({ label, children, className }) {
   const [open, setOpen] = useState(false);
+  const [pinned, setPinned] = useState(false);
   const [position, setPosition] = useState(null);
   const buttonRef = useRef(null);
+  const tooltipId = useId();
 
   const show = () => {
     const rect = buttonRef.current?.getBoundingClientRect();
@@ -415,12 +425,20 @@ export function InfoTip({ label, children, className }) {
 
   useEffect(() => {
     if (!open) return undefined;
-    const close = () => setOpen(false);
+    const close = () => {
+      setOpen(false);
+      setPinned(false);
+    };
+    const onKey = (event) => {
+      if (event.key === 'Escape') close();
+    };
     window.addEventListener('scroll', close, true);
     window.addEventListener('resize', close);
+    window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('scroll', close, true);
       window.removeEventListener('resize', close);
+      window.removeEventListener('keydown', onKey);
     };
   }, [open]);
 
@@ -431,17 +449,29 @@ export function InfoTip({ label, children, className }) {
         type="button"
         aria-label={`Giải thích chỉ số ${label}`}
         aria-expanded={open}
-        className="grid h-[16px] w-[16px] place-items-center rounded-full text-slate-500 dark:text-slate-400 transition-colors hover:text-pine-700 dark:text-slate-500 dark:hover:text-pine-300"
+        aria-describedby={open ? tooltipId : undefined}
+        className="-mx-1 -my-1 grid h-6 w-6 place-items-center rounded-full text-slate-500 dark:text-slate-400 transition-colors hover:text-pine-700 dark:hover:text-pine-300"
         onClick={(event) => {
           event.preventDefault();
           event.stopPropagation();
-          if (open) setOpen(false);
-          else show();
+          // Ghim khi bấm: hover đã mở tooltip thì click không đóng ngay
+          // (quan trọng trên cảm ứng, nơi tap gồm mouseenter + click).
+          if (pinned) {
+            setPinned(false);
+            setOpen(false);
+          } else {
+            show();
+            setPinned(true);
+          }
         }}
         onMouseEnter={show}
-        onMouseLeave={() => setOpen(false)}
+        onMouseLeave={() => {
+          if (!pinned) setOpen(false);
+        }}
         onFocus={show}
-        onBlur={() => setOpen(false)}
+        onBlur={() => {
+          if (!pinned) setOpen(false);
+        }}
       >
         <Icon name="info" className="h-3 w-3" />
       </button>
@@ -449,6 +479,7 @@ export function InfoTip({ label, children, className }) {
         position &&
         createPortal(
           <span
+            id={tooltipId}
             role="tooltip"
             style={{
               left: position.left,
@@ -469,13 +500,32 @@ export function InfoTip({ label, children, className }) {
 }
 
 export function Field({ label, hint, error, children, className }) {
+  const autoId = useId();
+  const controlId = `${autoId}-ctl`;
+  const hintId = `${autoId}-hint`;
+  const errorId = `${autoId}-err`;
+  const describedBy = [error ? errorId : hint ? hintId : null].filter(Boolean).join(' ') || undefined;
+  const single = isValidElement(children);
+  const control = single
+    ? cloneElement(children, {
+        id: children.props.id ?? controlId,
+        'aria-describedby': children.props['aria-describedby'] ?? describedBy,
+        ...(error ? { 'aria-invalid': true } : {}),
+      })
+    : children;
   return (
     <div className={className}>
-      <label className="label">{label}</label>
-      {children}
-      {hint && !error && <p className="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{hint}</p>}
+      <label className="label" htmlFor={single ? (children.props.id ?? controlId) : undefined}>
+        {label}
+      </label>
+      {control}
+      {hint && !error && (
+        <p id={hintId} className="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+          {hint}
+        </p>
+      )}
       {error && (
-        <p className="mt-1 text-[11px] font-medium leading-relaxed text-vermilion-600 dark:text-vermilion-300">
+        <p id={errorId} role="alert" className="mt-1 text-[11px] font-medium leading-relaxed text-vermilion-600 dark:text-vermilion-300">
           {error}
         </p>
       )}
@@ -498,6 +548,7 @@ export function Alert({ tone = 'info', title, children, className }) {
     tone === 'danger' || tone === 'warning' ? 'alert' : tone === 'success' ? 'check' : 'info';
   return (
     <div
+      role={tone === 'danger' ? 'alert' : 'status'}
       className={clsx(
         'alert flex items-start gap-2.5 rounded-md border px-3 py-2.5 text-[12.5px] leading-relaxed',
         ALERT_TONES[tone],
@@ -514,15 +565,33 @@ export function Alert({ tone = 'info', title, children, className }) {
 }
 
 export function Segmented({ options, value, onChange, className }) {
+  const tabRefs = useRef([]);
+  const onKeyDown = (event, index) => {
+    let next = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % options.length;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp')
+      next = (index - 1 + options.length) % options.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = options.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    onChange(options[next].value);
+    tabRefs.current[next]?.focus();
+  };
   return (
-    <div className={clsx('tabbar -mt-1 mb-5', className)} role="tablist">
-      {options.map((opt) => (
+    <div className={clsx('tabbar', className)} role="tablist">
+      {options.map((opt, index) => (
         <button
           key={opt.value}
+          ref={(el) => {
+            tabRefs.current[index] = el;
+          }}
           type="button"
           role="tab"
           aria-selected={value === opt.value}
+          tabIndex={value === opt.value ? 0 : -1}
           onClick={() => onChange(opt.value)}
+          onKeyDown={(event) => onKeyDown(event, index)}
           className={clsx('tab', value === opt.value && 'tab-active')}
         >
           {opt.icon && <Icon name={opt.icon} className="h-3.5 w-3.5" />}
@@ -554,7 +623,7 @@ export function EmptyState({ icon = 'info', title, note, action, className }) {
 
 export function Spinner({ className = 'h-5 w-5' }) {
   return (
-    <svg className={clsx('animate-spin', className)} viewBox="0 0 24 24" fill="none">
+    <svg className={clsx('animate-spin', className)} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle className="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
       <path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4Z" />
     </svg>
@@ -563,7 +632,7 @@ export function Spinner({ className = 'h-5 w-5' }) {
 
 export function LoadingBlock({ label = 'Đang tải dữ liệu…' }) {
   return (
-    <div className="flex items-center justify-center gap-2.5 py-16 text-[12px] text-slate-500 dark:text-slate-400">
+    <div role="status" aria-label={label} className="flex items-center justify-center gap-2.5 py-16 text-[12px] text-slate-500 dark:text-slate-400">
       <Spinner className="h-4 w-4" />
       {label}
     </div>
@@ -573,4 +642,60 @@ export function LoadingBlock({ label = 'Đang tải dữ liệu…' }) {
 /** Render modal ra document.body để không bị cắt bởi stacking context của Layout. */
 export function Portal({ children }) {
   return createPortal(children, document.body);
+}
+
+/**
+ * Vỏ modal dùng chung: backdrop đóng khi bấm ra ngoài, Escape đóng, khóa cuộn
+ * nền và đưa focus vào hộp thoại khi mở. Nội dung/trạng thái do từng trang tự
+ * quản lý — Modal chỉ thay lớp vỏ lặp lại ở 10 modal trước đây.
+ */
+export function Modal({ label, labelledBy, onClose, className, children, panelRef: externalRef }) {
+  const ownRef = useRef(null);
+  const panelRef = externalRef ?? ownRef;
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    panelRef.current?.focus();
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseRef.current?.();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+    // Chỉ chạy khi mở modal: panelRef là ref ổn định từ caller.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return (
+    <Portal>
+      <div
+        className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 sm:items-center sm:p-4"
+        onMouseDown={(event) => {
+          if (event.target === event.currentTarget) onCloseRef.current?.();
+        }}
+      >
+        <div
+          ref={panelRef}
+          tabIndex={-1}
+          role="dialog"
+          aria-modal="true"
+          aria-label={labelledBy ? undefined : label}
+          aria-labelledby={labelledBy}
+          className={clsx(
+            'max-h-[92vh] w-full overflow-auto rounded-t-lg bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-overlay outline-none focus-visible:ring-0 sm:rounded-lg',
+            className,
+          )}
+          onMouseDown={(event) => event.stopPropagation()}
+        >
+          {children}
+        </div>
+      </div>
+    </Portal>
+  );
 }

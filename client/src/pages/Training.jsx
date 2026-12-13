@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
-import { Segmented } from '../components/ui.jsx';
+import { PageHeader, Segmented } from '../components/ui.jsx';
 import KeepAliveTabs from '../components/KeepAliveTabs.jsx';
 import PlannerPage from './training/PlannerPage.jsx';
 import WorkoutPage from './training/WorkoutPage.jsx';
@@ -34,6 +34,7 @@ export default function Training() {
 
   return (
     <div>
+      <PageHeader title={TABS.find((t) => t.value === tab)?.label} />
       <div className="mb-4 overflow-x-auto">
         <Segmented options={TABS} value={tab} onChange={change} />
       </div>

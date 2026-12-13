@@ -399,7 +399,7 @@ function SystemsPanel({
                   'flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1.5 text-left text-[11px] transition hover:bg-slate-100 dark:hover:bg-white/[0.06]',
                   enabled
                     ? 'text-slate-700 dark:text-slate-100'
-                    : 'text-slate-500 dark:text-slate-400 dark:text-slate-500',
+                    : 'text-slate-500 dark:text-slate-500 dark:text-slate-400',
                 )}
               >
                 <span
@@ -407,7 +407,7 @@ function SystemsPanel({
                   style={{ background: system.color }}
                 />
                 <span className="min-w-0 flex-1 truncate">{system.vi}</span>
-                <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400 dark:text-slate-500">
+                <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-500 dark:text-slate-400">
                   {counts[system.id] ?? 0}
                 </span>
               </button>
@@ -421,7 +421,7 @@ function SystemsPanel({
         })}
       </div>
 
-      <div className="mt-2 flex items-center justify-between border-t border-slate-200/70 px-1 pt-2 text-[11px] text-slate-500 dark:text-slate-400 dark:border-white/10 dark:text-slate-500">
+      <div className="mt-2 flex items-center justify-between border-t border-slate-200/70 px-1 pt-2 text-[11px] text-slate-500 dark:text-slate-400 dark:border-white/10">
         <span>{formatNumber(visibleCount)} mảnh hiển thị</span>
         <button
           type="button"
@@ -481,7 +481,7 @@ function SearchPanel({ atlas, partsById, query, setQuery, inputRef, results, onC
                 <span className="block truncate text-[13px] font-medium text-slate-800 dark:text-slate-100">
                   {structure?.vi || concept.name}
                 </span>
-                <span className="block truncate text-[11px] text-slate-500 dark:text-slate-400 dark:text-slate-500">
+                <span className="block truncate text-[11px] text-slate-500 dark:text-slate-500 dark:text-slate-400">
                   {structure?.en ? `${structure.en} · ` : ''}
                   {system?.vi ?? 'Giải phẫu'}
                 </span>
@@ -498,7 +498,7 @@ function SearchPanel({ atlas, partsById, query, setQuery, inputRef, results, onC
           </p>
         )}
       </div>
-      <div className="border-t border-slate-200/70 px-3 py-2 text-[11px] text-slate-500 dark:text-slate-400 dark:border-white/10 dark:text-slate-500">
+      <div className="border-t border-slate-200/70 px-3 py-2 text-[11px] text-slate-500 dark:text-slate-400 dark:border-white/10">
         {query
           ? `${formatNumber(results.length)} kết quả · tối đa 80`
           : `${formatNumber(atlas.concepts.length)} cấu trúc · gõ để tìm`}
@@ -597,7 +597,7 @@ function BottomDock({ explode, onExplode, onReset, onSystems }) {
           style={{ '--atlas-range': `${Math.round(explode * 100)}%` }}
           aria-label="Mức tách giải phẫu"
         />
-        <div className="mt-1 flex justify-between text-[11px] text-slate-500 dark:text-slate-400 dark:text-slate-500">
+        <div className="mt-1 flex justify-between text-[11px] text-slate-500 dark:text-slate-500 dark:text-slate-400">
           <span>Nguyên vẹn</span>
           <span>Từng mảnh</span>
         </div>
@@ -655,12 +655,12 @@ function SystemInfoCard({ system, info, count }) {
         {info.structures.join(' · ')}
       </p>
       {info.note && (
-        <p className="mt-2 border-l-2 border-brand-300/70 pl-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 dark:border-brand-700 dark:text-slate-500">
+        <p className="mt-2 border-l-2 border-brand-300/70 pl-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 dark:border-brand-700">
           {info.note}
         </p>
       )}
       {info.related?.length > 0 && (
-        <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400 dark:text-slate-500">
+        <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-500 dark:text-slate-400">
           Liên quan:{' '}
           {info.related
             .map((id) => SYSTEM_BY_ID[id]?.vi)
@@ -698,14 +698,14 @@ function DetailPanel({
       <div className="h-1 shrink-0" style={{ background: system?.color ?? '#94a3b8' }} />
       <div className="flex items-start justify-between gap-2 px-4 pt-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 dark:text-slate-500">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-500 dark:text-slate-400">
             {system?.vi ?? 'Giải phẫu'}
           </p>
           <h2 className="mt-1 font-display text-[20px] font-semibold leading-tight tracking-tight text-slate-900 dark:text-white">
             {structure?.vi || chosen?.name}
           </h2>
           {structure?.en && (
-            <p className="mt-0.5 truncate text-[11px] italic text-slate-500 dark:text-slate-400 dark:text-slate-500">
+            <p className="mt-0.5 truncate text-[11px] italic text-slate-500 dark:text-slate-500 dark:text-slate-400">
               {structure.en}
             </p>
           )}
@@ -728,7 +728,7 @@ function DetailPanel({
             </span>
             {groupEn && <span className="text-[11px] text-slate-500 dark:text-slate-400">{groupEn}</span>}
             {kindLabel && (
-              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500 dark:bg-white/[0.06] dark:text-slate-400">
+              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:bg-white/[0.06] dark:text-slate-400">
                 {kindLabel}
               </span>
             )}
@@ -778,7 +778,7 @@ function DetailPanel({
 
         {structure?.training && (
           <div className="rounded-lg bg-pine-50/70 px-2.5 py-2 dark:bg-pine-950/20">
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
               Ứng dụng tập luyện
             </p>
             <p className="mt-1 text-[11px] leading-relaxed text-pine-900/80 dark:text-pine-100/80">
@@ -789,7 +789,7 @@ function DetailPanel({
 
         {structure?.clinical && (
           <div className="rounded-lg bg-ochre-50/70 px-2.5 py-2 dark:bg-ochre-900/15">
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-ochre-700 dark:text-ochre-300">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-ochre-700 dark:text-ochre-300">
               Lưu ý an toàn
             </p>
             <p className="mt-1 text-[11px] leading-relaxed text-ochre-900/80 dark:text-ochre-100/80">
@@ -817,7 +817,7 @@ function DetailPanel({
         )}
 
         {!structure && chosen && (
-          <p className="rounded-lg bg-slate-50 px-2 py-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 dark:bg-white/[0.04] dark:text-slate-500">
+          <p className="rounded-lg bg-slate-50 px-2 py-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 dark:bg-white/[0.04]">
             Mô tả ở cấp hệ cơ quan · cấu trúc được nhận diện từ bộ dữ liệu nguồn.
           </p>
         )}
@@ -1387,11 +1387,11 @@ export default function HumanAtlasExplorer({
             </p>
             <h2 className="mt-1.5 flex items-center gap-2 text-[26px] font-bold tracking-[-0.04em] text-slate-900 max-md:text-[22px] dark:text-white">
               Human Atlas
-              <span className="rounded-md border border-slate-200 px-1.5 py-0.5 text-[11px] font-semibold tracking-normal text-slate-500 dark:text-slate-400 dark:border-white/10 dark:text-slate-500">
+              <span className="rounded-md border border-slate-200 px-1.5 py-0.5 text-[11px] font-semibold tracking-normal text-slate-500 dark:text-slate-400 dark:border-white/10">
                 3D
               </span>
             </h2>
-            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 dark:text-slate-500">
+            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-500 dark:text-slate-400">
               {atlas ? formatNumber(atlas.parts.length) : '2.234'} mảnh · BodyParts3D 4.0
             </p>
           </div>
@@ -1422,7 +1422,7 @@ export default function HumanAtlasExplorer({
             >
               <SearchIcon className="h-3.5 w-3.5" />
               <span className="max-md:hidden">Tìm cấu trúc</span>
-              <kbd className="hidden rounded border border-slate-200 px-1 text-[11px] font-normal text-slate-500 dark:text-slate-400 lg:inline dark:border-white/10 dark:text-slate-500">
+              <kbd className="hidden rounded border border-slate-200 px-1 text-[11px] font-normal text-slate-500 dark:text-slate-400 lg:inline dark:border-white/10">
                 /
               </kbd>
             </button>
@@ -1506,7 +1506,7 @@ export default function HumanAtlasExplorer({
           onReset={reset}
         />
 
-        <p className="pointer-events-none absolute bottom-[5.7rem] left-1/2 z-10 w-[calc(100%-2rem)] -translate-x-1/2 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 dark:text-slate-500">
+        <p className="pointer-events-none absolute bottom-[5.7rem] left-1/2 z-10 w-[calc(100%-2rem)] -translate-x-1/2 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-500 dark:text-slate-400">
           {state.isolate || state.focusSelection
             ? (chosen?.name ?? 'Cấu trúc đang chọn')
             : state.explode > 0.95
@@ -1529,7 +1529,7 @@ export default function HumanAtlasExplorer({
         )}
 
         {!compact && (
-          <div className="pointer-events-none absolute bottom-1.5 left-4 right-4 z-10 hidden items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 md:flex dark:text-slate-500">
+          <div className="pointer-events-none absolute bottom-1.5 left-4 right-4 z-10 hidden items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 md:flex">
             <span>Kéo để xoay · Cuộn để zoom · Bấm để xem cấu trúc</span>
             <a
               href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html"

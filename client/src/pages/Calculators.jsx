@@ -236,7 +236,7 @@ export default function Calculators() {
       )}
 
       <Card className="mb-4">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
           <Field label="Giới tính">
             <select className="select" value={common.sex} onChange={set('sex')}>
               <option value="male">Nam</option>
@@ -453,7 +453,7 @@ function CalculationHistory({
                 </div>
                 <button
                   type="button"
-                  className="btn-ghost !px-2 !py-1.5 text-slate-400 hover:text-rose-500"
+                  className="btn-ghost !px-2 !py-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-500"
                   onClick={() => onDelete(item._id)}
                   disabled={deletingId === item._id}
                   aria-label="Xóa bản ghi lịch sử"
@@ -496,8 +496,8 @@ function OneRepMax({ defaultWeight, onSave, isSaving }) {
   const table = result?.average ? percent1RMTable(result.average) : [];
 
   return (
-    <div className="grid gap-4 lg:grid-cols-5">
-      <Card className="lg:col-span-2">
+    <div className="grid gap-4 xl:grid-cols-5">
+      <Card className="xl:col-span-2">
         <h2 className="flex items-center gap-1 text-base font-semibold text-slate-900 dark:text-white">
           Ước tính 1RM
           <InfoTip label="1RM (one-rep max)">
@@ -615,7 +615,7 @@ function OneRepMax({ defaultWeight, onSave, isSaving }) {
         </p>
         <div className="table-scroll mt-3">
           <div className="table-scroll-inner max-h-[420px]">
-            <table className="table-clinical min-w-full">
+            <table className="table-clinical min-w-[560px]">
             <thead className="sticky top-0 z-10 bg-surface">
               <tr>
                 <th className="px-3 py-2">%1RM</th>
@@ -773,7 +773,7 @@ function Calories({ common, weight, height, age, onGoalChange, onSave, isSaving 
               </p>
               <p className="mt-1 font-mono text-[22px] font-medium tabular-nums text-slate-900 dark:text-white">
                 {formatNumber(calc.target.min, 0)} – {formatNumber(calc.target.max, 0)}{' '}
-                <span className="font-sans text-xs font-normal text-slate-500">kcal/ngày</span>
+                <span className="font-sans text-xs font-normal text-slate-500 dark:text-slate-400">kcal/ngày</span>
               </p>
               <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                 Gợi ý giữa khoảng: <span className="num font-medium text-slate-700 dark:text-slate-200">{formatNumber(calc.target.recommended, 0)} kcal/ngày</span>
@@ -836,7 +836,7 @@ function Calories({ common, weight, height, age, onGoalChange, onSave, isSaving 
                 ['Carb', calc.macros.carbG, 'g'],
               ].map(([label, value, unit]) => (
                 <div key={label} className="bg-surface p-3">
-                  <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
                     {label}
                   </p>
                   <p className="mt-1 font-mono text-[22px] font-medium tabular-nums text-slate-900 dark:text-white">

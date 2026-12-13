@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, Icon, Spinner } from '../ui.jsx';
+import { Alert, Icon, Modal, Spinner } from '../ui.jsx';
 import MarkdownText from '../MarkdownText.jsx';
 import { listPrograms } from '../../api/training.js';
 import { applyPlanChanges, applyToPlan } from '../../api/summaries.js';
@@ -70,18 +70,7 @@ export default function ApplyPlanModal({ summaryId, onClose, onApplied }) {
   });
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Áp dụng vào giáo án"
-        className="max-h-[92vh] w-full overflow-auto rounded-t-2xl bg-surface p-5 shadow-overlay sm:max-w-2xl sm:rounded-lg"
-      >
+    <Modal label="Áp dụng vào giáo án" onClose={onClose} className="sm:max-w-2xl">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="font-display text-[20px] font-semibold text-slate-900 dark:text-white">Áp dụng vào giáo án</h2>
@@ -169,10 +158,10 @@ export default function ApplyPlanModal({ summaryId, onClose, onApplied }) {
                             <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{change.reason}</p>
                           )}
                         </td>
-                        <td className="px-3 py-2 text-slate-500">
+                        <td className="px-3 py-2 text-slate-500 dark:text-slate-400">
                           {FIELD_LABELS[change.field] || change.field}
                         </td>
-                        <td className="px-3 py-2 text-slate-500">{change.before ?? '—'}</td>
+                        <td className="px-3 py-2 text-slate-500 dark:text-slate-400">{change.before ?? '—'}</td>
                         <td className="px-3 py-2 font-semibold text-emerald-600 dark:text-emerald-400">
                           {change.after}
                         </td>
@@ -240,7 +229,6 @@ export default function ApplyPlanModal({ summaryId, onClose, onApplied }) {
             </div>
           </div>
         )}
-      </div>
-    </div>
+    </Modal>
   );
 }

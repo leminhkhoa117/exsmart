@@ -96,11 +96,11 @@ function LessonRow({ lesson, onSelectLesson }) {
       </span>
       <span className="flex shrink-0 items-center gap-2">
         {lesson.quizBest > 0 && (
-          <span className="rounded bg-paper-2 px-1.5 py-0.5 font-mono text-[10.5px] font-semibold text-slate-500 dark:bg-white/[0.06] dark:text-slate-300">
+          <span className="rounded bg-paper-2 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-500 dark:bg-white/[0.06] dark:text-slate-300">
             {lesson.quizBest}%
           </span>
         )}
-        <span className="font-mono text-[11px] tabular-nums text-slate-400 dark:text-slate-500">
+        <span className="font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
           {lesson.minutes}′
         </span>
         <Icon
@@ -136,7 +136,7 @@ function ModuleSection({ mod, index, onSelectLesson }) {
             <h2 className="font-display text-[18px] font-semibold leading-tight text-slate-900 dark:text-white">
               {mod.vi}
             </h2>
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
               {mod.en}
             </span>
           </div>
@@ -147,9 +147,9 @@ function ModuleSection({ mod, index, onSelectLesson }) {
         <div className="hidden shrink-0 text-right sm:block">
           <p className="font-mono text-[15px] font-semibold tabular-nums text-slate-700 dark:text-slate-200">
             {mod.completed}
-            <span className="text-slate-400 dark:text-slate-500">/{mod.lessonCount}</span>
+            <span className="text-slate-500 dark:text-slate-400">/{mod.lessonCount}</span>
           </p>
-          <p className="font-mono text-[10.5px] uppercase tracking-wide text-slate-400 dark:text-slate-500">
+          <p className="font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
             {mod.minutesTotal}′ đọc
           </p>
         </div>
@@ -158,10 +158,10 @@ function ModuleSection({ mod, index, onSelectLesson }) {
       <div className="px-5 pb-4 sm:px-6">
         <ProgressBar percent={percent} thick />
         <div className="mt-1.5 flex items-center justify-between">
-          <span className="font-mono text-[10.5px] uppercase tracking-wide text-slate-400 dark:text-slate-500">
+          <span className="font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
             {done ? 'Module hoàn thành' : `${percent}%`}
           </span>
-          <span className="font-mono text-[10.5px] tabular-nums text-slate-400 sm:hidden dark:text-slate-500">
+          <span className="font-mono text-[11px] tabular-nums text-slate-500 sm:hidden dark:text-slate-400">
             {mod.completed}/{mod.lessonCount} bài
           </span>
         </div>
@@ -174,7 +174,7 @@ function ModuleSection({ mod, index, onSelectLesson }) {
             key={`${mod.key}-${chapter.no}`}
             className="bg-surface p-3 sm:p-4"
           >
-            <p className="px-2.5 pb-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
+            <p className="px-2.5 pb-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
               Chương {chapter.no} · {chapter.title}
             </p>
             <div className="flex flex-col">
@@ -276,14 +276,13 @@ export default function CurriculumPage({ onSelectLesson }) {
   return (
     <div className="space-y-5">
       <PageHeader
-        title="Giáo trình PT"
         subtitle={`${modules.length} module · ${overall.totalLessons} bài — từ giải phẫu, sinh lý, dinh dưỡng, thể chất, phục hồi tới ca ứng dụng cá nhân hoá.`}
       />
 
       <div className="relative max-w-xl">
         <Icon
           name="search"
-          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-400"
         />
         <input
           className="input pl-9 pr-9"
@@ -366,7 +365,7 @@ export default function CurriculumPage({ onSelectLesson }) {
             <Icon name="play" className="h-4 w-4" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/75 dark:text-[color:var(--ts-on-accent-500)] dark:opacity-70">
+            <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-white/75 dark:text-[color:var(--ts-on-accent-500)] dark:opacity-70">
               Tiếp tục học · {continueLesson.module.vi} · {continueLesson.lesson.minutes}′
             </span>
             <span className="block truncate font-display text-[17px] font-semibold leading-snug">
@@ -395,7 +394,7 @@ export default function CurriculumPage({ onSelectLesson }) {
         <div className="panel !p-3.5">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.13em] text-slate-500 dark:text-slate-400">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.13em] text-slate-500 dark:text-slate-400">
                 Ôn tập hôm nay
               </p>
               <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
@@ -418,7 +417,7 @@ export default function CurriculumPage({ onSelectLesson }) {
               >
                 <Icon name="refresh" className="h-3.5 w-3.5 shrink-0 text-ochre-600 dark:text-ochre-300" />
                 <span className="min-w-0 flex-1 truncate">{item.title}</span>
-                <span className="shrink-0 font-mono text-[10.5px] text-slate-400">{item.quizBest}%</span>
+                <span className="shrink-0 font-mono text-[11px] text-slate-500 dark:text-slate-400">{item.quizBest}%</span>
               </button>
             ))}
             {learningSummary.data && !learningSummary.data.reviewDue.length && (

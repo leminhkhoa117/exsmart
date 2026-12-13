@@ -210,7 +210,7 @@ function FullTextHelp({ details, onUpload }) {
                     >
                       {candidate.label || candidate.source}
                     </a>
-                    <span className="ml-1 text-[10px] text-amber-700/70 dark:text-amber-300/60">
+                    <span className="ml-1 text-[11px] text-amber-700/70 dark:text-amber-300/60">
                       {candidate.kind === 'pdf'
                         ? 'PDF'
                         : candidate.kind === 'pmc_xml'
@@ -220,7 +220,7 @@ function FullTextHelp({ details, onUpload }) {
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-[10px] text-amber-700/70 dark:text-amber-300/60">
+              <p className="mt-2 text-[11px] text-amber-700/70 dark:text-amber-300/60">
                 Không có Sci-Hub trong danh sách này. Nếu không có bản OA, hãy dùng kênh thư viện
                 hoặc liên hệ tác giả.
               </p>
@@ -621,7 +621,6 @@ export default function ReaderPage() {
     <div>
       {!active && (
         <PageHeader
-          title="Đọc &amp; tóm tắt"
           subtitle="Chỉ tóm tắt khi có toàn văn open access hoặc PDF bạn tải lên. Không tóm tắt từ abstract."
           actions={
             usage ? (
@@ -955,26 +954,26 @@ export default function ReaderPage() {
                         </span>
                       )}
                       {item.isLegacy ? (
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400">
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400">
                           Bản cũ
                         </span>
                       ) : null}
                       {item.status === 'processing' ? (
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">
                           Đang xử lý
                         </span>
                       ) : item.status === 'failed' ? (
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wide text-rose-500">
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-rose-500">
                           Lỗi
                         </span>
                       ) : item.needsReview ? (
-                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wide text-rose-500">
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-rose-500">
                           Cần đối chiếu
                         </span>
                       ) : null}
                       {item.basedOn === 'abstract_only' && (
                         <span
-                          className="font-mono text-[10px] font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400"
+                          className="font-mono text-[11px] font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400"
                           title="Bản cũ chỉ dựa trên abstract; chính sách mới không tạo mới từ abstract"
                         >
                           Chỉ abstract

@@ -178,7 +178,7 @@ export default function ThemeStage({ vars, config, isDark }) {
           <div className="studio-mini-body">
             <div className="page-head">
               <div className="min-w-0">
-                <h1 className="page-title">Tổng quan</h1>
+                <p className="page-title" aria-hidden="true">Tổng quan</p>
                 <p className="page-sub">
                   Buổi tập hôm nay đã sẵn sàng. Dữ liệu cơ thể cập nhật 2 giờ trước.
                 </p>

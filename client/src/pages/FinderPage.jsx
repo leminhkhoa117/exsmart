@@ -155,7 +155,7 @@ function LandscapeCard({ landscape }) {
               {venues.map((item) => (
                 <li key={item.venue} className="flex justify-between gap-2">
                   <span className="truncate">{item.venue}</span>
-                  <span className="shrink-0 text-slate-400">{item.count}</span>
+                  <span className="shrink-0 text-slate-500 dark:text-slate-400">{item.count}</span>
                 </li>
               ))}
             </ul>
@@ -168,7 +168,7 @@ function LandscapeCard({ landscape }) {
               {authors.map((item) => (
                 <li key={item.author} className="flex justify-between gap-2">
                   <span className="truncate">{item.author}</span>
-                  <span className="shrink-0 text-slate-400">{item.count}</span>
+                  <span className="shrink-0 text-slate-500 dark:text-slate-400">{item.count}</span>
                 </li>
               ))}
             </ul>
@@ -459,7 +459,6 @@ export default function FinderPage() {
   return (
     <div>
       <PageHeader
-        title="Tìm nghiên cứu"
         subtitle="Chỉ trả bài open access đã xác minh và có toàn văn đọc được. Bài paywall hoặc chỉ có abstract bị loại; không tóm tắt từ abstract."
         actions={
           data?.quota ? (
@@ -661,7 +660,7 @@ export default function FinderPage() {
                 </span>
                 <button
                   type="button"
-                  className="btn-ghost !px-1.5 !py-1 text-slate-400 hover:text-rose-500"
+                  className="btn-ghost !px-1.5 !py-1 text-slate-500 dark:text-slate-400 hover:text-rose-500"
                   onClick={() => setHistory(removeSearchHistory(userId, entry.id))}
                   aria-label="Xóa lịch sử này"
                 >
@@ -985,7 +984,7 @@ export default function FinderPage() {
 
                       {abstractText && (
                         <div className="mt-2">
-                          <p className="text-[10px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">
+                          <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
                             Abstract gốc — chỉ để sàng lọc, không phải bản tóm tắt AI
                           </p>
                           <p

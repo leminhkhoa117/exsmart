@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Alert, Card, Field, Icon, Spinner } from '../../components/ui.jsx';
+import { Alert, Card, Field, Icon, Modal, Spinner } from '../../components/ui.jsx';
 import MarkdownText from '../../components/MarkdownText.jsx';
 import { aiSuggestProgram, createProgram } from '../../api/training.js';
 import { getErrorMessage } from '../../api/client.js';
@@ -85,13 +85,7 @@ export default function AiPlanModal({ onClose, onSaved }) {
     }));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 sm:items-center sm:p-4">
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="AI đề xuất giáo án"
-        className="max-h-[92vh] w-full overflow-auto rounded-t-lg bg-surface p-5 shadow-overlay sm:max-w-3xl sm:rounded-lg"
-      >
+    <Modal label="AI đề xuất giáo án" onClose={onClose} className="sm:max-w-3xl">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="mt-1 font-display text-[20px] font-semibold text-slate-900 dark:text-white">
@@ -333,8 +327,7 @@ export default function AiPlanModal({ onClose, onSaved }) {
             </div>
           </>
         )}
-      </div>
-    </div>
+    </Modal>
   );
 }
 
