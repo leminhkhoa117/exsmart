@@ -33,6 +33,7 @@ pub struct Config {
     pub ai_daily_limit_per_user: u64,
     pub contact_email: String,
     pub openfoodfacts_user_agent: String,
+    pub openfoodfacts_base_url: String,
     pub pdf_max_mb: u64,
     pub upload_dir: String,
 }
@@ -175,6 +176,11 @@ impl Config {
             ),
             contact_email: get(env, "CONTACT_EMAIL", "dev@example.com"),
             openfoodfacts_user_agent: get(env, "OPENFOODFACTS_USER_AGENT", ""),
+            openfoodfacts_base_url: get(
+                env,
+                "OPENFOODFACTS_BASE_URL",
+                "https://world.openfoodfacts.org",
+            ),
             pdf_max_mb: parse_num::<u64>(env, "PDF_MAX_MB", 20, &mut errors),
             upload_dir: get(env, "UPLOAD_DIR", "uploads"),
         };

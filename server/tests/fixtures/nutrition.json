@@ -1,0 +1,1146 @@
+{
+  "source": "shared/nutrition/mealPlan.js + foods/gtin (main) @ ecba273, sinh boi script trich fixture S5 (2026-12-13)",
+  "cases": [
+    {
+      "name": "normalize gtin",
+      "function": "normalizeGtin",
+      "input": [
+        "3017-6204 22003"
+      ],
+      "expected": "3017620422003"
+    },
+    {
+      "name": "checksum ean13",
+      "function": "isValidGtinChecksum",
+      "input": [
+        "3017620422003"
+      ],
+      "expected": true
+    },
+    {
+      "name": "checksum upc",
+      "function": "isValidGtinChecksum",
+      "input": [
+        "049000050103"
+      ],
+      "expected": true
+    },
+    {
+      "name": "checksum gtin14",
+      "function": "isValidGtinChecksum",
+      "input": [
+        "00049000050103"
+      ],
+      "expected": true
+    },
+    {
+      "name": "checksum sai",
+      "function": "isValidGtinChecksum",
+      "input": [
+        "3017620422004"
+      ],
+      "expected": false
+    },
+    {
+      "name": "validate ngan",
+      "function": "validateGtin",
+      "input": [
+        "123"
+      ],
+      "expected": {
+        "ok": false,
+        "code": "123",
+        "message": "Mã vạch thường có 8, 12, 13 hoặc 14 chữ số."
+      }
+    },
+    {
+      "name": "validate hop le",
+      "function": "validateGtin",
+      "input": [
+        "3017620422003"
+      ],
+      "expected": {
+        "ok": true,
+        "code": "3017620422003",
+        "message": ""
+      }
+    },
+    {
+      "name": "quantity g",
+      "function": "parseQuantity",
+      "input": [
+        "400 g e"
+      ],
+      "expected": {
+        "amount": 400,
+        "unit": "g"
+      }
+    },
+    {
+      "name": "quantity kg phay",
+      "function": "parseQuantity",
+      "input": [
+        "1,5 kg"
+      ],
+      "expected": {
+        "amount": 1500,
+        "unit": "g"
+      }
+    },
+    {
+      "name": "quantity cl",
+      "function": "parseQuantity",
+      "input": [
+        "33 cl"
+      ],
+      "expected": {
+        "amount": 330,
+        "unit": "ml"
+      }
+    },
+    {
+      "name": "quantity khong ro",
+      "function": "parseQuantity",
+      "input": [
+        "6 x 33 cl"
+      ],
+      "expected": {
+        "amount": 330,
+        "unit": "ml"
+      }
+    },
+    {
+      "name": "serving text",
+      "function": "parseServing",
+      "input": [
+        {
+          "serving_size": "30 g"
+        }
+      ],
+      "expected": {
+        "amount": 30,
+        "unit": "g"
+      }
+    },
+    {
+      "name": "serving quantity",
+      "function": "parseServing",
+      "input": [
+        {
+          "serving_quantity": 45
+        }
+      ],
+      "expected": {
+        "amount": 45,
+        "unit": "g"
+      }
+    },
+    {
+      "name": "serving imported",
+      "function": "parseServing",
+      "input": [
+        {
+          "serving_size_imported": "15 g (15)"
+        }
+      ],
+      "expected": {
+        "amount": 15,
+        "unit": "g"
+      }
+    },
+    {
+      "name": "serving trong",
+      "function": "parseServing",
+      "input": [
+        {}
+      ],
+      "expected": null
+    },
+    {
+      "name": "normalize nutella",
+      "function": "normalizeOpenFoodFactsProduct",
+      "input": [
+        {
+          "product_name": "Nutella",
+          "brands": "Ferrero, Nutella",
+          "quantity": "400 g e",
+          "image_front_url": "https://example.test/nutella.jpg",
+          "nutriments": {
+            "energy-kcal_100g": 539,
+            "proteins_100g": 6.3,
+            "carbohydrates_100g": 57.5,
+            "fat_100g": 30.9
+          }
+        },
+        "3017620422003"
+      ],
+      "expected": {
+        "found": true,
+        "source": "openfoodfacts",
+        "gtin": "3017620422003",
+        "name": "Nutella",
+        "brand": "Ferrero",
+        "imageUrl": "https://example.test/nutella.jpg",
+        "quantityText": "400 g e",
+        "quantityGrams": 400,
+        "serving": null,
+        "per100g": {
+          "kcal": 539,
+          "proteinG": 6.3,
+          "carbsG": 57.5,
+          "fatG": 30.9
+        }
+      }
+    },
+    {
+      "name": "normalize kJ",
+      "function": "normalizeOpenFoodFactsProduct",
+      "input": [
+        {
+          "product_name": "X",
+          "nutriments": {
+            "energy_100g": 2252
+          }
+        },
+        "1"
+      ],
+      "expected": {
+        "found": true,
+        "source": "openfoodfacts",
+        "gtin": "1",
+        "name": "X",
+        "brand": "",
+        "imageUrl": "",
+        "quantityText": "",
+        "quantityGrams": null,
+        "serving": null,
+        "per100g": {
+          "kcal": 538.2,
+          "proteinG": 0,
+          "carbsG": 0,
+          "fatG": 0
+        }
+      }
+    },
+    {
+      "name": "normalize thieu ten",
+      "function": "normalizeOpenFoodFactsProduct",
+      "input": [
+        {
+          "nutriments": {
+            "energy_100g": 100
+          }
+        },
+        "1"
+      ],
+      "expected": null
+    },
+    {
+      "name": "normalize thieu nang luong",
+      "function": "normalizeOpenFoodFactsProduct",
+      "input": [
+        {
+          "product_name": "X",
+          "nutriments": {}
+        },
+        "1"
+      ],
+      "expected": null
+    },
+    {
+      "name": "range 7 ngay",
+      "function": "validateMealPlanRange",
+      "input": [
+        "2026-01-01",
+        "2026-01-07"
+      ],
+      "expected": {
+        "startDate": "2026-01-01",
+        "endDate": "2026-01-07",
+        "durationDays": 7
+      }
+    },
+    {
+      "name": "range 90 ngay",
+      "function": "validateMealPlanRange",
+      "input": [
+        "2026-01-01",
+        "2026-03-31"
+      ],
+      "expected": {
+        "startDate": "2026-01-01",
+        "endDate": "2026-03-31",
+        "durationDays": 90
+      }
+    },
+    {
+      "name": "range duoi 7 ngay",
+      "function": "validateMealPlanRange",
+      "input": [
+        "2026-01-01",
+        "2026-01-06"
+      ],
+      "error": true,
+      "message": "Khoảng thời gian tối thiểu 7 ngày"
+    },
+    {
+      "name": "range tren 90 ngay",
+      "function": "validateMealPlanRange",
+      "input": [
+        "2026-01-01",
+        "2026-04-01"
+      ],
+      "error": true,
+      "message": "Khoảng thời gian tối đa 90 ngày (3 tháng)"
+    },
+    {
+      "name": "range end truoc start",
+      "function": "validateMealPlanRange",
+      "input": [
+        "2026-01-10",
+        "2026-01-09"
+      ],
+      "error": true,
+      "message": "Ngày kết thúc phải sau hoặc bằng ngày bắt đầu"
+    },
+    {
+      "name": "range ngay khong ton tai",
+      "function": "validateMealPlanRange",
+      "input": [
+        "2026-02-30",
+        "2026-03-10"
+      ],
+      "error": true,
+      "message": "Ngày bắt đầu không hợp lệ"
+    },
+    {
+      "name": "addDays qua thang",
+      "function": "addDaysToKey",
+      "input": [
+        "2026-01-31",
+        1
+      ],
+      "expected": "2026-02-01"
+    },
+    {
+      "name": "addDays nhuan",
+      "function": "addDaysToKey",
+      "input": [
+        "2024-02-28",
+        1
+      ],
+      "expected": "2024-02-29"
+    },
+    {
+      "name": "daysBetween",
+      "function": "daysBetweenKeys",
+      "input": [
+        "2026-01-08",
+        "2026-01-01"
+      ],
+      "expected": 7
+    },
+    {
+      "name": "endDate 28",
+      "function": "mealPlanEndDate",
+      "input": [
+        "2026-01-01",
+        28
+      ],
+      "expected": "2026-01-28"
+    },
+    {
+      "name": "cycle ngay dau",
+      "function": "cycleIndexForDate",
+      "input": [
+        "2026-01-01",
+        "2026-01-01"
+      ],
+      "expected": 0
+    },
+    {
+      "name": "cycle lap lai",
+      "function": "cycleIndexForDate",
+      "input": [
+        "2026-01-01",
+        "2026-01-08"
+      ],
+      "expected": 0
+    },
+    {
+      "name": "cycle truoc start",
+      "function": "cycleIndexForDate",
+      "input": [
+        "2026-01-01",
+        "2025-12-31"
+      ],
+      "expected": null
+    },
+    {
+      "name": "phase upcoming",
+      "function": "mealPlanPhase",
+      "input": [
+        "2026-01-05",
+        "2026-02-03",
+        "2026-01-01"
+      ],
+      "expected": {
+        "status": "upcoming",
+        "totalDays": 30,
+        "daysUntilStart": 4,
+        "daysElapsed": 0,
+        "daysRemaining": 30,
+        "cycleIndex": null
+      }
+    },
+    {
+      "name": "phase active",
+      "function": "mealPlanPhase",
+      "input": [
+        "2026-01-01",
+        "2026-01-28",
+        "2026-01-15"
+      ],
+      "expected": {
+        "status": "active",
+        "totalDays": 28,
+        "daysUntilStart": 0,
+        "daysElapsed": 14,
+        "daysRemaining": 14,
+        "cycleIndex": 0
+      }
+    },
+    {
+      "name": "phase ended",
+      "function": "mealPlanPhase",
+      "input": [
+        "2026-01-01",
+        "2026-01-28",
+        "2026-01-29"
+      ],
+      "expected": {
+        "status": "ended",
+        "totalDays": 28,
+        "daysUntilStart": null,
+        "daysElapsed": 28,
+        "daysRemaining": 0,
+        "cycleIndex": null
+      }
+    },
+    {
+      "name": "sumFoods",
+      "function": "sumFoods",
+      "input": [
+        [
+          {
+            "calories": 100,
+            "proteinG": 10,
+            "carbsG": 5,
+            "fatG": 2
+          },
+          {
+            "calories": 250,
+            "proteinG": 20,
+            "carbsG": 30,
+            "fatG": 10
+          }
+        ]
+      ],
+      "expected": {
+        "calories": 350,
+        "proteinG": 30,
+        "carbsG": 35,
+        "fatG": 12
+      }
+    },
+    {
+      "name": "sumMeals",
+      "function": "sumMeals",
+      "input": [
+        [
+          {
+            "foods": [
+              {
+                "calories": 100,
+                "proteinG": 10,
+                "carbsG": 5,
+                "fatG": 2
+              },
+              {
+                "calories": 250,
+                "proteinG": 20,
+                "carbsG": 30,
+                "fatG": 10
+              }
+            ]
+          },
+          {
+            "foods": [
+              {
+                "calories": 50,
+                "proteinG": 5,
+                "carbsG": 5,
+                "fatG": 1
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "calories": 400,
+        "proteinG": 35,
+        "carbsG": 40,
+        "fatG": 13
+      }
+    },
+    {
+      "name": "dailyTargets cut",
+      "function": "computeDailyTargets",
+      "input": [
+        {
+          "tdee": 2500,
+          "weightKg": 80,
+          "goal": "cut"
+        }
+      ],
+      "expected": {
+        "calories": 2125,
+        "calorieRange": {
+          "min": 2000,
+          "max": 2250
+        },
+        "proteinG": 160,
+        "carbsG": 227,
+        "fatG": 64,
+        "proteinPerKg": 2,
+        "fatPerKg": 0.8,
+        "feasible": true,
+        "note": null
+      }
+    },
+    {
+      "name": "adherence tuan dau",
+      "function": "computeMealPlanAdherence",
+      "input": [
+        {
+          "plan": {
+            "startDate": "2026-12-01",
+            "endDate": "2026-12-14",
+            "cycleDays": [
+              {
+                "label": "Ngày 1",
+                "meals": [
+                  {
+                    "type": "breakfast",
+                    "name": "",
+                    "foods": [
+                      {
+                        "name": "Yen mach",
+                        "portion": "",
+                        "calories": 500,
+                        "proteinG": 30,
+                        "carbsG": 60,
+                        "fatG": 15
+                      }
+                    ],
+                    "totals": {
+                      "calories": 500,
+                      "proteinG": 30,
+                      "carbsG": 60,
+                      "fatG": 15
+                    }
+                  }
+                ],
+                "totals": {
+                  "calories": 500,
+                  "proteinG": 30,
+                  "carbsG": 60,
+                  "fatG": 15
+                }
+              },
+              {
+                "label": "Ngày 2",
+                "meals": [
+                  {
+                    "type": "breakfast",
+                    "name": "",
+                    "foods": [
+                      {
+                        "name": "Yen mach",
+                        "portion": "",
+                        "calories": 500,
+                        "proteinG": 30,
+                        "carbsG": 60,
+                        "fatG": 15
+                      }
+                    ],
+                    "totals": {
+                      "calories": 500,
+                      "proteinG": 30,
+                      "carbsG": 60,
+                      "fatG": 15
+                    }
+                  }
+                ],
+                "totals": {
+                  "calories": 500,
+                  "proteinG": 30,
+                  "carbsG": 60,
+                  "fatG": 15
+                }
+              },
+              {
+                "label": "Ngày 3",
+                "meals": [
+                  {
+                    "type": "breakfast",
+                    "name": "",
+                    "foods": [
+                      {
+                        "name": "Yen mach",
+                        "portion": "",
+                        "calories": 500,
+                        "proteinG": 30,
+                        "carbsG": 60,
+                        "fatG": 15
+                      }
+                    ],
+                    "totals": {
+                      "calories": 500,
+                      "proteinG": 30,
+                      "carbsG": 60,
+                      "fatG": 15
+                    }
+                  }
+                ],
+                "totals": {
+                  "calories": 500,
+                  "proteinG": 30,
+                  "carbsG": 60,
+                  "fatG": 15
+                }
+              },
+              {
+                "label": "Ngày 4",
+                "meals": [
+                  {
+                    "type": "breakfast",
+                    "name": "",
+                    "foods": [
+                      {
+                        "name": "Yen mach",
+                        "portion": "",
+                        "calories": 500,
+                        "proteinG": 30,
+                        "carbsG": 60,
+                        "fatG": 15
+                      }
+                    ],
+                    "totals": {
+                      "calories": 500,
+                      "proteinG": 30,
+                      "carbsG": 60,
+                      "fatG": 15
+                    }
+                  }
+                ],
+                "totals": {
+                  "calories": 500,
+                  "proteinG": 30,
+                  "carbsG": 60,
+                  "fatG": 15
+                }
+              },
+              {
+                "label": "Ngày 5",
+                "meals": [
+                  {
+                    "type": "breakfast",
+                    "name": "",
+                    "foods": [
+                      {
+                        "name": "Yen mach",
+                        "portion": "",
+                        "calories": 500,
+                        "proteinG": 30,
+                        "carbsG": 60,
+                        "fatG": 15
+                      }
+                    ],
+                    "totals": {
+                      "calories": 500,
+                      "proteinG": 30,
+                      "carbsG": 60,
+                      "fatG": 15
+                    }
+                  }
+                ],
+                "totals": {
+                  "calories": 500,
+                  "proteinG": 30,
+                  "carbsG": 60,
+                  "fatG": 15
+                }
+              },
+              {
+                "label": "Ngày 6",
+                "meals": [
+                  {
+                    "type": "breakfast",
+                    "name": "",
+                    "foods": [
+                      {
+                        "name": "Yen mach",
+                        "portion": "",
+                        "calories": 500,
+                        "proteinG": 30,
+                        "carbsG": 60,
+                        "fatG": 15
+                      }
+                    ],
+                    "totals": {
+                      "calories": 500,
+                      "proteinG": 30,
+                      "carbsG": 60,
+                      "fatG": 15
+                    }
+                  }
+                ],
+                "totals": {
+                  "calories": 500,
+                  "proteinG": 30,
+                  "carbsG": 60,
+                  "fatG": 15
+                }
+              },
+              {
+                "label": "Ngày 7",
+                "meals": [
+                  {
+                    "type": "breakfast",
+                    "name": "",
+                    "foods": [
+                      {
+                        "name": "Yen mach",
+                        "portion": "",
+                        "calories": 500,
+                        "proteinG": 30,
+                        "carbsG": 60,
+                        "fatG": 15
+                      }
+                    ],
+                    "totals": {
+                      "calories": 500,
+                      "proteinG": 30,
+                      "carbsG": 60,
+                      "fatG": 15
+                    }
+                  }
+                ],
+                "totals": {
+                  "calories": 500,
+                  "proteinG": 30,
+                  "carbsG": 60,
+                  "fatG": 15
+                }
+              }
+            ]
+          },
+          "meals": [
+            {
+              "dateKey": "2026-12-01",
+              "mealType": "breakfast",
+              "analysis": {
+                "totals": {
+                  "calories": 500,
+                  "proteinG": 30,
+                  "carbsG": 60,
+                  "fatG": 15
+                }
+              }
+            },
+            {
+              "dateKey": "2026-12-02",
+              "mealType": "breakfast",
+              "analysis": {
+                "totals": {
+                  "calories": 400,
+                  "proteinG": 20,
+                  "carbsG": 50,
+                  "fatG": 12
+                }
+              }
+            }
+          ],
+          "weekStart": "2026-12-01",
+          "weekEnd": "2026-12-07",
+          "todayKey": "2026-12-07"
+        }
+      ],
+      "expected": {
+        "weekStart": "2026-12-01",
+        "weekEnd": "2026-12-07",
+        "days": 7,
+        "countedDays": 7,
+        "loggedDays": 2,
+        "missedDays": 5,
+        "coveragePct": 29,
+        "score": 57,
+        "grade": "Trung bình",
+        "gradeTone": "amber",
+        "averages": {
+          "planned": {
+            "calories": 500,
+            "proteinG": 30,
+            "carbsG": 60,
+            "fatG": 15
+          },
+          "actual": {
+            "calories": 450,
+            "proteinG": 25,
+            "carbsG": 55,
+            "fatG": 13.5
+          }
+        },
+        "rows": [
+          {
+            "dateKey": "2026-12-01",
+            "cycleIndex": 0,
+            "logged": true,
+            "meals": 1,
+            "planned": {
+              "calories": 500,
+              "proteinG": 30,
+              "carbsG": 60,
+              "fatG": 15
+            },
+            "actual": {
+              "calories": 500,
+              "proteinG": 30,
+              "carbsG": 60,
+              "fatG": 15
+            },
+            "calorieDeltaPct": 0
+          },
+          {
+            "dateKey": "2026-12-02",
+            "cycleIndex": 1,
+            "logged": true,
+            "meals": 1,
+            "planned": {
+              "calories": 500,
+              "proteinG": 30,
+              "carbsG": 60,
+              "fatG": 15
+            },
+            "actual": {
+              "calories": 400,
+              "proteinG": 20,
+              "carbsG": 50,
+              "fatG": 12
+            },
+            "calorieDeltaPct": -20
+          },
+          {
+            "dateKey": "2026-12-03",
+            "cycleIndex": 2,
+            "logged": false,
+            "meals": 0,
+            "planned": {
+              "calories": 500,
+              "proteinG": 30,
+              "carbsG": 60,
+              "fatG": 15
+            },
+            "actual": {
+              "calories": 0,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 0
+            },
+            "calorieDeltaPct": -100
+          },
+          {
+            "dateKey": "2026-12-04",
+            "cycleIndex": 3,
+            "logged": false,
+            "meals": 0,
+            "planned": {
+              "calories": 500,
+              "proteinG": 30,
+              "carbsG": 60,
+              "fatG": 15
+            },
+            "actual": {
+              "calories": 0,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 0
+            },
+            "calorieDeltaPct": -100
+          },
+          {
+            "dateKey": "2026-12-05",
+            "cycleIndex": 4,
+            "logged": false,
+            "meals": 0,
+            "planned": {
+              "calories": 500,
+              "proteinG": 30,
+              "carbsG": 60,
+              "fatG": 15
+            },
+            "actual": {
+              "calories": 0,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 0
+            },
+            "calorieDeltaPct": -100
+          },
+          {
+            "dateKey": "2026-12-06",
+            "cycleIndex": 5,
+            "logged": false,
+            "meals": 0,
+            "planned": {
+              "calories": 500,
+              "proteinG": 30,
+              "carbsG": 60,
+              "fatG": 15
+            },
+            "actual": {
+              "calories": 0,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 0
+            },
+            "calorieDeltaPct": -100
+          },
+          {
+            "dateKey": "2026-12-07",
+            "cycleIndex": 6,
+            "logged": false,
+            "meals": 0,
+            "planned": {
+              "calories": 500,
+              "proteinG": 30,
+              "carbsG": 60,
+              "fatG": 15
+            },
+            "actual": {
+              "calories": 0,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 0
+            },
+            "calorieDeltaPct": -100
+          }
+        ],
+        "mealTypes": [
+          {
+            "type": "breakfast",
+            "label": "Bữa sáng",
+            "planned": {
+              "calories": 500,
+              "proteinG": 30,
+              "carbsG": 60,
+              "fatG": 15
+            },
+            "actual": {
+              "calories": 450,
+              "proteinG": 25,
+              "carbsG": 55,
+              "fatG": 13.5
+            }
+          },
+          {
+            "type": "lunch",
+            "label": "Bữa trưa",
+            "planned": {
+              "calories": 0,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 0
+            },
+            "actual": {
+              "calories": 0,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 0
+            }
+          },
+          {
+            "type": "dinner",
+            "label": "Bữa tối",
+            "planned": {
+              "calories": 0,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 0
+            },
+            "actual": {
+              "calories": 0,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 0
+            }
+          },
+          {
+            "type": "snack",
+            "label": "Bữa phụ",
+            "planned": {
+              "calories": 0,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 0
+            },
+            "actual": {
+              "calories": 0,
+              "proteinG": 0,
+              "carbsG": 0,
+              "fatG": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "adherence thieu cycle",
+      "function": "computeMealPlanAdherence",
+      "input": [
+        {
+          "plan": {
+            "startDate": "2026-12-01",
+            "endDate": "2026-12-14",
+            "cycleDays": [
+              {
+                "label": "Ngày 1",
+                "meals": [
+                  {
+                    "type": "breakfast",
+                    "name": "",
+                    "foods": [
+                      {
+                        "name": "Yen mach",
+                        "portion": "",
+                        "calories": 500,
+                        "proteinG": 30,
+                        "carbsG": 60,
+                        "fatG": 15
+                      }
+                    ],
+                    "totals": {
+                      "calories": 500,
+                      "proteinG": 30,
+                      "carbsG": 60,
+                      "fatG": 15
+                    }
+                  }
+                ],
+                "totals": {
+                  "calories": 500,
+                  "proteinG": 30,
+                  "carbsG": 60,
+                  "fatG": 15
+                }
+              },
+              {
+                "label": "Ngày 2",
+                "meals": [
+                  {
+                    "type": "breakfast",
+                    "name": "",
+                    "foods": [
+                      {
+                        "name": "Yen mach",
+                        "portion": "",
+                        "calories": 500,
+                        "proteinG": 30,
+                        "carbsG": 60,
+                        "fatG": 15
+                      }
+                    ],
+                    "totals": {
+                      "calories": 500,
+                      "proteinG": 30,
+                      "carbsG": 60,
+                      "fatG": 15
+                    }
+                  }
+                ],
+                "totals": {
+                  "calories": 500,
+                  "proteinG": 30,
+                  "carbsG": 60,
+                  "fatG": 15
+                }
+              },
+              {
+                "label": "Ngày 3",
+                "meals": [
+                  {
+                    "type": "breakfast",
+                    "name": "",
+                    "foods": [
+                      {
+                        "name": "Yen mach",
+                        "portion": "",
+                        "calories": 500,
+                        "proteinG": 30,
+                        "carbsG": 60,
+                        "fatG": 15
+                      }
+                    ],
+                    "totals": {
+                      "calories": 500,
+                      "proteinG": 30,
+                      "carbsG": 60,
+                      "fatG": 15
+                    }
+                  }
+                ],
+                "totals": {
+                  "calories": 500,
+                  "proteinG": 30,
+                  "carbsG": 60,
+                  "fatG": 15
+                }
+              }
+            ]
+          },
+          "meals": [],
+          "weekStart": "2026-12-01",
+          "weekEnd": "2026-12-07",
+          "todayKey": "2026-12-07"
+        }
+      ],
+      "error": true,
+      "message": "Plan chưa có đủ 7 ngày thực đơn mẫu để đánh giá"
+    },
+    {
+      "name": "weekWindows 14 ngay",
+      "function": "mealPlanWeekWindows",
+      "input": [
+        "2026-12-01",
+        "2026-12-14"
+      ],
+      "expected": [
+        {
+          "weekIndex": 0,
+          "label": "Tuần 1",
+          "start": "2026-12-01",
+          "end": "2026-12-07",
+          "days": 7
+        },
+        {
+          "weekIndex": 1,
+          "label": "Tuần 2",
+          "start": "2026-12-08",
+          "end": "2026-12-14",
+          "days": 7
+        }
+      ]
+    }
+  ]
+}

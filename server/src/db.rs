@@ -294,6 +294,61 @@ pub async fn ensure_indexes(database: &Database) -> Result<(), String> {
     .await?;
     ensure_learning_events_ttl(database).await?;
 
+    ensure_one(
+        database,
+        "foodcaches",
+        doc! { "gtin": 1 },
+        "gtin_unique",
+        true,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "foodfavorites",
+        doc! { "userId": 1, "name": 1, "portion": 1 },
+        "user_name_portion_unique",
+        true,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "meals",
+        doc! { "userId": 1, "dateKey": 1 },
+        "user_datekey",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "mealplans",
+        doc! { "userId": 1, "status": 1, "createdAt": -1 },
+        "user_status_created",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "mealplans",
+        doc! { "userId": 1, "startDate": -1, "endDate": -1 },
+        "user_start_end",
+        false,
+        false,
+    )
+    .await?;
+    ensure_one(
+        database,
+        "mealplanreviews",
+        doc! { "userId": 1, "planId": 1, "weekStart": 1 },
+        "user_plan_week_unique",
+        true,
+        false,
+    )
+    .await?;
+
     info!("Da dam bao index cho users, sessions");
     Ok(())
 }

@@ -20,3 +20,8 @@ export * from './Note';
 export * from './Term';
 export * from './LearningSummary';
 export * from './Recommendation';
+export * from './Meal';
+export * from './MealPlan';
+export * from './FoodFavorite';
+export * from './BarcodeProduct';
+export * from './MealPlanAdherence';

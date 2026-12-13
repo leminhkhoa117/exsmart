@@ -1,0 +1,135 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/FoodFavoriteItemDto"
+      }
+    },
+    "name": {
+      "type": "string"
+    },
+    "portion": {
+      "type": "string"
+    },
+    "grams": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "double"
+    },
+    "calories": {
+      "type": "number",
+      "format": "double"
+    },
+    "proteinG": {
+      "type": "number",
+      "format": "double"
+    },
+    "carbsG": {
+      "type": "number",
+      "format": "double"
+    },
+    "fatG": {
+      "type": "number",
+      "format": "double"
+    },
+    "source": {
+      "type": "string"
+    },
+    "useCount": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "lastUsedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "userId",
+    "kind",
+    "items",
+    "name",
+    "portion",
+    "calories",
+    "proteinG",
+    "carbsG",
+    "fatG",
+    "source",
+    "useCount"
+  ],
+  "description": "Mon an thuong dung (dish) hoac bua mau (meal) cua user.",
+  "title": "FoodFavoriteDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "FoodFavoriteItemDto": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "portion": {
+          "type": "string"
+        },
+        "grams": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "calories": {
+          "type": "number",
+          "format": "double"
+        },
+        "proteinG": {
+          "type": "number",
+          "format": "double"
+        },
+        "carbsG": {
+          "type": "number",
+          "format": "double"
+        },
+        "fatG": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "name",
+        "portion",
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG"
+      ]
+    }
+  }
+}

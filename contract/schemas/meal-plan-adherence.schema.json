@@ -1,0 +1,179 @@
+{
+  "type": "object",
+  "properties": {
+    "weekStart": {
+      "type": "string"
+    },
+    "weekEnd": {
+      "type": "string"
+    },
+    "days": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "countedDays": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "loggedDays": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "missedDays": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "coveragePct": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "score": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "grade": {
+      "type": "string"
+    },
+    "gradeTone": {
+      "type": "string"
+    },
+    "averages": {
+      "$ref": "#/$defs/AdherenceAveragesDto"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AdherenceRowDto"
+      }
+    },
+    "mealTypes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MealTypeAdherenceDto"
+      }
+    }
+  },
+  "required": [
+    "weekStart",
+    "weekEnd",
+    "days",
+    "countedDays",
+    "loggedDays",
+    "missedDays",
+    "coveragePct",
+    "score",
+    "grade",
+    "gradeTone",
+    "averages",
+    "rows",
+    "mealTypes"
+  ],
+  "description": "Ket qua danh gia muc do bam plan theo tuan.",
+  "title": "MealPlanAdherenceDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AdherenceAveragesDto": {
+      "type": "object",
+      "properties": {
+        "planned": {
+          "$ref": "#/$defs/Totals"
+        },
+        "actual": {
+          "$ref": "#/$defs/Totals"
+        }
+      },
+      "required": [
+        "planned",
+        "actual"
+      ]
+    },
+    "Totals": {
+      "type": "object",
+      "properties": {
+        "calories": {
+          "type": "number",
+          "format": "double"
+        },
+        "proteinG": {
+          "type": "number",
+          "format": "double"
+        },
+        "carbsG": {
+          "type": "number",
+          "format": "double"
+        },
+        "fatG": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG"
+      ]
+    },
+    "AdherenceRowDto": {
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string"
+        },
+        "cycleIndex": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "logged": {
+          "type": "boolean"
+        },
+        "meals": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "planned": {
+          "$ref": "#/$defs/Totals"
+        },
+        "actual": {
+          "$ref": "#/$defs/Totals"
+        },
+        "calorieDeltaPct": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "dateKey",
+        "cycleIndex",
+        "logged",
+        "meals",
+        "planned",
+        "actual",
+        "calorieDeltaPct"
+      ]
+    },
+    "MealTypeAdherenceDto": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "planned": {
+          "$ref": "#/$defs/Totals"
+        },
+        "actual": {
+          "$ref": "#/$defs/Totals"
+        }
+      },
+      "required": [
+        "type",
+        "label",
+        "planned",
+        "actual"
+      ]
+    }
+  }
+}

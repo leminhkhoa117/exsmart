@@ -10,4 +10,5 @@ pub mod files;
 pub mod learning;
 pub mod me;
 pub mod middleware;
+pub mod nutrition;
 pub mod training;

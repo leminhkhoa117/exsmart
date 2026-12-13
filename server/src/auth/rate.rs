@@ -226,6 +226,23 @@ where
     }
 }
 
+pub async fn barcode_limiter_mw(
+    State(state): State<AppState>,
+    req: Request,
+    next: Next,
+) -> Response {
+    limit_guard(
+        state,
+        req,
+        next,
+        "barcode",
+        30,
+        60,
+        "Bạn tra mã vạch quá nhanh, vui lòng chờ một chút.",
+    )
+    .await
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -1,0 +1,295 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "startDate": {
+      "type": "string"
+    },
+    "endDate": {
+      "type": "string"
+    },
+    "durationDays": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "status": {
+      "type": "string"
+    },
+    "dailyTargets": {
+      "$ref": "#/$defs/Totals"
+    },
+    "cycleDays": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MealPlanDayDto"
+      }
+    },
+    "preferences": {
+      "$ref": "#/$defs/MealPlanPreferencesDto"
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "cautions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/EvidenceReferenceDto"
+      }
+    },
+    "source": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "userId",
+    "name",
+    "goal",
+    "startDate",
+    "endDate",
+    "durationDays",
+    "status",
+    "dailyTargets",
+    "cycleDays",
+    "preferences",
+    "rationale",
+    "cautions",
+    "evidenceIds",
+    "evidence",
+    "source",
+    "model"
+  ],
+  "description": "Ke hoach an uong 7 ngay (chu ky lap lai) cua user.",
+  "title": "MealPlanDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Totals": {
+      "type": "object",
+      "properties": {
+        "calories": {
+          "type": "number",
+          "format": "double"
+        },
+        "proteinG": {
+          "type": "number",
+          "format": "double"
+        },
+        "carbsG": {
+          "type": "number",
+          "format": "double"
+        },
+        "fatG": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG"
+      ]
+    },
+    "MealPlanDayDto": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "meals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanMealDto"
+          }
+        },
+        "totals": {
+          "$ref": "#/$defs/Totals"
+        }
+      },
+      "required": [
+        "label",
+        "meals",
+        "totals"
+      ]
+    },
+    "PlanMealDto": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "foods": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PlanFoodDto"
+          }
+        },
+        "totals": {
+          "$ref": "#/$defs/Totals"
+        }
+      },
+      "required": [
+        "type",
+        "name",
+        "foods",
+        "totals"
+      ]
+    },
+    "PlanFoodDto": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "portion": {
+          "type": "string"
+        },
+        "calories": {
+          "type": "number",
+          "format": "double"
+        },
+        "proteinG": {
+          "type": "number",
+          "format": "double"
+        },
+        "carbsG": {
+          "type": "number",
+          "format": "double"
+        },
+        "fatG": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "name",
+        "portion",
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG"
+      ]
+    },
+    "MealPlanPreferencesDto": {
+      "type": "object",
+      "properties": {
+        "mealsPerDay": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "dietStyle": {
+          "type": "string"
+        },
+        "allergies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dislikes": {
+          "type": "string"
+        },
+        "budget": {
+          "type": "string"
+        },
+        "cookingMinutes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mealsPerDay",
+        "dietStyle",
+        "allergies",
+        "dislikes",
+        "budget",
+        "cookingMinutes",
+        "notes"
+      ]
+    },
+    "EvidenceReferenceDto": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "string"
+        },
+        "journal": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pmid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "authors",
+        "journal",
+        "year"
+      ]
+    }
+  }
+}

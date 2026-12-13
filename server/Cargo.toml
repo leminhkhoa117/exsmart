@@ -30,6 +30,7 @@ futures-util = "0.3"
 
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }
+wiremock = "0.6"
 
 [workspace]
 members = ["xtask"]

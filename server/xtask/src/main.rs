@@ -1,8 +1,9 @@
 use std::{fs, path::PathBuf};
 
 use pt_brain_server::contract::{
-    AiUsageResponse, AuthUser, BodyLogDto, CalcHistoryItem, CurriculumTreeDto, ErrorBody,
-    ErrorDetail, ExerciseDto, FlashcardDto, HealthResponse, LearningSummaryDto, LessonContentDto,
+    AiUsageResponse, AuthUser, BarcodeProductDto, BodyLogDto, CalcHistoryItem, CurriculumTreeDto,
+    ErrorBody, ErrorDetail, ExerciseDto, FlashcardDto, FoodFavoriteDto, HealthResponse,
+    LearningSummaryDto, LessonContentDto, MealDto, MealPlanAdherenceDto, MealPlanDto,
     MetricsSummaryDto, NoteDto, PlanEvaluationDto, ProgramDto, ProgramVolumeDto, RecommendationDto,
     SessionInfo, TermDto, UserProfile, WorkoutDto,
 };
@@ -127,6 +128,27 @@ fn main() {
         "recommendation.schema.json",
         schema_for!(RecommendationDto).to_value(),
     );
+    write_schema(&root, "meal.schema.json", schema_for!(MealDto).to_value());
+    write_schema(
+        &root,
+        "meal-plan.schema.json",
+        schema_for!(MealPlanDto).to_value(),
+    );
+    write_schema(
+        &root,
+        "food-favorite.schema.json",
+        schema_for!(FoodFavoriteDto).to_value(),
+    );
+    write_schema(
+        &root,
+        "barcode-product.schema.json",
+        schema_for!(BarcodeProductDto).to_value(),
+    );
+    write_schema(
+        &root,
+        "meal-plan-adherence.schema.json",
+        schema_for!(MealPlanAdherenceDto).to_value(),
+    );
     let ts_cfg = ts_rs::Config::default();
     let gen_dir = root.join("client/src/api/generated");
     fs::create_dir_all(&gen_dir).expect("tạo thư mục generated");
@@ -232,10 +254,37 @@ fn main() {
         println!("ts -> {}", path.display());
     }
 
+    for (name, content) in [
+        (
+            "Meal",
+            MealDto::export_to_string(&ts_cfg).expect("export Meal"),
+        ),
+        (
+            "MealPlan",
+            MealPlanDto::export_to_string(&ts_cfg).expect("export MealPlan"),
+        ),
+        (
+            "FoodFavorite",
+            FoodFavoriteDto::export_to_string(&ts_cfg).expect("export FoodFavorite"),
+        ),
+        (
+            "BarcodeProduct",
+            BarcodeProductDto::export_to_string(&ts_cfg).expect("export BarcodeProduct"),
+        ),
+        (
+            "MealPlanAdherence",
+            MealPlanAdherenceDto::export_to_string(&ts_cfg).expect("export MealPlanAdherence"),
+        ),
+    ] {
+        let path = gen_dir.join(format!("{name}.ts"));
+        fs::write(&path, content).expect("ghi file TS");
+        println!("ts -> {}", path.display());
+    }
+
     let barrel = root.join("client/src/api/generated/index.ts");
     fs::write(
         &barrel,
-        "export * from './HealthResponse';\nexport * from './UserProfile';\nexport * from './ErrorBody';\nexport * from './ErrorDetail';\nexport * from './AuthUser';\nexport * from './SessionInfo';\nexport * from './AiUsageResponse';\nexport * from './BodyLog';\nexport * from './MetricsSummary';\nexport * from './CalcHistoryItem';\nexport * from './Exercise';\nexport * from './Program';\nexport * from './Workout';\nexport * from './ProgramVolume';\nexport * from './PlanEvaluation';\nexport * from './CurriculumTree';\nexport * from './LessonContent';\nexport * from './Flashcard';\nexport * from './Note';\nexport * from './Term';\nexport * from './LearningSummary';\nexport * from './Recommendation';\n",
+        "export * from './HealthResponse';\nexport * from './UserProfile';\nexport * from './ErrorBody';\nexport * from './ErrorDetail';\nexport * from './AuthUser';\nexport * from './SessionInfo';\nexport * from './AiUsageResponse';\nexport * from './BodyLog';\nexport * from './MetricsSummary';\nexport * from './CalcHistoryItem';\nexport * from './Exercise';\nexport * from './Program';\nexport * from './Workout';\nexport * from './ProgramVolume';\nexport * from './PlanEvaluation';\nexport * from './CurriculumTree';\nexport * from './LessonContent';\nexport * from './Flashcard';\nexport * from './Note';\nexport * from './Term';\nexport * from './LearningSummary';\nexport * from './Recommendation';\nexport * from './Meal';\nexport * from './MealPlan';\nexport * from './FoodFavorite';\nexport * from './BarcodeProduct';\nexport * from './MealPlanAdherence';\n",
     )
     .expect("ghi index.ts");
     println!("ts -> {}", barrel.display());

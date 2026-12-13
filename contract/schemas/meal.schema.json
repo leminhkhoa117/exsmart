@@ -1,0 +1,172 @@
+{
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "dateKey": {
+      "type": "string"
+    },
+    "mealType": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "image": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "analysis": {
+      "$ref": "#/$defs/MealAnalysisDto"
+    },
+    "model": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_id",
+    "userId",
+    "dateKey",
+    "mealType",
+    "description",
+    "notes",
+    "source",
+    "analysis",
+    "model"
+  ],
+  "description": "Mot bua an cua user.",
+  "title": "MealDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "MealAnalysisDto": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MealItemDto"
+          }
+        },
+        "totals": {
+          "$ref": "#/$defs/Totals"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "caveats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "disclaimer": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "items",
+        "totals",
+        "confidence",
+        "assumptions",
+        "caveats",
+        "disclaimer"
+      ]
+    },
+    "MealItemDto": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "portion": {
+          "type": "string"
+        },
+        "calories": {
+          "type": "number",
+          "format": "double"
+        },
+        "proteinG": {
+          "type": "number",
+          "format": "double"
+        },
+        "carbsG": {
+          "type": "number",
+          "format": "double"
+        },
+        "fatG": {
+          "type": "number",
+          "format": "double"
+        },
+        "confidence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "portion",
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "confidence"
+      ]
+    },
+    "Totals": {
+      "type": "object",
+      "properties": {
+        "calories": {
+          "type": "number",
+          "format": "double"
+        },
+        "proteinG": {
+          "type": "number",
+          "format": "double"
+        },
+        "carbsG": {
+          "type": "number",
+          "format": "double"
+        },
+        "fatG": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG"
+      ]
+    }
+  }
+}

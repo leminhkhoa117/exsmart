@@ -126,6 +126,310 @@ pub struct AiUsageResponse {
     pub cost_usd: f64,
 }
 
+/// Tong macro/calori dang chuan (dung cho meal analysis, plan targets, favorites).
+pub type TotalsDto = crate::nutrition::plan_logic::Totals;
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct MealItemDto {
+    pub name: String,
+    pub portion: String,
+    pub calories: f64,
+    pub protein_g: f64,
+    pub carbs_g: f64,
+    pub fat_g: f64,
+    pub confidence: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct MealAnalysisDto {
+    pub items: Vec<MealItemDto>,
+    pub totals: TotalsDto,
+    pub confidence: String,
+    pub assumptions: Vec<String>,
+    pub caveats: Vec<String>,
+    pub disclaimer: String,
+}
+
+/// Mot bua an cua user.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct MealDto {
+    #[serde(rename = "_id")]
+    pub id: String,
+    pub user_id: String,
+    pub date_key: String,
+    pub meal_type: String,
+    pub description: String,
+    pub notes: String,
+    pub source: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub image: Option<String>,
+    pub analysis: MealAnalysisDto,
+    pub model: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct MealSummaryDto {
+    pub date_key: String,
+    pub meals: i64,
+    pub totals: TotalsDto,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct PlanFoodDto {
+    pub name: String,
+    pub portion: String,
+    pub calories: f64,
+    pub protein_g: f64,
+    pub carbs_g: f64,
+    pub fat_g: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct PlanMealDto {
+    #[serde(rename = "type")]
+    pub typ: String,
+    pub name: String,
+    pub foods: Vec<PlanFoodDto>,
+    pub totals: TotalsDto,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct MealPlanDayDto {
+    pub label: String,
+    pub meals: Vec<PlanMealDto>,
+    pub totals: TotalsDto,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct MealPlanPreferencesDto {
+    pub meals_per_day: i64,
+    pub diet_style: String,
+    pub allergies: Vec<String>,
+    pub dislikes: String,
+    pub budget: String,
+    pub cooking_minutes: i64,
+    pub notes: String,
+}
+
+/// Ke hoach an uong 7 ngay (chu ky lap lai) cua user.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct MealPlanDto {
+    #[serde(rename = "_id")]
+    pub id: String,
+    pub user_id: String,
+    pub name: String,
+    pub goal: String,
+    pub start_date: String,
+    pub end_date: String,
+    pub duration_days: i64,
+    pub status: String,
+    pub daily_targets: TotalsDto,
+    pub cycle_days: Vec<MealPlanDayDto>,
+    pub preferences: MealPlanPreferencesDto,
+    pub rationale: String,
+    pub cautions: Vec<String>,
+    pub evidence_ids: Vec<String>,
+    pub evidence: Vec<EvidenceReferenceDto>,
+    pub source: String,
+    pub model: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct MealPlanReviewDto {
+    #[serde(rename = "_id")]
+    pub id: String,
+    pub user_id: String,
+    pub plan_id: String,
+    pub week_index: i64,
+    pub week_start: String,
+    pub week_end: String,
+    pub score: f64,
+    pub grade: String,
+    #[ts(type = "unknown")]
+    pub content: serde_json::Value,
+    pub model: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct FoodFavoriteItemDto {
+    pub name: String,
+    pub portion: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub grams: Option<f64>,
+    pub calories: f64,
+    pub protein_g: f64,
+    pub carbs_g: f64,
+    pub fat_g: f64,
+}
+
+/// Mon an thuong dung (dish) hoac bua mau (meal) cua user.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct FoodFavoriteDto {
+    #[serde(rename = "_id")]
+    pub id: String,
+    pub user_id: String,
+    pub kind: String,
+    pub items: Vec<FoodFavoriteItemDto>,
+    pub name: String,
+    pub portion: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub grams: Option<f64>,
+    pub calories: f64,
+    pub protein_g: f64,
+    pub carbs_g: f64,
+    pub fat_g: f64,
+    pub source: String,
+    pub use_count: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_used_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct AmountUnitDto {
+    pub amount: f64,
+    pub unit: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct Per100gDto {
+    pub kcal: f64,
+    pub protein_g: f64,
+    pub carbs_g: f64,
+    pub fat_g: f64,
+}
+
+/// Ket qua tra cuu ma vach (found=false khi khong tim thay).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct BarcodeProductDto {
+    pub found: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
+    pub gtin: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub brand: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub image_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quantity_text: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quantity_grams: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub serving: Option<AmountUnitDto>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub per100g: Option<Per100gDto>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct AdherenceRowDto {
+    pub date_key: String,
+    pub cycle_index: i64,
+    pub logged: bool,
+    pub meals: i64,
+    pub planned: TotalsDto,
+    pub actual: TotalsDto,
+    pub calorie_delta_pct: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct MealTypeAdherenceDto {
+    #[serde(rename = "type")]
+    pub typ: String,
+    pub label: String,
+    pub planned: TotalsDto,
+    pub actual: TotalsDto,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct AdherenceAveragesDto {
+    pub planned: TotalsDto,
+    pub actual: TotalsDto,
+}
+
+/// Ket qua danh gia muc do bam plan theo tuan.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct MealPlanAdherenceDto {
+    pub week_start: String,
+    pub week_end: String,
+    pub days: i64,
+    pub counted_days: i64,
+    pub logged_days: i64,
+    pub missed_days: i64,
+    pub coverage_pct: i64,
+    pub score: i64,
+    pub grade: String,
+    pub grade_tone: String,
+    pub averages: AdherenceAveragesDto,
+    pub rows: Vec<AdherenceRowDto>,
+    pub meal_types: Vec<MealTypeAdherenceDto>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema, TS)]
+#[ts(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase")]
+pub struct WeekWindowDto {
+    pub week_index: i64,
+    pub label: String,
+    pub start: String,
+    pub end: String,
+    pub days: i64,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

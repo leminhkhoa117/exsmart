@@ -1,0 +1,120 @@
+{
+  "type": "object",
+  "properties": {
+    "found": {
+      "type": "boolean"
+    },
+    "source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gtin": {
+      "type": "string"
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "brand": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "imageUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quantityText": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quantityGrams": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "format": "double"
+    },
+    "serving": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AmountUnitDto"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "per100g": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Per100gDto"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "found",
+    "gtin"
+  ],
+  "description": "Ket qua tra cuu ma vach (found=false khi khong tim thay).",
+  "title": "BarcodeProductDto",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AmountUnitDto": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "format": "double"
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "unit"
+      ]
+    },
+    "Per100gDto": {
+      "type": "object",
+      "properties": {
+        "kcal": {
+          "type": "number",
+          "format": "double"
+        },
+        "proteinG": {
+          "type": "number",
+          "format": "double"
+        },
+        "carbsG": {
+          "type": "number",
+          "format": "double"
+        },
+        "fatG": {
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "required": [
+        "kcal",
+        "proteinG",
+        "carbsG",
+        "fatG"
+      ]
+    }
+  }
+}
