@@ -63,9 +63,11 @@ pub async fn append_qa(
     each_doc.insert("question", question.to_string());
     each_doc.insert("answer", answer.to_string());
     each_doc.insert("createdAt", now_dt());
+    let mut qa_doc = doc! {};
+    qa_doc.insert("$each", vec![each_doc]);
+    qa_doc.insert("$slice", -20);
     let mut push_doc = doc! {};
-    push_doc.insert("$each", vec![each_doc]);
-    push_doc.insert("$slice", -20);
+    push_doc.insert("qa", qa_doc);
     let mut update = doc! {};
     update.insert("$push", push_doc);
     summaries_coll(&db(state)?)

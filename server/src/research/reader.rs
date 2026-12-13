@@ -170,11 +170,10 @@ async fn upsert_paper(
         query.insert("title", normalized_title.clone());
     }
     let database = db(state)?;
-    let mut paper = match papers_coll(&database).find_one(query).await? {
-        Some(existing) => existing,
-        None => paper_doc_from_meta(user_id, meta, now),
+    let (mut paper, is_new) = match papers_coll(&database).find_one(query).await? {
+        Some(existing) => (existing, false),
+        None => (paper_doc_from_meta(user_id, meta, now), true),
     };
-    let is_new = paper.created_at.is_none();
     let merge_str = |target: &mut String, incoming: &str| {
         if !incoming.trim().is_empty() {
             *target = incoming.to_string();

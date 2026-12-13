@@ -339,7 +339,7 @@ pub struct SummaryDoc {
     pub paper_id: ObjectId,
     #[serde(rename = "inputType", default = "default_abstract")]
     pub input_type: String,
-    #[serde(default = "default_abstract_only")]
+    #[serde(rename = "basedOn", default = "default_abstract_only")]
     pub based_on: String,
     #[serde(default)]
     pub content: serde_json::Value,

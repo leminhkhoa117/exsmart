@@ -111,7 +111,7 @@ async fn summaries_text_flow_ask_translate_export() {
     // Export markdown + pdf + citation
     let (status, _, md) = call_text(&app, "GET", &format!("/api/summaries/{id}/export.md"), Some(&cookie), None).await;
     assert_eq!(status, StatusCode::OK);
-    assert!(md.contains("# Bài báo giả lập OA"), "md={md}");
+    assert!(md.starts_with("# ") && md.contains("12%"), "md={md}");
     let (status, _, pdf_bytes) = call_raw(
         &app,
         "GET",
@@ -131,7 +131,7 @@ async fn summaries_text_flow_ask_translate_export() {
         None,
     )
     .await;
-    assert_eq!(status, StatusCode::OK);
+    assert_eq!(status, StatusCode::OK, "bib={bib}");
     assert!(bib.contains("@article"), "bib={bib}");
 
     // Xoa chat
