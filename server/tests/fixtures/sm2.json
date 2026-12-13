@@ -1,0 +1,98 @@
+{
+  "source": "shared/learning/sm2.js @ main ecba273, chuoi review voi now co dinh 2026-01-01",
+  "steps": [
+    {
+      "quality": 4,
+      "input": {
+        "ease": 2.5,
+        "intervalDays": 0,
+        "reps": 0,
+        "lapses": 0
+      },
+      "expected": {
+        "ease": 2.5,
+        "intervalDays": 1,
+        "reps": 1,
+        "lapses": 0,
+        "dueDate": "2026-01-02T00:00:00.000Z",
+        "lastQuality": 4
+      }
+    },
+    {
+      "quality": 4,
+      "input": {
+        "ease": 2.5,
+        "intervalDays": 1,
+        "reps": 1,
+        "lapses": 0,
+        "dueDate": "2026-01-02T00:00:00.000Z",
+        "lastQuality": 4
+      },
+      "expected": {
+        "ease": 2.5,
+        "intervalDays": 6,
+        "reps": 2,
+        "lapses": 0,
+        "dueDate": "2026-01-07T00:00:00.000Z",
+        "lastQuality": 4
+      }
+    },
+    {
+      "quality": 5,
+      "input": {
+        "ease": 2.5,
+        "intervalDays": 6,
+        "reps": 2,
+        "lapses": 0,
+        "dueDate": "2026-01-07T00:00:00.000Z",
+        "lastQuality": 4
+      },
+      "expected": {
+        "ease": 2.6,
+        "intervalDays": 16,
+        "reps": 3,
+        "lapses": 0,
+        "dueDate": "2026-01-17T00:00:00.000Z",
+        "lastQuality": 5
+      }
+    },
+    {
+      "quality": 2,
+      "input": {
+        "ease": 2.6,
+        "intervalDays": 16,
+        "reps": 3,
+        "lapses": 0,
+        "dueDate": "2026-01-17T00:00:00.000Z",
+        "lastQuality": 5
+      },
+      "expected": {
+        "ease": 2.28,
+        "intervalDays": 1,
+        "reps": 0,
+        "lapses": 1,
+        "dueDate": "2026-01-02T00:00:00.000Z",
+        "lastQuality": 2
+      }
+    },
+    {
+      "quality": 3,
+      "input": {
+        "ease": 2.28,
+        "intervalDays": 1,
+        "reps": 0,
+        "lapses": 1,
+        "dueDate": "2026-01-02T00:00:00.000Z",
+        "lastQuality": 2
+      },
+      "expected": {
+        "ease": 2.14,
+        "intervalDays": 1,
+        "reps": 1,
+        "lapses": 1,
+        "dueDate": "2026-01-02T00:00:00.000Z",
+        "lastQuality": 3
+      }
+    }
+  ]
+}

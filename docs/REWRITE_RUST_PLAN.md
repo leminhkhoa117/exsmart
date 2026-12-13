@@ -162,7 +162,7 @@ Ranh giới (kiểm tra tự động ở gate): handler mỏng (extractor + gọ
 | # | Việc | Kết quả kiểm chứng |
 | --- | --- | --- |
 | P1 | Duyệt Mục 12 (D1–D6) | Quyết định chốt bằng văn bản trong file này |
-| P2 | Cài toolchain: rustup stable (ghim rust-toolchain.toml), rustfmt, clippy; kiểm tra linker Windows (MSVC cần Visual Studio Build Tools) hoặc chốt build bằng Docker (driver mongodb 3.11 cần Rust từ 1.94.1 — ghim toolchain đủ mới ngay từ đầu) | cargo --version chạy được; hello-Axum biên dịch + chạy mẫu (không commit) |
+| P2 | Cài toolchain: rustup stable (ghim rust-toolchain.toml), rustfmt, clippy; kiểm tra linker Windows (MSVC cần Visual Studio Build Tools) build bằng Docker theo D6 (driver mongodb 3.11 cần Rust từ 1.94.1 — ghim toolchain đủ mới ngay từ đầu) | cargo --version chạy được; hello-Axum biên dịch + chạy mẫu (không commit) |
 | P3 | Chạy baseline npm run test:unit trên Node cũ | Kết quả xanh ghi lại; test đỏ sẵn thì ghi rõ để không đổ cho rewrite |
 | P4 | Đo baseline (Mục 8) trên Node+Mongo hiện tại | docs/rewrite/BASELINE.md có số latency các endpoint chính, payload, thời gian job mẫu |
 | P5 | Trích golden fixture lát đầu (shared/calculators + SM-2 + planner) từ code JS cũ | JSON fixture commit vào server/tests/fixtures (trước khi xoá server Node) |
@@ -326,7 +326,7 @@ Mỗi mốc kết thúc: verify xanh + browser journey của lát + cập nhật
 | D3 | Hợp đồng: schemars+ts-rs hay OpenAPI/utoipa? | **CHỐT 2026-12-13: schemars + ts-rs từ M0**; utoipa ở M4 nếu cần docs công khai |
 | D4 | Băm mật khẩu | Giữ bcrypt (crate bcrypt 0.19) để tương thích hash bcryptjs cũ trong Mongo; Argon2id là nâng cấp tuỳ chọn sau này bằng rehash-on-login |
 | D5 | Deploy sau M4 | **CHỐT 2026-12-13: chốt phương án cụ thể ở S7** (Docker image trên Render hoặc tương đương); render.yaml Node hiện tại chắc chắn thay |
-| D6 | Toolchain dev | **CHỐT 2026-12-13: Windows MSVC local nếu có Build Tools; không thì Docker** (P2 kiểm tra và báo lại) |
+| D6 | Toolchain dev | **CHỐT 2026-12-13: Docker** — máy dev không có VS Build Tools/linker MSVC (đã kiểm tra P2), toàn bộ cargo build/test chạy trong container; cài Build Tools sau nếu muốn native |
 
 ## Phụ lục A — Endpoint theo lát (từ server/src/routes hiện tại)
 
@@ -379,4 +379,4 @@ Ràng buộc “ở DB” trong Mongo = index (unique/sparse/TTL/text) tạo b�
 
 ---
 
-*Hết bản plan v2 (2026-12-13, đã khóa D1-D6). Đang chạy giai đoạn chuẩn bị P2-P5 (Mục 3) rồi mới vào M0.*
+*Hết bản plan v2 (2026-12-13, đã khóa D1-D6). Chuẩn bị P1-P5 đã xong 2026-12-13 (Mục 3); tiếp theo vào M0 (Mục 4).*

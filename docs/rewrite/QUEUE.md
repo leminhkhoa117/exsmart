@@ -4,10 +4,10 @@ Plan gốc: docs/REWRITE_RUST_PLAN.md
 
 ## Chuẩn bị (Mục 3 của plan)
 - [x] P1 Duyệt quyết định D1-D6 (Mục 12) — đã khóa plan v2
-- [ ] P2 Cài + kiểm tra toolchain Rust (local MSVC hoặc Docker), thử hello-Axum
-- [ ] P3 Chạy baseline npm run test:unit trên Node cũ, ghi kết quả
-- [ ] P4 Đo baseline latency/payload/job vào docs/rewrite/BASELINE.md
-- [ ] P5 Trích golden fixture lát S1/S2 từ shared calculators + SM-2 + planner
+- [x] P2 Toolchain Rust bằng Docker (D6): rust:1-slim = rustc 1.100.1; spike hello-Axum + mongodb 3.11 biên dịch và chạy trong container, /api/health đúng envelope
+- [x] P3 Baseline test cũ: unit 50 file/379 passed; đầy đủ 55 file/426 passed (DB pt-brain-baseline-test)
+- [x] P4 Đo baseline vào docs/rewrite/BASELINE.md + scripts/baseline-measure.mjs (job PDF/chi phí AI đo ở S6)
+- [x] P5 Golden fixture S2/S4: server/tests/fixtures/calculators.json (37 case) + sm2.json (chuỗi 5 bước). Planner trích ở đầu S3
 - [ ] P6 Dựng khung verify theo plan khi bắt đầu M0
 
 ## M0 kho gọn
