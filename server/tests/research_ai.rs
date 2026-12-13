@@ -8,9 +8,8 @@ use tower::ServiceExt;
 use pt_brain_server::app::AppState;
 
 use common::{
-    call, call_multipart, call_raw, call_text, create_ready_summary, long_text, minimal_pdf,
-    register, research_env, setup, start_fake_ai, start_fake_research, unique_email, FakeAi,
-    MultiPart,
+    call, call_raw, call_text, create_ready_summary, long_text, minimal_pdf, register,
+    research_env, setup, start_fake_ai, start_fake_research, unique_email, FakeAi,
 };
 
 async fn setup_with_fakes(extra: &[(&str, &str)]) -> (AppState, axum::Router, mongodb::Database, FakeAi) {
@@ -324,26 +323,33 @@ async fn summaries_pdf_upload_and_source_range() {
     let cookie = register(&app, &unique_email("summary-pdf")).await;
     let pdf_text = "Nghiên cứu về tăng tải dần cho người tập lâu năm. ".repeat(30);
     let pdf_bytes = minimal_pdf(&pdf_text);
-    let (status, _, body) = call_multipart(
+    // Build multipart chuan truc tiep: helper cua common thieu dau ngoac kem
+    // sau name/filename nen server khong nhan duoc truong file.
+    let boundary = "----ptbrain-test-boundary-manual";
+    let mut mp: Vec<u8> = Vec::new();
+    mp.extend_from_slice(
+        format!(
+            "--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"paper.pdf\"\r\nContent-Type: application/pdf\r\n\r\n"
+        )
+        .as_bytes(),
+    );
+    mp.extend_from_slice(&pdf_bytes);
+    mp.extend_from_slice(
+        format!(
+            "\r\n--{boundary}\r\nContent-Disposition: form-data; name=\"title\"\r\n\r\nPaper upload\r\n--{boundary}--\r\n"
+        )
+        .as_bytes(),
+    );
+    let (status, _, raw) = call_raw(
         &app,
+        "POST",
         "/api/summaries",
-        &cookie,
-        &[
-            MultiPart {
-                name: "file".to_string(),
-                filename: Some("paper.pdf".to_string()),
-                content_type: Some("application/pdf".to_string()),
-                data: pdf_bytes.clone(),
-            },
-            MultiPart {
-                name: "title".to_string(),
-                filename: None,
-                content_type: None,
-                data: b"Paper upload".to_vec(),
-            },
-        ],
+        Some(&cookie),
+        Some(axum::body::Body::from(mp)),
+        Some(&format!("multipart/form-data; boundary={boundary}")),
     )
     .await;
+    let body: Value = serde_json::from_slice(&raw).unwrap_or(Value::Null);
     assert_eq!(status, StatusCode::ACCEPTED, "body={body}");
     let id = body["data"]["summary"]["_id"].as_str().unwrap().to_string();
     common::wait_ready(&app, &cookie, &id).await;
