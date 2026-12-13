@@ -1,5 +1,6 @@
 pub mod engine;
 pub mod registry;
+pub mod trend;
 
 use std::collections::HashMap;
 

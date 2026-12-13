@@ -1,4 +1,5 @@
 pub mod doc;
+pub mod parse;
 pub mod service;
 pub mod warnings;
 
