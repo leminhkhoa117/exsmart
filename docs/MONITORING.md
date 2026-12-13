@@ -2,6 +2,9 @@
 
 ## 1. Sentry (tùy chọn)
 
+> **Cập nhật S7 (bản Rust):** server Rust hiện **chưa** tích hợp Sentry SDK — phần Server dưới đây là mô tả bản Node cũ. Vận hành bản Rust dựa vào log JSON (tracing) trên Render và healthcheck /api/health. Client vẫn giữ cơ chế VITE_SENTRY_DSN nhưng Docker build trên Render không inject env lúc build nên Sentry client đang tắt trên production cho tới khi cấu hình build-arg.
+
+
 Tích hợp Sentry ở dạng **opt-in**: để trống DSN thì không tải SDK, không gửi dữ liệu.
 
 ### Server

@@ -8,7 +8,7 @@ Plan gốc: docs/REWRITE_RUST_PLAN.md
 - [x] P3 Baseline test cũ: unit 50 file/379 passed; đầy đủ 55 file/426 passed (DB pt-brain-baseline-test)
 - [x] P4 Đo baseline vào docs/rewrite/BASELINE.md + scripts/baseline-measure.mjs (job PDF/chi phí AI đo ở S6)
 - [x] P5 Golden fixture S2/S4: server/tests/fixtures/calculators.json (37 case) + sm2.json (chuỗi 5 bước). Planner trích ở đầu S3
-- [ ] P6 Dựng khung verify theo plan khi bắt đầu M0
+- [x] P6 Dựng khung verify theo plan khi bắt đầu M0 — scripts/verify.ps1 là gate duy nhất
 
 ## M0 kho gọn
 - [x] Crate Axum tối thiểu: config, tracing, health/live/ready, AppError, CSRF guard — server container healthy, curl đúng envelope cũ
@@ -23,4 +23,4 @@ Plan gốc: docs/REWRITE_RUST_PLAN.md
 - [x] S4 Learning: curriculum cay bai/tiendo/quiz cham code (73 bai JSON nhung + validate fail-fast), flashcards SM-2, notes/terms, learning hub recommendations/next/summary/apply/dismiss/track. quiz-ai/ask/stream + /quizzes de S6 (501).
 - [x] S5 Nutrition: meals tay + anh, meal-plans CRUD tay + adherence/reviews list (targets tinh bang code cho plan ai), barcode cache 30d/7d + OFF fake upstream trong test, favorites dish/meal. AI estimate/suggest/review de S6 (501).
 - [x] S6 Research + AI: pipeline tóm tắt 3 bước (facts→writer→verify, lock+heartbeat+resume) với pdf-extract theo trang, SSE ask/chat (summary/lesson/muscle), vision (meal/body-assessment), quota nguyên tử, finder đa nguồn + synthesize + graph + legal fulltext, program/meal-plan AI, export MD/PDF/dịch/trích dẫn. PDF spike: pdf-extract đọc đúng text/trang trên fixture tự sinh. Test: fake AI/research loopback (wiremock-axum), quota chặn trước khi gọi AI, resume job dở sau restart, apply-to-plan bị chặn khi chưa kiểm chứng.
-- [ ] S7 Hoàn thiện: export, backup Mongo (giữ script hiện có), deploy D5, tài liệu vận hành, cắt Node hoàn toàn
+- [x] S7 Hoàn thiện: export PDF metrics/summaries đủ; backup Mongo giữ scripts/backup-mongo.ps1 + drill restore vào DB tạm; deploy D5 chốt Docker 1 container (server Rust phục vụ cả SPA tĩnh SERVE_CLIENT + CLIENT_DIST_DIR, render.yaml runtime docker, Dockerfile build client+rust); CI viết lại (.github/workflows/ci.yml: cargo gate + client + Playwright + docker build); tài liệu README/docs/DEPLOY.md cập nhật, Sentry server ghi rõ chưa tích hợp; cắt dấu vết Node ở root package.json. Smoke trên bản copy DB thật + verify lần cuối trước khi merge.

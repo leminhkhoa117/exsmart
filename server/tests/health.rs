@@ -1,8 +1,14 @@
+mod common;
+
 use std::{collections::HashMap, sync::Arc};
 
 use axum::{
     body::to_bytes,
     http::{Request, StatusCode},
+};
+use mongodb::{
+    bson::{doc, Document},
+    IndexModel,
 };
 use pt_brain_server::{
     app::{build_app, AppState},
@@ -124,4 +130,47 @@ async fn cors_allows_configured_origin_with_credentials() {
         .and_then(|v| v.to_str().ok())
         .unwrap_or("");
     assert_eq!(acao, "http://localhost:5173");
+}
+
+/// DB cu (Mongoose) co index expiresAt_1 nhung khong phai TTL: ensure_indexes phai
+/// drop index do roi tao lai TTL thay vi fail-fast (IndexOptionsConflict).
+/// Day la loi chi lo khi smoke tren DB that, DB test trong khong co index san.
+#[tokio::test]
+async fn ttl_index_khong_ttl_tu_db_cu_duoc_tao_lai() {
+    let (_state, _app, database) = common::setup(&[]).await;
+    let coll = database.collection::<Document>("oaverifications");
+    let _ = coll.drop_index("expiresAt_1").await;
+    coll.create_index(
+        IndexModel::builder()
+            .keys(doc! { "expiresAt": 1 })
+            .options(
+                mongodb::options::IndexOptions::builder()
+                    .name("expiresAt_1".to_string())
+                    .build(),
+            )
+            .build(),
+    )
+    .await
+    .unwrap();
+
+    pt_brain_server::db::ensure_indexes(&database)
+        .await
+        .expect("ensure_indexes phai sua duoc drift TTL");
+
+    let reply = database
+        .run_command(doc! { "listIndexes": "oaverifications" })
+        .await
+        .unwrap();
+    let first_batch = reply
+        .get_document("cursor")
+        .unwrap()
+        .get_array("firstBatch")
+        .unwrap();
+    let has_ttl = first_batch.iter().any(|v| {
+        matches!(
+            v.as_document().and_then(|d| d.get("expireAfterSeconds")),
+            Some(mongodb::bson::Bson::Int32(_)) | Some(mongodb::bson::Bson::Int64(_))
+        )
+    });
+    assert!(has_ttl, "index expiresAt_1 phai tro thanh TTL sau ensure");
 }

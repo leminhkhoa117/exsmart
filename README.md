@@ -2,18 +2,18 @@
 
 Web app cho người đang học/làm PT: tìm nghiên cứu khoa học, tóm tắt bài báo sang tiếng Việt, tính chỉ số, theo dõi cơ thể, lên giáo án và **học theo giáo trình PT Academy** — trong một nơi.
 
-> **Trạng thái: hoàn thành Giai đoạn 0 → 6.**
+> **Trạng thái: backend Rust hoàn thành S1–S6 + S7 (deploy Docker/CI), gate npm run verify xanh.**
 
 ## Tech stack
 
 | Lớp | Công nghệ |
 | --- | --- |
 | Frontend | React 18 + Vite, React Router, TanStack Query, Tailwind CSS, Recharts, react-hook-form + zod, Three.js (Human Atlas 3D) |
-| Backend | Node.js 20+, Express, Mongoose, zod, JWT + bcrypt, multer, pdf-parse, pdfkit, cheerio, helmet, express-rate-limit, pino |
+| Backend | Rust + Axum 0.8 / Tokio, driver MongoDB chính thức 3.11, bcrypt tương thích hash cũ, JWT cookie như cũ |
 | Database | MongoDB 7 (local hoặc Atlas) |
 | AI | OpenCode Go – API OpenAI-compatible, model `deepseek-v4.1-flash` (key chỉ ở backend) |
 | Nguồn nghiên cứu | PubMed E-utilities, Europe PMC, OpenAlex, Unpaywall, Crossref, DOI resolver |
-| Test | Vitest - 386 test (unit + API integration; cần MongoDB cho phần integration) |
+| Test | Cargo test (unit + integration trên MongoDB thật) qua scripts/verify.ps1; Playwright E2E ở e2e/ |
 | Tooling | ESLint 9 (flat config), Prettier, Docker Compose |
 
 ## Giao diện & logo
@@ -28,7 +28,7 @@ Web app cho người đang học/làm PT: tìm nghiên cứu khoa học, tóm t�
 
 ## Chạy nhanh
 
-Yêu cầu: Node.js >= 20, MongoDB đang chạy (local hoặc Atlas). Hoặc dùng Docker — xem [mục Docker](#docker).
+Yêu cầu: Docker (chạy server Rust + MongoDB) và Node.js >= 20 (chỉ cho client dev).
 
 ```bash
 npm install
@@ -122,7 +122,7 @@ docker compose up -d --build    # build lại khi đổi package.json/Dockerfile
 docker compose down -v          # XÓA volume Mongo/uploads
 ```
 
-- `client/src`, `server/src` và `shared` được mount vào container nên sửa code hot-reload; đổi dependency hoặc Dockerfile mới cần build lại.
+- Container client mount client/src và shared nên sửa frontend hot-reload qua Vite; server Rust đóng gói sẵn trong image nên đổi code Rust phải build lại (docker compose up -d --build server).
 - Dữ liệu nằm trong volume `mongo_data` và `uploads_data`.
 - Nếu máy đang chạy MongoDB local ở cổng 27017, tắt service trước (Windows, PowerShell Admin):
 
@@ -176,9 +176,9 @@ Monitoring (Sentry tùy chọn, uptime, log, backup): xem [`docs/MONITORING.md`]
 ## Lệnh
 
 ```bash
-npm run test        # 386 test (unit + API integration; cần MongoDB)
+npm run test        # Gate duy nhất: scripts/verify.ps1 (cargo fmt/clippy/test trong Docker + codegen freshness + client lint/glass/build)
 npm run test:e2e    # Playwright E2E: auth, validation, health (DB riêng pt-brain-e2e)
-npm run test:unit   # 337 unit test, không cần MongoDB
+npm run test:unit   # verify.ps1 -SkipClient: chỉ phần Rust (fmt/clippy/test)
 npm run test:glass  # 20 unit test optics/filters/mode/contrast (Node, không cần DB)
 npm run lint        # ESLint toàn repo
 npm run build       # build production client
@@ -205,19 +205,15 @@ pt-brain/
 │  │                             # (validate khi import, quiz, nguồn kiểm chứng)
 │  ├─ muscles/index.js           # 59 cơ: tên Việt – Anh, nhóm, chức năng, bài tập
 │  └─ config/nutrition.js        # Hệ số/ngưỡng chỉnh được
-├─ server/
-│  ├─ src/models/                # User, BodyLog, CalcHistory, Exercise, Program, WorkoutSession,
-│  │                             # Paper, Summary, Term, Flashcard, Note, AiUsage, Meal, MealPlan, MealPlanReview,
-│  │                             # CurriculumProgress, LearningEvent, PlanEvaluation
-│  ├─ src/services/
-│  │  ├─ research/               # metadata, pdf, reader, pubmed, europepmc, openalex, ranker, finder
-│  │  ├─ ai/                     # client, quota, summarizer, finderSummarizer, planAdvisor,
-│  │  │                          # mealPlanner, mealPlanReview, muscleCoach, lessonCoach
-│  │  └─ training/               # exerciseService, programService, workoutService
-│  ├─ src/routes/                # auth, me, metrics, calc, summaries, papers, research, meals, meal-plans,
-│  │                             # muscles, exercises, programs, workouts, terms, notes, flashcards,
-│  │                             # quizzes, curriculum
-│  └─ tests/                     # 49 file test (unit + API integration + auth security)
+├─ server/                       # Rust (Axum 0.8 + mongodb 3.11), binary pt-brain-server
+│  ├─ src/auth, me               # JWT cookie, OAuth Google PKCE, phiên, rate limit, xoá tài khoản
+│  ├─ src/body, calc             # metrics cơ thể + export; 14 máy tính chỉ số (golden fixture)
+│  ├─ src/training, learning     # giáo án/workout; giáo trình 73 bài, quiz, flashcard SM-2
+│  ├─ src/nutrition, muscles     # bữa ăn/kế hoạch ăn, mã vạch; cơ bắp 3D + chat AI
+│  ├─ src/research, ai           # pipeline tóm tắt 3 bước, finder, SSE hỏi đáp, quota AI nguyên tử
+│  ├─ src/app.rs, config.rs, db.rs  # router (gồm phục vụ SPA tĩnh khi SERVE_CLIENT), env, index/validator lúc khởi động
+│  ├─ tests/                     # integration test trên MongoDB thật (database pt-brain-test)
+│  └─ xtask                      # sinh contract/schemas JSON + client/src/api/generated/*.ts
 ├─ client/src/
 │  ├─ pages/                     # Dashboard, BodyLog, Calculators, Research(+Reader/Finder),
 │  │                             # Training(+Planner/Workout), Learn(+Curriculum/Lesson/Glossary/Flashcards/Notes),

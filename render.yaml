@@ -1,12 +1,13 @@
+# PT Brain production tren Render bang Docker image (quyet dinh D5, S7).
+# Image tu build client SPA + server Rust va server Rust tu phuc vu ca hai.
 services:
   - type: web
     name: pt-brain
-    runtime: node
+    runtime: docker
     plan: free
     region: singapore
-    # NODE_ENV=production khiến npm ci bỏ devDependencies; ép cài dev để có vite
-    buildCommand: npm ci && npm --prefix server ci && npm --prefix client ci --include=dev && npm --prefix client run build
-    startCommand: node server/src/index.js
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: .
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -17,7 +18,7 @@ services:
         value: "true"
       - key: COOKIE_SECURE
         value: "true"
-      # Render free không có ổ đĩa persistent: lưu ảnh/PDF trong MongoDB Atlas
+      # Render free khong co dia persistent: luu anh/PDF trong MongoDB Atlas (GridFS) nhu truoc.
       - key: STORAGE_DRIVER
         value: mongo
       - key: MONGO_URI
@@ -60,21 +61,8 @@ services:
         value: "30"
       - key: CONTACT_EMAIL
         sync: false
-      # User-Agent cho Open Food Facts (tra cứu mã vạch). Để trống = ghép từ CONTACT_EMAIL.
+      # User-Agent cho Open Food Facts (tra cuu ma vach). De trong = ghep tu CONTACT_EMAIL.
       - key: OPENFOODFACTS_USER_AGENT
         sync: false
       - key: PDF_MAX_MB
         value: "20"
-      # Monitoring tùy chọn: để trống SENTRY_DSN/VITE_SENTRY_DSN để tắt.
-      - key: SENTRY_DSN
-        sync: false
-      - key: SENTRY_ENVIRONMENT
-        value: production
-      - key: SENTRY_TRACES_SAMPLE_RATE
-        value: "0"
-      - key: VITE_SENTRY_DSN
-        sync: false
-      - key: VITE_SENTRY_ENVIRONMENT
-        value: production
-      - key: VITE_SENTRY_TRACES_SAMPLE_RATE
-        value: "0"

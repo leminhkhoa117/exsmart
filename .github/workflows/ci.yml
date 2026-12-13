@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, rewrite/backend]
   pull_request:
-    branches: [main, master]
+    branches: [main]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -12,9 +12,9 @@ concurrency:
 
 jobs:
   quality:
-    name: Lint, test, build
+    name: Rust + client (gate giong scripts/verify.ps1)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     services:
       mongo:
@@ -28,8 +28,7 @@ jobs:
           --health-retries 5
 
     env:
-      NODE_ENV: test
-      MONGO_URI: mongodb://127.0.0.1:27017/pt-brain-ci
+      TEST_MONGO_URI: mongodb://127.0.0.1:27017/pt-brain-test?replicaSet=rs0
       JWT_ACCESS_SECRET: ci-access-secret-not-for-production
       JWT_REFRESH_SECRET: ci-refresh-secret-not-for-production
       CONTACT_EMAIL: ci@example.com
@@ -37,107 +36,97 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Server Rust dung transaction nhieu collection nen Mongo test phai la replica set rs0.
+      - name: Initiate mongo replica set
+        run: |
+          docker run --rm --network host mongo:7 mongosh --quiet --host 127.0.0.1:27017 --eval 'try { printjson(rs.initiate({_id: "rs0", members: [{_id: 0, host: "127.0.0.1:27017"}]})) } catch (e) { print("rs already initiated: " + e.code) }'
+          for i in $(seq 1 30); do
+            if docker run --rm --network host mongo:7 mongosh --quiet --host 127.0.0.1:27017 --eval 'db.hello().isWritablePrimary' | grep -q true; then break; fi
+            sleep 2
+          done
+          docker run --rm --network host mongo:7 mongosh --quiet --host 127.0.0.1:27017 --eval 'printjson(db.hello().isWritablePrimary)'
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: server
+
+      - name: Format check
+        run: cargo fmt --manifest-path server/Cargo.toml --check
+      - name: Clippy
+        run: cargo clippy --manifest-path server/Cargo.toml --all-targets -- -D warnings
+      - name: Test (Rust, Mongo that)
+        run: cargo test --manifest-path server/Cargo.toml
+      - name: Codegen freshness
+        run: |
+          cargo run --quiet --manifest-path server/Cargo.toml -p xtask
+          git diff --exit-code -- contract client/src/api/generated
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: |
             package-lock.json
-            server/package-lock.json
             client/package-lock.json
 
       - name: Install dependencies
         run: |
           npm ci
-          npm --prefix server ci
           npm --prefix client ci
-
       - name: Lint
         run: npm run lint
-
-      - name: Test (unit + API integration)
-        run: npm run test
-
+      - name: Bounds (file >600 dong / module qua lon)
+        run: node scripts/check-bounds.mjs
       - name: Test Liquid Glass optics (no DB)
         run: npm run test:glass
-
       - name: Build client
-        run: npm run build
-
+        run: npm --prefix client run build
       - name: Validate Human Atlas mappings
         run: |
           npm --prefix client run validate:atlas
           npm --prefix client run validate:atlas-anatomy
-          npm --prefix server run audit:curriculum
-
-      - name: Smoke test production serving
-        env:
-          NODE_ENV: production
-          PORT: 4100
-          SERVE_CLIENT: 'true'
-          COOKIE_SECURE: 'false'
-          MONGO_URI: mongodb://127.0.0.1:27017/pt-brain-ci-smoke
-        run: |
-          node server/src/index.js > /tmp/pt-brain-server.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
-          for i in $(seq 1 20); do
-            if curl -fsS http://127.0.0.1:4100/api/health > /tmp/health.json; then break; fi
-            sleep 1
-          done
-          cat /tmp/health.json
-          curl -fsS http://127.0.0.1:4100/ | grep -q '<title>PT Brain</title>'
-          kill $SERVER_PID
-
-      # zod/react-router đã được nâng; chặn từ high trở lên cho dependency runtime.
-      - name: Audit production dependencies
-        run: |
-          npm --prefix server audit --omit=dev --audit-level=high
-          npm --prefix client audit --omit=dev --audit-level=high
+      - name: Audit production dependencies (client)
+        run: npm --prefix client audit --omit=dev --audit-level=high
 
   e2e:
     name: Playwright E2E
     runs-on: ubuntu-latest
     needs: quality
-    timeout-minutes: 20
-
-    services:
-      mongo:
-        image: mongo:7
-        ports:
-          - 27017:27017
-        options: >-
-          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok'"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+    timeout-minutes: 40
 
     env:
-      MONGO_URI: mongodb://127.0.0.1:27017/pt-brain-e2e
-      JWT_ACCESS_SECRET: ci-access-secret-not-for-production
-      JWT_REFRESH_SECRET: ci-refresh-secret-not-for-production
-      CONTACT_EMAIL: ci@example.com
+      AI_BASE_URL: http://host.docker.internal:4111
+      AI_API_KEY: test-key
 
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: |
             package-lock.json
-            server/package-lock.json
             client/package-lock.json
 
       - name: Install dependencies
         run: |
           npm ci
-          npm --prefix server ci
           npm --prefix client ci
-
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+
+      # Fake AI cho cac journey dung AI (server container noi qua host.docker.internal).
+      - name: Start fake AI
+        run: |
+          nohup node e2e/fake-ai.mjs > /tmp/fake-ai.log 2>&1 &
+          for i in $(seq 1 15); do
+            if curl -fsS -X POST -H 'Content-Type: application/json' -d '{"model":"x","messages":[{"role":"user","content":"ping"}]}' http://127.0.0.1:4111/chat/completions > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS -X POST -H 'Content-Type: application/json' -d '{"model":"x","messages":[{"role":"user","content":"ping"}]}' http://127.0.0.1:4111/chat/completions | head -c 200; echo
 
       - name: Run E2E
         run: npm run test:e2e
@@ -151,16 +140,12 @@ jobs:
           retention-days: 7
 
   docker:
-    name: Build Docker images
+    name: Build production Docker image
     runs-on: ubuntu-latest
     needs: quality
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     steps:
       - uses: actions/checkout@v4
-
-      - name: Build server image
+      - name: Build server image (gom ca client SPA)
         run: docker build -f server/Dockerfile -t pt-brain-server:ci .
-
-      - name: Build client image
-        run: docker build -f client/Dockerfile -t pt-brain-client:ci .

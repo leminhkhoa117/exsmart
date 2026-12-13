@@ -76,6 +76,8 @@ services:
       context: .
       dockerfile: server/Dockerfile
     container_name: pt-brain-server
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped
     logging:
       driver: json-file
@@ -90,6 +92,8 @@ services:
       MONGO_URI: ${SERVER_MONGO_URI:-mongodb://mongo:27017/pt-brain?replicaSet=rs0}
       CLIENT_ORIGIN: http://localhost:5173
       APP_PUBLIC_URL: http://localhost:5173
+      SERVE_CLIENT: ${SERVE_CLIENT:-true}
+      CLIENT_DIST_DIR: ${CLIENT_DIST_DIR:-/app/client/dist}
       RUST_LOG: info
       SESSION_REFRESH_TTL_HOURS: ${SESSION_REFRESH_TTL_HOURS:-24}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}

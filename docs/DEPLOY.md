@@ -2,7 +2,7 @@
 
 ## Kiến trúc
 
-- **Render Web Service** (Singapore, plan free) chạy Node, phục vụ luôn client đã build khi `SERVE_CLIENT=true`.
+- **Render Web Service** (Singapore, plan free) chạy **Docker image** do repo tự build (server/Dockerfile): client SPA được build trong image và server Rust phục vụ luôn cả API lẫn SPA khi SERVE_CLIENT=true (thư mục tĩnh /app/client/dist).
 - **MongoDB Atlas M0** (free 512 MB) lưu dữ liệu và — khi `STORAGE_DRIVER=mongo` — lưu ảnh/PDF trong GridFS. Nhờ vậy Render free không làm mất ảnh sau mỗi lần restart/redeploy.
 - **PWA**: manifest + service worker có sẵn trong `client/public`; cài lên điện thoại qua HTTPS của Render.
 
@@ -33,7 +33,7 @@ Repo đã có `render.yaml` (Blueprint).
    - `CLIENT_ORIGIN`: domain Render, ví dụ `https://pt-brain.onrender.com` (có thể điền sau rồi cập nhật).
    - `AI_API_KEY`: key OpenCode Go.
    - `CONTACT_EMAIL`: email của bạn (Crossref/Unpaywall).
-4. Bấm **Apply** → chờ build (`npm ci` + build client).
+4. Bấm **Apply**  → Render build Docker image (build client + Rust release, lần đầu lâu hơn cách cũ) rồi chạy container.
 5. Mở `https://<domain>/api/health` — phải trả `{"data":{"ok":true,...,"db":"up"}}`.
 6. Mở trang chủ, đăng ký tài khoản, vào **Cài đặt** nhập hồ sơ.
 
@@ -65,7 +65,7 @@ Repo đã có `render.yaml` (Blueprint).
 | `CONTACT_EMAIL` | email liên hệ Crossref/Unpaywall |
 | `OPENFOODFACTS_USER_AGENT` | Tùy chọn; để trống thì ghép từ `CONTACT_EMAIL` cho tra cứu mã vạch (Open Food Facts). Collection `foodcaches`/`foodfavorites` tự tạo khi chạy, không cần migration. |
 | `PDF_MAX_MB` | `20` |
-| `SENTRY_DSN` / `VITE_SENTRY_DSN` | Tùy chọn; để trống để tắt Sentry. Xem `docs/MONITORING.md` |
+| SENTRY_* | Bản Rust **chưa** tích hợp Sentry server — xem ghi chú cuối trang. Log vận hành là JSON (tracing) qua Render logs |
 
 ## Lưu ý production
 
@@ -77,3 +77,16 @@ Repo đã có `render.yaml` (Blueprint).
 - Nếu dùng Vercel cho client riêng: build `client`, trỏ `VITE_API_BASE` tới API domain và bật CORS/`CLIENT_ORIGIN` tương ứng. Khi đó không cần `SERVE_CLIENT`.
 - Sao lưu Atlas định kỳ; dữ liệu cơ thể là dữ liệu nhạy cảm. Không commit `.env`, `uploads/` hay log — `.gitignore` đã chặn các đường dẫn này.
 - Khi đổi `STORAGE_DRIVER` từ `disk` sang `mongo`, file cũ trên đĩa không tự migrate; hãy upload lại hoặc viết script chuyển nếu cần.
+
+
+## Rollback
+
+- Cách nhanh nhất: trên Render chọn bản deploy trước (hoặc quay lại commit/image trước) — image Docker bất biến theo commit nên rollback chỉ là trỏ lại bản cũ.
+- Dữ liệu MongoDB dùng chung: bản Rust ghi thêm trường mới (vd schemaVersion) nhưng struct đọc vẫn chấp nhận field thừa/thiếu, và bản Node cũ (Mongoose) bỏ qua field lạ khi đọc — rollback qua lại giữa hai bản đều tương thích ở tầng dữ liệu. Lưu ý $jsonSchema validator mức error ở collection sessions do bản Rust áp lúc khởi động: nếu rollback dài hạn về Node, kiểm tra validator này không chặn ghi của bản cũ.
+- Trước mỗi lần deploy production nên backup Atlas (và thử restore vào DB tạm) theo quy trình ở README.
+
+## Ghi chú bản Rust (S7)
+
+- Backend Node cũ đã bị xoá khỏi nhánh; server/ nay là crate Rust pt-brain-server. Lệnh phát triển và kiểm tra duy nhất: npm run verify (hoặc scripts/verify.ps1).
+- Biến VITE_SENTRY_DSN trước đây được Render inject lúc build Node; Docker build không nhận runtime env làm build-arg nên Sentry client tắt trên Render cho tới khi cấu hình build-arg riêng. Sentry server cũng chưa tích hợp vào bản Rust (đã ghi trong bảng biến môi trường ở trên).
+- CLIENT_DIST_DIR mặc định trong image là /app/client/dist; chỉ cần đổi khi tự host thư mục tĩnh ở đường dẫn khác.

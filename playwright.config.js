@@ -34,7 +34,8 @@ export default defineConfig({
       command: 'docker compose up server',
       url: `${apiURL}/api/health`,
       reuseExistingServer: !process.env.CI,
-      timeout: 60_000,
+      // CI lan dau phai build image Rust+client tu dau nen cho lau hon.
+      timeout: process.env.CI ? 600_000 : 60_000,
       env: {
         NODE_ENV: 'development',
         PORT: String(E2E_API_PORT),

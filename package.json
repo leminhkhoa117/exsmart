@@ -4,7 +4,7 @@
   "type": "module",
   "description": "PT Brain - app học và hành nghề PT: research, calculators, body tracking, planner",
   "scripts": {
-    "install:all": "npm --prefix server install && npm --prefix client install",
+    "install:all": "npm --prefix client install",
     "dev:server": "docker compose up server",
     "dev:client": "npm --prefix client run dev",
     "test": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify.ps1",
