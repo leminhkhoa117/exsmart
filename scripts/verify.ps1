@@ -12,10 +12,9 @@ function Invoke-Cargo([string]$CargoArgs, [string[]]$DockerExtra = @()) {
         '-v', "${Root}:/repo",
         '-v', 'ptbrain-cargo-registry:/usr/local/cargo/registry',
         '-v', 'ptbrain-cargo-target:/repo/server/target',
-        '-w', '/repo/server', 'rust:1-slim',
-        'sh', '-c', "rustup component add clippy rustfmt >/dev/null 2>&1; $CargoArgs"
+        '-w', '/repo/server'
     )
-    & docker @dockerArgs @DockerExtra
+    & docker @dockerArgs @DockerExtra 'rust:1-slim' 'sh' '-c' "rustup component add clippy rustfmt >/dev/null 2>&1; $CargoArgs"
     if ($LASTEXITCODE -ne 0) { throw "cargo failed: $CargoArgs" }
 }
 

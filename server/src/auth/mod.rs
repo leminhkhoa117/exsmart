@@ -1,4 +1,5 @@
 pub mod account;
+pub mod account_delete;
 pub mod extract;
 pub mod google;
 pub mod mailer;
