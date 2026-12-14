@@ -96,7 +96,7 @@ jobs:
     timeout-minutes: 40
 
     env:
-      AI_BASE_URL: http://host.docker.internal:4111
+      AI_BASE_URL: http://fake-ai:4111
       AI_API_KEY: test-key
 
     steps:
@@ -115,16 +115,6 @@ jobs:
           npm --prefix client ci
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-
-      # Fake AI cho cac journey dung AI (server container noi qua host.docker.internal).
-      - name: Start fake AI
-        run: |
-          nohup node e2e/fake-ai.mjs > /tmp/fake-ai.log 2>&1 &
-          for i in $(seq 1 15); do
-            if curl -fsS -X POST -H 'Content-Type: application/json' -d '{"model":"x","messages":[{"role":"user","content":"ping"}]}' http://127.0.0.1:4111/chat/completions > /dev/null; then break; fi
-            sleep 1
-          done
-          curl -fsS -X POST -H 'Content-Type: application/json' -d '{"model":"x","messages":[{"role":"user","content":"ping"}]}' http://127.0.0.1:4111/chat/completions | head -c 200; echo
 
       - name: Run E2E
         run: npm run test:e2e

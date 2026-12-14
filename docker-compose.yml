@@ -150,6 +150,17 @@ services:
       - ./client/src:/app/client/src
       - ./shared:/app/shared
 
+  # Fake AI cho E2E (chi dung trong test, khong phai production).
+  fake-ai:
+    image: node:22-alpine
+    container_name: pt-brain-fake-ai
+    profiles: ["e2e"]
+    working_dir: /app
+    command: ["node", "e2e/fake-ai.mjs"]
+    volumes:
+      - ./e2e:/app/e2e:ro
+    ports:
+      - "127.0.0.1:4111:4111"
 volumes:
   mongo_data:
   mongo_test_data:

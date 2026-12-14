@@ -169,6 +169,6 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(4111, '127.0.0.1', () => {
+server.listen(4111, '0.0.0.0', () => {
   console.log('fake-ai listening on 4111');
 });

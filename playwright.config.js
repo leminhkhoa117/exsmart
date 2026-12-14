@@ -31,13 +31,15 @@ export default defineConfig({
   webServer: [
     {
       // Rewrite Rust: chay server qua docker compose (PORT env duoc compose doc qua ${PORT:-4000}).
-      command: 'docker compose up server',
+      command: 'docker compose --profile e2e up server fake-ai',
       url: `${apiURL}/api/health`,
       reuseExistingServer: !process.env.CI,
       // CI lan dau phai build image Rust+client tu dau nen cho lau hon.
       timeout: process.env.CI ? 600_000 : 60_000,
       env: {
         NODE_ENV: 'development',
+        AI_BASE_URL: process.env.AI_BASE_URL || 'http://fake-ai:4111',
+        AI_API_KEY: process.env.AI_API_KEY || 'test-key',
         PORT: String(E2E_API_PORT),
         SERVER_MONGO_URI: process.env.SERVER_MONGO_URI || 'mongodb://mongo:27017/pt-brain-e2e?replicaSet=rs0',
         CLIENT_ORIGIN: baseURL,
