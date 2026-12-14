@@ -9,13 +9,14 @@ updates:
       root-tooling:
         patterns: ['*']
 
-  - package-ecosystem: npm
+  # server/ la crate Rust: dependabot theo doi Cargo (Cargo.toml/Cargo.lock).
+  - package-ecosystem: cargo
     directory: /server
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
-      server-runtime:
+      rust-crates:
         patterns: ['*']
 
   - package-ecosystem: npm
