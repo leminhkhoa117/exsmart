@@ -21,11 +21,11 @@ pub async fn connect(uri: &str) -> Result<Database, String> {
         .default_database()
         .unwrap_or_else(|| client.database("pt-brain"));
     let ping = timeout(
-        Duration::from_secs(10),
+        Duration::from_secs(30),
         database.run_command(doc! { "ping": 1 }),
     )
     .await
-    .map_err(|_| "Ping MongoDB qua 10s o luc khoi dong".to_string())?
+    .map_err(|_| "Ping MongoDB qua 30s o luc khoi dong".to_string())?
     .map_err(|e: MongoError| format!("Khong ket noi duoc MongoDB: {e}"))?;
     let _ = ping;
     Ok(database)

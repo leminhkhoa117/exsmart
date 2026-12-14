@@ -16,17 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
-    services:
-      mongo:
-        image: mongo:7
-        ports:
-          - 27017:27017
-        options: >-
-          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok'"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-
     env:
       TEST_MONGO_URI: mongodb://127.0.0.1:27017/pt-brain-test?replicaSet=rs0
       JWT_ACCESS_SECRET: ci-access-secret-not-for-production
@@ -37,14 +26,23 @@ jobs:
       - uses: actions/checkout@v4
 
       # Server Rust dung transaction nhieu collection nen Mongo test phai la replica set rs0.
-      - name: Initiate mongo replica set
+      # Khong dung service container: GH service khong truyen duoc lệnh mongod --replSet.
+      - name: Start mongo replica set + initiate
         run: |
-          docker run --rm --network host mongo:7 mongosh --quiet --host 127.0.0.1:27017 --eval 'try { printjson(rs.initiate({_id: "rs0", members: [{_id: 0, host: "127.0.0.1:27017"}]})) } catch (e) { print("rs already initiated: " + e.code) }'
+          docker run -d --name mongo-rs --network host mongo:7 mongod --replSet rs0 --bind_ip 127.0.0.1
           for i in $(seq 1 30); do
-            if docker run --rm --network host mongo:7 mongosh --quiet --host 127.0.0.1:27017 --eval 'db.hello().isWritablePrimary' | grep -q true; then break; fi
+            if docker run --rm --network host mongo:7 mongosh --quiet --host 127.0.0.1:27017 --eval 'db.runCommand({ ping: 1 }).ok' | grep -q '^1$'; then break; fi
             sleep 2
           done
-          docker run --rm --network host mongo:7 mongosh --quiet --host 127.0.0.1:27017 --eval 'printjson(db.hello().isWritablePrimary)'
+          docker run --rm --network host mongo:7 mongosh --quiet --host 127.0.0.1:27017 --eval 'printjson(rs.initiate({_id: "rs0", members: [{_id: 0, host: "127.0.0.1:27017"}]}))'
+          ready=''
+          for i in $(seq 1 30); do
+            ready=$(docker run --rm --network host mongo:7 mongosh --quiet --host 127.0.0.1:27017 --eval 'const h = db.hello(); print(h.setName === "rs0" && h.isWritablePrimary ? "ready" : "not-ready")')
+            if [ "$ready" = 'ready' ]; then break; fi
+            sleep 2
+          done
+          echo "mongo replica state: $ready"
+          [ "$ready" = 'ready' ] || { echo 'Mongo replica set chua san sang (setName/rs0 primary)'; exit 1; }
 
       - uses: dtolnay/rust-toolchain@stable
         with:
