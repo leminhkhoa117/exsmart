@@ -33,6 +33,8 @@ Repo đã có `render.yaml` (Blueprint).
    - `CLIENT_ORIGIN`: domain Render, ví dụ `https://pt-brain.onrender.com` (có thể điền sau rồi cập nhật).
    - `AI_API_KEY`: key OpenCode Go.
    - `CONTACT_EMAIL`: email của bạn (Crossref/Unpaywall).
+> **Quan trọng (S7):** render.yaml đã đổi runtime: node → runtime: docker. Sau khi merge, phải vào Render → Blueprint → **Sync/Apply** để Render đọc cấu hình mới. Nếu không sync, Render vẫn chạy lệnh Node cũ (node server/src/index.js) trong khi thư mục Node đã bị xoá — service sẽ crash-loop và domain treo. Kiểm tra sau khi apply: /api/health trả 200, trang chủ trả SPA, log Render hiển thị dòng "PT Brain API (Rust) dang chay".
+
 4. Bấm **Apply**  → Render build Docker image (build client + Rust release, lần đầu lâu hơn cách cũ) rồi chạy container.
 5. Mở `https://<domain>/api/health` — phải trả `{"data":{"ok":true,...,"db":"up"}}`.
 6. Mở trang chủ, đăng ký tài khoản, vào **Cài đặt** nhập hồ sơ.

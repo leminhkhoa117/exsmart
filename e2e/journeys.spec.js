@@ -12,18 +12,6 @@ function todayKeyVN() {
   return shifted.toISOString().slice(0, 10);
 }
 
-async function apiAuthed() {
-  const api = await playwrightRequest.newContext({ baseURL: API });
-  const registered = await api.post('/api/auth/register', {
-    data: { name: 'Journey Test', email, password, remember: true },
-    headers,
-  });
-  expect(registered.ok()).toBeTruthy();
-  const welcomeSeen = await api.post('/api/me/welcome-seen', { headers });
-  expect(welcomeSeen.ok()).toBeTruthy();
-  return api;
-}
-
 async function loginViaUi(page) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
