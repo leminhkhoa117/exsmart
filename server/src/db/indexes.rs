@@ -5,7 +5,7 @@ use mongodb::{
     options::IndexOptions,
     Database, IndexModel,
 };
-use tracing::info;
+use tracing::{info, warn};
 
 async fn existing_indexes(database: &Database, collection: &str) -> Result<Vec<Document>, String> {
     let reply = match database
@@ -505,6 +505,14 @@ pub async fn ensure_indexes(database: &Database) -> Result<(), String> {
 /// $jsonSchema validator cho collection chinh (bu phan nao khoi khong co FK/CHECK nhu quan he).
 /// users dung validationAction=warn trong M0 de khong vo du lieu cu truoc khi audit o S1;
 /// sessions dung error vi moi document ghi tu app moi deu tuan thu schema.
+fn collmod_permission_denied(error: &str) -> bool {
+    error.contains("not allowed to do action [collMod]")
+        || error.contains("code 13")
+        || error.contains("Unauthorized")
+        || error.contains("(AtlasError)")
+        || error.contains("Error code 8000")
+}
+
 pub async fn apply_validators(database: &Database) -> Result<(), String> {
     let user_validator = doc! {
         "$jsonSchema": {
@@ -519,15 +527,14 @@ pub async fn apply_validators(database: &Database) -> Result<(), String> {
             }
         }
     };
-    database
+    let users_result = database
         .run_command(doc! {
             "collMod": "users",
             "validator": user_validator,
             "validationLevel": "moderate",
             "validationAction": "warn"
         })
-        .await
-        .map_err(|e| format!("Ap validator users that bai: {e}"))?;
+        .await;
 
     let session_validator = doc! {
         "$jsonSchema": {
@@ -540,16 +547,44 @@ pub async fn apply_validators(database: &Database) -> Result<(), String> {
             }
         }
     };
-    database
+    let sessions_result = database
         .run_command(doc! {
             "collMod": "sessions",
             "validator": session_validator,
             "validationLevel": "moderate",
             "validationAction": "error"
         })
-        .await
-        .map_err(|e| format!("Ap validator sessions that bai: {e}"))?;
+        .await;
 
-    info!("Da ap $jsonSchema validator cho users (warn) va sessions (error)");
+    let mut applied = Vec::new();
+    let mut skipped = Vec::new();
+    for (name, result) in [("users", users_result), ("sessions", sessions_result)] {
+        match result {
+            Ok(_) => applied.push(name),
+            Err(e) => {
+                let msg = format!("{e}");
+                if collmod_permission_denied(&msg) {
+                    // Atlas user "Read and write to any database" khong co quyen collMod.
+                    // Validator chi la lop phong thu bo sung: thieu quyen thi bo qua, khong chan khoi dong.
+                    warn!(
+                        collection = name,
+                        "Bo qua $jsonSchema validator: user khong co quyen collMod (Atlas readWrite)"
+                    );
+                    skipped.push(name);
+                } else {
+                    return Err(format!("Ap validator {name} that bai: {msg}"));
+                }
+            }
+        }
+    }
+    if !applied.is_empty() {
+        info!(collections = ?applied, "Da ap $jsonSchema validator");
+    }
+    if !skipped.is_empty() {
+        info!(
+            collections = ?skipped,
+            "Validator bi bo qua do thieu quyen collMod; du lieu van duoc bao ve boi unique index + code"
+        );
+    }
     Ok(())
 }
