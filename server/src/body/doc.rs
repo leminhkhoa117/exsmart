@@ -199,8 +199,7 @@ where
     D: Deserializer<'de>,
 {
     let v = bson::Bson::deserialize(deserializer)?;
-    crate::db::bson_to_f64(&v)
-        .ok_or_else(|| serde::de::Error::custom("weightKg phai la so"))
+    crate::db::bson_to_f64(&v).ok_or_else(|| serde::de::Error::custom("weightKg phai la so"))
 }
 
 pub fn to_dto(log: &BodyLogDoc) -> BodyLogDto {

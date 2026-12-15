@@ -123,7 +123,6 @@ const SCRUB_TAGS: [&str; 11] = [
     "button",
 ];
 
-
 fn strip_markup(input: &str, scrub: &[&str]) -> String {
     let bytes = input.as_bytes();
     let mut out = String::with_capacity(input.len());
@@ -224,8 +223,7 @@ pub fn xml_to_text(xml: &str) -> String {
                 let Some(open) = find_ascii_ci(bytes, format!("<{tag}").as_bytes(), 0) else {
                     break;
                 };
-                let Some(close_start) =
-                    find_ascii_ci(bytes, format!("</{tag}>").as_bytes(), open)
+                let Some(close_start) = find_ascii_ci(bytes, format!("</{tag}>").as_bytes(), open)
                 else {
                     break;
                 };

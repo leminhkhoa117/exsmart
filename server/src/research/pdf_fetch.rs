@@ -5,8 +5,8 @@ use std::time::{Duration, Instant};
 use crate::app::AppState;
 
 use super::http::{self};
-use super::text::find_ascii_ci;
 use super::pdf::{parse_pdf_async, BROWSER_UA};
+use super::text::find_ascii_ci;
 
 fn absolute_url(value: &str, base: &str) -> String {
     match reqwest::Url::parse(base) {

@@ -16,7 +16,6 @@ use crate::{
 };
 
 use super::access::fulltext_required_error;
-use super::text::looks_like_binary_garbage;
 use super::doc::{
     find_paper_by_id, paper_doc_from_meta, papers_coll, summaries_coll, FigureHintDoc, PaperDoc,
     PaperMeta, SummaryDoc, PROMPT_VERSION,
@@ -27,7 +26,8 @@ pub use super::reader_jobs::resume_interrupted_summaries;
 use super::reader_jobs::{
     acquire_summary_lock, find_latest_summary, release_summary_lock, spawn_summary_job,
 };
-use super::reader_resolve::resolve_input;
+use super::reader_resolve::{facts_have_results, resolve_input, resolved_from_stored};
+use super::text::looks_like_binary_garbage;
 
 pub(super) const MANUAL_FULLTEXT_MIN_CHARS: usize = 5000;
 const FULLTEXT_MIN_CHARS: usize = 500;
@@ -257,29 +257,6 @@ async fn response_for_summary(
     })
 }
 
-fn facts_have_results(facts: &Option<serde_json::Value>) -> bool {
-    facts.as_ref().and_then(|f| f.get("results")).and_then(|r| r.as_array()).is_some_and(|a| !a.is_empty())
-}
-
-pub(super) fn resolved_from_stored(summary: &SummaryDoc, paper: &PaperDoc) -> ResolvedInput {
-    ResolvedInput {
-        paper: paper.to_meta(),
-        text: summary.source_text.clone(),
-        based_on: summary.based_on.clone(),
-        source_kind: summary.source_kind.clone(),
-        source_url: summary.source_url.clone(),
-        pdf_hash: summary.pdf_hash.clone(),
-        pdf_pages: summary.pdf_pages,
-        figure_hints: if summary.figure_hints.is_empty() {
-            extract_figure_hints(&summary.source_text)
-        } else {
-            summary.figure_hints.clone()
-        },
-        input_type: summary.input_type.clone(),
-        pdf_bytes: None,
-    }
-}
-
 pub async fn create_summary_for_user(
     state: &AppState,
     user: &UserDoc,
@@ -300,7 +277,9 @@ pub async fn create_summary_for_user(
     // Bản sẵn nhưng toàn văn là PDF thô/rác: xóa để tạo mới từ bản resolved vừa lấy.
     if let Some(doc) = &existing {
         if doc.status != "processing" && looks_like_binary_garbage(&doc.source_text) {
-            let _ = summaries_coll(&database).delete_one(doc! { "_id": doc.id, "userId": user.id }).await;
+            let _ = summaries_coll(&database)
+                .delete_one(doc! { "_id": doc.id, "userId": user.id })
+                .await;
             existing = None;
         }
     }
@@ -350,7 +329,10 @@ pub async fn create_summary_for_user(
         }
         quota::assert_quota(state, user.id, "summarize").await?;
         if let Some(doc) = &existing {
-            if doc.status == "failed" && !doc.source_text.trim().is_empty() && !looks_like_binary_garbage(&doc.source_text) {
+            if doc.status == "failed"
+                && !doc.source_text.trim().is_empty()
+                && !looks_like_binary_garbage(&doc.source_text)
+            {
                 if let Some(paper_doc) = find_paper_by_id(&database, doc.paper_id).await? {
                     let mut reset = doc.clone();
                     reset.status = "processing".to_string();
@@ -363,7 +345,13 @@ pub async fn create_summary_for_user(
                         .replace_one(doc! { "_id": reset.id, "userId": user.id }, &reset)
                         .await?;
                     let stored_resolved = resolved_from_stored(&reset, &paper_doc);
-                    let facts = if reset.prompt_version == PROMPT_VERSION && facts_have_results(&reset.facts) { reset.facts.clone() } else { None };
+                    let facts = if reset.prompt_version == PROMPT_VERSION
+                        && facts_have_results(&reset.facts)
+                    {
+                        reset.facts.clone()
+                    } else {
+                        None
+                    };
                     job_started = true;
                     spawn_summary_job(
                         state.clone(),
@@ -540,8 +528,10 @@ pub async fn retry_summary_for_user(
                 &current.source_url,
             ));
         }
-        if current.source_text.trim().is_empty() || looks_like_binary_garbage(&current.source_text) {
-            let resolved = super::reader_resolve::resolve_retry_source(state, &current, &paper_doc).await?;
+        if current.source_text.trim().is_empty() || looks_like_binary_garbage(&current.source_text)
+        {
+            let resolved =
+                super::reader_resolve::resolve_retry_source(state, &current, &paper_doc).await?;
             current.source_text = truncate_chars(&resolved.text, 400000);
             current.source_kind = resolved.source_kind.clone();
             current.based_on = resolved.based_on.clone();
@@ -558,7 +548,12 @@ pub async fn retry_summary_for_user(
             .replace_one(doc! { "_id": current.id, "userId": user_id }, &current)
             .await?;
         let stored = resolved_from_stored(&current, &paper_doc);
-        let facts = if current.prompt_version == PROMPT_VERSION && facts_have_results(&current.facts) { current.facts.clone() } else { None };
+        let facts =
+            if current.prompt_version == PROMPT_VERSION && facts_have_results(&current.facts) {
+                current.facts.clone()
+            } else {
+                None
+            };
         job_started = true;
         spawn_summary_job(
             state.clone(),

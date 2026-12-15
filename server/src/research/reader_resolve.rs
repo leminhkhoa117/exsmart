@@ -6,6 +6,7 @@ use super::access::fulltext_required_error;
 use super::doc::{PaperDoc, PaperMeta, SummaryDoc};
 use super::http::normalize_text;
 use super::metadata::{enrich_paper_metadata, resolve_work_by_doi, resolve_work_by_url};
+use super::pdf::extract_figure_hints;
 use super::reader::MANUAL_FULLTEXT_MIN_CHARS;
 use super::reader::{CreateInput, ResolvedInput};
 
@@ -129,4 +130,31 @@ pub(super) async fn resolve_retry_source(
         }
     };
     resolve_input(state, input).await
+}
+
+pub(super) fn facts_have_results(facts: &Option<serde_json::Value>) -> bool {
+    facts
+        .as_ref()
+        .and_then(|f| f.get("results"))
+        .and_then(|r| r.as_array())
+        .is_some_and(|a| !a.is_empty())
+}
+
+pub(super) fn resolved_from_stored(summary: &SummaryDoc, paper: &PaperDoc) -> ResolvedInput {
+    ResolvedInput {
+        paper: paper.to_meta(),
+        text: summary.source_text.clone(),
+        based_on: summary.based_on.clone(),
+        source_kind: summary.source_kind.clone(),
+        source_url: summary.source_url.clone(),
+        pdf_hash: summary.pdf_hash.clone(),
+        pdf_pages: summary.pdf_pages,
+        figure_hints: if summary.figure_hints.is_empty() {
+            extract_figure_hints(&summary.source_text)
+        } else {
+            summary.figure_hints.clone()
+        },
+        input_type: summary.input_type.clone(),
+        pdf_bytes: None,
+    }
 }

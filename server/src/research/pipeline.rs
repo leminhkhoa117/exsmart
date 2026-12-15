@@ -283,14 +283,13 @@ pub async fn extract_facts(
                 let started = std::time::Instant::now();
                 let outcome = async {
                     let response = chat_completion(&state, messages, &opts).await?;
-                    let parsed =
-                        jsonx::parse_json_loose(&response.text).map_err(|e| {
-                            AppError::coded(
-                                StatusCode::BAD_GATEWAY,
-                                "AI_INVALID_OUTPUT",
-                                format!("Trích xuất dữ kiện không hợp lệ: {e}"),
-                            )
-                        })?;
+                    let parsed = jsonx::parse_json_loose(&response.text).map_err(|e| {
+                        AppError::coded(
+                            StatusCode::BAD_GATEWAY,
+                            "AI_INVALID_OUTPUT",
+                            format!("Trích xuất dữ kiện không hợp lệ: {e}"),
+                        )
+                    })?;
                     Ok::<_, AppError>((parsed, response.usage, response.model))
                 }
                 .await;

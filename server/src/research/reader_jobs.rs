@@ -19,8 +19,9 @@ use super::doc::{
     SummaryDoc, PROMPT_VERSION,
 };
 use super::pipeline::summarize_3steps;
-use super::reader::{resolved_from_stored, ResolvedInput};
+use super::reader::ResolvedInput;
 use super::reader::{SUMMARY_JOB_TIMEOUT_SEC, SUMMARY_LOCK_TTL_MS};
+use super::reader_resolve::resolved_from_stored;
 
 fn lock_expiry(now: DateTime) -> DateTime {
     DateTime::from_millis(now.timestamp_millis() + SUMMARY_LOCK_TTL_MS)
