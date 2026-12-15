@@ -222,6 +222,8 @@ const FACTS_SYSTEM: &str = r##"Bạn trích xuất dữ kiện thuần từ mộ
 Trả về CHỈ JSON đúng dạng: {"metadata":{"title":{...},"authors":[{...}],"year":{...},"journal":{...},"volume":{...},"issue":{...},"pages":{...},"doi":{...}},"study":{"design":{...},"participants":{"n":0,"description":{...}},"intervention":{...},"device":{...},"comparator":{...},"outcomes":[{...}],"measurement":{...},"setting":{...},"duration":{...},"failureCriteria":{...}},"results":[...],"authors":{"conclusion":{...},"interpretations":[{...}],"applications":[{...}],"limitations":[{...}],"benefitSignals":[{...}]},"sections":{},"glossaryCandidates":[...]}
 "##;
 
+type FactsChunkResult = Result<(Value, Usage, String), AppError>;
+
 pub async fn extract_facts(
     state: &AppState,
     paper: &PaperMeta,
@@ -250,7 +252,7 @@ pub async fn extract_facts(
         .unwrap_or(0);
     let title = paper.title.clone();
     let doi = paper.doi.clone();
-    let mut results: Vec<(usize, Result<(Value, Usage, String), AppError>)> =
+    let mut results: Vec<(usize, FactsChunkResult)> =
         futures_util::stream::iter(chunks.into_iter().enumerate().map(|(index, chunk)| {
             let state = state.clone();
             let title = title.clone();
