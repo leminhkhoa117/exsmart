@@ -254,9 +254,28 @@ async fn meal_plans_flow() {
         Some(json!({ "profile": { "sex": "male", "heightCm": 175, "birthDate": "1996-06-01", "activityLevel": "moderate", "weightKg": 70 } }))).await;
     assert_eq!(status, StatusCode::OK);
 
+    // Ngày tương đối theo hôm nay (VN): ngày cố định 2026-12-01..14 đã hết
+    // hạn khi chạy sau 14/12/2026 khiến bước activate bị từ chối (400).
+    let plan_start =
+        (chrono::Utc::now() + chrono::Duration::hours(7)).date_naive() - chrono::Duration::days(13);
+    let plan_end = plan_start + chrono::Duration::days(13);
+    let start_date = plan_start.format("%Y-%m-%d").to_string();
+    let end_date = plan_end.format("%Y-%m-%d").to_string();
+    let week2_date = (plan_start + chrono::Duration::days(7))
+        .format("%Y-%m-%d")
+        .to_string();
+    let meal_date = (plan_start + chrono::Duration::days(1))
+        .format("%Y-%m-%d")
+        .to_string();
+    let future_start = (plan_end + chrono::Duration::days(30))
+        .format("%Y-%m-%d")
+        .to_string();
+    let future_end = (plan_end + chrono::Duration::days(36))
+        .format("%Y-%m-%d")
+        .to_string();
     let create_payload = |name: &str, source: &str| {
         json!({
-            "name": name, "goal": "maintain", "startDate": "2026-12-01", "endDate": "2026-12-14",
+            "name": name, "goal": "maintain", "startDate": start_date.as_str(), "endDate": end_date.as_str(),
             "source": source, "cycleDays": cycle_days_json()
         })
     };
@@ -336,7 +355,7 @@ async fn meal_plans_flow() {
 
     // Ghi bua khop plan ngay 2026-12-02 de tinh adherence tuan dau
     let (status, _, _) = call(&app, "POST", "/api/meals/manual", Some(&cookie), Some(json!({
-        "dateKey": "2026-12-02", "mealType": "breakfast",
+        "dateKey": meal_date.as_str(), "mealType": "breakfast",
         "items": [{ "name": "Yến mạch", "calories": 500, "proteinG": 30, "carbsG": 60, "fatG": 15 }]
     }))).await;
     assert_eq!(status, StatusCode::CREATED);
@@ -344,13 +363,13 @@ async fn meal_plans_flow() {
     let (status, _, body) = call(
         &app,
         "GET",
-        &format!("/api/meal-plans/{plan_id}/adherence?weekStart=2026-12-01"),
+        &format!("/api/meal-plans/{plan_id}/adherence?weekStart={start_date}"),
         Some(&cookie),
         None,
     )
     .await;
     assert_eq!(status, StatusCode::OK, "body={body}");
-    assert_eq!(body["data"]["adherence"]["countedDays"], 7);
+    assert_eq!(body["data"]["adherence"]["countedDays"], 7, "body={body}");
     assert_eq!(body["data"]["adherence"]["loggedDays"], 1);
     assert_eq!(body["data"]["adherence"]["score"], 66);
     assert_eq!(body["data"]["adherence"]["grade"], "Trung bình");
@@ -358,7 +377,7 @@ async fn meal_plans_flow() {
     let (status, _, _) = call(
         &app,
         "GET",
-        &format!("/api/meal-plans/{plan_id}/adherence?weekStart=2026-12-08"),
+        &format!("/api/meal-plans/{plan_id}/adherence?weekStart={week2_date}"),
         Some(&cookie),
         None,
     )
@@ -382,7 +401,7 @@ async fn meal_plans_flow() {
         "POST",
         &format!("/api/meal-plans/{plan_id}/reviews"),
         Some(&cookie),
-        Some(json!({ "weekStart": "2026-12-01" })),
+        Some(json!({ "weekStart": start_date.as_str() })),
     )
     .await;
     // S6: chua cau hinh AI key -> review dung fallback theo quy tac, van luu 201
@@ -402,7 +421,7 @@ async fn meal_plans_flow() {
         "POST",
         "/api/meal-plans/suggest-ai",
         Some(&cookie),
-        Some(json!({ "startDate": "2027-01-01", "endDate": "2027-01-07" })),
+        Some(json!({ "startDate": future_start.as_str(), "endDate": future_end.as_str() })),
     )
     .await;
     assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
