@@ -21,7 +21,7 @@ function ChartTooltip({ active, payload, label }) {
   });
   const dateKey = payload[0]?.payload?.dateKey;
   return (
-    <div className="rounded-md border border-line bg-surface px-3 py-2 text-[11px] shadow-overlay dark:border-white/10">
+    <div className="rounded-[16px] border-2 border-[#1e1d1b] bg-[#fffdf6] px-3 py-2 text-[11px] text-[#1e1d1b] shadow-[3px_3px_0_#1e1d1b] dark:border-[#f3ecdb] dark:bg-[#23201a] dark:text-[#f3ecdb] dark:shadow-[3px_3px_0_rgba(0,0,0,0.9)]">
       <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
         {dateKey ? formatDateKey(dateKey, true) : label || '—'}
       </p>
@@ -43,10 +43,10 @@ export default function WeightChart({ data = [], height = 280 }) {
 
   if (!chartData.length) {
     return (
-      <div className="relative flex h-[248px] flex-col items-center justify-center overflow-hidden rounded-md border border-dashed border-line bg-paper-2/40 px-4 text-center dark:border-white/10 dark:bg-white/[0.015]">
+      <div className="relative flex h-[248px] flex-col items-center justify-center overflow-hidden rounded-[16px] border-2 border-dashed border-[rgba(30,29,27,0.28)] bg-[rgba(244,237,217,0.6)] px-4 text-center dark:border-[rgba(243,236,219,0.24)] dark:bg-[rgba(44,40,32,0.5)]">
         <svg
           viewBox="0 0 360 90"
-          className="h-16 w-64 text-pine-700/35 dark:text-pine-300/30"
+          className="h-16 w-64 text-[rgba(30,29,27,0.35)] dark:text-[rgba(243,236,219,0.32)]"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.6"
@@ -80,11 +80,14 @@ export default function WeightChart({ data = [], height = 280 }) {
     <div>
       <div className="mb-2 flex flex-wrap items-center justify-end gap-4 font-mono text-[11px] text-slate-500 dark:text-slate-400">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-pine-700 dark:bg-pine-400" />
+          <span
+            className="h-2 w-2 rounded-full border border-[#1e1d1b] dark:border-[#f3ecdb]"
+            style={{ backgroundColor: 'var(--ts-accent-live)' }}
+          />
           Cân nặng ngày
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-0.5 w-3.5 border-t-2 border-dashed border-ochre-500" />
+          <span className="h-0.5 w-3.5 border-t-2 border-dashed border-ochre-700 dark:border-ochre-300" />
           TB 7 ngày (MA7)
         </span>
       </div>
@@ -100,7 +103,7 @@ export default function WeightChart({ data = [], height = 280 }) {
             <CartesianGrid
               strokeDasharray="2 4"
               stroke="currentColor"
-              className="text-slate-200 dark:text-white/[0.08]"
+              className="text-[rgba(30,29,27,0.14)] dark:text-[rgba(243,236,219,0.12)]"
               vertical={false}
             />
             <XAxis
@@ -143,7 +146,7 @@ export default function WeightChart({ data = [], height = 280 }) {
               type="monotone"
               dataKey="ma7"
               name="Trung bình 7 ngày"
-              className="chart-warn"
+              className="text-ochre-700 dark:text-ochre-300"
               stroke="currentColor"
               strokeWidth={1.75}
               strokeDasharray="5 4"

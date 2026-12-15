@@ -12,7 +12,7 @@ where
     D: Deserializer<'de>,
 {
     let v = Option::<bson::Bson>::deserialize(deserializer)?;
-    Ok(v.and_then(|b| b.as_f64()))
+    Ok(v.and_then(|b| crate::db::bson_to_f64(&b)))
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -190,7 +190,7 @@ where
     D: Deserializer<'de>,
 {
     let v = bson::Bson::deserialize(deserializer)?;
-    v.as_f64()
+    crate::db::bson_to_f64(&v)
         .ok_or_else(|| serde::de::Error::custom("weightKg phai la so"))
 }
 

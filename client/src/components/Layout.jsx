@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
+import * as stylex from '@stylexjs/stylex';
+import { sketch, sketchDark } from '../styles/tokens.stylex.js';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { useTheme } from '../hooks/useTheme.jsx';
 import { Icon } from './ui.jsx';
@@ -8,13 +10,8 @@ import BrandLogo from './BrandLogo.jsx';
 import Glass from '../glass/Glass.jsx';
 import { BAR_GLASS_OPTICS, BOTTOM_NAV_GLASS_OPTICS } from '../glass/config.js';
 import { initials } from '../lib/format.js';
-import { formatLongDate, todayKey } from '../lib/date.js';
 
 const GROUPS = [
-  {
-    label: 'Hôm nay',
-    items: [{ to: '/dashboard', label: 'Tổng quan', icon: 'dashboard', end: true }],
-  },
   {
     label: 'Cơ thể',
     items: [
@@ -47,15 +44,21 @@ const GROUPS = [
   },
 ];
 
+/** 5 mục chính hiện thẳng trên header; Tổng quan chỉ nằm ở header, không lặp lại trong menu "Tất cả". */
+const PRIMARY = [
+  { group: 'Hôm nay', to: '/dashboard', label: 'Tổng quan', icon: 'dashboard' },
+  { group: 'Cơ thể', to: '/body-log', label: 'Cơ thể', icon: 'activity' },
+  { group: 'Kế hoạch', to: '/training', label: 'Kế hoạch', icon: 'dumbbell' },
+  { group: 'Kiến thức', to: '/research', label: 'Kiến thức', icon: 'book' },
+  { group: 'Công cụ', to: '/calculators', label: 'Công cụ', icon: 'calculator' },
+];
+
 const MOBILE_NAV = [
-  { to: '/dashboard', label: 'Tổng quan', icon: 'dashboard', end: true },
   { to: '/body-log', label: 'Cơ thể', icon: 'activity' },
   { to: '/nutrition', label: 'Dinh dưỡng', icon: 'utensils' },
   { to: '/training', label: 'Giáo án', icon: 'dumbbell' },
   { to: '/research', label: 'Nghiên cứu', icon: 'book' },
 ];
-
-const NAV_COLLAPSED_KEY = 'ptbrain.navCollapsed';
 
 function useActive() {
   const location = useLocation();
@@ -73,148 +76,517 @@ function useActive() {
   };
 }
 
-function NavItem({ item, active, onClick, rail = false }) {
+const styles = stylex.create({
+  root: {
+    minHeight: '100vh',
+    color: sketch.ink,
+    fontFamily: sketch.fontSans,
+  },
+  headerBar: {
+    position: 'sticky',
+    top: 0,
+    zIndex: 30,
+    borderBottomWidth: 2,
+    borderBottomStyle: 'solid',
+    borderBottomColor: sketch.ink,
+  },
+  headerInner: {
+    maxWidth: 1440,
+    marginLeft: 'auto',
+    marginRight: 'auto',
+    height: 64,
+    display: 'flex',
+    alignItems: 'center',
+    gap: 12,
+    paddingLeft: 16,
+    paddingRight: 16,
+    '@media (min-width: 640px)': { paddingLeft: 24, paddingRight: 24 },
+    '@media (min-width: 1280px)': { paddingLeft: 40, paddingRight: 40 },
+  },
+  logoLink: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 10,
+    textDecoration: 'none',
+    flexShrink: 0,
+  },
+  logoBox: {
+    width: 40,
+    height: 40,
+    display: 'grid',
+    placeItems: 'center',
+    backgroundColor: sketch.surface,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    borderRadius: 13,
+    boxShadow: `2px 2px 0 ${sketch.shadow}`,
+    flexShrink: 0,
+  },
+  wordmark: {
+    display: 'flex',
+    flexDirection: 'column',
+    lineHeight: 1,
+  },
+  wordmarkName: {
+    fontFamily: sketch.fontSans,
+    fontSize: 17,
+    fontWeight: 900,
+    fontStyle: 'italic',
+    textTransform: 'uppercase',
+    letterSpacing: '-0.01em',
+    color: sketch.ink,
+    whiteSpace: 'nowrap',
+  },
+  wordmarkHand: {
+    fontFamily: sketch.fontHand,
+    fontSize: 16,
+    lineHeight: 1.1,
+    color: sketch.red,
+    whiteSpace: 'nowrap',
+    '@media (max-width: 1279px)': { display: 'none' },
+  },
+  menuButton: {
+    display: 'grid',
+    placeItems: 'center',
+    width: 40,
+    height: 40,
+    flexShrink: 0,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    borderRadius: sketch.radiusPill,
+    backgroundColor: sketch.surface,
+    color: sketch.ink,
+    boxShadow: `2px 2px 0 ${sketch.shadow}`,
+    cursor: 'pointer',
+    '@media (min-width: 1024px)': { display: 'none' },
+  },
+  primaryNav: {
+    display: 'none',
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 2,
+    minWidth: 0,
+    '@media (min-width: 1024px)': { display: 'flex' },
+  },
+  navPill: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 7,
+    minHeight: 40,
+    paddingLeft: 11,
+    paddingRight: 11,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: 'transparent',
+    borderRadius: sketch.radiusPill,
+    fontFamily: sketch.fontSans,
+    fontSize: 13,
+    fontWeight: 700,
+    color: sketch.inkSoft,
+    textDecoration: 'none',
+    whiteSpace: 'nowrap',
+    cursor: 'pointer',
+    transitionProperty: 'background-color, color, box-shadow, transform, border-color',
+    transitionDuration: '140ms',
+    ':hover': { backgroundColor: sketch.surface2, color: sketch.ink },
+  },
+  navPillActive: {
+    backgroundColor: sketch.yellow,
+    borderColor: sketch.ink,
+    color: sketch.tintInk,
+    boxShadow: `2px 2px 0 ${sketch.shadow}`,
+    ':hover': { backgroundColor: sketch.yellow, color: sketch.tintInk },
+  },
+  allMenuWrap: { position: 'relative' },
+  allMenuPanel: {
+    position: 'absolute',
+    top: 'calc(100% + 10px)',
+    right: 0,
+    width: 560,
+    maxWidth: 'calc(100vw - 24px)',
+    maxHeight: 'calc(100dvh - 96px)',
+    overflowY: 'auto',
+    overscrollBehavior: 'contain',
+    zIndex: 40,
+    backgroundColor: sketch.surface,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    borderRadius: sketch.radiusCard,
+    boxShadow: `6px 6px 0 ${sketch.shadow}`,
+    padding: 16,
+    display: 'grid',
+    gridTemplateColumns: '1fr 1fr',
+    columnGap: 20,
+    rowGap: 14,
+  },
+  groupLabel: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 7,
+    marginTop: 0,
+    marginBottom: 8,
+    fontFamily: sketch.fontMono,
+    fontSize: 11,
+    fontWeight: 700,
+    textTransform: 'uppercase',
+    letterSpacing: '0.12em',
+    color: sketch.inkMuted,
+  },
+  groupDot: {
+    width: 8,
+    height: 8,
+    borderRadius: sketch.radiusPill,
+    backgroundColor: sketch.red,
+    borderWidth: 1.5,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    flexShrink: 0,
+  },
+  menuItem: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 9,
+    paddingTop: 8,
+    paddingBottom: 8,
+    paddingLeft: 10,
+    paddingRight: 10,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: 'transparent',
+    borderRadius: sketch.radiusControl,
+    fontSize: 13,
+    fontWeight: 600,
+    color: sketch.inkSoft,
+    textDecoration: 'none',
+    ':hover': { backgroundColor: sketch.surface2, color: sketch.ink, borderColor: sketch.ink },
+  },
+  menuItemActive: {
+    backgroundColor: sketch.yellow,
+    borderColor: sketch.ink,
+    color: sketch.tintInk,
+    fontWeight: 800,
+    ':hover': { backgroundColor: sketch.yellow, color: sketch.tintInk },
+  },
+  rightCluster: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 8,
+    marginLeft: 'auto',
+    flexShrink: 0,
+    '@media (min-width: 1024px)': { marginLeft: 0 },
+  },
+  iconButton: {
+    display: 'grid',
+    placeItems: 'center',
+    width: 40,
+    height: 40,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    borderRadius: sketch.radiusPill,
+    backgroundColor: sketch.surface,
+    color: sketch.ink,
+    boxShadow: `2px 2px 0 ${sketch.shadow}`,
+    cursor: 'pointer',
+    textDecoration: 'none',
+    transitionProperty: 'background-color, transform, box-shadow',
+    transitionDuration: '140ms',
+    ':hover': { backgroundColor: sketch.yellow },
+    ':active': { transform: 'translate(2px, 2px)', boxShadow: `0px 0px 0 ${sketch.shadow}` },
+  },
+  userPill: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 8,
+    minHeight: 40,
+    paddingTop: 4,
+    paddingBottom: 4,
+    paddingLeft: 5,
+    paddingRight: 10,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    borderRadius: sketch.radiusPill,
+    backgroundColor: sketch.surface,
+    color: sketch.ink,
+    boxShadow: `2px 2px 0 ${sketch.shadow}`,
+    textDecoration: 'none',
+    transitionProperty: 'background-color',
+    transitionDuration: '140ms',
+    ':hover': { backgroundColor: sketch.surface2 },
+  },
+  avatar: {
+    width: 30,
+    height: 30,
+    display: 'grid',
+    placeItems: 'center',
+    borderRadius: sketch.radiusPill,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    backgroundColor: sketch.yellow,
+    color: sketch.tintInk,
+    fontFamily: sketch.fontMono,
+    fontSize: 11,
+    fontWeight: 700,
+    flexShrink: 0,
+  },
+  logoutButton: {
+    display: 'none',
+    '@media (min-width: 640px)': { display: 'grid' },
+  },
+  userName: {
+    maxWidth: 130,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+    fontSize: 12,
+    fontWeight: 700,
+    display: 'none',
+    // Ẩn tên ở dải lg (1024–1279) để 4 mục nav + "Tất cả" không chạm cụm bên phải.
+    '@media (min-width: 768px) and (max-width: 1023px)': { display: 'inline' },
+    '@media (min-width: 1280px)': { display: 'inline' },
+  },
+  offlineBar: {
+    backgroundColor: sketch.yellow,
+    color: sketch.tintInk,
+    borderBottomWidth: 2,
+    borderBottomStyle: 'solid',
+    borderBottomColor: sketch.ink,
+    paddingTop: 7,
+    paddingBottom: 7,
+    paddingLeft: 16,
+    paddingRight: 16,
+    textAlign: 'center',
+    fontSize: 11,
+    fontWeight: 700,
+  },
+  main: {
+    width: '100%',
+    maxWidth: 1440,
+    marginLeft: 'auto',
+    marginRight: 'auto',
+    paddingTop: 24,
+    paddingBottom: 'calc(76px + env(safe-area-inset-bottom))',
+    paddingLeft: 16,
+    paddingRight: 16,
+    overflowX: 'clip',
+    '@media (min-width: 640px)': { paddingLeft: 24, paddingRight: 24 },
+    '@media (min-width: 768px)': { paddingBottom: 56 },
+    '@media (min-width: 1024px)': { paddingLeft: 40, paddingRight: 40, paddingTop: 32 },
+  },
+  bottomNav: {
+    position: 'fixed',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 30,
+    borderTopWidth: 2,
+    borderTopStyle: 'solid',
+    borderTopColor: sketch.ink,
+    backgroundColor: sketch.surface,
+    paddingBottom: 'env(safe-area-inset-bottom)',
+    '@media (min-width: 768px)': { display: 'none' },
+  },
+  bottomNavInner: {
+    marginLeft: 'auto',
+    marginRight: 'auto',
+    maxWidth: 448,
+    display: 'grid',
+    gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+  },
+  bottomItem: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: 3,
+    paddingTop: 8,
+    paddingBottom: 8,
+    paddingLeft: 4,
+    paddingRight: 4,
+    fontSize: 11,
+    fontWeight: 600,
+    lineHeight: 1.2,
+    color: sketch.inkSoft,
+    textDecoration: 'none',
+    whiteSpace: 'nowrap',
+  },
+  bottomItemActive: { color: sketch.ink },
+  bottomChip: {
+    width: 46,
+    height: 26,
+    display: 'grid',
+    placeItems: 'center',
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: 'transparent',
+    borderRadius: sketch.radiusPill,
+    color: sketch.inkSoft,
+  },
+  bottomChipActive: {
+    backgroundColor: sketch.yellow,
+    borderColor: sketch.ink,
+    color: sketch.tintInk,
+  },
+  drawerOverlay: {
+    position: 'fixed',
+    inset: 0,
+    zIndex: 50,
+    '@media (min-width: 1024px)': { display: 'none' },
+  },
+  drawerScrim: {
+    position: 'absolute',
+    inset: 0,
+    backgroundColor: 'rgba(24, 21, 17, 0.55)',
+    borderWidth: 0,
+    padding: 0,
+    cursor: 'pointer',
+  },
+  drawerPanel: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    width: 300,
+    maxWidth: '86vw',
+    overflowY: 'auto',
+    overscrollBehavior: 'contain',
+    backgroundColor: sketch.paper,
+    borderRightWidth: 2,
+    borderRightStyle: 'solid',
+    borderRightColor: sketch.ink,
+    paddingTop: 'calc(14px + env(safe-area-inset-top))',
+    paddingBottom: 'calc(14px + env(safe-area-inset-bottom))',
+    paddingLeft: 16,
+    paddingRight: 16,
+  },
+  drawerHead: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+    marginBottom: 8,
+  },
+  drawerGroupLabel: {
+    marginTop: 18,
+    marginBottom: 6,
+    marginLeft: 2,
+    marginRight: 2,
+    fontFamily: sketch.fontMono,
+    fontSize: 11,
+    fontWeight: 700,
+    textTransform: 'uppercase',
+    letterSpacing: '0.14em',
+    color: sketch.inkMuted,
+  },
+  drawerFoot: {
+    marginTop: 22,
+    paddingTop: 14,
+    borderTopWidth: 2,
+    borderTopStyle: 'dashed',
+    borderTopColor: sketch.lineSoft,
+  },
+  userRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 10,
+    marginTop: 10,
+    paddingTop: 10,
+    paddingBottom: 10,
+    paddingLeft: 10,
+    paddingRight: 10,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    borderRadius: sketch.radiusControl,
+    backgroundColor: sketch.surface,
+  },
+  userMeta: { minWidth: 0, flexGrow: 1 },
+  userMetaName: {
+    display: 'block',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+    fontSize: 13,
+    fontWeight: 700,
+    color: sketch.ink,
+  },
+  userMetaEmail: {
+    display: 'block',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+    fontSize: 11,
+    color: sketch.inkSoft,
+  },
+});
+
+function GroupItems({ group, isActive, onNavigate }) {
   return (
-    <Link
-      to={item.to}
-      onClick={onClick}
-      title={rail ? item.label : undefined}
-      aria-label={rail ? item.label : undefined}
-      aria-current={active ? 'page' : undefined}
-      className={clsx(
-        'group relative flex h-9 items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium transition-all duration-150',
-        active
-          ? 'bg-white/[0.11] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r before:bg-pine-300'
-          : 'text-white/60 hover:bg-white/[0.06] hover:text-white/95',
-        rail && 'justify-center px-0',
-      )}
-    >
-      <Icon
-        name={item.icon}
-        className={clsx(
-          'h-4 w-4 shrink-0 transition-transform duration-150 group-hover:scale-105',
-          active ? 'text-pine-300' : 'text-white/50 group-hover:text-white/80',
-        )}
-      />
-      {!rail && <span className="truncate">{item.label}</span>}
-    </Link>
+    <div>
+      {group.items.map((item) => {
+        const active = isActive(item);
+        return (
+          <Link
+            key={item.to + item.label}
+            to={item.to}
+            onClick={onNavigate}
+            aria-current={active ? 'page' : undefined}
+            {...stylex.props(styles.menuItem, active ? styles.menuItemActive : null)}
+          >
+            <Icon name={item.icon} className="h-4 w-4 shrink-0" />
+            <span>{item.label}</span>
+          </Link>
+        );
+      })}
+    </div>
   );
 }
 
-function SidebarContent({ onNavigate, rail = false, onCollapse, onExpand }) {
-  const { user, logout } = useAuth();
+function MenuContent({ onNavigate }) {
   const isActive = useActive();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   return (
-    <div className="flex h-full flex-col">
-      <div className={clsx('flex h-14 items-center gap-2.5 border-b border-white/[0.08]', rail ? 'justify-center px-0' : 'px-4')}>
-        <Link to="/dashboard" onClick={onNavigate} className="flex min-w-0 items-center gap-2.5">
-          <BrandLogo size={30} />
-          {!rail && (
-            <span className="min-w-0">
-              <span className="block truncate font-display text-[16px] font-semibold leading-none text-white">
-                PT Brain
-              </span>
-              <span className="mt-1 block truncate font-mono text-[11px] uppercase tracking-[0.14em] text-pine-300">
-                Evidence-based
-              </span>
-            </span>
-          )}
-        </Link>
-        {!rail && onCollapse && (
-          <button
-            type="button"
-            onClick={onCollapse}
-            title="Thu gọn thanh điều hướng"
-            aria-label="Thu gọn thanh điều hướng"
-            aria-expanded="true"
-            className="ml-auto hidden h-7 w-7 shrink-0 place-items-center rounded text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white lg:grid"
-          >
-            <Icon name="chevronRight" className="h-4 w-4 rotate-180" />
-          </button>
-        )}
-      </div>
-
-      <nav
-        aria-label="Điều hướng chính"
-        className={clsx('flex-1 overflow-y-auto pb-4', rail ? 'px-2 pt-4' : 'px-2')}
-      >
-        {GROUPS.map((group) => (
-          <div key={group.label}>
-            {!rail && <p className="nav-section">{group.label}</p>}
-            {rail && <div className="mx-2 my-3 border-t border-white/[0.07]" />}
-            <div className="space-y-0.5">
-              {group.items.map((item) => (
-                <NavItem
-                  key={item.to}
-                  item={item}
-                  active={isActive(item)}
-                  onClick={onNavigate}
-                  rail={rail}
-                />
-              ))}
-            </div>
-          </div>
-        ))}
-      </nav>
-
-      <div className={clsx('border-t border-white/[0.08] p-2', rail && 'px-1')}>
-        {rail && onExpand && (
-          <button
-            type="button"
-            onClick={onExpand}
-            title="Mở rộng thanh điều hướng"
-            aria-label="Mở rộng thanh điều hướng"
-            aria-expanded="false"
-            className="mb-1 hidden h-9 w-full items-center justify-center rounded-md text-white/65 transition-colors hover:bg-white/[0.05] hover:text-white lg:flex"
-          >
-            <Icon name="chevronRight" className="h-4 w-4" />
-          </button>
-        )}
+    <div>
+      {GROUPS.map((group) => (
+        <div key={group.label}>
+          <p {...stylex.props(styles.drawerGroupLabel)}>{group.label}</p>
+          <GroupItems group={group} isActive={isActive} onNavigate={onNavigate} />
+        </div>
+      ))}
+      <div {...stylex.props(styles.drawerFoot)}>
         <Link
           to="/settings"
           onClick={onNavigate}
-          title="Cài đặt"
-          className={clsx(
-            'flex h-9 items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium transition-colors',
-            'text-white/60 hover:bg-white/[0.05] hover:text-white',
-            rail && 'justify-center px-0',
-          )}
+          {...stylex.props(styles.menuItem, isActive({ to: '/settings' }) ? styles.menuItemActive : null)}
         >
-          <Icon name="settings" className="h-4 w-4 shrink-0 text-white/45" />
-          {!rail && 'Cài đặt'}
+          <Icon name="settings" className="h-4 w-4 shrink-0" />
+          <span>Hồ sơ &amp; cài đặt</span>
         </Link>
-
-        <div
-          className={clsx(
-            'mt-1 flex items-center gap-2.5 rounded-md px-2 py-2',
-            rail && 'justify-center px-0',
-          )}
-        >
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-[11px] font-medium text-white">
-            {initials(user?.name) || 'PT'}
+        <div {...stylex.props(styles.userRow)}>
+          <span {...stylex.props(styles.avatar)}>{initials(user?.name) || 'PT'}</span>
+          <span {...stylex.props(styles.userMeta)}>
+            <span {...stylex.props(styles.userMetaName)}>{user?.name}</span>
+            <span {...stylex.props(styles.userMetaEmail)}>{user?.email}</span>
           </span>
-          {!rail && (
-            <>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[12px] font-medium text-white/90">{user?.name}</span>
-                <span className="sidebar-user-email block truncate text-[11px] text-white/60">{user?.email}</span>
-              </span>
-              <button
-                type="button"
-                title="Đăng xuất"
-                aria-label="Đăng xuất"
-                onClick={() => {
-                  logout();
-                  navigate('/login');
-                }}
-                className="grid h-9 w-9 place-items-center rounded text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white"
-              >
-                <Icon name="logout" className="h-3.5 w-3.5" />
-              </button>
-            </>
-          )}
+          <button
+            type="button"
+            title="Đăng xuất"
+            aria-label="Đăng xuất"
+            onClick={() => {
+              logout();
+              navigate('/login');
+            }}
+            {...stylex.props(styles.iconButton)}
+          >
+            <Icon name="logout" className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </div>
@@ -222,172 +594,175 @@ function SidebarContent({ onNavigate, rail = false, onCollapse, onExpand }) {
 }
 
 export default function Layout({ children }) {
-  const { isDark, toggle, customization } = useTheme();
+  const { isDark, setMode, customization } = useTheme();
+  const { offline, logout } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [allOpen, setAllOpen] = useState(false);
+  const allMenuRef = useRef(null);
+  const isActive = useActive();
+
+  // Liquid Glass chỉ còn cho chrome điều hướng: bottom nav mobile giữ hành vi
+  // cũ (chỉ khi material=liquid bật); header luôn là Glass (xem dưới).
   const liquidMaterial = customization?.material === 'liquid';
-  const headerConfig = customization?.glassComponents?.header;
-  const liquidHeader = liquidMaterial
-    ? Boolean(headerConfig?.enabled)
-    : (customization?.components?.header || 'glass') === 'glass';
-  const HeaderShell = liquidHeader ? Glass : 'header';
-  // Bottom-nav chỉ dùng kính khi Liquid bật và component này được bật; chế độ
-  // Standard mặc định nền đặc để chữ luôn đọc rõ trên mọi nội dung cuộn qua.
   const liquidBottomNav = liquidMaterial && Boolean(customization?.glassComponents?.bottomNav?.enabled);
   const BottomNavShell = liquidBottomNav ? Glass : 'nav';
-  const { offline } = useAuth();
-  const location = useLocation();
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [navCollapsed, setNavCollapsed] = useState(() => {
-    try {
-      return window.localStorage.getItem(NAV_COLLAPSED_KEY) === '1';
-    } catch {
-      return false;
-    }
-  });
 
   useEffect(() => {
     setDrawerOpen(false);
+    setAllOpen(false);
   }, [location.pathname, location.search]);
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(NAV_COLLAPSED_KEY, navCollapsed ? '1' : '0');
-    } catch {
-      // Trình duyệt chặn localStorage: chỉ mất trạng thái sau khi tải lại.
-    }
-  }, [navCollapsed]);
+    if (!allOpen) return undefined;
+    const onPointerDown = (event) => {
+      if (allMenuRef.current && !allMenuRef.current.contains(event.target)) setAllOpen(false);
+    };
+    const onKey = (event) => {
+      if (event.key === 'Escape') setAllOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [allOpen]);
 
-  const isActive = useActive();
-  const activeItem = GROUPS.flatMap((g) => g.items).find((item) => isActive(item));
-  const section =
-    (location.pathname === '/settings' ? 'Tài khoản' : null) ||
-    GROUPS.find((g) => g.items.some((i) => i.to.split('?')[0] === location.pathname))?.label ||
-    'PT Brain';
-  const activeLabel =
-    location.pathname === '/settings' ? 'Hồ sơ & cài đặt' : activeItem?.label || null;
+  const groupPathActive = (groupLabel) => {
+    const group = GROUPS.find((g) => g.label === groupLabel);
+    return group ? group.items.some((i) => isActive(i)) : false;
+  };
+
+  const headerSx = stylex.props(styles.headerBar);
 
   return (
-    <div className="min-h-screen">
-      {/* Desktop / tablet rail */}
-      <aside
-        id="app-sidebar"
-        className={clsx(
-          'app-shell fixed inset-y-0 left-0 z-40 hidden w-16 border-r transition-[width] duration-200 md:block',
-          navCollapsed ? 'lg:w-16' : 'lg:w-[248px]',
-        )}
+    <div {...stylex.props(isDark ? sketchDark : null, styles.root)}>
+      <Glass
+        as="header"
+        variant="regular"
+        optics={BAR_GLASS_OPTICS}
+        style={{ '--ts-header-bg': 'transparent', '--ts-header-blur': 'none' }}
+        className={clsx('app-header', headerSx.className)}
       >
-        <div className={clsx('h-full', navCollapsed ? 'hidden' : 'hidden lg:block')}>
-          <SidebarContent onCollapse={() => setNavCollapsed(true)} />
-        </div>
-        <div className={clsx('h-full', navCollapsed ? 'block' : 'lg:hidden')}>
-          <SidebarContent
-            rail
-            onExpand={navCollapsed ? () => setNavCollapsed(false) : undefined}
-          />
-        </div>
-      </aside>
+        <div {...stylex.props(styles.headerInner)}>
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            aria-label="Mở menu"
+            aria-expanded={drawerOpen}
+            {...stylex.props(styles.menuButton)}
+          >
+            <Icon name="menu" className="h-4 w-4" />
+          </button>
 
-      <div
-        className={clsx(
-          'transition-[padding] duration-200 md:pl-16',
-          navCollapsed ? 'lg:pl-16' : 'lg:pl-[248px]',
-        )}
-      >
-        <HeaderShell
-          {...(liquidHeader
-            ? {
-                as: 'header',
-                variant: 'regular',
-                optics: BAR_GLASS_OPTICS,
-                style: { '--ts-header-bg': 'transparent', '--ts-header-blur': 'none' },
-              }
-            : {})}
-          className="app-header sticky top-0 z-30"
-        >
-          <div className="mx-auto flex h-14 max-w-[1320px] items-center gap-3 px-4 sm:px-6 lg:px-8">
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              className="header-control grid h-9 w-9 place-items-center rounded-md border border-line bg-surface text-slate-600 md:hidden dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300"
-              aria-label="Mở menu"
-            >
-              <Icon name="menu" className="h-4 w-4" />
-            </button>
+          <Link to="/dashboard" aria-label="PT Brain" {...stylex.props(styles.logoLink)}>
+            <span {...stylex.props(styles.logoBox)}>
+              <BrandLogo size={30} />
+            </span>
+            <span {...stylex.props(styles.wordmark)}>
+              <span {...stylex.props(styles.wordmarkName)}>PT Brain</span>
+              <span {...stylex.props(styles.wordmarkHand)}>sổ tay tập luyện</span>
+            </span>
+          </Link>
 
-            <Link to="/dashboard" className="flex min-h-11 items-center gap-2 md:hidden">
-              <BrandLogo size={26} />
-              <span className="font-display text-[15px] font-semibold text-slate-900 dark:text-white">
-                PT Brain
-              </span>
-            </Link>
-
-            <div className="hidden min-w-0 items-center gap-2 md:flex">
-              <span className="header-crumb rounded bg-paper-2 px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-pine-700 dark:bg-white/[0.06] dark:text-pine-300">
-                {section}
-              </span>
-              {activeLabel && (
-                <>
-                  <Icon name="chevronRight" className="h-3 w-3 text-slate-300 dark:text-slate-600" />
-                  <span className="truncate text-[13px] font-semibold text-slate-800 dark:text-slate-100">
-                    {activeLabel}
-                  </span>
-                </>
-              )}
-              <span className="mx-1 h-3 w-px bg-line dark:bg-white/[0.1]" aria-hidden="true" />
-              <span className="header-date truncate font-mono text-[11.5px] text-slate-500 dark:text-slate-400">
-                {formatLongDate(todayKey())}
-              </span>
-            </div>
-
-            <div className="ml-auto flex items-center gap-1.5">
+          <nav aria-label="Điều hướng chính" {...stylex.props(styles.primaryNav)}>
+            {PRIMARY.map((item) => {
+              const active = groupPathActive(item.group);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  aria-current={active ? 'page' : undefined}
+                  {...stylex.props(styles.navPill, active ? styles.navPillActive : null)}
+                >
+                  <Icon name={item.icon} className="h-4 w-4 shrink-0" />
+                  {item.label}
+                </Link>
+              );
+            })}
+            <div ref={allMenuRef} {...stylex.props(styles.allMenuWrap)}>
               <button
                 type="button"
-                onClick={toggle}
-                className="header-control grid h-9 w-9 place-items-center rounded-md border border-line bg-surface text-slate-500 transition-colors hover:border-line-strong hover:bg-paper-2 hover:text-slate-900 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400 dark:hover:bg-white/[0.07] dark:hover:text-white"
-                title={isDark ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối'}
-                aria-label="Đổi chế độ sáng tối"
+                aria-haspopup="menu"
+                aria-expanded={allOpen}
+                onClick={() => setAllOpen((v) => !v)}
+                {...stylex.props(styles.navPill, allOpen ? styles.navPillActive : null)}
               >
-                <Icon name={isDark ? 'sun' : 'moon'} className="h-4 w-4" />
+                <Icon name="menu" className="h-4 w-4 shrink-0" />
+                Tất cả
+                <Icon name="chevronDown" className="h-3.5 w-3.5 shrink-0" />
               </button>
-              <Link
-                to="/settings"
-                className="header-control hidden items-center gap-2 rounded-md border border-line bg-surface py-1 pl-1 pr-2.5 transition-colors hover:border-line-strong hover:bg-paper-2 sm:flex dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/20"
-                title="Hồ sơ & cài đặt"
-              >
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-pine-700 font-mono text-[11px] font-medium text-white dark:bg-pine-500 dark:text-[color:var(--ts-on-accent-500)]">
-                  <UserInitials />
-                </span>
-                <UserHeaderName />
-                <Icon name="chevronDown" className="h-3 w-3 text-slate-500 dark:text-slate-400" />
-              </Link>
+              {allOpen && (
+                <div role="menu" aria-label="Tất cả mục điều hướng" {...stylex.props(styles.allMenuPanel)}>
+                  {GROUPS.map((group) => (
+                    <div key={group.label}>
+                      <p {...stylex.props(styles.groupLabel)}>
+                        <span {...stylex.props(styles.groupDot)} aria-hidden="true" />
+                        {group.label}
+                      </p>
+                      <GroupItems group={group} isActive={isActive} onNavigate={() => setAllOpen(false)} />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
-          </div>
-        </HeaderShell>
+          </nav>
 
-        {offline ? (
-          <div
-            role="status"
-            className="border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-center text-[11px] font-medium text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200"
-          >
-            Đang dùng phiên đã lưu trên máy · chưa kết nối lại được máy chủ. Thử tải lại khi có mạng.
+          <div {...stylex.props(styles.rightCluster)}>
+            <button
+              type="button"
+              onClick={() => setMode(isDark ? 'light' : 'dark')}
+              title={isDark ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối'}
+              aria-label="Đổi chế độ sáng tối"
+              {...stylex.props(styles.iconButton)}
+            >
+              <Icon name={isDark ? 'sun' : 'moon'} className="h-4 w-4" />
+            </button>
+            <Link to="/settings" title="Hồ sơ & cài đặt" aria-label="Hồ sơ & cài đặt" {...stylex.props(styles.userPill)}>
+              <span {...stylex.props(styles.avatar)}>
+                <UserInitials />
+              </span>
+              <UserHeaderName />
+              <Icon name="chevronDown" className="h-3 w-3" />
+            </Link>
+            <button
+              type="button"
+              title="Đăng xuất"
+              aria-label="Đăng xuất"
+              onClick={() => {
+                logout();
+                navigate('/login');
+              }}
+              {...stylex.props(styles.iconButton, styles.logoutButton)}
+            >
+              <Icon name="logout" className="h-4 w-4" />
+            </button>
           </div>
-        ) : null}
+        </div>
+      </Glass>
 
-        <main className="mx-auto w-full max-w-[1320px] overflow-x-clip px-4 pb-[calc(72px+env(safe-area-inset-bottom))] pt-6 sm:px-6 md:pb-14 lg:px-8 lg:pt-8">
-          <div key={location.pathname} className="animate-fade-up">
-            {children}
-          </div>
-        </main>
-      </div>
+      {offline ? (
+        <div role="status" {...stylex.props(styles.offlineBar)}>
+          Đang dùng phiên đã lưu trên máy · chưa kết nối lại được máy chủ. Thử tải lại khi có mạng.
+        </div>
+      ) : null}
 
-      {/* Mobile bottom nav */}
+      <main {...stylex.props(styles.main)}>
+        <div key={location.pathname} className="animate-fade-up">
+          {children}
+        </div>
+      </main>
+
       <BottomNavShell
         {...(liquidBottomNav
           ? { as: 'nav', variant: 'panel', optics: BOTTOM_NAV_GLASS_OPTICS }
           : {})}
         aria-label="Điều hướng nhanh"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden dark:border-white/[0.08] dark:bg-surface-deep/95"
+        {...stylex.props(styles.bottomNav)}
       >
-        <div className="mx-auto grid max-w-md grid-cols-5">
+        <div {...stylex.props(styles.bottomNavInner)}>
           {MOBILE_NAV.map((item) => {
             const active = item.end
               ? location.pathname === item.to
@@ -397,12 +772,11 @@ export default function Layout({ children }) {
                 key={item.to}
                 to={item.to}
                 aria-current={active ? 'page' : undefined}
-                className={clsx(
-                  'flex flex-col items-center gap-1 whitespace-nowrap px-1 py-2 text-center text-[11px] font-medium leading-tight',
-                  active ? 'text-pine-700 dark:text-pine-300' : 'text-slate-500 dark:text-slate-300',
-                )}
+                {...stylex.props(styles.bottomItem, active ? styles.bottomItemActive : null)}
               >
-                <Icon name={item.icon} className="h-[18px] w-[18px]" />
+                <span {...stylex.props(styles.bottomChip, active ? styles.bottomChipActive : null)}>
+                  <Icon name={item.icon} className="h-[18px] w-[18px]" />
+                </span>
                 {item.label}
               </Link>
             );
@@ -410,30 +784,40 @@ export default function Layout({ children }) {
         </div>
       </BottomNavShell>
 
-      {/* Mobile drawer */}
       {drawerOpen && (
-        <div className="fixed inset-0 z-50 md:hidden">
+        <div {...stylex.props(styles.drawerOverlay)}>
           <button
             type="button"
-            className="absolute inset-0 bg-black/50"
-            onClick={() => setDrawerOpen(false)}
             aria-label="Đóng menu"
+            onClick={() => setDrawerOpen(false)}
+            {...stylex.props(styles.drawerScrim)}
           />
           <div
             role="dialog"
             aria-modal="true"
             aria-label="Menu điều hướng"
-            className="app-shell app-drawer absolute inset-y-0 left-0 w-[280px] shadow-overlay"
+            className="app-drawer"
+            {...stylex.props(styles.drawerPanel)}
           >
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(false)}
-              className="absolute right-2 top-2 z-10 grid h-10 w-10 place-items-center rounded text-white/75 hover:bg-white/[0.08] hover:text-white"
-              aria-label="Đóng menu"
-            >
-              <Icon name="close" className="h-4 w-4" />
-            </button>
-            <SidebarContent onNavigate={() => setDrawerOpen(false)} />
+            <div {...stylex.props(styles.drawerHead)}>
+              <Link to="/dashboard" onClick={() => setDrawerOpen(false)} {...stylex.props(styles.logoLink)}>
+                <span {...stylex.props(styles.logoBox)}>
+                  <BrandLogo size={30} />
+                </span>
+                <span {...stylex.props(styles.wordmark)}>
+                  <span {...stylex.props(styles.wordmarkName)}>PT Brain</span>
+                </span>
+              </Link>
+              <button
+                type="button"
+                aria-label="Đóng menu"
+                onClick={() => setDrawerOpen(false)}
+                {...stylex.props(styles.iconButton)}
+              >
+                <Icon name="close" className="h-4 w-4" />
+              </button>
+            </div>
+            <MenuContent onNavigate={() => setDrawerOpen(false)} />
           </div>
         </div>
       )}
@@ -449,9 +833,5 @@ function UserInitials() {
 function UserHeaderName() {
   const { user } = useAuth();
   if (!user?.name) return null;
-  return (
-    <span className="hidden max-w-[130px] truncate text-[12px] font-medium text-slate-700 md:inline dark:text-slate-200">
-      {user.name}
-    </span>
-  );
+  return <span {...stylex.props(styles.userName)}>{user.name}</span>;
 }

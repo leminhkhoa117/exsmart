@@ -48,6 +48,24 @@ export function buildBaseVars(config, mode = 'light') {
     inkVars['--ts-ink-500'] = inkVars['--ts-ink-300'];
   }
 
+  // Nền trang tùy chỉnh từ Studio (appearance): màu giấy riêng ghi đè giấy
+  // của preset, độ sáng dịch cả 4 bề mặt giấy về đen/trắng theo % đã chọn.
+  let { paper, paper2, surface, surface2 } = surfaces;
+  const customBg = config.appearance?.background;
+  if (customBg) {
+    paper = customBg;
+    paper2 = mixHex(customBg, mode === 'dark' ? '#ffffff' : '#000000', 0.07);
+  }
+  const brightness = Number(config.appearance?.brightness);
+  if (Number.isFinite(brightness) && brightness !== 100) {
+    const amt = Math.min(Math.abs(brightness - 100) / 100, 0.4);
+    const target = brightness < 100 ? '#000000' : '#ffffff';
+    paper = mixHex(paper, target, amt);
+    paper2 = mixHex(paper2, target, amt);
+    surface = mixHex(surface, target, amt);
+    surface2 = mixHex(surface2, target, amt);
+  }
+
   return {
     ...inkVars,
     ...scaleVars('accent', accent),
@@ -57,10 +75,10 @@ export function buildBaseVars(config, mode = 'light') {
     '--ts-on-accent-500': readableOn(accent[500]),
     '--ts-on-accent-600': readableOn(accent[600]),
     '--ts-on-accent-700': readableOn(accent[700]),
-    '--ts-paper': triplet(surfaces.paper),
-    '--ts-paper-2': triplet(surfaces.paper2),
-    '--ts-surface': triplet(surfaces.surface),
-    '--ts-surface-2': triplet(surfaces.surface2),
+    '--ts-paper': triplet(paper),
+    '--ts-paper-2': triplet(paper2),
+    '--ts-surface': triplet(surface),
+    '--ts-surface-2': triplet(surface2),
     '--ts-line': triplet(surfaces.line),
     '--ts-line-strong': triplet(surfaces.lineStrong),
     '--ts-page-deep': triplet(surfaces.pageDeep),

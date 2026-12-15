@@ -284,6 +284,7 @@ pub(super) fn spawn_summary_job(
                 let _ = quota::record_call(&state, user_id, "summarize", &result.usage).await;
             }
             Ok(Err(error)) => {
+                tracing::warn!(error = %error.message(), "Job tóm tắt thất bại");
                 let _ = quota::record_call(
                     &state,
                     user_id,
@@ -304,7 +305,7 @@ pub(super) fn spawn_summary_job(
                 mark_summary_failed(
                     &state,
                     summary_id,
-                    "Tóm tắt quá thời gian cho phép (15 phút). Bấm \"Thử lại\" để chạy lại.",
+                    "Tóm tắt quá thời gian cho phép (30 phút). Bấm \"Thử lại\" để chạy lại.",
                 )
                 .await;
             }

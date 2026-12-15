@@ -16,6 +16,7 @@ use crate::{
 };
 
 use super::access::fulltext_required_error;
+use super::text::looks_like_binary_garbage;
 use super::doc::{
     find_paper_by_id, paper_doc_from_meta, papers_coll, summaries_coll, FigureHintDoc, PaperDoc,
     PaperMeta, SummaryDoc, PROMPT_VERSION,
@@ -31,7 +32,7 @@ use super::reader_resolve::resolve_input;
 pub(super) const MANUAL_FULLTEXT_MIN_CHARS: usize = 5000;
 const FULLTEXT_MIN_CHARS: usize = 500;
 pub(super) const STALE_PROCESSING_MS: i64 = 3 * 60 * 1000;
-pub(super) const SUMMARY_JOB_TIMEOUT_SEC: u64 = 15 * 60;
+pub(super) const SUMMARY_JOB_TIMEOUT_SEC: u64 = 30 * 60;
 pub(super) const SUMMARY_LOCK_TTL_MS: i64 = 7 * 60 * 1000;
 pub(super) const STALE_ERROR: &str = "Job tóm tắt bị gián đoạn (server khởi động lại hoặc quá thời gian). Bấm \"Thử lại\" để chạy lại.";
 
@@ -256,6 +257,10 @@ async fn response_for_summary(
     })
 }
 
+fn facts_have_results(facts: &Option<serde_json::Value>) -> bool {
+    facts.as_ref().and_then(|f| f.get("results")).and_then(|r| r.as_array()).is_some_and(|a| !a.is_empty())
+}
+
 pub(super) fn resolved_from_stored(summary: &SummaryDoc, paper: &PaperDoc) -> ResolvedInput {
     ResolvedInput {
         paper: paper.to_meta(),
@@ -291,6 +296,13 @@ pub async fn create_summary_for_user(
     let mut existing = find_latest_summary(state, user.id, &cache_key).await?;
     if let Some(doc) = &mut existing {
         fail_if_stale(state, doc).await?;
+    }
+    // Bản sẵn nhưng toàn văn là PDF thô/rác: xóa để tạo mới từ bản resolved vừa lấy.
+    if let Some(doc) = &existing {
+        if doc.status != "processing" && looks_like_binary_garbage(&doc.source_text) {
+            let _ = summaries_coll(&database).delete_one(doc! { "_id": doc.id, "userId": user.id }).await;
+            existing = None;
+        }
     }
     if let Some(doc) = &existing {
         if doc.status.is_empty() || doc.status == "ready" {
@@ -338,7 +350,7 @@ pub async fn create_summary_for_user(
         }
         quota::assert_quota(state, user.id, "summarize").await?;
         if let Some(doc) = &existing {
-            if doc.status == "failed" && !doc.source_text.trim().is_empty() {
+            if doc.status == "failed" && !doc.source_text.trim().is_empty() && !looks_like_binary_garbage(&doc.source_text) {
                 if let Some(paper_doc) = find_paper_by_id(&database, doc.paper_id).await? {
                     let mut reset = doc.clone();
                     reset.status = "processing".to_string();
@@ -351,11 +363,7 @@ pub async fn create_summary_for_user(
                         .replace_one(doc! { "_id": reset.id, "userId": user.id }, &reset)
                         .await?;
                     let stored_resolved = resolved_from_stored(&reset, &paper_doc);
-                    let facts = if reset.prompt_version == PROMPT_VERSION {
-                        reset.facts.clone()
-                    } else {
-                        None
-                    };
+                    let facts = if reset.prompt_version == PROMPT_VERSION && facts_have_results(&reset.facts) { reset.facts.clone() } else { None };
                     job_started = true;
                     spawn_summary_job(
                         state.clone(),
@@ -532,12 +540,12 @@ pub async fn retry_summary_for_user(
                 &current.source_url,
             ));
         }
-        if current.source_text.trim().is_empty() {
-            return Err(AppError::coded(
-                axum::http::StatusCode::UNPROCESSABLE_ENTITY,
-                "NO_SOURCE_TEXT",
-                "Bản ghi không còn nội dung nguồn để tóm tắt lại. Hãy tải lại PDF/link.",
-            ));
+        if current.source_text.trim().is_empty() || looks_like_binary_garbage(&current.source_text) {
+            let resolved = super::reader_resolve::resolve_retry_source(state, &current, &paper_doc).await?;
+            current.source_text = truncate_chars(&resolved.text, 400000);
+            current.source_kind = resolved.source_kind.clone();
+            current.based_on = resolved.based_on.clone();
+            current.facts = None;
         }
         quota::assert_quota(state, user_id, "summarize").await?;
         current.status = "processing".to_string();
@@ -550,11 +558,7 @@ pub async fn retry_summary_for_user(
             .replace_one(doc! { "_id": current.id, "userId": user_id }, &current)
             .await?;
         let stored = resolved_from_stored(&current, &paper_doc);
-        let facts = if current.prompt_version == PROMPT_VERSION {
-            current.facts.clone()
-        } else {
-            None
-        };
+        let facts = if current.prompt_version == PROMPT_VERSION && facts_have_results(&current.facts) { current.facts.clone() } else { None };
         job_started = true;
         spawn_summary_job(
             state.clone(),

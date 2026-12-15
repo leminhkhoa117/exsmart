@@ -16,25 +16,35 @@ const THEME_KEY = 'pt-theme';
 const STUDIO_KEY = 'ptbrain.studio.v1';
 const STUDIO_VARS_KEY = 'ptbrain.studio.vars.v1';
 
-function getInitialTheme() {
-  try {
-    const stored = localStorage.getItem(THEME_KEY);
-    if (stored === 'dark' || stored === 'light') return stored;
-  } catch {
-    /* ignore */
-  }
-  if (typeof window === 'undefined') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
 function readStudio() {
   try {
     const raw = localStorage.getItem(STUDIO_KEY);
-    if (raw) return normalizeCustomization(JSON.parse(raw));
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const normalized = normalizeCustomization(parsed);
+      // Cấu hình cũ chưa có appearance: kế thừa lựa chọn sáng/tối đã lưu (pt-theme).
+      if (!parsed?.appearance) {
+        try {
+          const legacy = localStorage.getItem(THEME_KEY);
+          if (legacy === 'light' || legacy === 'dark') {
+            normalized.appearance = { ...normalized.appearance, mode: legacy };
+          }
+        } catch {
+          /* ignore */
+        }
+      }
+      return normalized;
+    }
   } catch {
     /* ignore */
   }
   return normalizeCustomization(DEFAULT_CUSTOMIZATION);
+}
+
+/** Chế độ appearance -> theme hiệu lực: hệ thống theo OS, còn lại cố định. */
+function resolveModeTheme(mode, isSystemDark) {
+  if (mode === 'light' || mode === 'dark') return mode;
+  return isSystemDark ? 'dark' : 'light';
 }
 
 function writeStudio(value) {
@@ -92,6 +102,7 @@ function applyRoot(customization, mode) {
   root.dataset.tsButton = customization.components.button;
   root.dataset.tsCard = customization.components.card;
   root.dataset.tsMetric = customization.components.metric;
+  root.dataset.tsTransition = customization.effects?.transition || 'settle';
 
   const shell = vars['--ts-shell'];
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -99,8 +110,16 @@ function applyRoot(customization, mode) {
 }
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(getInitialTheme);
   const [customization, setCustomization] = useState(readStudio);
+  const [systemDark, setSystemDark] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches,
+  );
+  const [theme, setTheme] = useState(() =>
+    resolveModeTheme(customization.appearance?.mode, systemDark),
+  );
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -112,6 +131,21 @@ export function ThemeProvider({ children }) {
       /* ignore */
     }
   }, [theme, customization]);
+
+  // Theo dõi OS khi appearance.mode = 'system'.
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (event) => setSystemDark(event.matches);
+    query.addEventListener?.('change', onChange);
+    return () => query.removeEventListener?.('change', onChange);
+  }, []);
+
+  // appearance.mode là nguồn đúng của sáng/tối; toggle tạm thời ở Studio
+  // preview vẫn qua setTheme nhưng sẽ đồng bộ lại khi mode thay đổi.
+  useEffect(() => {
+    setTheme(resolveModeTheme(customization.appearance?.mode, systemDark));
+  }, [customization.appearance?.mode, systemDark]);
 
   // Chuẩn bị biến CSS cho lần tải kế tiếp (theme-init.js chạy trước bundle).
   useEffect(() => {
@@ -150,17 +184,30 @@ export function ThemeProvider({ children }) {
     return normalized;
   }, []);
 
+  /** Đặt chế độ sáng/tối bền vững (header + Studio dùng chung). */
+  const setMode = useCallback((mode) => {
+    setCustomization((current) => {
+      const normalized = normalizeCustomization({
+        ...current,
+        appearance: { ...current.appearance, mode },
+      });
+      writeStudio(normalized);
+      return normalized;
+    });
+  }, []);
+
   const value = useMemo(
     () => ({
       theme,
       isDark: theme === 'dark',
       toggle: () => setTheme((current) => (current === 'dark' ? 'light' : 'dark')),
+      setMode,
       setTheme,
       customization,
       applyCustomization,
       resetCustomization,
     }),
-    [theme, customization, applyCustomization, resetCustomization],
+    [theme, customization, applyCustomization, resetCustomization, setMode],
   );
 
   return (

@@ -695,6 +695,24 @@ export const MOTION = {
   },
 };
 
+/** Kiểu chuyển trang: tên keyframes trong theme-studio.css + nhịp riêng.
+ * 'settle' không có nhịp riêng — dùng pageDuration/ease/rise của MOTION như trước. */
+export const TRANSITIONS = {
+  none: { name: 'tsEnter', duration: '0.01ms', ease: 'linear' },
+  settle: { name: 'tsEnter' },
+  fade: { name: 'tsPageFade', duration: '260ms', ease: 'ease-out' },
+  'slide-up': { name: 'tsPageSlideUp', duration: '340ms', ease: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+  'slide-down': { name: 'tsPageSlideDown', duration: '340ms', ease: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+  'slide-left': { name: 'tsPageSlideLeft', duration: '340ms', ease: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+  'slide-right': { name: 'tsPageSlideRight', duration: '340ms', ease: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+  scale: { name: 'tsPageScale', duration: '300ms', ease: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+  blur: { name: 'tsPageBlur', duration: '380ms', ease: 'ease-out' },
+  flip: { name: 'tsPageFlip', duration: '440ms', ease: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+  bounce: { name: 'tsPageBounce', duration: '540ms', ease: 'cubic-bezier(0.34, 1.4, 0.64, 1)' },
+  wipe: { name: 'tsPageWipe', duration: '400ms', ease: 'cubic-bezier(0.65, 0, 0.35, 1)' },
+  stagger: { name: 'tsPageFade', duration: '300ms', ease: 'ease-out' },
+};
+
 const HOVER = {
   none: {
     transform: 'none',
@@ -749,11 +767,13 @@ const HOVER = {
 export function effectVars(effects) {
   const motion = MOTION[effects.motion] || MOTION.subtle;
   const hover = HOVER[effects.hover] || HOVER.border;
+  const transition = TRANSITIONS[effects.transition] || TRANSITIONS.settle;
   return {
     '--ts-dur': motion.dur,
-    '--ts-page-duration': motion.pageDuration,
+    '--ts-page-duration': transition.duration || motion.pageDuration,
     '--ts-page-rise': motion.rise,
-    '--ts-ease': motion.ease,
+    '--ts-page-name': transition.name,
+    '--ts-ease': transition.ease || motion.ease,
     '--ts-hover-transform': hover.transform,
     '--ts-hover-border': hover.border,
     '--ts-hover-shadow': hover.shadow,

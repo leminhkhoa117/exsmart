@@ -20,12 +20,12 @@ const CONTROLS = [
 
 function RangeControl({ item, value, onChange }) {
   return (
-    <label className="block">
+    <label className="block min-w-0">
       <span className="flex items-baseline justify-between gap-2">
-        <span className="text-[12px] font-medium text-slate-700 dark:text-slate-200">
+        <span className="text-[12px] font-semibold text-slate-800 dark:text-slate-100">
           {item.label}
         </span>
-        <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+        <span className="shrink-0 font-mono text-[11px] tabular-nums text-slate-600 dark:text-slate-300">
           {Number(value).toFixed(item.step < 1 ? 2 : 0)}
           {item.suffix || ''}
         </span>
@@ -37,7 +37,7 @@ function RangeControl({ item, value, onChange }) {
         step={item.step}
         value={value}
         onChange={(event) => onChange(item.key, Number(event.target.value))}
-        className="mt-1 w-full accent-pine-600 dark:accent-pine-400"
+        className="mt-1 h-6 w-full cursor-pointer accent-pine-600 dark:accent-pine-400"
       />
     </label>
   );
@@ -106,7 +106,7 @@ export default function GlassLab() {
   }
 
   return (
-    <div>
+    <div className="studio-scope">
       <PageHeader
         title="Liquid Glass Lab"
         subtitle="Kéo slider để thử vật liệu trên nền ảnh, chữ và gradient đang chuyển động. Mọi surface trong app theo trial này ngay lập tức; đóng trang là trả về mặc định."
@@ -119,10 +119,10 @@ export default function GlassLab() {
         }
         actions={
           <>
-            <button type="button" className="btn-secondary" onClick={reset}>
+            <button type="button" className="btn btn-secondary" onClick={reset}>
               Đặt lại
             </button>
-            <button type="button" className="btn-primary" onClick={copyValues}>
+            <button type="button" className="btn btn-primary" onClick={copyValues}>
               {copied ? 'Đã copy' : 'Copy values'}
             </button>
           </>
@@ -132,7 +132,7 @@ export default function GlassLab() {
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
         <section
           aria-label="Khu thử vật liệu"
-          className="relative h-[440px] overflow-hidden rounded-lg border border-line bg-slate-900 sm:h-[560px] dark:border-white/10"
+          className="relative h-[480px] overflow-hidden rounded-[16px] border-2 border-line bg-slate-900 shadow-[4px_4px_0_var(--studio-shadow)] sm:h-[560px]"
         >
           <div aria-hidden="true" className="absolute inset-0">
             <div className="lg-lab-bg absolute -inset-[12%] bg-[url('/curriculum/images/anat-2-2-back.png')] bg-cover bg-center" />
@@ -148,12 +148,12 @@ export default function GlassLab() {
             </div>
           </div>
 
-          <div className="absolute left-5 top-5 right-5 flex flex-wrap items-start justify-between gap-3">
+          <div className="absolute left-4 right-4 top-4 flex flex-wrap items-start justify-between gap-3 md:left-5 md:right-5 md:top-5">
             <Glass
               as="div"
               variant="regular"
               optics={{ bezel: 18, refraction: 26, dispersion: 0, specular: 0.6 }}
-              className="max-w-[290px] rounded-xl p-4 text-white"
+              className="min-w-0 max-w-[290px] rounded-[16px] p-4 text-white"
             >
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">
                 floating toolbar
@@ -168,7 +168,7 @@ export default function GlassLab() {
               as="div"
               variant="clear"
               optics={{ bezel: 12, refraction: 16, dispersion: 0, specular: 0.7 }}
-              className="grid h-11 w-11 place-items-center rounded-full text-[18px] text-white"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[18px] text-white"
               aria-hidden="true"
             >
               +
@@ -179,7 +179,7 @@ export default function GlassLab() {
             as="div"
             variant="panel"
             optics={{ bezel: 24, refraction: 42, dispersion: 0, specular: 0.5 }}
-            className="absolute bottom-24 left-5 right-5 rounded-xl p-4 text-white md:bottom-5 md:right-auto md:w-[min(460px,calc(100%-2.5rem))]"
+            className="absolute bottom-20 left-4 right-4 rounded-[16px] p-4 text-white md:bottom-5 md:left-5 md:right-auto md:w-[min(460px,calc(100%-2.5rem))]"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -190,7 +190,7 @@ export default function GlassLab() {
                   Nội dung chảy bên dưới
                 </p>
               </div>
-              <span className="rounded-full border border-white/25 px-2 py-0.5 font-mono text-[11px] text-white/75">
+              <span className="shrink-0 rounded-full border border-white/25 px-2 py-0.5 font-mono text-[11px] text-white/75">
                 {params.profile}
               </span>
             </div>
@@ -205,20 +205,20 @@ export default function GlassLab() {
             type="button"
             variant="tinted"
             optics={{ bezel: 10, refraction: 14, dispersion: 0, specular: 0.65 }}
-            className="absolute bottom-5 right-5 rounded-lg px-4 py-2.5 text-[12px] font-semibold text-white shadow-lg"
+            className="absolute bottom-4 right-4 rounded-full px-4 py-2.5 text-[12px] font-semibold text-white shadow-lg md:bottom-5 md:right-5"
           >
             Primary action
           </Glass>
         </section>
 
-        <aside className="panel order-first h-fit p-4 xl:order-none">
+        <aside className="panel order-first h-fit min-w-0 p-4 xl:order-none">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Trial optics</h2>
-            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Trial optics</h2>
+            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-slate-600 dark:text-slate-300">
               live
             </span>
           </div>
-          <div className="mt-3 space-y-3">
+          <div className="mt-3 space-y-3.5">
             {CONTROLS.map((item) => (
               <RangeControl
                 key={item.key}
@@ -229,10 +229,10 @@ export default function GlassLab() {
             ))}
           </div>
 
-          <label className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3 text-[12px] font-medium text-slate-700 dark:border-white/[0.08] dark:text-slate-200">
+          <label className="mt-4 flex items-center justify-between gap-3 border-t-2 border-dashed border-line/30 pt-3 text-[12px] font-semibold text-slate-800 dark:text-slate-100">
             <span>
               Fixed frost override
-              <span className="mt-0.5 block text-[11px] font-normal text-slate-500 dark:text-slate-400">
+              <span className="mt-0.5 block text-[11px] font-normal text-slate-600 dark:text-slate-300">
                 Tắt lens để so sánh fallback.
               </span>
             </span>
@@ -240,16 +240,16 @@ export default function GlassLab() {
               type="checkbox"
               checked={params.forceFrost}
               onChange={(event) => update('forceFrost', event.target.checked)}
-              className="h-4 w-4"
+              className="h-4 w-4 shrink-0 accent-pine-600 dark:accent-pine-400"
             />
           </label>
 
-          <label className="mt-3 block">
-            <span className="text-[12px] font-medium text-slate-700 dark:text-slate-200">
+          <label className="mt-3 block min-w-0">
+            <span className="text-[12px] font-semibold text-slate-800 dark:text-slate-100">
               Profile
             </span>
             <select
-              className="select mt-1"
+              className="select mt-1.5 w-full"
               value={params.profile}
               onChange={(event) => update('profile', event.target.value)}
             >
@@ -258,7 +258,7 @@ export default function GlassLab() {
             </select>
           </label>
 
-          <p className="mt-4 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="mt-4 text-[11.5px] leading-relaxed text-slate-600 dark:text-slate-300">
             Copy JSON rồi hard-code vào <code>DEFAULT_GLASS_OPTICS</code> hoặc optics của
             từng surface. Slider không lưu vào localStorage.
           </p>

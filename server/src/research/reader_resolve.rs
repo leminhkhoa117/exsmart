@@ -3,7 +3,7 @@
 use crate::{app::AppState, error::AppError};
 
 use super::access::fulltext_required_error;
-use super::doc::PaperMeta;
+use super::doc::{PaperDoc, PaperMeta, SummaryDoc};
 use super::http::normalize_text;
 use super::metadata::{enrich_paper_metadata, resolve_work_by_doi, resolve_work_by_url};
 use super::reader::MANUAL_FULLTEXT_MIN_CHARS;
@@ -108,4 +108,25 @@ pub(super) async fn resolve_input(
             })
         }
     }
+}
+
+/// Nguồn toàn văn cho lượt chạy lại: khi bản đã lưu trống hoặc là PDF thô,
+/// resolve lại từ DOI/URL của bài thay vì chạy lại trên rác/thiếu nguồn.
+pub(super) async fn resolve_retry_source(
+    state: &AppState,
+    current: &SummaryDoc,
+    paper_doc: &PaperDoc,
+) -> Result<ResolvedInput, AppError> {
+    let input = if !paper_doc.doi.trim().is_empty() {
+        CreateInput::Doi {
+            doi: paper_doc.doi.clone(),
+            title: None,
+        }
+    } else {
+        CreateInput::Url {
+            url: current.source_url.clone(),
+            title: None,
+        }
+    };
+    resolve_input(state, input).await
 }

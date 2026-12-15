@@ -25,6 +25,9 @@ COPY --from=builder /build/pt-brain-server /usr/local/bin/pt-brain-server
 COPY --from=client-builder /app/client/dist /app/client/dist
 # Production dung 1 container: API + SPA tinh (SERVE_CLIENT=true), khong can vite.
 ENV SERVE_CLIENT=true CLIENT_DIST_DIR=/app/client/dist
+# Disk uploads (STORAGE_DRIVER=disk) can ghi duoc bang appuser; production mac
+# dinh dung GridFS (STORAGE_DRIVER=mongo) nhung dev/test co the bat disk.
+RUN mkdir -p /app/uploads && chown -R appuser:appuser /app/uploads
 USER appuser
 EXPOSE 4000
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 --start-period=10s \

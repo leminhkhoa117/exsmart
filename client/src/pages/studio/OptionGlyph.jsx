@@ -44,5 +44,13 @@ export default function OptionGlyph({ group, value }) {
     );
   }
 
+  if (group === 'transition') {
+    return (
+      <div className="fx-glyph" aria-hidden="true">
+        <span className="fx-transition" data-fx-value={value} />
+      </div>
+    );
+  }
+
   return null;
 }

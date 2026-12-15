@@ -223,7 +223,8 @@ async fn post_with_retry(
             let current = body.get("max_tokens").and_then(|v| v.as_u64()).unwrap_or(0);
             let bumped = (current * 2).clamp(9000, 16000);
             retry_body["max_tokens"] = json!(bumped);
-            post_once(state, &retry_body, session_id, timeout).await
+            // Lượt thử lại sinh output dài hơn nên cần thêm thời gian tương xứng.
+            post_once(state, &retry_body, session_id, timeout.saturating_mul(2)).await
         }
     }
 }

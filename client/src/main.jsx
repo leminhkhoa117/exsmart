@@ -13,6 +13,10 @@ import LiquidComponentLayer from './glass/LiquidComponentLayer.jsx';
 import './index.css';
 import './theme/theme-studio.css';
 
+// StyleX ở dev được nạp qua index.html (link /virtual:stylex.css + runtime
+// /@id/virtual:stylex:runtime) theo @stylexjs/unplugin; production plugin tự
+// append CSS atomic vào asset index.css.
+
 void initClientMonitoring();
 initGlassMode();
 

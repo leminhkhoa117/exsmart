@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import clsx from 'clsx';
 import { Alert, Card, Icon } from '../ui.jsx';
-import MarkdownText from '../MarkdownText.jsx';
 import {
   summaryExportUrl,
   summaryPdfUrl,
@@ -262,10 +261,15 @@ function ResultCard({ item, index, glossary }) {
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
               Số liệu gốc
             </span>
-            <span className="font-mono text-[11.5px] leading-relaxed text-amber-800 dark:text-amber-300">
+            <span className="font-mono text-[13px] font-bold leading-relaxed text-amber-800 dark:text-amber-300">
               {item.numbers}
             </span>
           </div>
+          {item.quote ? (
+            <p className="mt-1.5 text-[11px] italic leading-relaxed text-slate-500 dark:text-slate-400">
+              Trích: “{item.quote}”{item.page ? ` · trang ${item.page}` : ''}
+            </p>
+          ) : null}
           <div className="mt-2 flex flex-wrap items-start gap-2">
             <span className={clsx('badge !px-1.5 !py-0.5 !text-[11px]', RATING_STYLES[certainty.rating])}>
               Mức chắc chắn: {certainty.rating}
@@ -338,6 +342,8 @@ export default function SummaryView({
   ].filter(Boolean);
 
   const mainResults = Array.isArray(c.mainResults) ? c.mainResults : [];
+  const summaryParagraph =
+    c.tldr && c.tldr !== 'Đang xử lý...' ? c.tldr : c.conclusion?.summary || '';
   const hasCi = mainResults.some((item) => /KTC|95\s*%\s*CI|khoảng tin cậy/i.test(item.numbers || ''));
   const quickLines = Array.isArray(c.quickRead?.lines) ? c.quickRead.lines : [];
   const applications = c.application || {};
@@ -532,7 +538,14 @@ export default function SummaryView({
         </Alert>
       ) : null}
 
-      <Section title="30 giây" step="2" hint="Ba dòng nắm nhanh, rồi tự hỏi có dùng được cho PT chưa.">
+      <Section title="Tóm tắt một đoạn" step="1" hint="Đoạn văn bao quát toàn bài. Đọc đoạn này và mục Đo đạc & số liệu bên dưới là nắm được phần chính.">
+        {summaryParagraph ? (
+          <div className="mb-3 rounded-md border border-line bg-paper-2/40 p-4 dark:border-white/[0.08] dark:bg-white/[0.02]">
+            <p className="text-[15px] leading-relaxed text-slate-900 dark:text-slate-50">
+              <GlossaryText text={summaryParagraph} glossary={glossary} />
+            </p>
+          </div>
+        ) : null}
         {quickLines.length ? (
           <ol className="space-y-2">
             {quickLines.map((line, index) => (
@@ -544,9 +557,7 @@ export default function SummaryView({
               </li>
             ))}
           </ol>
-        ) : (
-          <MarkdownText>{c.tldr}</MarkdownText>
-        )}
+        ) : null}
         {c.quickRead?.readyForPt ? (
           <div className="mt-3 rounded-md border border-brand-200 bg-brand-50/60 p-3 dark:border-brand-900/60 dark:bg-brand-950/30">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-700 dark:text-brand-300">
@@ -559,15 +570,49 @@ export default function SummaryView({
         ) : null}
       </Section>
 
+      <Section title="Đo đạc & số liệu" step="2" hint="Bài đo cái gì, số liệu ra sao và ý nghĩa trong phòng tập — theo từng kết quả đo.">
+        {c.resultsOverview ? (
+          <div className="rounded-md border border-brand-200/70 bg-brand-50/60 p-3.5 dark:border-brand-900/60 dark:bg-brand-950/30">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-700 dark:text-brand-300">
+              Đọc nhanh
+            </p>
+            <p className="mt-1 text-[13px] leading-relaxed text-brand-900 dark:text-brand-100">
+              <LabeledText text={c.resultsOverview} glossary={glossary} />
+            </p>
+          </div>
+        ) : null}
+
+        <ReadingLegend hasCi={hasCi} />
+
+        <div className="mt-3 space-y-2.5">
+          {mainResults.map((item, index) => (
+            <ResultCard key={`${item.finding}-${index}`} item={item} index={index} glossary={glossary} />
+          ))}
+        </div>
+      </Section>
+
+      {c.secondaryResults?.length ? (
+        <Section title="Kết quả phụ">
+          <ul className="list-disc space-y-1.5 pl-5">
+            {c.secondaryResults.map((item, index) => (
+              <li key={`${item.finding}-${index}`}>
+                <LabeledText text={item.finding} type={item.claimType} glossary={glossary} />
+                {item.numbers && item.numbers !== 'Không nêu trong bài' ? ` — ${item.numbers}.` : ''}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
       {c.whyStudy ? (
-        <Section title="Vì sao làm nghiên cứu" step="3">
+        <Section title="Vì sao làm nghiên cứu" step="4">
           <p className="rounded-md border border-line bg-paper-2/40 p-3.5 dark:border-white/[0.08] dark:bg-white/[0.02]">
             <LabeledText text={c.whyStudy} glossary={glossary} />
           </p>
         </Section>
       ) : null}
 
-      <Section title="Họ đã làm gì" step="4">
+      <Section title="Họ đã làm gì" step="3">
         <div className="grid overflow-hidden rounded-md border border-line bg-paper-2/35 divide-y divide-line sm:grid-cols-2 sm:divide-x sm:[&>*:nth-child(-n+2)]:border-t-0 dark:border-white/[0.08] dark:bg-white/[0.02] dark:divide-white/[0.07]">
           <Info label="Thiết kế" glossary={glossary}>{c.design}</Info>
           <Info label="Người tham gia" glossary={glossary}>
@@ -625,41 +670,7 @@ export default function SummaryView({
         ) : null}
       </Section>
 
-      <Section title="Kết quả" step="5">
-        {c.resultsOverview ? (
-          <div className="rounded-md border border-brand-200/70 bg-brand-50/60 p-3.5 dark:border-brand-900/60 dark:bg-brand-950/30">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-700 dark:text-brand-300">
-              Đọc nhanh
-            </p>
-            <p className="mt-1 text-[13px] leading-relaxed text-brand-900 dark:text-brand-100">
-              <LabeledText text={c.resultsOverview} glossary={glossary} />
-            </p>
-          </div>
-        ) : null}
-
-        <ReadingLegend hasCi={hasCi} />
-
-        <div className="mt-3 space-y-2.5">
-          {mainResults.map((item, index) => (
-            <ResultCard key={`${item.finding}-${index}`} item={item} index={index} glossary={glossary} />
-          ))}
-        </div>
-      </Section>
-
-      {c.secondaryResults?.length ? (
-        <Section title="Kết quả phụ">
-          <ul className="list-disc space-y-1.5 pl-5">
-            {c.secondaryResults.map((item, index) => (
-              <li key={`${item.finding}-${index}`}>
-                <LabeledText text={item.finding} type={item.claimType} glossary={glossary} />
-                {item.numbers && item.numbers !== 'Không nêu trong bài' ? ` — ${item.numbers}.` : ''}
-              </li>
-            ))}
-          </ul>
-        </Section>
-      ) : null}
-
-      <Section title="Tác giả diễn giải" step="6">
+      <Section title="Tác giả diễn giải" step="5">
         <div className="rounded-md border border-line bg-paper-2/40 p-3.5 dark:border-white/[0.08] dark:bg-white/[0.02]">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
             Kết luận của tác giả
@@ -709,7 +720,7 @@ export default function SummaryView({
       {c.conclusion?.summary || c.conclusion?.points?.length ? (
         <Section
           title="Kết luận dễ hiểu"
-          step="7"
+          step="6"
           hint="Nếu chỉ đọc một mục, đọc mục này: bài nói gì và bạn nên nhớ gì."
         >
           <div className="rounded-md border border-pine-200 bg-pine-50/60 p-3.5 dark:border-pine-900/70 dark:bg-pine-950/30">
@@ -735,7 +746,7 @@ export default function SummaryView({
       ) : null}
 
       {c.limitationsStructured?.authors?.length || c.limitationsStructured?.ai?.length || c.limitations?.length ? (
-        <Section title="Hạn chế" step="8">
+        <Section title="Hạn chế" step="7">
           <div className="grid gap-2.5 sm:grid-cols-2">
             <div className="rounded-md border border-amber-200 bg-amber-50/50 p-3.5 dark:border-amber-900/60 dark:bg-amber-950/20">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-amber-800 dark:text-amber-300">
@@ -773,7 +784,7 @@ export default function SummaryView({
 
       <Section
         title="Áp dụng cho PT"
-        step="9"
+        step="8"
         hint="Bốn nhóm tách bạch: dữ kiện, giả thuyết chưa đo, điều chưa nên áp dụng, và câu hỏi bài không trả lời."
       >
         {hasApplications ? (
@@ -820,7 +831,7 @@ export default function SummaryView({
         ) : null}
       </Section>
 
-      <Section title="Lợi ích & tài trợ" step="10">
+      <Section title="Lợi ích & tài trợ" step="9">
         <div
           className={clsx(
             'rounded-md border p-3.5',
@@ -855,7 +866,7 @@ export default function SummaryView({
       </Section>
 
       {c.selfCheck?.length ? (
-        <Section title="3 câu tự kiểm tra" step="11">
+        <Section title="3 câu tự kiểm tra" step="10">
           <div className="space-y-2">
             {c.selfCheck.map((item, index) => (
               <details

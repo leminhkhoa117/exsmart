@@ -20,7 +20,8 @@ export const LIQUID_COMPONENT_SELECTORS = [
     macro: true,
     allowNested: false,
   },
-  { key: 'sidebar', selector: '.app-shell', macro: true, allowNested: false },
+  // Sidebar trái đã bỏ (đợt sketch): khóa cấu hình 'sidebar' giữ nguyên tên
+  // để tương thích customization đã lưu, nay chỉ áp cho drawer mobile.
   { key: 'sidebar', selector: '.app-drawer', macro: true, allowNested: false },
   { key: 'modal', selector: '[role="dialog"]', macro: true, allowNested: false },
   { key: 'menu', selector: '[role="menu"]', macro: true, allowNested: false },
@@ -39,7 +40,7 @@ export const LIQUID_COMPONENT_SELECTORS = [
   {
     key: 'button',
     selector:
-      '.btn, .btn-primary, .btn-secondary, .btn-ghost, .btn-danger, .app-header button, .app-shell button, [role="dialog"] button',
+      '.btn, .btn-primary, .btn-secondary, .btn-ghost, .btn-danger, .app-header button, .app-drawer button, [role="dialog"] button',
     macro: false,
     allowNested: true,
   },
@@ -52,7 +53,7 @@ export function buttonVariant(element, fallback) {
   if (element.classList.contains('btn-secondary')) return 'regular';
   // Nút icon trong chrome (top bar, sidebar) không phải primary action:
   // để clear để không biến mọi icon thành một viên accent.
-  if (element.closest('.app-header, .app-shell')) return 'clear';
+  if (element.closest('.app-header, .app-drawer')) return 'clear';
   return fallback;
 }
 

@@ -5,6 +5,7 @@ use std::time::{Duration, Instant};
 use crate::app::AppState;
 
 use super::http::{self};
+use super::text::find_ascii_ci;
 use super::pdf::{parse_pdf_async, BROWSER_UA};
 
 fn absolute_url(value: &str, base: &str) -> String {
@@ -41,11 +42,10 @@ fn attr_value(tag: &str, attr: &str) -> String {
 
 /// Lay link PDF tu landing page theo chuan citation_pdf_url.
 pub fn extract_citation_pdf_url(html: &str, base_url: &str) -> String {
-    let lower = html.to_lowercase();
+    let bytes = html.as_bytes();
     let mut search_from = 0usize;
-    while let Some(rel) = lower[search_from..].find("<meta") {
-        let start = search_from + rel;
-        let Some(end_rel) = lower[start..].find('>') else {
+    while let Some(start) = find_ascii_ci(bytes, b"<meta", search_from) {
+        let Some(end_rel) = bytes[start..].iter().position(|b| *b == b'>') else {
             break;
         };
         let tag = &html[start..=start + end_rel];
@@ -58,9 +58,8 @@ pub fn extract_citation_pdf_url(html: &str, base_url: &str) -> String {
         search_from = start + end_rel + 1;
     }
     let mut search_from = 0usize;
-    while let Some(rel) = lower[search_from..].find("<link") {
-        let start = search_from + rel;
-        let Some(end_rel) = lower[start..].find('>') else {
+    while let Some(start) = find_ascii_ci(bytes, b"<link", search_from) {
+        let Some(end_rel) = bytes[start..].iter().position(|b| *b == b'>') else {
             break;
         };
         let tag = &html[start..=start + end_rel];

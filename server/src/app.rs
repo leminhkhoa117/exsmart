@@ -148,7 +148,16 @@ async fn fallback(State(state): State<AppState>, req: Request) -> Response {
 }
 
 fn catch_panic(err: Box<dyn std::any::Any + Send>) -> Response {
-    tracing::error!(error = ?err, "Panic trong handler");
+    // Bốc payload thật (thường là String/&str) để log chỉ ra chỗ panic,
+    // thay vì chỉ hiện "Any { .. }" vô nghĩa như trước.
+    let detail = if let Some(s) = err.downcast_ref::<&str>() {
+        (*s).to_string()
+    } else if let Some(s) = err.downcast_ref::<String>() {
+        s.clone()
+    } else {
+        format!("{err:?}")
+    };
+    tracing::error!(error = %detail, "Panic trong handler");
     AppError::internal().into_response()
 }
 

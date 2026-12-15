@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
 import AtlasScene from './AtlasScene.jsx';
 import {
@@ -360,7 +360,7 @@ function SystemsPanel({
         </div>
       </div>
 
-      <div className="mt-3 grid grid-cols-4 gap-1 rounded-xl bg-slate-100/80 p-1 dark:bg-white/[0.05]">
+      <div className="mt-3 grid grid-cols-4 gap-0.5 rounded-xl bg-slate-100/80 p-1 dark:bg-white/[0.05]">
         {[
           ['Tất cả', PRESETS.all],
           ['Cơ', PRESETS.muscle],
@@ -374,7 +374,7 @@ function SystemsPanel({
               type="button"
               onClick={() => onPreset(ids)}
               className={clsx(
-                'rounded-lg px-1 py-1.5 text-[11px] font-semibold transition',
+                'whitespace-nowrap rounded-lg px-0.5 py-1.5 text-[11px] font-semibold transition',
                 active
                   ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
                   : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white',
@@ -386,39 +386,41 @@ function SystemsPanel({
         })}
       </div>
 
-      <div className="atlas-panel-scroll mt-2 min-h-0 flex-1 space-y-0.5 overflow-y-auto pr-1">
-        {activeSystems.map((system) => {
-          const enabled = visible.includes(system.id);
-          return (
-            <div key={system.id} className="group flex items-center gap-1.5">
-              <button
-                type="button"
-                title={`Chỉ hiện ${system.vi.toLowerCase()}`}
-                onClick={() => onOnly(system.id)}
-                className={clsx(
-                  'flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1.5 text-left text-[11px] transition hover:bg-slate-100 dark:hover:bg-white/[0.06]',
-                  enabled
-                    ? 'text-slate-700 dark:text-slate-100'
-                    : 'text-slate-500 dark:text-slate-500 dark:text-slate-400',
-                )}
-              >
-                <span
-                  className="h-1.5 w-1.5 shrink-0 rounded-full"
-                  style={{ background: system.color }}
+      <div className="relative mt-2 flex min-h-0 flex-1">
+        <div className="atlas-panel-scroll min-h-0 w-full space-y-0.5 overflow-y-auto pb-4 pr-1">
+          {activeSystems.map((system) => {
+            const enabled = visible.includes(system.id);
+            return (
+              <div key={system.id} className="group flex items-center gap-1.5">
+                <button
+                  type="button"
+                  title={`Chỉ hiện ${system.vi.toLowerCase()}`}
+                  onClick={() => onOnly(system.id)}
+                  className={clsx(
+                    'flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1.5 text-left text-[11px] transition hover:bg-slate-100 dark:hover:bg-white/[0.06]',
+                    enabled
+                      ? 'text-slate-700 dark:text-slate-100'
+                      : 'text-slate-500 dark:text-slate-500 dark:text-slate-400',
+                  )}
+                >
+                  <span
+                    className="h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={{ background: system.color }}
+                  />
+                  <span className="min-w-0 flex-1 truncate">{system.vi}</span>
+                  <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-500 dark:text-slate-400">
+                    {counts[system.id] ?? 0}
+                  </span>
+                </button>
+                <Toggle
+                  checked={enabled}
+                  onChange={() => onToggle(system.id)}
+                  label={`Hiện ${system.vi.toLowerCase()}`}
                 />
-                <span className="min-w-0 flex-1 truncate">{system.vi}</span>
-                <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-500 dark:text-slate-400">
-                  {counts[system.id] ?? 0}
-                </span>
-              </button>
-              <Toggle
-                checked={enabled}
-                onChange={() => onToggle(system.id)}
-                label={`Hiện ${system.vi.toLowerCase()}`}
-              />
-            </div>
-          );
-        })}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       <div className="mt-2 flex items-center justify-between border-t border-slate-200/70 px-1 pt-2 text-[11px] text-slate-500 dark:text-slate-400 dark:border-white/10">
@@ -507,9 +509,14 @@ function SearchPanel({ atlas, partsById, query, setQuery, inputRef, results, onC
   );
 }
 
-function ViewControls({ view, rotate, explode, onChangeView, onRotate, onReset }) {
+function ViewControls({ view, rotate, explode, onChangeView, onRotate, onReset, shifted }) {
   return (
-    <div className="atlas-glass absolute right-3 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-1 rounded-xl p-1 max-xl:left-auto max-xl:right-3 max-xl:top-20 max-xl:translate-x-0 max-xl:translate-y-0 max-xl:flex-col">
+    <div
+      className={clsx(
+        'atlas-glass absolute right-3 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-1 rounded-xl p-1 max-xl:left-auto max-xl:right-3 max-xl:top-20 max-xl:translate-x-0 max-xl:translate-y-0 max-xl:flex-col',
+        shifted && 'max-xl:hidden xl:right-[354px] xl:top-[5rem] xl:translate-y-0',
+      )}
+    >
       {[
         ['three-quarter', '¾', 'Góc 3/4'],
         ['front', 'F', 'Nhìn trước'],
@@ -567,7 +574,7 @@ function ViewControls({ view, rotate, explode, onChangeView, onRotate, onReset }
 
 function BottomDock({ explode, onExplode, onReset, onSystems }) {
   return (
-    <div className="atlas-glass absolute bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-1/2 z-30 flex w-[min(560px,calc(100%-1.5rem))] -translate-x-1/2 items-center gap-3 rounded-lg px-3 py-2.5">
+    <div className="atlas-glass absolute bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-1/2 z-30 flex w-[min(560px,calc(100%-1.5rem))] -translate-x-1/2 items-center gap-3 rounded-lg px-3 py-2.5 xl:left-[calc(50%-41px)] xl:w-[min(560px,calc(100%-40rem))]">
       <button
         type="button"
         className="flex shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-1 text-[11px] font-semibold text-slate-500 hover:bg-slate-100 xl:hidden dark:text-slate-400 dark:hover:bg-white/10"
@@ -688,13 +695,20 @@ function DetailPanel({
   const groupVi = structure?.groupVi || null;
   const groupEn = structure?.groupEn || null;
   const description = structure?.description || '';
-  const kindLabel = structure?.kind === 'bone' ? 'Xương' : structure?.kind === 'connective' ? 'Mô liên kết' : structure?.kind === 'muscle' ? 'Cơ' : null;
+  const kindLabel =
+    structure?.kind === 'bone'
+      ? 'Xương'
+      : structure?.kind === 'connective'
+        ? 'Mô liên kết'
+        : structure?.kind === 'muscle'
+          ? 'Cơ'
+          : null;
   const relatedMuscles = (structure?.attachments || [])
     .map((slug) => ({ slug, ...(MUSCLES[slug] || {}) }))
     .filter((item) => item.vi);
 
   return (
-    <aside className="atlas-glass atlas-detail absolute right-3 top-[4.6rem] z-30 flex max-h-[calc(100%-12rem)] w-[330px] flex-col overflow-hidden rounded-lg max-xl:inset-x-3 max-xl:bottom-20 max-xl:top-auto max-xl:max-h-[56%] max-xl:w-auto">
+    <aside className="atlas-glass atlas-detail absolute right-3 top-[4.6rem] z-30 flex max-h-[calc(100%-7.6rem)] w-[330px] flex-col overflow-hidden rounded-lg min-[1600px]:top-[3.6rem] min-[1600px]:max-h-[calc(100%-6.6rem)] max-xl:inset-x-3 max-xl:bottom-[7rem] max-xl:top-auto max-xl:max-h-[72%] max-xl:w-auto">
       <div className="h-1 shrink-0" style={{ background: system?.color ?? '#94a3b8' }} />
       <div className="flex items-start justify-between gap-2 px-4 pt-3">
         <div className="min-w-0">
@@ -720,195 +734,206 @@ function DetailPanel({
         </button>
       </div>
 
-      <div className="atlas-detail-scroll min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pb-3 pt-2">
-        {structure && (
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="badge bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
-              {groupVi || kindLabel || 'Giải phẫu'}
-            </span>
-            {groupEn && <span className="text-[11px] text-slate-500 dark:text-slate-400">{groupEn}</span>}
-            {kindLabel && (
-              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:bg-white/[0.06] dark:text-slate-400">
-                {kindLabel}
+      <div className="relative flex min-h-0 flex-1">
+        <div className="atlas-detail-scroll min-h-0 w-full space-y-3 overflow-y-auto px-4 pb-6 pt-2">
+          {structure && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="badge bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
+                {groupVi || kindLabel || 'Giải phẫu'}
               </span>
-            )}
-          </div>
-        )}
-
-        <p className="text-[12px] leading-relaxed text-slate-600 dark:text-slate-300">
-          {description}
-        </p>
-
-        {structure?.functions?.length ? (
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-              Chức năng chính
-            </p>
-            <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[11.5px] leading-relaxed text-slate-600 dark:text-slate-300">
-              {structure.functions.slice(0, 4).map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-
-        {structure?.exercises?.length ? (
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-              Bài tập thường dùng
-            </p>
-            <div className="mt-1.5 flex flex-wrap gap-1">
-              {structure.exercises.map((exercise) => (
-                <span
-                  key={exercise}
-                  className="rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
-                >
-                  {exercise}
+              {groupEn && (
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">{groupEn}</span>
+              )}
+              {kindLabel && (
+                <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:bg-white/[0.06] dark:text-slate-400">
+                  {kindLabel}
                 </span>
-              ))}
-            </div>
-          </div>
-        ) : null}
-
-        {structure?.note && (
-          <p className="border-l-2 border-amber-400 pl-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-            {structure.note}
-          </p>
-        )}
-
-        {structure?.training && (
-          <div className="rounded-lg bg-pine-50/70 px-2.5 py-2 dark:bg-pine-950/20">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
-              Ứng dụng tập luyện
-            </p>
-            <p className="mt-1 text-[11px] leading-relaxed text-pine-900/80 dark:text-pine-100/80">
-              {structure.training}
-            </p>
-          </div>
-        )}
-
-        {structure?.clinical && (
-          <div className="rounded-lg bg-ochre-50/70 px-2.5 py-2 dark:bg-ochre-900/15">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-ochre-700 dark:text-ochre-300">
-              Lưu ý an toàn
-            </p>
-            <p className="mt-1 text-[11px] leading-relaxed text-ochre-900/80 dark:text-ochre-100/80">
-              {structure.clinical}
-            </p>
-          </div>
-        )}
-
-        {relatedMuscles.length > 0 && (
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-              Cơ liên quan trực tiếp
-            </p>
-            <div className="mt-1.5 flex flex-wrap gap-1">
-              {relatedMuscles.map((item) => (
-                <span
-                  key={item.slug}
-                  className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-white/[0.06] dark:text-slate-300"
-                >
-                  {item.vi}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {!structure && chosen && (
-          <p className="rounded-lg bg-slate-50 px-2 py-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 dark:bg-white/[0.04]">
-            Mô tả ở cấp hệ cơ quan · cấu trúc được nhận diện từ bộ dữ liệu nguồn.
-          </p>
-        )}
-
-        <SystemInfoCard system={system} info={SYSTEM_DETAILS[system?.id]} count={systemCount} />
-
-        <div className="grid grid-cols-2 gap-2 border-y border-slate-200/70 py-2 text-[11px] dark:border-white/10">
-          <div>
-            <p className="text-slate-500 dark:text-slate-400">Mã tham chiếu</p>
-            <p className="mt-0.5 truncate font-semibold text-slate-600 dark:text-slate-300">
-              {chosen?.reference ?? structure?.id ?? chosen?.id ?? '—'}
-            </p>
-          </div>
-          <div>
-            <p className="text-slate-500 dark:text-slate-400">Số mảnh đã chọn</p>
-            <p className="mt-0.5 font-semibold tabular-nums text-slate-600 dark:text-slate-300">
-              {formatNumber(selectedParts.length)}
-            </p>
-          </div>
-        </div>
-
-        {selectedParts.length > 1 && (
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-              Cấu trúc đi kèm
-            </p>
-            <div className="mt-1 space-y-0.5">
-              {selectedParts.slice(0, 60).map((part) => (
-                <button
-                  key={part.id}
-                  type="button"
-                  onClick={() => onChoosePart(part.id)}
-                  className="flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-[11px] text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.06]"
-                >
-                  <span className="min-w-0 flex-1 truncate">{part.name}</span>
-                  <ChevronRightIcon className="h-3 w-3 shrink-0 text-slate-300" />
-                </button>
-              ))}
-              {selectedParts.length > 60 && (
-                <p className="px-1.5 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                  Và {formatNumber(selectedParts.length - 60)} mảnh khác.
-                </p>
               )}
             </div>
-          </div>
-        )}
+          )}
 
-        <a
-          href="https://lifesciencedb.jp/bp3d/"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-600 hover:underline dark:text-brand-300"
-        >
-          Nguồn giải phẫu BodyParts3D
-          <ChevronRightIcon className="h-3 w-3" />
-        </a>
-        {structure?.source && (
+          <p className="text-[12px] leading-relaxed text-slate-600 dark:text-slate-300">
+            {description}
+          </p>
+
+          {structure?.functions?.length ? (
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                Chức năng chính
+              </p>
+              <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[11.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+                {structure.functions.slice(0, 4).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {structure?.exercises?.length ? (
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                Bài tập thường dùng
+              </p>
+              <div className="mt-1.5 flex flex-wrap gap-1">
+                {structure.exercises.map((exercise) => (
+                  <span
+                    key={exercise}
+                    className="rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+                  >
+                    {exercise}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {structure?.note && (
+            <p className="border-l-2 border-amber-400 pl-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+              {structure.note}
+            </p>
+          )}
+
+          {structure?.training && (
+            <div className="rounded-lg bg-pine-50/70 px-2.5 py-2 dark:bg-pine-950/20">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
+                Ứng dụng tập luyện
+              </p>
+              <p className="mt-1 text-[11px] leading-relaxed text-pine-900/80 dark:text-pine-100/80">
+                {structure.training}
+              </p>
+            </div>
+          )}
+
+          {structure?.clinical && (
+            <div className="rounded-lg bg-ochre-50/70 px-2.5 py-2 dark:bg-ochre-900/15">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-ochre-700 dark:text-ochre-300">
+                Lưu ý an toàn
+              </p>
+              <p className="mt-1 text-[11px] leading-relaxed text-ochre-900/80 dark:text-ochre-100/80">
+                {structure.clinical}
+              </p>
+            </div>
+          )}
+
+          {relatedMuscles.length > 0 && (
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                Cơ liên quan trực tiếp
+              </p>
+              <div className="mt-1.5 flex flex-wrap gap-1">
+                {relatedMuscles.map((item) => (
+                  <span
+                    key={item.slug}
+                    className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-white/[0.06] dark:text-slate-300"
+                  >
+                    {item.vi}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {!structure && chosen && (
+            <p className="rounded-lg bg-slate-50 px-2 py-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 dark:bg-white/[0.04]">
+              Mô tả ở cấp hệ cơ quan · cấu trúc được nhận diện từ bộ dữ liệu nguồn.
+            </p>
+          )}
+
+          <SystemInfoCard system={system} info={SYSTEM_DETAILS[system?.id]} count={systemCount} />
+
+          <div className="grid grid-cols-2 gap-2 border-y border-slate-200/70 py-2 text-[11px] dark:border-white/10">
+            <div>
+              <p className="text-slate-500 dark:text-slate-400">Mã tham chiếu</p>
+              <p className="mt-0.5 truncate font-semibold text-slate-600 dark:text-slate-300">
+                {chosen?.reference ?? structure?.id ?? chosen?.id ?? '—'}
+              </p>
+            </div>
+            <div>
+              <p className="text-slate-500 dark:text-slate-400">Số mảnh đã chọn</p>
+              <p className="mt-0.5 font-semibold tabular-nums text-slate-600 dark:text-slate-300">
+                {formatNumber(selectedParts.length)}
+              </p>
+            </div>
+          </div>
+
+          {selectedParts.length > 1 && (
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+                Cấu trúc đi kèm
+              </p>
+              <div className="mt-1 space-y-0.5">
+                {selectedParts.slice(0, 60).map((part) => (
+                  <button
+                    key={part.id}
+                    type="button"
+                    onClick={() => onChoosePart(part.id)}
+                    className="flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-[11px] text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.06]"
+                  >
+                    <span className="min-w-0 flex-1 truncate">{part.name}</span>
+                    <ChevronRightIcon className="h-3 w-3 shrink-0 text-slate-300" />
+                  </button>
+                ))}
+                {selectedParts.length > 60 && (
+                  <p className="px-1.5 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                    Và {formatNumber(selectedParts.length - 60)} mảnh khác.
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+
           <a
-            href={structure.source.url}
+            href="https://lifesciencedb.jp/bp3d/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-600 hover:underline dark:text-brand-300"
           >
-            {structure.source.label}
+            Nguồn giải phẫu BodyParts3D
             <ChevronRightIcon className="h-3 w-3" />
           </a>
-        )}
+          {structure?.source && (
+            <a
+              href={structure.source.url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-600 hover:underline dark:text-brand-300"
+            >
+              {structure.source.label}
+              <ChevronRightIcon className="h-3 w-3" />
+            </a>
+          )}
 
-        {structure && (
-          <ContextLessonCard
-            surface="muscle.atlas"
-            context={
-              structure.kind === 'muscle'
-                ? { muscles: [structure.slug] }
-                : { anatomyGroup: structure.group }
-            }
-            title="Học sâu hơn về cấu trúc này"
-            variant="inline"
-          />
-        )}
+          {structure && (
+            <ContextLessonCard
+              surface="muscle.atlas"
+              context={
+                structure.kind === 'muscle'
+                  ? { muscles: [structure.slug] }
+                  : { anatomyGroup: structure.group }
+              }
+              title="Học sâu hơn về cấu trúc này"
+              variant="inline"
+            />
+          )}
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-[rgb(var(--ts-surface))] to-transparent"
+        />
       </div>
 
-      <div className="shrink-0 space-y-1 border-t border-slate-200/70 p-2.5 dark:border-white/10">
+      <div className="shrink-0 space-y-1 border-t border-slate-200/70 p-2.5 max-xl:grid max-xl:grid-cols-2 max-xl:gap-1.5 max-xl:space-y-0 dark:border-white/10">
         {structure && onAsk ? (
           <button
             type="button"
             onClick={onAsk}
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-pine-200 bg-pine-50 px-3 py-2 text-[11px] font-semibold text-pine-800 transition hover:bg-pine-100 dark:border-pine-900 dark:bg-pine-950/50 dark:text-pine-200 dark:hover:bg-pine-950"
           >
-            <Icon name="chat" className="h-3.5 w-3.5" />
-            Hỏi AI về {kindLabel?.toLowerCase() || 'cấu trúc'} này
+            <Icon name="chat" className="h-3.5 w-3.5 shrink-0" />
+            <span className="max-md:hidden">
+              Hỏi AI về {kindLabel?.toLowerCase() || 'cấu trúc'} này
+            </span>
+            <span className="md:hidden">Hỏi AI</span>
           </button>
         ) : null}
         <button
@@ -921,13 +946,16 @@ function DetailPanel({
               : 'bg-slate-800 text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200',
           )}
         >
-          <FocusIcon className="h-3.5 w-3.5" />
-          {isolated ? 'Hiện vùng xung quanh' : 'Phóng to cấu trúc'}
+          <FocusIcon className="h-3.5 w-3.5 shrink-0" />
+          <span className="max-md:hidden">
+            {isolated ? 'Hiện vùng xung quanh' : 'Phóng to cấu trúc'}
+          </span>
+          <span className="md:hidden">{isolated ? 'Thu nhỏ' : 'Phóng to'}</span>
         </button>
         <button
           type="button"
           onClick={onClear}
-          className="w-full rounded-lg py-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
+          className="w-full rounded-lg py-1.5 text-[11px] font-semibold text-slate-500 max-xl:hidden dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
         >
           Bỏ chọn
         </button>
@@ -1048,6 +1076,8 @@ export default function HumanAtlasExplorer({
   });
   const [error, setError] = useState('');
   const sceneRef = useRef(null);
+  const shellRef = useRef(null);
+  const [shellHeight, setShellHeight] = useState(0);
   const searchRef = useRef(null);
   const chooseRef = useRef(null);
 
@@ -1084,6 +1114,32 @@ export default function HumanAtlasExplorer({
       document.body.classList.remove('atlas-fullscreen');
     };
   }, [expanded]);
+
+  // Khung mô hình phải kết thúc trong màn hình: phần đầu trang (tiêu đề dài,
+  // banner offline) thay đổi theo bề rộng nên trừ cứng vào 100dvh sẽ làm cắt
+  // đáy khung và các nút điều khiển. Đo offset thực tế rồi cập nhật khi resize.
+  useLayoutEffect(() => {
+    if (compact || expanded) return undefined;
+    const node = shellRef.current;
+    if (!node) return undefined;
+    const measure = () => {
+      const top = node.getBoundingClientRect().top + window.scrollY;
+      const narrow = window.innerWidth < 768;
+      const gap = narrow ? 88 : 24;
+      const min = narrow ? 380 : 460;
+      const next = Math.max(min, Math.round(window.innerHeight - top - gap));
+      setShellHeight((current) => (Math.abs(current - next) > 1 ? next : current));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    // Banner offline / đổi chiều cao nội dung phía trên làm lệch offset.
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
+    return () => {
+      window.removeEventListener('resize', measure);
+      observer.disconnect();
+    };
+  }, [compact, expanded]);
 
   const partsById = useMemo(
     () => new Map((atlas?.parts ?? []).map((part) => [part.id, part])),
@@ -1355,14 +1411,16 @@ export default function HumanAtlasExplorer({
 
   return (
     <div
+      ref={shellRef}
       className={clsx(
         'w-full overflow-hidden bg-paper-2 dark:bg-surface',
         expanded
           ? 'fixed inset-0 z-[80] rounded-none border-0'
           : compact
             ? 'relative h-full min-h-[320px] rounded-none border-0 shadow-none'
-            : 'relative h-[calc(100dvh-255px)] min-h-[480px] rounded-lg border border-slate-200/80 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.45)] dark:border-white/[0.06] sm:min-h-[min(600px,max(420px,calc(100dvh-255px)))]',
+            : 'relative rounded-lg border border-slate-200/80 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.45)] dark:border-white/[0.06]',
       )}
+      style={!compact && !expanded && shellHeight ? { height: shellHeight } : undefined}
     >
       {atlas && (
         <AtlasScene
@@ -1449,7 +1507,7 @@ export default function HumanAtlasExplorer({
           <>
             <div
               className={clsx(
-                'absolute left-3 top-[8.2rem] z-30 max-h-[calc(100%-12.5rem)] w-[248px] max-xl:inset-x-3 max-xl:bottom-20 max-xl:top-auto max-xl:max-h-[58%] max-xl:w-auto',
+                'absolute left-3 top-[8.2rem] z-30 h-[calc(100%-9.95rem)] w-[248px] max-xl:inset-x-3 max-xl:bottom-[7rem] max-xl:top-auto max-xl:h-[58%] max-xl:w-auto',
                 panel === 'systems' ? 'block' : systemsCollapsed ? 'hidden' : 'hidden xl:block',
               )}
             >
@@ -1504,18 +1562,19 @@ export default function HumanAtlasExplorer({
           onChangeView={changeView}
           onRotate={() => setState((current) => ({ ...current, rotate: !current.rotate }))}
           onReset={reset}
+          shifted={details && selectedParts.length > 0}
         />
 
         {!compact && (
-        <p className="pointer-events-none absolute bottom-[5.7rem] left-1/2 z-10 w-[calc(100%-2rem)] -translate-x-1/2 text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-500 dark:text-slate-400">
-          {state.isolate || state.focusSelection
-            ? (chosen?.name ?? 'Cấu trúc đang chọn')
-            : state.explode > 0.95
-              ? 'Danh mục giải phẫu'
-              : state.explode > 0.05
-                ? 'Các cấu trúc đã tách'
-                : 'Nam trưởng thành · BodyParts3D 4.0'}
-        </p>
+          <p className="pointer-events-none absolute bottom-[7.5rem] left-1/2 z-10 w-[calc(100%-2rem)] -translate-x-1/2 text-center xl:left-[calc(50%-41px)] text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-500 dark:text-slate-400">
+            {state.isolate || state.focusSelection
+              ? (chosen?.name ?? 'Cấu trúc đang chọn')
+              : state.explode > 0.95
+                ? 'Danh mục giải phẫu'
+                : state.explode > 0.05
+                  ? 'Các cấu trúc đã tách'
+                  : 'Nam trưởng thành · BodyParts3D 4.0'}
+          </p>
         )}
 
         {!compact && (
@@ -1537,7 +1596,7 @@ export default function HumanAtlasExplorer({
               href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html"
               target="_blank"
               rel="noreferrer"
-              className="pointer-events-auto font-semibold hover:text-brand-600 dark:hover:text-brand-300"
+              className="pointer-events-auto absolute left-1/2 -translate-x-1/2 font-semibold hover:text-brand-600 dark:hover:text-brand-300"
             >
               BodyParts3D · CC BY 4.0
             </a>

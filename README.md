@@ -8,7 +8,7 @@ Web app cho người đang học/làm PT: tìm nghiên cứu khoa học, tóm t�
 
 | Lớp | Công nghệ |
 | --- | --- |
-| Frontend | React 18 + Vite, React Router, TanStack Query, Tailwind CSS, Recharts, react-hook-form + zod, Three.js (Human Atlas 3D) |
+| Frontend | React 18 + Vite, React Router, TanStack Query, StyleX (chuyển đổi dần; Tailwind còn làm cầu nối ở các trang chưa migrate), Recharts, react-hook-form + zod, Three.js (Human Atlas 3D) |
 | Backend | Rust + Axum 0.8 / Tokio, driver MongoDB chính thức 3.11, bcrypt tương thích hash cũ, JWT cookie như cũ |
 | Database | MongoDB 7 (local hoặc Atlas) |
 | AI | OpenCode Go – API OpenAI-compatible, model `deepseek-v4.1-flash` (key chỉ ở backend) |
@@ -20,10 +20,10 @@ Web app cho người đang học/làm PT: tìm nghiên cứu khoa học, tóm t�
 
 - Logo riêng **PT Brain**: người chạy trong quỹ đạo nguyên tử trên vòng tròn navy — ghép chủ đề vận động và khoa học.
 - Asset: `client/public/logo-mark.png` (PNG, dùng cho header), `favicon.png`, icon PWA 192/512; component `BrandLogo` dùng chung nên mọi chỗ đều khớp logo.
-- Hệ thống giao diện **sổ tay huấn luyện**: nền giấy lạnh, mực đậm, đường kẻ hairline, một accent pine; tiêu đề Source Serif 4, UI Be Vietnam Pro, số liệu Roboto Mono. Sidebar pine 248px trên desktop, rail 64px trên tablet, top bar + drawer + bottom nav trên mobile.
-- Dark mode mặc định theo hệ thống; có nút chuyển sáng/tối. Token và quy tắc nằm trong `DESIGN.md`, bối cảnh sản phẩm trong `PRODUCT.md`.
-- **Theme Studio** (`/studio`): 20 bảng màu, 5 cặp font, 4 kiểu bo góc, 31 hiệu ứng (nền / texture / con trỏ / chuyển động / hover) và 48 biến thể component. Chọn xong bấm **Áp dụng** để đổi toàn app ngay, không cần tải lại; cấu hình lưu theo trình duyệt.
-- **Liquid Glass** (`client/src/glass`, lab tại `/glass-lab`): Theme Studio có 2 chế độ **Component thường / Liquid Glass**; Liquid áp material lên panel/card, button, input, tab, badge, metric, table, alert, sidebar, header, modal… với clarity, độ đậm tint, shape và bezel/refraction riêng từng component. Có ambient gradient phía sau để kính khúc xạ, LOD CSS cho micro component và lens SVG cho surface lớn. Quy tắc/kiến trúc: [`docs/LIQUID_GLASS.md`](docs/LIQUID_GLASS.md), rollout: [`docs/LIQUID_GLASS_ROLLOUT.md`](docs/LIQUID_GLASS_ROLLOUT.md).
+- Hệ thống giao diện **Sketchbook** (kế thừa trang giới thiệu): nền giấy `#fbf7ec` chấm bi, mực `#1e1d1b`, viền 2px + bóng cứng, màu phẳng vàng `#ffd84d` / đỏ `#ff6b5a` / xanh lá `#9bd770` / tím `#b79cff` / xanh dương `#7fc8f8`; UI Be Vietnam Pro (đậm 900 cho tiêu đề), chú thích tay Caveat, số liệu Roboto Mono. Style bằng **StyleX** (`client/src/styles/tokens.stylex.js`, primitive trong `components/ui.jsx`); các trang chưa chuyển hẳn dùng tạm class cầu nối sketch trong `index.css`. Điều hướng nằm trên **thanh header** (5 mục chính gồm Tổng quan; menu Tất cả chứa các mục còn lại), mobile dùng drawer + bottom nav 4 mục.
+- Dark mode mặc định theo hệ thống, có nút chuyển sáng/tối; bản tối là sketch giấy tối/mực kem. Token và quy tắc nằm trong `DESIGN.md`, bối cảnh sản phẩm trong `PRODUCT.md`.
+- **Theme Studio** (`/studio`): đã cải tạo thành biến thể sketch — 5 sắc giấy (Giấy vàng/san hô/lá/trời/nho), cặp font, kiểu bo góc, hiệu ứng nền/chuyển động/con trỏ và tab **Vật liệu** cho Liquid Glass ở chrome phụ (header luôn glass). Chọn xong bấm **Áp dụng** để đổi token toàn app ngay, không cần tải lại; cấu hình lưu theo trình duyệt.
+- **Liquid Glass** (`client/src/glass`, lab tại `/glass-lab`): thanh header luôn dùng Liquid Glass (`BAR_GLASS_OPTICS`); bottom nav/drawer/modal giữ hành vi glass cũ khi material=liquid bật trong Theme Studio. Runtime không còn áp lens lên panel/button/input… hàng loạt. Lab thử vật liệu: `/glass-lab`. Quy tắc/kiến trúc cũ: [`docs/LIQUID_GLASS.md`](docs/LIQUID_GLASS.md), rollout: [`docs/LIQUID_GLASS_ROLLOUT.md`](docs/LIQUID_GLASS_ROLLOUT.md).
 
 
 ## Chạy nhanh

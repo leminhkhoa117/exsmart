@@ -6,9 +6,93 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Icon, Portal } from './ui.jsx';
+import * as stylex from '@stylexjs/stylex';
+import { sketch, sketchDark } from '../styles/tokens.stylex.js';
+import { useTheme } from '../hooks/useTheme.jsx';
+import { Button, Icon, Portal } from './ui.jsx';
 
 const DialogContext = createContext(null);
+
+const styles = stylex.create({
+  overlay: {
+    position: 'fixed',
+    inset: 0,
+    zIndex: 70,
+    display: 'flex',
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(24, 21, 17, 0.62)',
+    '@media (min-width: 640px)': { alignItems: 'center', padding: 16 },
+  },
+  panel: {
+    width: '100%',
+    maxWidth: 448,
+    maxHeight: '92dvh',
+    overflowY: 'auto',
+    overscrollBehavior: 'contain',
+    backgroundColor: sketch.surface,
+    color: sketch.ink,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
+    boxShadow: `5px 5px 0 ${sketch.shadow}`,
+    paddingTop: 20,
+    paddingLeft: 20,
+    paddingRight: 20,
+    paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))',
+    '@media (min-width: 640px)': { borderRadius: sketch.radiusCard },
+  },
+  head: { display: 'flex', alignItems: 'flex-start', gap: 12 },
+  toneIcon: {
+    display: 'grid',
+    placeItems: 'center',
+    width: 36,
+    height: 36,
+    flexShrink: 0,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    borderRadius: sketch.radiusPill,
+  },
+  toneDanger: { backgroundColor: sketch.redSoft, color: sketch.dangerText },
+  toneInfo: { backgroundColor: sketch.blueSoft, color: sketch.ink },
+  content: { minWidth: 0, flexGrow: 1, flexShrink: 1 },
+  title: {
+    margin: 0,
+    fontFamily: sketch.fontSans,
+    fontSize: 16,
+    fontWeight: 800,
+    lineHeight: 1.3,
+    color: sketch.ink,
+  },
+  message: {
+    marginTop: 6,
+    marginBottom: 0,
+    whiteSpace: 'pre-line',
+    fontSize: 13,
+    lineHeight: 1.6,
+    color: sketch.inkSoft,
+  },
+  promptWrap: { marginTop: 14 },
+  actions: {
+    marginTop: 20,
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    gap: 8,
+  },
+});
+
+/** Đọc isDark an toàn: provider có thể được render ngoài ThemeProvider (test/lab). */
+function useIsDarkSafe() {
+  try {
+    return useTheme().isDark;
+  } catch {
+    return false;
+  }
+}
 
 function normalizeOptions(options) {
   if (typeof options === 'string') return { message: options };
@@ -22,6 +106,7 @@ function normalizeOptions(options) {
 export function DialogProvider({ children }) {
   const [dialog, setDialog] = useState(null);
   const inputRef = useRef(null);
+  const isDark = useIsDarkSafe();
 
   const close = useCallback((result) => {
     setDialog((current) => {
@@ -118,6 +203,7 @@ export function DialogProvider({ children }) {
     close(dialog.kind === 'prompt' ? null : false);
   };
 
+  const danger = dialog?.tone === 'danger';
   const value = { confirm, prompt, alert };
 
   return (
@@ -126,7 +212,7 @@ export function DialogProvider({ children }) {
       {dialog && (
         <Portal>
           <div
-            className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-950/70 p-4 backdrop-blur-sm sm:items-center"
+            {...stylex.props(isDark ? sketchDark : null, styles.overlay)}
             onMouseDown={(event) => {
               if (event.target === event.currentTarget) cancel();
             }}
@@ -135,40 +221,31 @@ export function DialogProvider({ children }) {
               role="dialog"
               aria-modal="true"
               aria-labelledby="app-dialog-title"
-              className="w-full max-w-md rounded-lg bg-surface p-5 shadow-overlay"
+              {...stylex.props(styles.panel)}
               onMouseDown={(event) => event.stopPropagation()}
             >
-              <div className="flex items-start gap-3">
-                <span
-                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${
-                    dialog.tone === 'danger'
-                      ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-300'
-                      : 'bg-pine-50 text-pine-700 dark:bg-pine-950/50 dark:text-pine-300'
-                  }`}
-                >
-                  <Icon
-                    name={dialog.tone === 'danger' ? 'alert' : 'info'}
-                    className="h-4 w-4"
-                  />
+              <div {...stylex.props(styles.head)}>
+                <span {...stylex.props(styles.toneIcon, danger ? styles.toneDanger : styles.toneInfo)}>
+                  <Icon name={danger ? 'alert' : 'info'} className="h-4 w-4" />
                 </span>
-                <div className="min-w-0 flex-1">
-                  <h2
-                    id="app-dialog-title"
-                    className="text-base font-semibold text-slate-900 dark:text-white"
-                  >
+                <div {...stylex.props(styles.content)}>
+                  <h2 id="app-dialog-title" {...stylex.props(styles.title)}>
                     {dialog.title}
                   </h2>
                   {dialog.message && (
-                    <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      {dialog.message}
-                    </p>
+                    <p {...stylex.props(styles.message)}>{dialog.message}</p>
                   )}
 
                   {dialog.kind === 'prompt' && (
-                    <div className="mt-4">
-                      {dialog.label && <span className="label">{dialog.label}</span>}
+                    <div {...stylex.props(styles.promptWrap)}>
+                      {dialog.label && (
+                        <label className="label" htmlFor="app-dialog-input">
+                          {dialog.label}
+                        </label>
+                      )}
                       {dialog.multiline ? (
                         <textarea
+                          id="app-dialog-input"
                           ref={inputRef}
                           className="input min-h-[90px]"
                           value={dialog.value}
@@ -182,6 +259,7 @@ export function DialogProvider({ children }) {
                         />
                       ) : (
                         <input
+                          id="app-dialog-input"
                           ref={inputRef}
                           className="input"
                           value={dialog.value}
@@ -205,23 +283,15 @@ export function DialogProvider({ children }) {
                 </div>
               </div>
 
-              <div className="mt-5 flex flex-wrap justify-end gap-2">
+              <div {...stylex.props(styles.actions)}>
                 {dialog.kind !== 'alert' && (
-                  <button type="button" className="btn-secondary" onClick={cancel}>
+                  <Button variant="secondary" onClick={cancel}>
                     {dialog.cancelLabel}
-                  </button>
+                  </Button>
                 )}
-                <button
-                  type="button"
-                  className={
-                    dialog.tone === 'danger'
-                      ? 'btn bg-rose-600 text-white hover:bg-rose-700'
-                      : 'btn-primary'
-                  }
-                  onClick={submit}
-                >
+                <Button variant={danger ? 'danger' : 'primary'} onClick={submit}>
                   {dialog.confirmLabel}
-                </button>
+                </Button>
               </div>
             </div>
           </div>

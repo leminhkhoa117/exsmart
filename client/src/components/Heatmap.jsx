@@ -12,7 +12,10 @@ export default function Heatmap({ logs = [], weeks = 8 }) {
 
   return (
     <div>
-      <div className="grid grid-cols-8 gap-1.5 sm:gap-2">
+      <div
+        className="grid gap-1.5 sm:gap-2"
+        style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}
+      >
         {columns.map((week, wi) => (
           <div key={wi} className="flex flex-col gap-1.5">
             <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
@@ -29,10 +32,10 @@ export default function Heatmap({ logs = [], weeks = 8 }) {
                     className={clsx(
                       'h-4 w-full rounded-sm border transition-transform hover:scale-105',
                       weight
-                        ? 'border-pine-700 bg-pine-600 dark:border-pine-400 dark:bg-pine-500'
-                        : 'border-line bg-paper-2/80 dark:border-white/[0.08] dark:bg-white/[0.035]',
+                        ? 'border-[#1e1d1b] bg-[#9bd770] dark:border-[#f3ecdb] dark:bg-[#9bd770]'
+                        : 'border-[rgba(30,29,27,0.35)] bg-[#f4edd9] dark:border-[rgba(243,236,219,0.28)] dark:bg-[#2c2820]',
                       isToday &&
-                        'ring-1 ring-pine-600 ring-offset-1 ring-offset-surface dark:ring-pine-300 dark:ring-offset-[#151b18]',
+                        'ring-2 ring-[#1e1d1b] ring-offset-1 ring-offset-[#fffdf6] dark:ring-[#ffd84d] dark:ring-offset-[#23201a]',
                     )}
                   />
                 );
@@ -41,14 +44,14 @@ export default function Heatmap({ logs = [], weeks = 8 }) {
           </div>
         ))}
       </div>
-      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-slate-500 dark:border-white/[0.06] dark:text-slate-400">
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t-2 border-dashed border-[rgba(30,29,27,0.22)] pt-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-slate-500 dark:border-[rgba(243,236,219,0.26)] dark:text-slate-400">
         <span>
           {loggedCount}/{days.length} ngày có số liệu ({weeks} tuần)
         </span>
         <span className="flex items-center gap-1.5 normal-case tracking-normal">
           Chưa nhập
-          <span className="h-2.5 w-2.5 rounded-sm border border-line bg-paper-2 dark:border-white/10 dark:bg-white/[0.04]" />
-          <span className="h-2.5 w-2.5 rounded-sm bg-pine-600 dark:bg-pine-500" />
+          <span className="h-2.5 w-2.5 rounded-sm border border-[rgba(30,29,27,0.35)] bg-[#f4edd9] dark:border-[rgba(243,236,219,0.28)] dark:bg-[#2c2820]" />
+          <span className="h-2.5 w-2.5 rounded-sm border border-[#1e1d1b] bg-[#9bd770] dark:border-[#f3ecdb] dark:bg-[#9bd770]" />
           Đã nhập
         </span>
       </div>

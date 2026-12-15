@@ -9,6 +9,22 @@ use mongodb::{
 pub mod indexes;
 
 pub use indexes::{apply_validators, ensure_indexes};
+
+/// Đổi một BSON value sang f64 cho các trường số lưu trong Mongo.
+///
+/// Dữ liệu cũ (thời Node/index seed) có thể lưu số nguyên dạng int32/int64
+/// hoặc decimal/chuỗi số — `Bson::as_f64` chỉ nhận double nên sẽ trượt các
+/// bản ghi đó và làm hỏng cả endpoint đọc (vd. int 67kg ở bản ghi cân nặng).
+pub fn bson_to_f64(value: &bson::Bson) -> Option<f64> {
+    match value {
+        bson::Bson::Double(d) => Some(*d),
+        bson::Bson::Int32(i) => Some(*i as f64),
+        bson::Bson::Int64(i) => Some(*i as f64),
+        bson::Bson::Decimal128(d) => d.to_string().trim().parse::<f64>().ok(),
+        bson::Bson::String(s) => s.trim().parse::<f64>().ok(),
+        _ => None,
+    }
+}
 use tokio::time::timeout;
 use tracing::info;
 

@@ -1,15 +1,16 @@
 import clsx from 'clsx';
+import { Button } from './ui.jsx';
 import { googleLoginUrl } from '../api/auth.js';
 
-/** Nút đăng nhập Google dùng chung cho Login/Register. */
+/** Nút đăng nhập Google dùng chung cho Login/Register (cùng primitive Button sketch). */
 export default function GoogleAuthButton({
   remember = true,
   label = 'Tiếp tục với Google',
   className,
 }) {
   return (
-    <a href={googleLoginUrl(remember)} className={clsx('btn-secondary w-full', className)}>
-      <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+    <Button as="a" href={googleLoginUrl(remember)} variant="secondary" className={clsx('w-full', className)}>
+      <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
         <path
           fill="#4285F4"
           d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"
@@ -28,6 +29,6 @@ export default function GoogleAuthButton({
         />
       </svg>
       {label}
-    </a>
+    </Button>
   );
 }

@@ -14,7 +14,7 @@ where
     D: Deserializer<'de>,
 {
     let v = Option::<bson::Bson>::deserialize(deserializer)?;
-    Ok(v.and_then(|b| b.as_f64()))
+    Ok(v.and_then(|b| crate::db::bson_to_f64(&b)))
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]

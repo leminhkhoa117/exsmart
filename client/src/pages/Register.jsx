@@ -1,38 +1,112 @@
-import { useEffect, useState } from 'react';
+import { forwardRef, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import * as stylex from '@stylexjs/stylex';
+import { sketch } from '../styles/tokens.stylex.js';
 import AuthShell from '../components/AuthShell.jsx';
 import GoogleAuthButton from '../components/GoogleAuthButton.jsx';
-import { Alert, Field, Spinner } from '../components/ui.jsx';
+import { Alert, Button, Field, Spinner } from '../components/ui.jsx';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { registerSchema } from '../lib/schemas.js';
 import { fetchAuthProviders } from '../api/auth.js';
 import { getErrorMessage } from '../api/client.js';
 import { passwordStrength } from '@shared/security/password.js';
 
-const STRENGTH_TONES = [
-  'bg-slate-200 dark:bg-white/10',
-  'bg-vermilion-500',
-  'bg-ochre-500',
-  'bg-brand-500',
-  'bg-pine-600',
-];
+const INPUT_CLASS =
+  'input focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1e1d1b] dark:focus-visible:outline-[#ffd84d]';
+const PASSWORD_INPUT_CLASS = INPUT_CLASS + ' pr-16';
+
+const styles = stylex.create({
+  stack: { display: 'flex', flexDirection: 'column', gap: 16 },
+  divider: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 12,
+    fontFamily: sketch.fontMono,
+    fontSize: 11,
+    fontWeight: 600,
+    textTransform: 'uppercase',
+    letterSpacing: '0.12em',
+    color: sketch.inkMuted,
+  },
+  dividerLine: { flexGrow: 1, height: 2, borderRadius: 999, backgroundColor: sketch.lineSoft },
+  form: { display: 'flex', flexDirection: 'column', gap: 16 },
+  link: {
+    fontWeight: 700,
+    color: sketch.ink,
+    textDecorationLine: 'underline',
+    textDecorationColor: sketch.red,
+    textDecorationThickness: 2,
+    textUnderlineOffset: 3,
+    ':hover': { textDecorationColor: sketch.ink },
+  },
+  help: { margin: 0, textAlign: 'center', fontSize: 12, lineHeight: 1.6, color: sketch.inkSoft },
+  passwordWrap: { position: 'relative' },
+  toggle: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    right: 0,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: 44,
+    paddingLeft: 12,
+    paddingRight: 12,
+    borderStyle: 'none',
+    backgroundColor: 'transparent',
+    cursor: 'pointer',
+    fontFamily: sketch.fontSans,
+    fontSize: 12,
+    fontWeight: 700,
+    color: sketch.inkSoft,
+    ':hover': { color: sketch.ink },
+  },
+  strengthWrap: { marginTop: 6 },
+  strengthBars: { display: 'flex', gap: 4 },
+  strengthBar: { height: 6, flexGrow: 1, flexBasis: 0, borderRadius: 999, backgroundColor: sketch.surface2 },
+  strength1: { backgroundColor: sketch.red },
+  strength2: { backgroundColor: sketch.yellow },
+  strength3: { backgroundColor: sketch.blue },
+  strength4: { backgroundColor: sketch.green },
+  strengthLabel: { marginTop: 4, marginBottom: 0, fontSize: 12, lineHeight: 1.5, color: sketch.inkSoft },
+});
+
+const STRENGTH_TONES = [null, styles.strength1, styles.strength2, styles.strength3, styles.strength4];
+
+/** Ô mật khẩu có nút hiện/ẩn; forwardRef để react-hook-form và Field gắn id/aria lên đúng <input>. */
+const PasswordInput = forwardRef(function PasswordInput({ show, onToggle, ...props }, ref) {
+  return (
+    <div {...stylex.props(styles.passwordWrap)}>
+      <input ref={ref} {...props} className={PASSWORD_INPUT_CLASS} type={show ? 'text' : 'password'} />
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-label={show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+        aria-pressed={show}
+        {...stylex.props(styles.toggle)}
+      >
+        {show ? 'Ẩn' : 'Hiện'}
+      </button>
+    </div>
+  );
+});
 
 function PasswordStrength({ value, context }) {
   const { score, label } = passwordStrength(value, context);
   return (
-    <div className="mt-1.5">
-      <div className="flex gap-1" aria-hidden="true">
+    <div {...stylex.props(styles.strengthWrap)}>
+      <div {...stylex.props(styles.strengthBars)} aria-hidden="true">
         {[0, 1, 2, 3].map((index) => (
           <span
             key={index}
-            className={`h-1 flex-1 rounded-full ${index < score ? STRENGTH_TONES[score] : 'bg-slate-200 dark:bg-white/10'}`}
+            {...stylex.props(styles.strengthBar, index < score ? STRENGTH_TONES[score] : null)}
           />
         ))}
       </div>
-      <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Độ mạnh: {label}</p>
+      <p {...stylex.props(styles.strengthLabel)}>Độ mạnh: {label}</p>
     </div>
   );
 }
@@ -81,34 +155,34 @@ export default function Register() {
       footer={
         <>
           Đã có tài khoản?{' '}
-          <Link className="font-semibold text-brand-600 hover:underline dark:text-brand-400" to="/login">
+          <Link {...stylex.props(styles.link)} to="/login">
             Đăng nhập
           </Link>
         </>
       }
     >
-      <div className="space-y-4">
+      <div {...stylex.props(styles.stack)}>
         {errors.root?.message && <Alert tone="danger">{errors.root.message}</Alert>}
 
         {googleEnabled && (
           <>
             <GoogleAuthButton label="Đăng ký bằng Google" />
-            <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
-              <span className="h-px flex-1 bg-line dark:bg-white/10" />
+            <div {...stylex.props(styles.divider)}>
+              <span aria-hidden="true" {...stylex.props(styles.dividerLine)} />
               hoặc
-              <span className="h-px flex-1 bg-line dark:bg-white/10" />
+              <span aria-hidden="true" {...stylex.props(styles.dividerLine)} />
             </div>
           </>
         )}
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <form onSubmit={handleSubmit(onSubmit)} {...stylex.props(styles.form)} noValidate>
           <Field label="Họ tên" error={errors.name?.message}>
-            <input className="input" autoComplete="name" placeholder="Nguyễn Văn A" {...register('name')} />
+            <input className={INPUT_CLASS} autoComplete="name" placeholder="Nguyễn Văn A" {...register('name')} />
           </Field>
 
           <Field label="Email" error={errors.email?.message}>
             <input
-              className="input"
+              className={INPUT_CLASS}
               type="email"
               autoComplete="email"
               placeholder="ban@email.com"
@@ -116,37 +190,29 @@ export default function Register() {
             />
           </Field>
 
-          <Field
-            label="Mật khẩu"
-            hint="Tối thiểu 10 ký tự, có chữ cái và chữ số. Không dùng lại mật khẩu ở nơi khác."
-            error={errors.password?.message}
-          >
-            <div className="relative">
-              <input
-                className="input pr-16"
-                type={showPassword ? 'text' : 'password'}
+          <div>
+            <Field
+              label="Mật khẩu"
+              hint="Tối thiểu 10 ký tự, có chữ cái và chữ số. Không dùng lại mật khẩu ở nơi khác."
+              error={errors.password?.message}
+            >
+              <PasswordInput
+                show={showPassword}
+                onToggle={() => setShowPassword((value) => !value)}
                 autoComplete="new-password"
                 placeholder="••••••••"
                 {...register('password')}
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword((value) => !value)}
-                className="absolute inset-y-0 right-0 px-3 text-[11px] font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
-                aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-              >
-                {showPassword ? 'Ẩn' : 'Hiện'}
-              </button>
-            </div>
+            </Field>
             <PasswordStrength value={password} context={{ email, name }} />
-          </Field>
+          </div>
 
-          <button type="submit" className="btn-primary w-full" disabled={isSubmitting}>
-            {isSubmitting ? <Spinner className="h-4 w-4 text-white" /> : null}
+          <Button type="submit" className="w-full" disabled={isSubmitting}>
+            {isSubmitting ? <Spinner className="h-4 w-4" /> : null}
             Tạo tài khoản
-          </button>
+          </Button>
 
-          <p className="text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          <p {...stylex.props(styles.help)}>
             Dữ liệu cơ thể là dữ liệu nhạy cảm. Mật khẩu được băm bằng bcrypt, phiên đăng nhập nằm trong
             cookie httpOnly và bạn có thể xóa toàn bộ dữ liệu bất cứ lúc nào.
           </p>

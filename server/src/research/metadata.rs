@@ -5,6 +5,7 @@ use serde_json::Value;
 use crate::{app::AppState, error::AppError};
 
 use super::http::{self, fetch_bytes, xml_to_text};
+use super::text::find_ascii_ci;
 
 pub fn url_encode_component(value: &str) -> String {
     let mut out = String::new();
@@ -68,10 +69,9 @@ fn is_doi_char(c: char) -> bool {
 
 /// Tim DOI dau tien trong van ban hoac ten file.
 pub fn extract_doi(value: &str) -> String {
-    let lower = value.to_lowercase();
+    let bytes = value.as_bytes();
     let mut search_from = 0usize;
-    while let Some(rel) = lower[search_from..].find("10.") {
-        let start = search_from + rel;
+    while let Some(start) = find_ascii_ci(bytes, b"10.", search_from) {
         let after: String = value[start + 3..]
             .chars()
             .take_while(|c| c.is_ascii_digit())

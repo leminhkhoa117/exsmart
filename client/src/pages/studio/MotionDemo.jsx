@@ -41,7 +41,7 @@ export default function MotionDemo({ motion, vars }) {
         </div>
         <button
           type="button"
-          className="btn-ghost btn-sm shrink-0"
+          className="btn btn-ghost btn-sm shrink-0"
           onClick={() => setRun((current) => current + 1)}
           disabled={off}
         >

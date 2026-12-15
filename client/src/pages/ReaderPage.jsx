@@ -584,8 +584,16 @@ export default function ReaderPage() {
     const status = active?.summary?.status;
     if (!id || status !== 'processing') return undefined;
     let cancelled = false;
-    const started = Date.now();
-    setProcessingElapsed(0);
+    // Bộ đếm nối tiếp theo thời điểm job được tạo ở server (createdAt) khi
+    // quay lại bài giữa lúc đang xử lý, thay vì đếm lại từ 0 mỗi lần mở lại.
+    // Job chạy lại (retry dùng chung bản ghi cũ) có createdAt cũ hơn hạn
+    // 30 phút thì quay về đếm cục bộ như trước.
+    const createdAtMs = active?.summary?.createdAt
+      ? Date.parse(active.summary.createdAt)
+      : NaN;
+    const ageMs = Number.isFinite(createdAtMs) ? Date.now() - createdAtMs : 0;
+    const started = ageMs > 0 && ageMs < 30 * 60 * 1000 ? createdAtMs : Date.now();
+    setProcessingElapsed(Math.max(0, Math.round((Date.now() - started) / 1000)));
 
     const poll = setInterval(async () => {
       try {
@@ -615,7 +623,7 @@ export default function ReaderPage() {
       clearInterval(poll);
       clearInterval(tick);
     };
-  }, [active?.summary?._id, active?.summary?.status, queryClient]);
+  }, [active?.summary?._id, active?.summary?.createdAt, active?.summary?.status, queryClient]);
 
   return (
     <div>
@@ -746,7 +754,7 @@ export default function ReaderPage() {
                   const ok = await dialog.confirm({
                     title: 'Tạo lại bản tóm tắt',
                     message:
-                      'Tạo lại bản tóm tắt bằng AI? Việc này tốn 1 lượt tóm tắt và có thể mất vài phút (tối đa 15 phút). Bản dịch đã lưu vẫn được giữ.',
+                      'Tạo lại bản tóm tắt bằng AI? Việc này tốn 1 lượt tóm tắt và có thể mất vài phút (tối đa 30 phút). Bản dịch đã lưu vẫn được giữ.',
                     confirmLabel: 'Tạo lại',
                   });
                   if (ok) retryMutation.mutate();

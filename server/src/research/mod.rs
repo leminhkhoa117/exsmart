@@ -35,6 +35,7 @@ pub mod summaries;
 pub mod summaries_list;
 pub mod summaries_translate;
 pub mod synthesize;
+pub mod text;
 pub mod text_chunks;
 
 use axum::Router;

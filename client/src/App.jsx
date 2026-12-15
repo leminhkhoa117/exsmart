@@ -4,6 +4,9 @@ import Layout from './components/Layout.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { Spinner } from './components/ui.jsx';
 import { useAuth } from './hooks/useAuth.jsx';
+import * as stylex from '@stylexjs/stylex';
+import { sketch, sketchDark } from './styles/tokens.stylex.js';
+import { useTheme } from './hooks/useTheme.jsx';
 
 // Tách route theo trang: dashboard không phải tải Three.js/Recharts của
 // trang Cơ bắp 3D hay các trang nặng khác ngay từ lần đầu.
@@ -33,13 +36,44 @@ function PageFallback() {
   );
 }
 
+const splashStyles = stylex.create({
+  root: {
+    minHeight: '100vh',
+    display: 'grid',
+    placeItems: 'center',
+    backgroundColor: sketch.paper,
+  },
+  box: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: 16,
+  },
+  mark: {
+    width: 52,
+    height: 52,
+    display: 'grid',
+    placeItems: 'center',
+    backgroundColor: sketch.yellow,
+    color: sketch.tintInk,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    borderRadius: sketch.radiusCard,
+    boxShadow: `4px 4px 0 ${sketch.shadow}`,
+    fontFamily: sketch.fontSans,
+    fontSize: 19,
+    fontWeight: 900,
+    fontStyle: 'italic',
+  },
+});
+
 function Splash() {
+  const { isDark } = useTheme();
   return (
-    <div className="grid min-h-screen place-items-center">
-      <div className="flex flex-col items-center gap-4">
-        <span className="grid h-12 w-12 place-items-center rounded-md bg-pine-700 font-display text-lg font-semibold text-white dark:bg-pine-500 dark:text-pine-950">
-          PT
-        </span>
+    <div {...stylex.props(isDark ? sketchDark : null, splashStyles.root)}>
+      <div {...stylex.props(splashStyles.box)}>
+        <span {...stylex.props(splashStyles.mark)}>PT</span>
         <Spinner />
       </div>
     </div>

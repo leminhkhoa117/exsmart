@@ -66,28 +66,7 @@ export const PROTOCOL_WARN = {
   950: '#261a07',
 };
 
-const PROTOCOL_SURFACES = {
-  light: {
-    paper: '#f5f6f2',
-    paper2: '#edefe9',
-    surface: '#fefffc',
-    surface2: '#eef0ea',
-    line: '#d8ddd4',
-    lineStrong: '#c3c9bf',
-    pageDeep: '#0e1211',
-    surfaceDeep: '#151b18',
-  },
-  dark: {
-    paper: '#0e1211',
-    paper2: '#111614',
-    surface: '#151b18',
-    surface2: '#1b2320',
-    line: '#2a302d',
-    lineStrong: '#3a423e',
-    pageDeep: '#0b0f0d',
-    surfaceDeep: '#151b18',
-  },
-};
+// Surfaces của theme sketch đi qua makeSurfaces() bên dưới.
 
 /* ------------------------------------------------------------------ */
 /* Themes                                                              */
@@ -109,212 +88,59 @@ function makeTheme({ id, name, note, family, accent, ink, hue, sat, darkHue, dan
 }
 
 export const THEMES = [
-  {
-    id: 'protocol',
-    name: 'Protocol Sheet',
-    note: 'Bản gốc: giấy lâm sàng, mực than, một sắc pine.',
+  // Biến thể giấy sketch (đợt cải tạo Studio): cùng hệ token cũ nhưng mọi
+  // preset nay là một sắc giấy của thế giới Sketchbook, mực luôn #1e1d1b.
+  makeTheme({
+    id: 'sketch-classic',
+    name: 'Giấy vàng',
+    note: 'Bản sketch gốc: giấy vàng kem, mực đen, nhấn vàng.',
     family: 'core',
-    accent: '#0e6b52',
-    ink: '#1a211d',
-    danger: '#b8432c',
-    warn: '#a9761b',
-    shell: '#0e1713',
-    surfaces: PROTOCOL_SURFACES,
-    exact: true,
-  },
-  makeTheme({
-    id: 'clinic',
-    name: 'Clinic Blue',
-    note: 'Xanh lâm sàng trên giấy lạnh, sạch và điềm.',
-    family: 'cool',
-    accent: '#2f5d8a',
-    ink: '#5b6672',
-    hue: 210,
-    sat: 18,
-  }),
-  makeTheme({
-    id: 'ocean',
-    name: 'Ocean Lab',
-    note: 'Teal biển sâu, nền sáng hơi ngả xanh.',
-    family: 'cool',
-    accent: '#0b7285',
-    ink: '#566a6e',
-    hue: 192,
-    sat: 18,
-  }),
-  makeTheme({
-    id: 'sage',
-    name: 'Sage Studio',
-    note: 'Xô thơm dịu, gần với màu giấy thủ công.',
-    family: 'calm',
-    accent: '#5f7f4f',
-    ink: '#606a5b',
-    hue: 105,
-    sat: 10,
-  }),
-  makeTheme({
-    id: 'clay',
-    name: 'Clay Court',
-    note: 'Đất nung ấm, cảm giác sổ tay tại sân tập.',
-    family: 'warm',
-    accent: '#b2512f',
-    ink: '#6a5c53',
-    hue: 25,
-    sat: 18,
-  }),
-  makeTheme({
-    id: 'ember',
-    name: 'Ember Forge',
-    note: 'Cam than hồng, mạnh nhưng vẫn có mực.',
-    family: 'warm',
-    accent: '#b8541c',
-    ink: '#6a5b52',
-    hue: 22,
-    sat: 20,
-  }),
-  makeTheme({
-    id: 'plum',
-    name: 'Plum Thesis',
-    note: 'Mận học thuật, tiết chế và hơi bí ẩn.',
-    family: 'bold',
-    accent: '#7a3f8f',
-    ink: '#645b70',
-    hue: 292,
-    sat: 12,
-  }),
-  makeTheme({
-    id: 'rose',
-    name: 'Rose Paper',
-    note: 'Hồng giấy in, nền ấm và mềm mắt.',
-    family: 'warm',
-    accent: '#b23a5f',
-    ink: '#6a5a60',
-    hue: 345,
-    sat: 16,
-  }),
-  makeTheme({
-    id: 'citrus',
-    name: 'Citrus Press',
-    note: 'Vàng chanh đậm, dùng cho buổi sáng.',
-    family: 'warm',
-    accent: '#a9760b',
-    ink: '#6a6250',
+    accent: '#9a7b00',
+    ink: '#1e1d1b',
     hue: 45,
+    sat: 28,
+  }),
+  makeTheme({
+    id: 'sketch-coral',
+    name: 'Giấy san hô',
+    note: 'Giấy ấm ngả san hô, nhấn đỏ gạch.',
+    family: 'warm',
+    accent: '#c93a26',
+    ink: '#1e1d1b',
+    hue: 14,
+    sat: 30,
+  }),
+  makeTheme({
+    id: 'sketch-leaf',
+    name: 'Giấy lá',
+    note: 'Giấy xanh lá nhạt, nhấn xanh cỏ.',
+    family: 'calm',
+    accent: '#4e8a2a',
+    ink: '#1e1d1b',
+    hue: 95,
+    sat: 18,
+  }),
+  makeTheme({
+    id: 'sketch-sky',
+    name: 'Giấy trời',
+    note: 'Giấy xanh dương nhạt, nhấn xanh biển.',
+    family: 'cool',
+    accent: '#2273ae',
+    ink: '#1e1d1b',
+    hue: 205,
     sat: 22,
   }),
   makeTheme({
-    id: 'graphite',
-    name: 'Graphite Ledger',
-    note: 'Không màu, chỉ mực và than chì.',
-    family: 'core',
-    accent: '#46514d',
-    ink: '#5d615f',
-    hue: 160,
-    sat: 4,
-  }),
-  makeTheme({
-    id: 'nordic',
-    name: 'Nordic Frost',
-    note: 'Băng Bắc Âu, xám xanh và sáng rõ.',
-    family: 'cool',
-    accent: '#3b6f92',
-    ink: '#5a6774',
-    hue: 204,
-    sat: 12,
-  }),
-  makeTheme({
-    id: 'sakura',
-    name: 'Sakura Note',
-    note: 'Anh đào trên giấy trắng, nhẹ và thơ.',
-    family: 'warm',
-    accent: '#c2437a',
-    ink: '#6c5f66',
-    hue: 338,
-    sat: 14,
-  }),
-  makeTheme({
-    id: 'cobalt',
-    name: 'Cobalt Deep',
-    note: 'Cobalt đậm, tương phản mạnh với giấy.',
+    id: 'sketch-grape',
+    name: 'Giấy nho',
+    note: 'Giấy tím nhạt, nhấn nho học thuật.',
     family: 'bold',
-    accent: '#2a4fd0',
-    ink: '#545f75',
-    hue: 226,
+    accent: '#7557c9',
+    ink: '#1e1d1b',
+    hue: 262,
     sat: 16,
   }),
-  makeTheme({
-    id: 'moss',
-    name: 'Moss Field',
-    note: 'Rêu đồng, xanh rừng trầm và khô.',
-    family: 'calm',
-    accent: '#4e6b2f',
-    ink: '#59614f',
-    hue: 92,
-    sat: 10,
-  }),
-  makeTheme({
-    id: 'coffee',
-    name: 'Coffee House',
-    note: 'Cà phê sữa, giấy kraft và mực nâu.',
-    family: 'warm',
-    accent: '#7a5230',
-    ink: '#665c50',
-    hue: 30,
-    sat: 12,
-  }),
-  makeTheme({
-    id: 'neon',
-    name: 'Neon Terminal',
-    note: 'Magenta neon, dành cho chế độ tối.',
-    family: 'bold',
-    accent: '#d61f8a',
-    ink: '#626b78',
-    hue: 286,
-    sat: 10,
-    darkHue: 290,
-  }),
-  makeTheme({
-    id: 'lavender',
-    name: 'Lavender Lab',
-    note: 'Oải hương, mềm và có nhịp thở.',
-    family: 'calm',
-    accent: '#7251b5',
-    ink: '#645f74',
-    hue: 266,
-    sat: 14,
-  }),
-  makeTheme({
-    id: 'crimson',
-    name: 'Crimson Ledger',
-    note: 'Đỏ son, dứt khoát như một dấu triện.',
-    family: 'bold',
-    accent: '#b32636',
-    ink: '#655a5a',
-    hue: 355,
-    sat: 14,
-  }),
-  makeTheme({
-    id: 'desert',
-    name: 'Desert Sun',
-    note: 'Nắng sa mạc, hổ phách và cát.',
-    family: 'warm',
-    accent: '#b06a12',
-    ink: '#6a5f4e',
-    hue: 34,
-    sat: 20,
-  }),
-  makeTheme({
-    id: 'midnight',
-    name: 'Midnight Ink',
-    note: 'Mực đêm xanh, lạnh và sâu.',
-    family: 'cool',
-    accent: '#4356a8',
-    ink: '#59627a',
-    hue: 230,
-    sat: 14,
-    darkHue: 232,
-  }),
-];
+]
 
 export const THEME_FAMILIES = [
   { id: 'all', label: 'Tất cả' },
@@ -332,9 +158,9 @@ export const THEME_FAMILIES = [
 export const TYPE_PAIRS = [
   {
     id: 'journal',
-    name: 'Journal',
+    name: 'Sketch Sans',
     note: 'Serif học thuật + UI Việt + mono số liệu.',
-    display: '"Source Serif 4", Georgia, Cambria, serif',
+    display: "'Be Vietnam Pro', system-ui, sans-serif",
     sans: '"Be Vietnam Pro", Inter, system-ui, -apple-system, "Segoe UI", sans-serif',
     mono: '"Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
     sample: 'PT',
@@ -409,6 +235,26 @@ export const SHAPES = [
 /* ------------------------------------------------------------------ */
 
 export const EFFECT_GROUPS = [
+  {
+    key: 'transition',
+    label: 'Chuyển trang',
+    note: 'Cách trang mới xuất hiện khi đổi mục. Tốc độ của riêng từng kiểu ghi trong mỗi lựa chọn.',
+    options: [
+      { value: 'none', label: 'Không hiệu ứng', note: 'Trang hiện ngay · 0ms.' },
+      { value: 'settle', label: 'Lên nhẹ', note: 'Fade + trượt lên theo nhịp Chuyển động bên dưới.' },
+      { value: 'fade', label: 'Mờ dần', note: 'Chỉ opacity · 260ms.' },
+      { value: 'slide-up', label: 'Trượt lên', note: 'Từ dưới trượt vào · 340ms.' },
+      { value: 'slide-down', label: 'Trượt xuống', note: 'Từ trên thả xuống · 340ms.' },
+      { value: 'slide-left', label: 'Trượt trái', note: 'Từ phải trượt vào · 340ms.' },
+      { value: 'slide-right', label: 'Trượt phải', note: 'Từ trái trượt vào · 340ms.' },
+      { value: 'scale', label: 'Phóng nhẹ', note: 'Scale 0.97 → 1 kèm fade · 300ms.' },
+      { value: 'blur', label: 'Mờ nét', note: 'Nhòe dần nét + trượt nhẹ · 380ms.' },
+      { value: 'flip', label: 'Lật trang', note: 'Xoay 3D nhẹ quanh trục ngang · 440ms.' },
+      { value: 'bounce', label: 'Nảy nhẹ', note: 'Vượt đà rồi đứng lại · 540ms.' },
+      { value: 'wipe', label: 'Quét ngang', note: 'Clip-path quét như mở màn · 400ms.' },
+      { value: 'stagger', label: 'Từng khối', note: 'Các khối lần lượt hiện · 300ms, lệch 45ms/khối.' },
+    ],
+  },
   {
     key: 'motion',
     label: 'Chuyển động',
@@ -855,18 +701,24 @@ export function getGlassShapeLabel(shape) {
 
 export const DEFAULT_CUSTOMIZATION = {
   version: 1,
-  themeId: 'protocol',
+  themeId: 'sketch-classic',
   typeId: 'journal',
   shapeId: 'drafted',
   accentOverride: null,
   material: 'standard',
   glassComponents: DEFAULT_GLASS_COMPONENTS,
   effects: {
+    transition: 'settle',
     motion: 'subtle',
     bg: 'radial',
     texture: 'none',
     cursor: 'none',
     hover: 'border',
+  },
+  appearance: {
+    mode: 'system',
+    background: null,
+    brightness: 100,
   },
   components: {
     button: 'solid',
@@ -934,10 +786,20 @@ export function getComponentLabel(groupKey, value) {
   return group?.options.find((option) => option.value === value)?.label || value;
 }
 
+function normalizeAppearance(raw) {
+  const brightness = Number(raw?.brightness);
+  return {
+    mode: ['light', 'dark', 'system'].includes(raw?.mode) ? raw.mode : 'system',
+    background: normalizeHex(raw?.background) || null,
+    brightness: Number.isFinite(brightness) ? Math.min(130, Math.max(60, brightness)) : 100,
+  };
+}
+
 export function normalizeCustomization(input) {
   const base = {
     ...DEFAULT_CUSTOMIZATION,
     effects: { ...DEFAULT_CUSTOMIZATION.effects },
+    appearance: { ...DEFAULT_CUSTOMIZATION.appearance },
     components: { ...DEFAULT_CUSTOMIZATION.components },
     glassComponents: Object.fromEntries(
       GLASS_COMPONENT_DEFS.map((item) => [item.key, { ...DEFAULT_GLASS_COMPONENTS[item.key] }]),
@@ -953,6 +815,7 @@ export function normalizeCustomization(input) {
     shapeId: SHAPE_BY_ID.has(input.shapeId) ? input.shapeId : base.shapeId,
     accentOverride: normalizeHex(input.accentOverride) || null,
     material: input.material === 'liquid' ? 'liquid' : 'standard',
+    appearance: normalizeAppearance(input.appearance),
     glassComponents: Object.fromEntries(
       GLASS_COMPONENT_DEFS.map((item) => [
         item.key,
@@ -975,6 +838,7 @@ export function normalizeCustomization(input) {
 
 export function countActiveEffects(effects) {
   let count = 0;
+  if (effects.transition && effects.transition !== 'settle') count += 1;
   if (effects.motion !== 'subtle') count += 1;
   if (effects.bg !== 'radial') count += 1;
   if (effects.texture !== 'none') count += 1;

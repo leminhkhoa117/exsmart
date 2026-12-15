@@ -8,6 +8,8 @@ use futures_util::StreamExt;
 
 use crate::{app::AppState, error::AppError};
 
+use super::text::{find_ascii_ci, tag_name};
+
 pub fn normalize_text(value: &str) -> String {
     let replaced: String = value
         .chars()
@@ -121,33 +123,24 @@ const SCRUB_TAGS: [&str; 11] = [
     "button",
 ];
 
-fn tag_name(tag: &str) -> String {
-    tag.trim_start_matches('/')
-        .trim_start()
-        .chars()
-        .take_while(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == ':')
-        .collect::<String>()
-        .to_lowercase()
-}
 
 fn strip_markup(input: &str, scrub: &[&str]) -> String {
-    let lower = input.to_lowercase();
-    let mut out = String::with_capacity(input.len());
     let bytes = input.as_bytes();
+    let mut out = String::with_capacity(input.len());
     let mut i = 0usize;
     while i < bytes.len() {
         if bytes[i] == b'<' {
-            let Some(close_rel) = lower[i..].find('>') else {
+            let Some(gt_rel) = bytes[i..].iter().position(|b| *b == b'>') else {
                 break;
             };
-            let tag_inner = &input[i + 1..i + close_rel];
+            let tag_inner = &input[i + 1..i + gt_rel];
             let closing = tag_inner.trim_start().starts_with('/');
             let name = tag_name(tag_inner);
             if !closing && scrub.contains(&name.as_str()) {
                 let close_pat = format!("</{name}");
-                if let Some(end_rel) = lower[i + close_rel..].find(&close_pat) {
-                    if let Some(gt_rel) = lower[i + close_rel + end_rel..].find('>') {
-                        i = i + close_rel + end_rel + gt_rel + 1;
+                if let Some(end) = find_ascii_ci(bytes, close_pat.as_bytes(), i + gt_rel) {
+                    if let Some(gt_rel2) = bytes[end..].iter().position(|b| *b == b'>') {
+                        i = end + gt_rel2 + 1;
                         continue;
                     }
                 }
@@ -176,9 +169,13 @@ fn strip_markup(input: &str, scrub: &[&str]) -> String {
             {
                 out.push('\n');
             }
-            i += close_rel + 1;
+            i += gt_rel + 1;
         } else {
-            let next = lower[i..].find('<').map(|p| i + p).unwrap_or(input.len());
+            let next = bytes[i..]
+                .iter()
+                .position(|b| *b == b'<')
+                .map(|p| i + p)
+                .unwrap_or(bytes.len());
             out.push_str(&input[i..next]);
             i = next;
         }
@@ -187,13 +184,10 @@ fn strip_markup(input: &str, scrub: &[&str]) -> String {
 }
 
 fn extract_section<'a>(html: &'a str, tag: &str) -> Option<&'a str> {
-    let lower = html.to_lowercase();
-    let open = lower.find(&format!("<{tag}"))?;
-    let start = lower[open..].find('>')? + open + 1;
-    let close = lower[start..]
-        .find(&format!("</{tag}>"))
-        .map(|p| start + p)
-        .unwrap_or(html.len());
+    let bytes = html.as_bytes();
+    let open = find_ascii_ci(bytes, format!("<{tag}").as_bytes(), 0)?;
+    let start = bytes[open..].iter().position(|b| *b == b'>')? + open + 1;
+    let close = find_ascii_ci(bytes, format!("</{tag}>").as_bytes(), start).unwrap_or(html.len());
     Some(&html[start..close])
 }
 
@@ -225,27 +219,30 @@ pub fn xml_to_text(xml: &str) -> String {
     let mut content = extract_section(xml, "body").unwrap_or(xml).to_string();
     for tag in ["ref-list", "back"] {
         loop {
-            let lower = content.to_lowercase();
-            let Some(open) = lower.find(&format!("<{tag}")) else {
-                break;
+            let range = {
+                let bytes = content.as_bytes();
+                let Some(open) = find_ascii_ci(bytes, format!("<{tag}").as_bytes(), 0) else {
+                    break;
+                };
+                let Some(close_start) =
+                    find_ascii_ci(bytes, format!("</{tag}>").as_bytes(), open)
+                else {
+                    break;
+                };
+                open..(close_start + tag.len() + 3).min(content.len())
             };
-            let Some(close) = lower[open..].find(&format!("</{tag}>")) else {
-                break;
-            };
-            let end = open + close + tag.len() + 3;
-            content.replace_range(open..end.min(content.len()), " ");
+            content.replace_range(range, " ");
         }
     }
     let mut out = String::with_capacity(content.len());
-    let lower = content.to_lowercase();
     let bytes = content.as_bytes();
     let mut i = 0usize;
     while i < bytes.len() {
         if bytes[i] == b'<' {
-            let Some(close_rel) = lower[i..].find('>') else {
+            let Some(gt_rel) = bytes[i..].iter().position(|b| *b == b'>') else {
                 break;
             };
-            let raw_tag = &content[i + 1..i + close_rel];
+            let raw_tag = &content[i + 1..i + gt_rel];
             let name = tag_name(raw_tag);
             let closing = raw_tag.trim_start().starts_with('/');
             if name == "table-wrap" && !closing {
@@ -271,9 +268,13 @@ pub fn xml_to_text(xml: &str) -> String {
             } else {
                 out.push(' ');
             }
-            i += close_rel + 1;
+            i += gt_rel + 1;
         } else {
-            let next = lower[i..].find('<').map(|p| i + p).unwrap_or(content.len());
+            let next = bytes[i..]
+                .iter()
+                .position(|b| *b == b'<')
+                .map(|p| i + p)
+                .unwrap_or(bytes.len());
             out.push_str(&content[i..next]);
             i = next;
         }
@@ -282,9 +283,8 @@ pub fn xml_to_text(xml: &str) -> String {
 }
 
 pub fn extract_html_title(html: &str) -> String {
-    let lower = html.to_lowercase();
     for marker in ["og:title", "twitter:title"] {
-        if let Some(pos) = lower.find(marker) {
+        if let Some(pos) = find_ascii_ci(html.as_bytes(), marker.as_bytes(), 0) {
             let slice = &html[pos..];
             if let Some(content_pos) = slice.find("content=") {
                 let after = &slice[content_pos + "content=".len()..];

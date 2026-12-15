@@ -71,6 +71,16 @@ services:
       - "try { printjson(rs.initiate({_id:'rs0', members:[{_id:0, host:'mongo-test:27017'}]})) } catch(e) { print('rs already initiated: '+e.code) }"
     restart: "no"
 
+  # Volume uploads tao tu lan chay cu co the thuoc root; app chay uid 10001 nen
+  # khong ghi duoc. One-shot nay chown truoc khi server khoi dong.
+  uploads-init:
+    image: alpine:3.20
+    container_name: pt-brain-uploads-init
+    command: ["sh", "-c", "chown -R 10001:10001 /app/uploads"]
+    volumes:
+      - uploads_data:/app/uploads
+    restart: "no"
+
   server:
     build:
       context: .
@@ -120,6 +130,8 @@ services:
         condition: service_healthy
       mongo-init:
         condition: service_completed_successfully
+      uploads-init:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:$${PORT:-4000}/api/ready"]
       interval: 10s
@@ -149,6 +161,10 @@ services:
     volumes:
       - ./client/src:/app/client/src
       - ./shared:/app/shared
+      # Config dev phải vào container ngay khi sửa (thêm dependency/package.json
+      # vẫn cần build lại image để npm ci cài node_modules mới).
+      - ./client/vite.config.js:/app/client/vite.config.js
+      - ./client/index.html:/app/client/index.html
 
   # Fake AI cho E2E (chi dung trong test, khong phai production).
   fake-ai:

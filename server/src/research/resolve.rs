@@ -15,6 +15,7 @@ use super::metadata::{
     semantic_scholar_candidates, unpaywall_by_doi, Identifier, OaCandidate,
 };
 use super::pdf::{fetch_first_readable_pdf, parse_pdf_async};
+use super::text::looks_like_binary_garbage;
 
 #[derive(Debug, Clone)]
 pub struct ResolvedWork {
@@ -175,8 +176,26 @@ pub async fn resolve_work_by_doi(
         )
         .await
         {
-            let extracted = html_to_text(&String::from_utf8_lossy(&page.bytes));
-            if extracted.chars().count() >= 5000 {
+            // Landing có thể trả thẳng PDF (MDPI/Unpaywall hay gặp): khi đó
+            // phải bóc text bằng pdf parser, tuyệt đối không lossy-decode
+            // bytes PDF thành "toàn văn" — facts sẽ trích từ rác nhị phân.
+            let looks_pdf = page.bytes[..page.bytes.len().min(1024)]
+                .windows(5)
+                .any(|w| w == b"%PDF-");
+            let extracted = if looks_pdf {
+                match parse_pdf_async(&page.bytes, "").await {
+                    Ok(parsed) if parsed.text.chars().count() > 800 => parsed.text,
+                    _ => String::new(),
+                }
+            } else {
+                html_to_text(&String::from_utf8_lossy(&page.bytes))
+            };
+            let enough = if looks_pdf {
+                extracted.chars().count() > 800
+            } else {
+                extracted.chars().count() >= 5000
+            };
+            if enough && !looks_like_binary_garbage(&extracted) {
                 text = extracted;
                 source_kind = "open_access_fulltext".to_string();
             }
@@ -248,6 +267,9 @@ pub async fn resolve_work_by_doi(
                 }
             }
         }
+    }
+    if looks_like_binary_garbage(&text) {
+        text.clear();
     }
     if text.chars().count() < 500 {
         return Err(fulltext_required_error(

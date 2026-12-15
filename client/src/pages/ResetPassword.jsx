@@ -1,12 +1,70 @@
-import { useState } from 'react';
+import { forwardRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import * as stylex from '@stylexjs/stylex';
+import { sketch } from '../styles/tokens.stylex.js';
 import AuthShell from '../components/AuthShell.jsx';
-import { Alert, Field, Spinner } from '../components/ui.jsx';
+import { Alert, Button, Field, Spinner } from '../components/ui.jsx';
 import { resetPasswordSchema } from '../lib/schemas.js';
 import { resetPasswordRequest } from '../api/auth.js';
 import { getErrorMessage } from '../api/client.js';
+
+const INPUT_CLASS =
+  'input focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1e1d1b] dark:focus-visible:outline-[#ffd84d]';
+const PASSWORD_INPUT_CLASS = INPUT_CLASS + ' pr-16';
+
+const styles = stylex.create({
+  form: { display: 'flex', flexDirection: 'column', gap: 16 },
+  link: {
+    fontWeight: 700,
+    color: sketch.ink,
+    textDecorationLine: 'underline',
+    textDecorationColor: sketch.red,
+    textDecorationThickness: 2,
+    textUnderlineOffset: 3,
+    ':hover': { textDecorationColor: sketch.ink },
+  },
+  passwordWrap: { position: 'relative' },
+  toggle: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    right: 0,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: 44,
+    paddingLeft: 12,
+    paddingRight: 12,
+    borderStyle: 'none',
+    backgroundColor: 'transparent',
+    cursor: 'pointer',
+    fontFamily: sketch.fontSans,
+    fontSize: 12,
+    fontWeight: 700,
+    color: sketch.inkSoft,
+    ':hover': { color: sketch.ink },
+  },
+});
+
+/** Ô mật khẩu có nút hiện/ẩn; forwardRef để react-hook-form và Field gắn id/aria lên đúng <input>. */
+const PasswordInput = forwardRef(function PasswordInput({ show, onToggle, ...props }, ref) {
+  return (
+    <div {...stylex.props(styles.passwordWrap)}>
+      <input ref={ref} {...props} className={PASSWORD_INPUT_CLASS} type={show ? 'text' : 'password'} />
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-label={show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+        aria-pressed={show}
+        {...stylex.props(styles.toggle)}
+      >
+        {show ? 'Ẩn' : 'Hiện'}
+      </button>
+    </div>
+  );
+});
 
 export default function ResetPassword() {
   const [searchParams] = useSearchParams();
@@ -35,7 +93,7 @@ export default function ResetPassword() {
       subtitle="Chọn mật khẩu mới cho tài khoản của bạn. Tất cả thiết bị khác sẽ bị đăng xuất."
       footer={
         <>
-          <Link className="font-semibold text-brand-600 hover:underline dark:text-brand-400" to="/login">
+          <Link {...stylex.props(styles.link)} to="/login">
             Quay lại đăng nhập
           </Link>
         </>
@@ -44,50 +102,40 @@ export default function ResetPassword() {
       {!token ? (
         <Alert tone="danger">
           Link đặt lại mật khẩu không hợp lệ. Hãy{' '}
-          <Link className="font-semibold underline" to="/forgot-password">
+          <Link {...stylex.props(styles.link)} to="/forgot-password">
             yêu cầu link mới
           </Link>
           .
         </Alert>
       ) : (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <form onSubmit={handleSubmit(onSubmit)} {...stylex.props(styles.form)} noValidate>
           {errors.root?.message && <Alert tone="danger">{errors.root.message}</Alert>}
           <Field
             label="Mật khẩu mới"
             hint="Tối thiểu 10 ký tự, có chữ cái và chữ số."
             error={errors.newPassword?.message}
           >
-            <div className="relative">
-              <input
-                className="input pr-16"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="new-password"
-                placeholder="••••••••"
-                {...register('newPassword')}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((value) => !value)}
-                className="absolute inset-y-0 right-0 px-3 text-[11px] font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
-                aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-              >
-                {showPassword ? 'Ẩn' : 'Hiện'}
-              </button>
-            </div>
+            <PasswordInput
+              show={showPassword}
+              onToggle={() => setShowPassword((value) => !value)}
+              autoComplete="new-password"
+              placeholder="••••••••"
+              {...register('newPassword')}
+            />
           </Field>
           <Field label="Nhập lại mật khẩu mới" error={errors.confirmPassword?.message}>
             <input
-              className="input"
+              className={INPUT_CLASS}
               type={showPassword ? 'text' : 'password'}
               autoComplete="new-password"
               placeholder="••••••••"
               {...register('confirmPassword')}
             />
           </Field>
-          <button type="submit" className="btn-primary w-full" disabled={isSubmitting}>
-            {isSubmitting ? <Spinner className="h-4 w-4 text-white" /> : null}
+          <Button type="submit" className="w-full" disabled={isSubmitting}>
+            {isSubmitting ? <Spinner className="h-4 w-4" /> : null}
             Đặt lại mật khẩu
-          </button>
+          </Button>
         </form>
       )}
     </AuthShell>

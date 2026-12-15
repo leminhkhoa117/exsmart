@@ -55,19 +55,40 @@
 
 .atlas-panel-scroll,
 .atlas-detail-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(var(--ts-line-strong) / 0.5) transparent;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+/* Firefox: thanh cuộn mảnh, màu theo theme. Chrome/Edge dùng pseudo-element
+   bên dưới; đặt scrollbar-width ở đó sẽ khiến Chrome bỏ qua phần tuỳ biến. */
+@supports not selector(::-webkit-scrollbar) {
+  .atlas-panel-scroll,
+  .atlas-detail-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--ts-line-strong) / 0.65) transparent;
+  }
 }
 
 .atlas-panel-scroll::-webkit-scrollbar,
 .atlas-detail-scroll::-webkit-scrollbar {
-  width: 5px;
+  width: 7px;
+}
+
+.atlas-panel-scroll::-webkit-scrollbar-track,
+.atlas-detail-scroll::-webkit-scrollbar-track {
+  background: rgb(var(--ts-line) / 0.18);
+  border-radius: 999px;
 }
 
 .atlas-panel-scroll::-webkit-scrollbar-thumb,
 .atlas-detail-scroll::-webkit-scrollbar-thumb {
-  background: rgb(var(--ts-line-strong) / 0.5);
+  background: rgb(var(--ts-line-strong) / 0.7);
   border-radius: 999px;
+}
+
+.atlas-panel-scroll::-webkit-scrollbar-thumb:hover,
+.atlas-detail-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--ts-line-strong));
 }
 
 .atlas-range {

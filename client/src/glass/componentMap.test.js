@@ -10,12 +10,12 @@ function element(classes = [], closest = {}) {
 }
 
 test('nút primary giữ tinted kể cả khi nằm trong chrome', () => {
-  const el = element(['btn-primary'], { '.app-header, .app-shell': {} });
+  const el = element(['btn-primary'], { '.app-header, .app-drawer': {} });
   assert.equal(buttonVariant(el, 'clear'), 'tinted');
 });
 
-test('nút icon trong top bar / sidebar dùng clear thay vì tinted', () => {
-  const el = element([], { '.app-header, .app-shell': {} });
+test('nút icon trong top bar / drawer dùng clear thay vì tinted', () => {
+  const el = element([], { '.app-header, .app-drawer': {} });
   assert.equal(buttonVariant(el, 'tinted'), 'clear');
 });
 

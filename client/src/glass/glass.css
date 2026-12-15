@@ -412,13 +412,10 @@ html.dark[data-material='liquid']
   color: rgb(var(--ts-ink-300));
 }
 
-/* Email trong sidebar là 11px; 40% trắng không đủ đọc trên kính shell. */
-html[data-material='liquid'] .app-shell .sidebar-user-email {
-  color: rgb(255 255 255 / 0.58);
-}
-
-/* Shell luôn là khối tối để nav trắng giữ tương phản, kể cả ở Liquid sáng.
-   Ép tint theo shell để variant clear/tinted không làm sidebar trắng xóa. */
+/* Sidebar trái đã bỏ (đợt sketch): khóa 'sidebar' trong componentMap giờ
+   áp cho drawer mobile (.app-drawer), nên rule dưới đây vẫn cần giữ.
+   Shell luôn là khối tối để nav trắng giữ tương phản, kể cả ở Liquid sáng.
+   Ép tint theo shell để variant clear/tinted không làm drawer trắng xóa. */
 html[data-material='liquid'] .lg.lg[data-lg-component='sidebar'] {
   --lg-ink: rgb(var(--ts-shell));
   --lg-dense: 0.98;
@@ -530,12 +527,6 @@ html.dark[data-material='liquid']
       rgba(255, 255, 255, 0.06) 100%
     )
     center / 100% 100% no-repeat;
-}
-
-html[data-material='liquid'] .lg.lg[data-lg-component='card'] .panel-header {
-  border-top-left-radius: inherit;
-  border-top-right-radius: inherit;
-  background: transparent;
 }
 
 html[data-material='liquid'] .lg.lg[data-lg-component='card'] .panel {

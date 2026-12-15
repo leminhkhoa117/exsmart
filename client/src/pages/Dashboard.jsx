@@ -1,19 +1,179 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, Badge, Field, Icon, LoadingBlock, Panel, PageHeader, Stat } from '../components/ui.jsx';
+import * as stylex from '@stylexjs/stylex';
+import { sketch } from '../styles/tokens.stylex.js';
+import { Alert, Badge, Button, Field, Icon, Input, LoadingBlock, Panel, PageHeader, Stat } from '../components/ui.jsx';
 import WeightChart from '../components/WeightChart.jsx';
 import Heatmap from '../components/Heatmap.jsx';
 import { fetchSummary, saveMetric } from '../api/metrics.js';
 import { getCurriculum } from '../api/curriculum.js';
 import LearningTodayCard from '../learning/LearningTodayCard.jsx';
-import Glass from '../glass/Glass.jsx';
-import { SMALL_GLASS_OPTICS } from '../glass/config.js';
 import { getErrorMessage } from '../api/client.js';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { calorieTarget } from '@shared/calculators/index.js';
 import { formatLongDate, todayKey } from '../lib/date.js';
 import { formatNumber, formatSigned, GOAL_LABELS } from '../lib/format.js';
+
+const styles = stylex.create({
+  alertWrap: { marginBottom: 16 },
+  warnings: { display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 16 },
+  metaSlash: { color: sketch.inkMuted },
+  metricSection: {
+    backgroundColor: sketch.surface,
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    borderRadius: sketch.radiusCard,
+    boxShadow: `5px 5px 0 ${sketch.shadow}`,
+    overflow: 'hidden',
+  },
+  metricGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+    gap: 2,
+    backgroundColor: sketch.lineSoft,
+    '@media (min-width: 768px)': { gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' },
+  },
+  metricCell: { backgroundColor: sketch.surface },
+  metricCellFirst: { boxShadow: `inset 0 3px 0 ${sketch.yellow}` },
+  learnWrap: { marginTop: 16 },
+  mainGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    alignItems: 'start',
+    gap: 16,
+    marginTop: 16,
+    '@media (min-width: 768px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+    '@media (min-width: 1280px)': { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' },
+  },
+  chartSpan: {
+    '@media (min-width: 1280px)': { gridColumn: 'span 2' },
+  },
+  sideStack: { display: 'flex', flexDirection: 'column', gap: 16 },
+  quickRow: { display: 'flex', alignItems: 'flex-end', gap: 8 },
+  quickField: { flexGrow: 1, minWidth: 0 },
+  quickInput: {
+    fontFamily: sketch.fontMono,
+    fontSize: 15,
+    '@media (max-width: 767px)': { minHeight: 44 },
+  },
+  goalList: { margin: 0 },
+  goalRow: {
+    display: 'flex',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    gap: 16,
+    paddingTop: 10,
+    paddingBottom: 10,
+    paddingLeft: 16,
+    paddingRight: 16,
+    borderBottomWidth: 1,
+    borderBottomStyle: 'dashed',
+    borderBottomColor: sketch.lineSoft,
+    fontSize: 12.5,
+    '@media (min-width: 640px)': { paddingLeft: 20, paddingRight: 20 },
+  },
+  goalRowLast: { borderBottomWidth: 0 },
+  goalTerm: { color: sketch.inkSoft, margin: 0 },
+  goalValue: { fontWeight: 600, color: sketch.ink, margin: 0 },
+  goalValueNum: { fontWeight: 600, color: sketch.ink, margin: 0, fontFamily: sketch.fontMono, fontVariantNumeric: 'tabular-nums' },
+  bottomGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    gap: 16,
+    marginTop: 16,
+    '@media (min-width: 1024px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+  },
+  stepsList: { listStyle: 'none', margin: 0, padding: 0 },
+  stepRow: {
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: 12,
+    paddingTop: 12,
+    paddingBottom: 12,
+    paddingLeft: 16,
+    paddingRight: 16,
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: sketch.lineSoft,
+    ':hover': { backgroundColor: sketch.surface2 },
+    '@media (min-width: 640px)': { paddingLeft: 20, paddingRight: 20 },
+  },
+  stepRowLast: { borderBottomWidth: 0 },
+  stepNum: {
+    marginTop: 2,
+    minWidth: 28,
+    textAlign: 'center',
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    borderRadius: 8,
+    backgroundColor: sketch.yellowSoft,
+    color: sketch.ink,
+    paddingTop: 2,
+    paddingBottom: 2,
+    paddingLeft: 6,
+    paddingRight: 6,
+    fontFamily: sketch.fontMono,
+    fontSize: 11,
+    fontWeight: 600,
+    fontVariantNumeric: 'tabular-nums',
+    flexShrink: 0,
+  },
+  stepBody: {
+    flexGrow: 1,
+    minWidth: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: 2,
+    '@media (min-width: 640px)': {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 12,
+    },
+  },
+  stepText: {
+    margin: 0,
+    fontSize: 12.5,
+    lineHeight: 1.6,
+    color: sketch.inkSoft,
+  },
+  stepLink: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    gap: 4,
+    minHeight: 44,
+    flexShrink: 0,
+    paddingLeft: 0,
+    paddingRight: 0,
+    fontFamily: sketch.fontMono,
+    fontSize: 11,
+    fontWeight: 600,
+    textTransform: 'uppercase',
+    letterSpacing: '0.08em',
+    color: sketch.successText,
+    textDecoration: 'none',
+    ':hover': { textDecoration: 'underline' },
+    '@media (min-width: 640px)': { minHeight: 36, paddingLeft: 8, paddingRight: 8 },
+  },
+  stepsFoot: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: 8,
+    borderTopWidth: 2,
+    borderTopStyle: 'dashed',
+    borderTopColor: sketch.lineSoft,
+    paddingTop: 12,
+    paddingBottom: 12,
+    paddingLeft: 16,
+    paddingRight: 16,
+    '@media (min-width: 640px)': { paddingLeft: 20, paddingRight: 20 },
+  },
+});
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -21,7 +181,7 @@ export default function Dashboard() {
   const [weight, setWeight] = useState('');
   const [notice, setNotice] = useState(null);
 
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error, refetch, isFetching } = useQuery({
     queryKey: ['summary', 90],
     queryFn: () => fetchSummary(90),
   });
@@ -53,13 +213,32 @@ export default function Dashboard() {
     onError: (err) => setNotice({ tone: 'danger', text: getErrorMessage(err) }),
   });
 
-  if (isLoading) return <LoadingBlock />;
+  if (isLoading) {
+    return (
+      <div>
+        <PageHeader title="Hôm nay" />
+        <LoadingBlock />
+      </div>
+    );
+  }
 
   if (error) {
     return (
-      <Alert tone="danger" title="Không tải được dữ liệu">
-        {getErrorMessage(error)}
-      </Alert>
+      <div>
+        <PageHeader
+          title="Hôm nay"
+          subtitle="Chưa tải được dữ liệu tổng quan. Kiểm tra máy chủ rồi thử lại — các trang khác vẫn mở bình thường."
+        />
+        <div {...stylex.props(styles.alertWrap)}>
+          <Alert tone="danger" title="Không tải được dữ liệu">
+            {getErrorMessage(error)}
+          </Alert>
+        </div>
+        <Button variant="secondary" onClick={() => refetch()} disabled={isFetching}>
+          <Icon name="refresh" className="h-3.5 w-3.5" />
+          {isFetching ? 'Đang thử lại…' : 'Thử tải lại'}
+        </Button>
+      </div>
     );
   }
 
@@ -86,6 +265,33 @@ export default function Dashboard() {
     quickSave.mutate({ weightKg: value });
   };
 
+  const nextSteps = [
+    ...(continueLesson
+      ? [
+          {
+            text: `Tiếp tục học giáo trình PT: ${continueLesson.title} (${continueLesson.minutes} phút).`,
+            to: `/learn?lesson=${continueLesson.slug}`,
+            action: 'Mở bài học',
+          },
+        ]
+      : []),
+    {
+      text: 'Cân mỗi sáng sau khi thức dậy, cùng điều kiện để giảm nhiễu.',
+      to: '/body-log',
+      action: 'Ghi cân nặng',
+    },
+    {
+      text: 'Đo vòng bụng / cổ 1–2 lần mỗi tuần để theo dõi % mỡ và FFMI.',
+      to: '/body-log',
+      action: 'Nhập số đo',
+    },
+    {
+      text: 'Chốt calo mục tiêu và macro trước khi lên giáo án.',
+      to: '/calculators',
+      action: 'Máy tính TDEE',
+    },
+  ];
+
   return (
     <div>
       <PageHeader
@@ -98,32 +304,26 @@ export default function Dashboard() {
         meta={
           <>
             <span>{formatLongDate(todayKey())}</span>
-            <span className="text-slate-300 dark:text-slate-600">/</span>
+            <span {...stylex.props(styles.metaSlash)}>/</span>
             <span>Mục tiêu: {GOAL_LABELS[goal] || 'Duy trì'}</span>
           </>
         }
         actions={
           <>
-            <Glass
-              as={Link}
-              to="/body-log"
-              variant="tinted"
-              optics={SMALL_GLASS_OPTICS}
-              className="btn-primary"
-            >
+            <Button as={Link} to="/body-log" variant="primary">
               <Icon name="plus" className="h-3.5 w-3.5" />
               Ghi số đo
-            </Glass>
-            <Link to="/training?tab=workout" className="btn-secondary">
+            </Button>
+            <Button as={Link} to="/training?tab=workout" variant="secondary">
               <Icon name="dumbbell" className="h-3.5 w-3.5" />
               Log buổi tập
-            </Link>
+            </Button>
           </>
         }
       />
 
       {profileMissing && (
-        <div className="mb-4">
+        <div {...stylex.props(styles.alertWrap)}>
           <Alert tone="warning" title="Hồ sơ chưa đủ để tính chỉ số">
             Cần giới tính, ngày sinh và chiều cao để tính BMR, TDEE, % mỡ và FFMI.{' '}
             <Link to="/settings" className="link">
@@ -134,7 +334,7 @@ export default function Dashboard() {
       )}
 
       {warnings.length > 0 && (
-        <div className="mb-4 space-y-1.5">
+        <div {...stylex.props(styles.warnings)}>
           {warnings.map((w) => (
             <Alert
               key={w.code}
@@ -146,10 +346,10 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* Signature: ruled measurement strip */}
-      <section className="panel overflow-hidden p-0" aria-label="Chỉ số mới nhất">
-        <div className="metric-grid grid grid-cols-2 gap-px bg-line md:grid-cols-4 dark:bg-white/[0.08]">
-          <div className="border-t-2 border-t-pine-600 bg-surface dark:border-t-pine-400">
+      {/* Dải chỉ số mới nhất */}
+      <section {...stylex.props(styles.metricSection)} aria-label="Chỉ số mới nhất">
+        <div {...stylex.props(styles.metricGrid)}>
+          <div {...stylex.props(styles.metricCell, styles.metricCellFirst)}>
             <Stat
               label="Cân nặng"
               value={latest ? formatNumber(latest.weightKg, 1) : '—'}
@@ -163,7 +363,7 @@ export default function Dashboard() {
               icon="scale"
             />
           </div>
-          <div className="bg-surface">
+          <div {...stylex.props(styles.metricCell)}>
             <Stat
               label="TB 7 ngày"
               value={trend.length ? formatNumber(trend.at(-1).ma7, 1) : '—'}
@@ -173,7 +373,7 @@ export default function Dashboard() {
               icon="activity"
             />
           </div>
-          <div className="bg-surface">
+          <div {...stylex.props(styles.metricCell)}>
             <Stat
               label="Tốc độ đổi"
               value={rate ? formatNumber(rate.weeklyRatePct, 2) : '—'}
@@ -188,7 +388,7 @@ export default function Dashboard() {
               icon="flame"
             />
           </div>
-          <div className="bg-surface">
+          <div {...stylex.props(styles.metricCell)}>
             <Stat
               label="% mỡ cơ thể"
               value={bodyFat ? formatNumber(bodyFat, 1) : '—'}
@@ -207,13 +407,13 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <div className="mt-4">
+      <div {...stylex.props(styles.learnWrap)}>
         <LearningTodayCard />
       </div>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div {...stylex.props(styles.mainGrid)}>
         <Panel
-          className="xl:col-span-2"
+          className={stylex.props(styles.chartSpan).className}
           title="Xu hướng cân nặng"
           note="Đường liền là cân nặng; đường nét đứt là trung bình trượt 7 ngày."
           actions={<Badge>90 ngày</Badge>}
@@ -221,27 +421,29 @@ export default function Dashboard() {
           <WeightChart data={trend} height={280} />
         </Panel>
 
-        <div className="space-y-4">
+        <div {...stylex.props(styles.sideStack)}>
           <Panel title="Ghi nhanh" note="Chỉ cân nặng là bắt buộc. Số đo khác nằm ở trang Theo dõi cơ thể.">
             <form onSubmit={onQuickSave}>
-              <Field label="Cân nặng hôm nay (kg)">
-                <div className="flex gap-2">
-                  <input
-                    className="input num text-[15px]"
-                    type="number"
-                    inputMode="decimal"
-                    step="0.1"
-                    min="20"
-                    max="400"
-                    placeholder={latest ? String(latest.weightKg) : '72.5'}
-                    value={weight}
-                    onChange={(e) => setWeight(e.target.value)}
-                  />
-                  <button type="submit" className="btn-primary" disabled={quickSave.isPending}>
-                    {quickSave.isPending ? 'Đang lưu…' : 'Lưu'}
-                  </button>
+              <div {...stylex.props(styles.quickRow)}>
+                <div {...stylex.props(styles.quickField)}>
+                  <Field label="Cân nặng hôm nay (kg)">
+                    <Input
+                      className={stylex.props(styles.quickInput).className}
+                      type="number"
+                      inputMode="decimal"
+                      step="0.1"
+                      min="20"
+                      max="400"
+                      placeholder={latest ? String(latest.weightKg) : '72.5'}
+                      value={weight}
+                      onChange={(e) => setWeight(e.target.value)}
+                    />
+                  </Field>
                 </div>
-              </Field>
+                <Button type="submit" variant="primary" disabled={quickSave.isPending}>
+                  {quickSave.isPending ? 'Đang lưu…' : 'Lưu'}
+                </Button>
+              </div>
             </form>
             {notice && (
               <Alert tone={notice.tone} className="mt-3">
@@ -251,22 +453,20 @@ export default function Dashboard() {
           </Panel>
 
           <Panel title="Mục tiêu hiện tại" flush>
-            <dl className="divide-y divide-line text-[12.5px] dark:divide-white/[0.07]">
-              <div className="flex items-baseline justify-between gap-4 px-4 py-2.5 sm:px-5">
-                <dt className="text-slate-500 dark:text-slate-400">Mục tiêu</dt>
-                <dd className="font-medium text-slate-900 dark:text-slate-100">
-                  {GOAL_LABELS[goal] || 'Duy trì'}
-                </dd>
+            <dl {...stylex.props(styles.goalList)}>
+              <div {...stylex.props(styles.goalRow)}>
+                <dt {...stylex.props(styles.goalTerm)}>Mục tiêu</dt>
+                <dd {...stylex.props(styles.goalValue)}>{GOAL_LABELS[goal] || 'Duy trì'}</dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4 px-4 py-2.5 sm:px-5">
-                <dt className="text-slate-500 dark:text-slate-400">TDEE ước tính</dt>
-                <dd className="num text-slate-900 dark:text-slate-100">
+              <div {...stylex.props(styles.goalRow)}>
+                <dt {...stylex.props(styles.goalTerm)}>TDEE ước tính</dt>
+                <dd {...stylex.props(styles.goalValueNum)}>
                   {tdee ? `${formatNumber(tdee, 0)} kcal` : '—'}
                 </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-4 px-4 py-2.5 sm:px-5">
-                <dt className="text-slate-500 dark:text-slate-400">Calo mục tiêu</dt>
-                <dd className="num text-slate-900 dark:text-slate-100">
+              <div {...stylex.props(styles.goalRow, styles.goalRowLast)}>
+                <dt {...stylex.props(styles.goalTerm)}>Calo mục tiêu</dt>
+                <dd {...stylex.props(styles.goalValueNum)}>
                   {targets ? `${formatNumber(targets.min, 0)}–${formatNumber(targets.max, 0)}` : '—'}
                 </dd>
               </div>
@@ -275,82 +475,57 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div {...stylex.props(styles.bottomGrid)}>
         <Panel
           title="Lịch nhập liệu"
           note={`${data?.count || 0} ngày đã lưu trong 8 tuần gần nhất`}
           actions={
-            <Link to="/body-log" className="btn-ghost btn-sm">
+            <Button as={Link} to="/body-log" variant="ghost" size="sm">
               Mở nhật ký
               <Icon name="arrowRight" className="h-3.5 w-3.5" />
-            </Link>
+            </Button>
           }
         >
           <Heatmap logs={trend} />
         </Panel>
 
         <Panel title="Việc nên làm tiếp" note="Theo thứ tự ưu tiên cho tuần này." flush>
-          <ol className="divide-y divide-line dark:divide-white/[0.07]">
-            {[
-              ...(continueLesson
-                ? [
-                    {
-                      text: `Tiếp tục học giáo trình PT: ${continueLesson.title} (${continueLesson.minutes} phút).`,
-                      to: `/learn?lesson=${continueLesson.slug}`,
-                      action: 'Mở bài học',
-                    },
-                  ]
-                : []),
-              {
-                text: 'Cân mỗi sáng sau khi thức dậy, cùng điều kiện để giảm nhiễu.',
-                to: '/body-log',
-                action: 'Ghi cân nặng',
-              },
-              {
-                text: 'Đo vòng bụng / cổ 1–2 lần mỗi tuần để theo dõi % mỡ và FFMI.',
-                to: '/body-log',
-                action: 'Nhập số đo',
-              },
-              {
-                text: 'Chốt calo mục tiêu và macro trước khi lên giáo án.',
-                to: '/calculators',
-                action: 'Máy tính TDEE',
-              },
-            ].map((step, index) => (
+          <ol {...stylex.props(styles.stepsList)}>
+            {nextSteps.map((step, index) => (
               <li
                 key={step.text}
-                className="flex items-start gap-3 px-4 py-3 transition-colors hover:bg-paper-2/40 sm:px-5 dark:hover:bg-white/[0.015]"
+                {...stylex.props(styles.stepRow, index === nextSteps.length - 1 && styles.stepRowLast)}
               >
-                <span className="mt-0.5 rounded bg-paper-2 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
+                <span {...stylex.props(styles.stepNum)}>
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <p className="min-w-0 flex-1 text-[12.5px] leading-relaxed text-slate-600 dark:text-slate-300">
-                  {step.text}
-                </p>
-                <Link
-                  to={step.to}
-                  className="inline-flex min-h-9 shrink-0 items-center gap-1 px-2 shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-pine-700 hover:underline dark:text-pine-300"
-                >
-                  {step.action} →
-                </Link>
+                <div {...stylex.props(styles.stepBody)}>
+                  <p {...stylex.props(styles.stepText)}>{step.text}</p>
+                  <Link to={step.to} {...stylex.props(styles.stepLink)}>
+                    {step.action}
+                    <Icon name="arrowRight" className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </li>
             ))}
           </ol>
-          <div className="flex flex-wrap gap-2 border-t border-line px-4 py-3 dark:border-white/[0.07] sm:px-5">
-            <Link to="/calculators" className="btn-secondary btn-sm">
+          <div {...stylex.props(styles.stepsFoot)}>
+            <Button as={Link} to="/calculators" variant="secondary" size="sm">
               Máy tính chỉ số
-            </Link>
-            <Link to="/muscles" className="btn-ghost btn-sm">
+            </Button>
+            <Button as={Link} to="/muscles" variant="ghost" size="sm">
               <Icon name="target" className="h-3.5 w-3.5" />
               Cơ bắp 3D
-            </Link>
-            <a
+            </Button>
+            <Button
+              as="a"
               href={`${import.meta.env.VITE_API_BASE || '/api'}/metrics/export.csv`}
-              className="btn-ghost btn-sm"
+              variant="ghost"
+              size="sm"
             >
               <Icon name="download" className="h-3.5 w-3.5" />
               Xuất CSV
-            </a>
+            </Button>
           </div>
         </Panel>
       </div>
