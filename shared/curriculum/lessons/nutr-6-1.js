@@ -2,7 +2,7 @@
  * Giảm mỡ thực hành: deficit bền, giữ cơ, giữ sức mạnh.
  *
  * Nguồn: Helms et al. 2014 (E7 — đã kiểm chứng), bài Năng lượng & Protein
- * của app, evidence base PT Brain.
+ * của app, evidence base Exsmart.
  */
 export default {
   slug: 'nutr-6-1',

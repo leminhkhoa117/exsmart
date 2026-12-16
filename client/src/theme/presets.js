@@ -7,7 +7,7 @@ import {
 } from './color.js';
 
 /* ------------------------------------------------------------------ */
-/* Bảng màu gốc — giữ đúng token hiện tại của PT Brain                 */
+/* Bảng màu gốc — giữ đúng token hiện tại của Exsmart                 */
 /* ------------------------------------------------------------------ */
 
 export const PROTOCOL_ACCENT = {

@@ -2,7 +2,7 @@
  * DOMS, mệt mỏi trung ương/ngoại vi và giấc ngủ.
  *
  * Nguồn: Cheung et al. 2003 (cite-only), OpenStax (cite-only),
- * bài Hệ năng lượng & Tăng cơ của PT Brain.
+ * bài Hệ năng lượng & Tăng cơ của Exsmart.
  */
 export default {
   slug: 'phys-5-1',

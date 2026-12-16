@@ -81,6 +81,7 @@ export default {
         sans: ['var(--ts-font-sans)'],
         display: ['var(--ts-font-display)'],
         mono: ['var(--ts-font-mono)'],
+        hand: ["'Dancing Script'", "'Be Vietnam Pro'", 'cursive'],
       },
       borderRadius: {
         sm: radius(3),

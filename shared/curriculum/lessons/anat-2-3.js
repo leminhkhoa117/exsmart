@@ -2,7 +2,7 @@
  * Cơ vai và rotator cuff.
  *
  * Nguồn: Gray's Anatomy (public domain), OpenStax A&P (cite-only),
- * health conditions `shoulder_pain` của PT Brain.
+ * health conditions `shoulder_pain` của Exsmart.
  */
 export default {
   slug: 'anat-2-3',
@@ -52,7 +52,7 @@ PT không chẩn đoán — nhưng nhận ra mẫu chuyển động nguy cơ nà
     },
     {
       heading: 'Điều chỉnh cho khách đau vai',
-      body: `Quy tắc thực hành khi khách có tiền sử đau vai (kèm quy tắc an toàn đã có trong PT Brain khi lập giáo án):
+      body: `Quy tắc thực hành khi khách có tiền sử đau vai (kèm quy tắc an toàn đã có trong Exsmart khi lập giáo án):
 
 1. **Giữ cẳng tay trung tính hoặc hơi xoay trong** khi đẩy — giảm xoay ngoài tại vị trí vòm vai thấp.
 2. Ưu tiên bài đẩy có tựa (máy, ghế) trong giai đoạn còn đau; tạ tự do khi đã ổn định.

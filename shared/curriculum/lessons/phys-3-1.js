@@ -2,7 +2,7 @@
  * Tim mạch khi vận động & 5 vùng nhịp tim.
  *
  * Nguồn: ACSM Guidelines (cite-only), Tanaka 2001 (cite-only),
- * calculator hr-zones của PT Brain (Tanaka 208 − 0.7 × tuổi).
+ * calculator hr-zones của Exsmart (Tanaka 208 − 0.7 × tuổi).
  */
 export default {
   slug: 'phys-3-1',
@@ -17,7 +17,7 @@ export default {
   objectives: [
     'Mô tả phản ứng tim mạch khi vận động: nhịp tim, cung lượng tim, huyết áp và phân bổ máu đến cơ.',
     'Dùng công thức Tanaka (HRmax = 208 − 0,7 × tuổi) và hiểu sai số của mọi công thức ước lượng.',
-    'Áp dụng 5 vùng nhịp tim (đúng như máy tính trong PT Brain) để đặt cường độ cardio cho từng mục tiêu.',
+    'Áp dụng 5 vùng nhịp tim (đúng như máy tính trong Exsmart) để đặt cường độ cardio cho từng mục tiêu.',
     'Phân biệt đo theo %HRmax và theo %HRR (Karvonen) — và khi nào nên chọn cách nào.',
   ],
   sections: [
@@ -36,7 +36,7 @@ Huyết áp khi vận động: **tâm thu tăng dần theo cường độ** (140
     },
     {
       heading: 'HRmax: công thức và sai số cần nhớ',
-      body: `Công thức phổ biến trong app PT Brain (bài **Nhịp tim** của máy tính chỉ số):
+      body: `Công thức phổ biến trong app Exsmart (bài **Nhịp tim** của máy tính chỉ số):
 
 - **Tanaka**: HRmax ≈ **208 − 0,7 × tuổi** — chính xác hơn công thức "220 − tuổi" từng phổ cập.
 - **Karvonen (%HRR)**: tính theo **trừ HR nghỉ**: bpm mục tiêu = (HRmax − HRnghỉ) × % + HRnghỉ — phản ánh mức "gắng" thực sự tốt hơn cho người HR nghỉ cao/thấp bất thường.
@@ -49,7 +49,7 @@ Huyết áp khi vận động: **tâm thu tăng dần theo cường độ** (140
     },
     {
       heading: '5 vùng nhịp tim — đúng như máy tính của bạn',
-      body: `PT Brain chia 5 vùng theo %HRmax (Tanaka). Bảng dưới khớp 100% với máy tính **Nhịp tim** trong app — khách 30 tuổi, HRmax ≈ 187:
+      body: `Exsmart chia 5 vùng theo %HRmax (Tanaka). Bảng dưới khớp 100% với máy tính **Nhịp tim** trong app — khách 30 tuổi, HRmax ≈ 187:
 
 | Vùng | %HRmax | Cảm giác | Dùng để |
 | --- | --- | --- | --- |
@@ -125,7 +125,7 @@ Ghi lại HR nghỉ mỗi sáng trong tab Theo dõi cơ thể; nếu tăng > 5�
       choices: ['190 bpm', '187 bpm (208 − 0,7 × 30)', '220 bpm', '150 bpm'],
       answer: 1,
       explain:
-        'Tanaka: 208 − 0,7 × tuổi. Với 30 tuổi ≈ 187 bpm. Máy tính Nhịp tim của PT Brain dùng đúng công thức này.',
+        'Tanaka: 208 − 0,7 × tuổi. Với 30 tuổi ≈ 187 bpm. Máy tính Nhịp tim của Exsmart dùng đúng công thức này.',
     },
     {
       q: 'Vì sao %HRR (Karvonen) đôi khi phù hợp hơn %HRmax?',

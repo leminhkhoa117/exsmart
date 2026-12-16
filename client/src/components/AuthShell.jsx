@@ -77,7 +77,8 @@ const styles = stylex.create({
   wordmarkHand: {
     display: 'block',
     fontFamily: sketch.fontHand,
-    fontSize: 17,
+    fontWeight: 700,
+    fontSize: 20,
     lineHeight: 1.15,
     color: sketch.red,
   },
@@ -267,7 +268,7 @@ export default function AuthShell({ title, subtitle, children, footer }) {
               <BrandLogo size={32} />
             </span>
             <span>
-              <span {...stylex.props(styles.wordmarkName)}>PT Brain</span>
+              <span {...stylex.props(styles.wordmarkName)}>Exsmart</span>
               <span {...stylex.props(styles.wordmarkHand)}>sổ tay tập luyện</span>
             </span>
           </Link>
@@ -313,7 +314,7 @@ export default function AuthShell({ title, subtitle, children, footer }) {
         </div>
 
         <div {...stylex.props(styles.asideFoot)}>
-          <span>PT Brain · 2026</span>
+          <span>Exsmart · 2026</span>
           <span {...stylex.props(styles.footDot)}>
             <span {...stylex.props(styles.dot)} aria-hidden="true" />
             Dữ liệu của bạn

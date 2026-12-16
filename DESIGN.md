@@ -1,5 +1,5 @@
 ---
-name: PT Brain
+name: Exsmart
 description: Sổ tay huấn luyện dựa trên bằng chứng cho PT và học viên — phong cách Sketchbook.
 colors:
   paper: "#fbf7ec"
@@ -30,7 +30,7 @@ typography:
     fontWeight: 400
     lineHeight: 1.6
   hand:
-    fontFamily: "Caveat, 'Be Vietnam Pro', cursive"
+    fontFamily: "Dancing Script, 'Be Vietnam Pro', cursive"
     fontSize: "17px"
     fontWeight: 600
   label:
@@ -71,16 +71,16 @@ components:
     padding: "2px 8px"
 ---
 
-# Design System: PT Brain — Sketchbook
+# Design System: Exsmart — Sketchbook
 
 ## Overview
 
 **Creative North Star: "The Sketchbook"**
 
-PT Brain được trình bày như một cuốn sổ tay tập luyện vẽ tay: giấy sáng
+Exsmart được trình bày như một cuốn sổ tay tập luyện vẽ tay: giấy sáng
 `#fbf7ec` chấm bi, mực đen `#1e1d1b`, viền 2px, bóng cứng lệch khối, màu
 phẳng năm sắc (vàng, đỏ san hô, xanh lá, tím, xanh dương) và vài dòng chữ tay
-Caveat. Thế giới này kế thừa trực tiếp từ trang giới thiệu công khai và thay
+Dancing Script. Thế giới này kế thừa trực tiếp từ trang giới thiệu công khai và thay
 thế hệ "Protocol Sheet" (pine/serif/hairline) trước đây.
 
 Điều hướng nằm trên thanh header (không còn sidebar trái): 5 mục chính —
@@ -115,7 +115,7 @@ StyleX `createTheme` (`sketchDark`) áp lên wrapper gốc khi người dùng b�
 - **Display**: Be Vietnam Pro 900, uppercase, tracking -0.02em — chỉ ở tiêu đề
   trang và nút CTA. Tông dấu tiếng Việt cần line-height ≥ 1.08.
 - **UI**: Be Vietnam Pro 400–800 cho thân bài, nhãn form và nút.
-- **Hand**: Caveat 600 cho chú thích ngắn (logo, gợi ý), cỡ ≥ 16px, màu đỏ;
+- **Hand**: Dancing Script 700 cho chú thích ngắn (logo, gợi ý), cỡ ≥ 20px, màu đỏ;
   không dùng cho text nhỏ hay thông tin quan trọng.
 - **Mono**: Roboto Mono cho nhãn uppercase, số liệu/công thức (tabular-nums).
 

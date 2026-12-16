@@ -1,258 +1,220 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
-import { Alert, Card, Field, Icon, PageHeader, Spinner } from '../../components/ui.jsx';
-import MarkdownText from '../../components/MarkdownText.jsx';
-import { listSummaries } from '../../api/summaries.js';
-import { generateQuiz } from '../../api/learning.js';
+import { Alert, Badge, Card, Field, Icon, PageHeader, Segmented, Spinner } from '../../components/ui.jsx';
+import { generateLessonQuizAi, generateModuleQuizAi, getCurriculum } from '../../api/curriculum.js';
 import { getErrorMessage } from '../../api/client.js';
+import { bookMeta } from './books/bookMeta.js';
+import QuizRunner from './books/QuizRunner.jsx';
 
+const SCOPES = [
+  { value: 'lesson', label: 'Một bài học' },
+  { value: 'chapter', label: 'Một chương' },
+  { value: 'book', label: 'Cả cuốn sách' },
+];
+
+function scopeLabel(scope) {
+  if (scope === 'chapter') return 'chương đã chọn';
+  if (scope === 'book') return 'toàn bộ cuốn sách';
+  return 'bài học đã chọn';
+}
+
+/**
+ * Tạo quiz AI từ nội dung giáo trình: chọn cuốn (module) rồi phạm vi
+ * một bài / một chương / cả cuốn. Không còn nguồn "bài nghiên cứu đã tóm tắt".
+ */
 export default function QuizPage() {
-  const [summaryId, setSummaryId] = useState('');
+  const [params] = useSearchParams();
+  const paramBook = params.get('book') || '';
+  const paramScope = ['lesson', 'chapter', 'book'].includes(params.get('scope')) ? params.get('scope') : '';
+
+  const curriculumQuery = useQuery({ queryKey: ['curriculum'], queryFn: getCurriculum });
+  const modules = useMemo(() => curriculumQuery.data?.modules || [], [curriculumQuery.data]);
+
+  const [bookKey, setBookKey] = useState('');
+  const [scope, setScope] = useState('lesson');
+  const [chapterNo, setChapterNo] = useState(1);
+  const [lessonSlug, setLessonSlug] = useState('');
+  const [count, setCount] = useState(5);
   const [quiz, setQuiz] = useState(null);
-  const [answers, setAnswers] = useState({});
-  const [submitted, setSubmitted] = useState(false);
+  const [quizSource, setQuizSource] = useState('');
   const [error, setError] = useState(null);
 
-  const summariesQuery = useQuery({ queryKey: ['summaries'], queryFn: () => listSummaries() });
-  const summaries = useMemo(
-    () => (summariesQuery.data?.summaries || []).filter((s) => !s.status || s.status === 'ready'),
-    [summariesQuery.data],
-  );
+  const resetQuiz = () => {
+    setQuiz(null);
+    setQuizSource('');
+    setError(null);
+  };
 
+  const pickDefaultsForBook = (key, preferredLessonSlug = '') => {
+    const mod = modules.find((m) => m.key === key);
+    if (!mod) return;
+    const firstChapter = mod.chapters[0];
+    setChapterNo(firstChapter?.no || 1);
+    const lessons = mod.chapters.flatMap((c) => c.lessons);
+    setLessonSlug(lessons.some((l) => l.slug === preferredLessonSlug) ? preferredLessonSlug : lessons[0]?.slug || '');
+  };
+
+  // Mặc định lần đầu: ưu tiên ?book=&scope= (từ nút "Quiz từ cuốn này" trong sách),
+  // rồi tới bài đang học dở (continueLesson), cuối cùng là cuốn đầu tiên.
   useEffect(() => {
-    if (!summaryId && summaries.length) setSummaryId(summaries[0].id);
-  }, [summaries, summaryId]);
+    if (!modules.length || bookKey) return;
+    let mod = modules.find((m) => m.key === paramBook) || null;
+    let preferred = '';
+    const continueSlug = curriculumQuery.data?.continueLesson || '';
+    if (!mod && continueSlug) {
+      mod = modules.find((m) => m.chapters.some((c) => c.lessons.some((l) => l.slug === continueSlug))) || null;
+      preferred = continueSlug;
+    }
+    const target = mod || modules[0];
+    setBookKey(target.key);
+    if (paramScope) setScope(paramScope);
+    pickDefaultsForBook(target.key, preferred);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [modules, bookKey]);
+
+  const book = modules.find((m) => m.key === bookKey) || null;
+  const selectedLesson = useMemo(() => {
+    if (!book) return null;
+    for (const chapter of book.chapters) {
+      const found = chapter.lessons.find((l) => l.slug === lessonSlug);
+      if (found) return { ...found, chapterNo: chapter.no, chapterTitle: chapter.title };
+    }
+    return null;
+  }, [book, lessonSlug]);
+
+  const selectBook = (key) => {
+    setBookKey(key);
+    resetQuiz();
+    pickDefaultsForBook(key);
+  };
+
+  const selectScope = (value) => {
+    setScope(value);
+    resetQuiz();
+    if (value === 'lesson' && count > 8) setCount(5);
+  };
+
+  const countOptions = scope === 'lesson' ? [3, 5, 8] : [3, 5, 8, 10];
 
   const createQuiz = useMutation({
-    mutationFn: () => generateQuiz({ summaryId, count: 5 }),
+    mutationFn: async () => {
+      if (scope === 'lesson') {
+        const data = await generateLessonQuizAi(lessonSlug, count);
+        return { quiz: data.quiz, source: selectedLesson ? selectedLesson.title : data.lessonSlug };
+      }
+      const data = await generateModuleQuizAi(bookKey, {
+        count,
+        chapter: scope === 'chapter' ? chapterNo : undefined,
+      });
+      return { quiz: data.quiz, source: data.scopeTitle || book?.vi || '' };
+    },
     onSuccess: (data) => {
       setQuiz(data.quiz);
-      setAnswers({});
-      setSubmitted(false);
+      setQuizSource(data.source);
       setError(null);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     onError: (err) => setError(getErrorMessage(err)),
   });
 
-  const questions = quiz?.questions || [];
-  const answeredCount = Object.keys(answers).length;
-  const score = questions.reduce(
-    (total, question, index) => total + (answers[index] === question.correctIndex ? 1 : 0),
-    0,
-  );
+  const canGenerate = scope === 'lesson' ? Boolean(lessonSlug) : Boolean(bookKey);
 
-  const selectSummary = (id) => {
-    setSummaryId(id);
-    setQuiz(null);
-    setAnswers({});
-    setSubmitted(false);
-    setError(null);
-  };
+  if (curriculumQuery.isLoading) {
+    return (<Card><Spinner /></Card>);
+  }
+  if (curriculumQuery.isError) {
+    return <Alert tone="danger">{getErrorMessage(curriculumQuery.error)}</Alert>;
+  }
 
   return (
     <div>
       <PageHeader
-        subtitle="AI tạo 5 câu trắc nghiệm từ một bài đã tóm tắt. Làm bài, xem giải thích và kiểm tra mức hiểu."
-        actions={
-          <span className="badge bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
-            <Icon name="cards" className="h-3 w-3" />
-            Từ summary đã lưu
-          </span>
-        }
+        subtitle="AI tạo câu trắc nghiệm chỉ từ kiến thức giáo trình bạn chọn — một bài, một chương hoặc cả cuốn sách. Không dùng bài nghiên cứu."
+        actions={<Badge tone="success"><Icon name="notebook" className="mr-1 h-3 w-3" />Từ giáo trình</Badge>}
       />
 
-      {error && (
-        <Alert tone="danger" className="mb-4">
-          {error}
-        </Alert>
-      )}
+      {error && (<Alert tone="danger" className="mb-4">{error}</Alert>)}
 
-      {!summaries.length && !summariesQuery.isLoading ? (
-        <Card className="py-12 text-center">
-          <Icon name="book" className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />
-          <p className="mt-3 text-sm font-semibold text-slate-700 dark:text-slate-200">
-            Chưa có bài nào đã tóm tắt.
-          </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Vào Nghiên cứu → Đọc &amp; tóm tắt một bài trước, rồi quay lại đây.
-          </p>
-          <Link to="/research" className="btn-primary mt-4">
-            Tới Research Reader
-          </Link>
-        </Card>
-      ) : (
-        <>
-          <Card className="mb-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-              <Field label="Chọn bài đã tóm tắt" className="flex-1">
-                <select
-                  className="select"
-                  value={summaryId}
-                  onChange={(e) => selectSummary(e.target.value)}
-                  disabled={createQuiz.isPending}
-                >
-                  {summaries.map((summary) => (
-                    <option key={summary.id} value={summary.id}>
-                      {summary.paper?.title || 'Không rõ tiêu đề'}
-                      {summary.paper?.year ? ` (${summary.paper.year})` : ''}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <button
-                type="button"
-                className="btn-primary shrink-0"
-                disabled={!summaryId || createQuiz.isPending}
-                onClick={() => createQuiz.mutate()}
-              >
-                {createQuiz.isPending ? <Spinner className="h-4 w-4 text-white" /> : <Icon name="cards" className="h-4 w-4" />}
-                {createQuiz.isPending ? 'AI đang tạo quiz...' : quiz ? 'Tạo quiz mới' : 'Tạo quiz 5 câu'}
-              </button>
-            </div>
-            {createQuiz.isPending && (
-              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                Thường mất 15-40 giây. Câu hỏi chỉ dựa trên bản tóm tắt, không dùng kiến thức ngoài.
-              </p>
-            )}
-          </Card>
-
-          {quiz && (
-            <div className="space-y-4">
-              <Card className="border-brand-200 bg-brand-50/50 dark:border-brand-900 dark:bg-brand-950/20">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h2 className="mt-1 font-display text-[20px] font-semibold text-slate-900 dark:text-white">
-                      {questions.length} câu · đã trả lời {answeredCount}/{questions.length}
-                    </h2>
-                  </div>
-                  {submitted && (
-                    <div className="rounded-lg bg-surface px-4 py-2 text-center shadow-sm">
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Điểm</p>
-                      <p className="text-xl font-extrabold text-brand-600 dark:text-brand-300">
-                        {score}/{questions.length}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </Card>
-
-              {questions.map((question, qIndex) => (
-                <Card key={question.question}>
-                  <div className="flex gap-3">
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand-600 text-xs font-extrabold text-white">
-                      {qIndex + 1}
-                    </span>
-                    <MarkdownText className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                      {question.question}
-                    </MarkdownText>
-                  </div>
-
-                  <div className="mt-3 grid gap-2">
-                    {question.options.map((option, oIndex) => {
-                      const selected = answers[qIndex] === oIndex;
-                      const correct = submitted && oIndex === question.correctIndex;
-                      const wrong = submitted && selected && oIndex !== question.correctIndex;
-                      return (
-                        <button
-                          key={`${option}-${oIndex}`}
-                          type="button"
-                          disabled={submitted}
-                          onClick={() =>
-                            setAnswers((prev) => ({ ...prev, [qIndex]: oIndex }))
-                          }
-                          className={clsx(
-                            'flex items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition',
-                            correct
-                              ? 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200'
-                              : wrong
-                                ? 'border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200'
-                                : selected
-                                  ? 'border-brand-400 bg-brand-50 text-brand-900 dark:border-brand-700 dark:bg-brand-950/40 dark:text-brand-100'
-                                  : 'border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-white/[0.04]',
-                            submitted && 'cursor-default',
-                          )}
-                        >
-                          <span
-                            className={clsx(
-                              'grid h-5 w-5 shrink-0 place-items-center rounded-md text-[11px] font-extrabold',
-                              correct
-                                ? 'bg-emerald-600 text-white'
-                                : wrong
-                                  ? 'bg-rose-600 text-white'
-                                  : selected
-                                    ? 'bg-brand-600 text-white'
-                                    : 'bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-300',
-                            )}
-                          >
-                            {String.fromCharCode(65 + oIndex)}
-                          </span>
-                          <span className="leading-relaxed">{option}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {submitted && (
-                    <div
-                      className={clsx(
-                        'mt-3 rounded-xl px-3 py-2.5 text-xs leading-relaxed',
-                        answers[qIndex] === question.correctIndex
-                          ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200'
-                          : 'bg-amber-50 text-amber-800 dark:bg-amber-950/30 dark:text-amber-200',
-                      )}
-                    >
-                      <MarkdownText compact>
-                        {`**${
-                          answers[qIndex] === question.correctIndex ? 'Chính xác.' : 'Chưa đúng.'
-                        }** ${question.explanation || 'Không có giải thích.'}`}
-                      </MarkdownText>
-                    </div>
-                  )}
-                </Card>
-              ))}
-
-              <div className="flex flex-wrap items-center gap-2">
-                {!submitted ? (
-                  <button
-                    type="button"
-                    className="btn-primary"
-                    disabled={answeredCount < questions.length}
-                    onClick={() => setSubmitted(true)}
-                  >
-                    Chấm điểm
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="btn-secondary"
-                    onClick={() => {
-                      setAnswers({});
-                      setSubmitted(false);
-                    }}
-                  >
-                    Làm lại
-                  </button>
-                )}
+      <Card className="mb-4 space-y-4">
+        <div>
+          <p className="label">1 · Chọn cuốn sách</p>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="radiogroup" aria-label="Chọn cuốn sách">
+            {modules.map((mod) => {
+              const meta = bookMeta(mod.key);
+              const selected = mod.key === bookKey;
+              return (
                 <button
+                  key={mod.key}
                   type="button"
-                  className="btn-ghost"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => selectBook(mod.key)}
                   disabled={createQuiz.isPending}
-                  onClick={() => createQuiz.mutate()}
+                  className={clsx('flex items-center gap-2.5 rounded-xl border-2 px-3 py-2.5 text-left transition', selected ? 'border-[#1e1d1b] bg-[#fffdf6] shadow-[3px_3px_0_#1e1d1b] dark:border-[#f3ecdb] dark:bg-[#2c2820]' : 'border-line hover:border-[#1e1d1b] dark:border-white/15 dark:hover:border-[#f3ecdb]')}
                 >
-                  Tạo bộ câu hỏi khác
-                </button>
-                {!submitted && answeredCount < questions.length && (
-                  <span className="text-xs text-slate-500 dark:text-slate-400">
-                    Còn {questions.length - answeredCount} câu chưa trả lời.
+                  <span className="h-9 w-3.5 shrink-0 rounded-sm border border-[#1e1d1b]/60" style={{ backgroundColor: meta.color }} aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className="block truncate text-[13px] font-extrabold text-slate-800 dark:text-slate-100">{mod.vi}</span>
+                    <span className="block font-mono text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">{mod.lessonCount} bài · {mod.completed} đã xong</span>
                   </span>
-                )}
-              </div>
-            </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
+          <Field label="2 · Phạm vi kiến thức" className="shrink-0">
+            <Segmented options={SCOPES} value={scope} onChange={selectScope} />
+          </Field>
+          {scope !== 'book' && (
+            <Field label="Chương" className="flex-1">
+              <select className="select" value={chapterNo} disabled={createQuiz.isPending || !book} onChange={(e) => { setChapterNo(Number(e.target.value)); resetQuiz(); }}> 
+                {(book?.chapters || []).map((chapter) => (
+                  <option key={chapter.no} value={chapter.no}>Chương {chapter.no}: {chapter.title}</option>
+                ))}
+              </select>
+            </Field>
           )}
-        </>
+          {scope === 'lesson' && (
+            <Field label="Bài học" className="flex-1">
+              <select className="select" value={lessonSlug} disabled={createQuiz.isPending || !book} onChange={(e) => { setLessonSlug(e.target.value); resetQuiz(); }}> 
+                {(book?.chapters || []).map((chapter) => (
+                  <optgroup key={chapter.no} label={'Chương ' + chapter.no + ': ' + chapter.title}>
+                    {chapter.lessons.map((lesson) => (
+                      <option key={lesson.slug} value={lesson.slug}>{lesson.title}</option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </Field>
+          )}
+          <Field label="Số câu" className="w-full shrink-0 lg:w-28">
+            <select className="select" value={count} disabled={createQuiz.isPending} onChange={(e) => setCount(Number(e.target.value))}>
+              {countOptions.map((n) => (<option key={n} value={n}>{n} câu</option>))}
+            </select>
+          </Field>
+          <button type="button" className="btn-primary shrink-0" disabled={!canGenerate || createQuiz.isPending} onClick={() => createQuiz.mutate()}>
+            {createQuiz.isPending ? <Spinner className="h-4 w-4 text-white" /> : <Icon name="cards" className="h-4 w-4" />}
+            {createQuiz.isPending ? 'AI đang đọc giáo trình...' : quiz ? 'Tạo quiz mới' : 'Tạo quiz ' + count + ' câu'}
+          </button>
+        </div>
+
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          {createQuiz.isPending
+            ? 'AI đang tạo câu hỏi từ ' + scopeLabel(scope) + '. Thường mất 15-40 giây; câu hỏi chỉ dựa trên giáo trình đã chọn.'
+            : scope === 'book'
+              ? 'Phạm vi cả cuốn: câu hỏi phủ nhiều chương trong cuốn đã chọn.'
+              : scope === 'chapter'
+                ? 'Phạm vi một chương: câu hỏi chỉ từ các bài trong chương đã chọn.'
+                : 'Phạm vi một bài: câu hỏi bám sát mục tiêu và nội dung của bài đã chọn.'}
+        </p>
+      </Card>
+
+      {quiz && (
+        <QuizRunner quiz={quiz} sourceTitle={quizSource} regenerating={createQuiz.isPending} onRegenerate={() => createQuiz.mutate()} />
       )}
     </div>
   );

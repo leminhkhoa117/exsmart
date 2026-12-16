@@ -2,7 +2,7 @@
  * Protein cho người tập — nhu cầu, chất lượng và phân bổ.
  *
  * Nguồn: Morton 2018 (BJSM, CC BY), ISSN position stand (Jäger 2017),
- * Schoenfeld & Aragon 2018 (JISSN), evidence base E3 của PT Brain.
+ * Schoenfeld & Aragon 2018 (JISSN), evidence base E3 của Exsmart.
  */
 export default {
   slug: 'nutr-2-1',
@@ -31,7 +31,7 @@ Với người tập, mục tiêu dinh dưỡng là để cán cân này nghiên
       heading: 'Bao nhiêu là đủ: từ RDA tới con số của người tập',
       body: `Khuyến nghị RDA 0,8 g/kg/ngày dành cho **dân số chung** — mức đủ để không bị thiếu hụt, không phải mức tối ưu cho người tập. Hai tài liệu lớn đưa ra con số cho người tập:
 
-- **Morton và cộng sự (2018)** — meta-analysis 49 nghiên cứu trên BJSM: lợi ích của protein lên khối cơ và sức mạnh đạt điểm gãy quanh **1,6 g/kg/ngày**; khoảng tin cậy trên tới ~2,2 g/kg. Trên mức này, lợi ích thêm rất nhỏ ở người khỏe mạnh (đây là nguồn E3 trong thư viện bằng chứng của PT Brain).
+- **Morton và cộng sự (2018)** — meta-analysis 49 nghiên cứu trên BJSM: lợi ích của protein lên khối cơ và sức mạnh đạt điểm gãy quanh **1,6 g/kg/ngày**; khoảng tin cậy trên tới ~2,2 g/kg. Trên mức này, lợi ích thêm rất nhỏ ở người khỏe mạnh (đây là nguồn E3 trong thư viện bằng chứng của Exsmart).
 - **ISSN Position Stand (2017)**: khuyến nghị **1,4–2,0 g/kg/ngày** cho người tập xây cơ.
 
 Khoang thực hành cho PT: đa số khách dùng tốt trong **1,6–2,2 g/kg/ngày** (1,4–2,0 là mức tối thiểu theo ISSN; 1,6–2,2 là khoang thực hành rộng hơn cho người tập đều). Khi khách **đang giảm calo sâu**, nhu cầu tăng lên để giữ cơ — Helms 2014 gợi ý người tập gầy, có nền tảng, đang cắt calo dùng tới **2,3–3,1 g/kg khối cơ (FFM)**. Lưu ý đơn vị: 2,5 g/kg *cân nặng* của người 30% mỡ là khác với 2,5 g/kg *khối cơ* của vận động viên 10% mỡ.
@@ -81,7 +81,7 @@ Với khách giảm mỡ thông thường: giữ protein ở **nửa trên của
 2. Chia bữa: 3–5 bữa × ~0,4 g/kg; gắn vào bữa khách ăn sẵn thay vì thêm bữa mới.
 3. Kiểm tra ít nhất 2 nguồn complete/ngày; khách ăn chay thì ghép ngũ cốc + đậu và cân nhắc whey thực vật/đậu nành.
 4. Trong deficit: protein nửa trên khoảng + giữ volume tập; theo dõi 1RM/số rep để phát hiện mất cơ.
-5. Dùng máy tính **Calo & macro** của PT Brain để set con số cụ thể cho từng khách.`,
+5. Dùng máy tính **Calo & macro** của Exsmart để set con số cụ thể cho từng khách.`,
   terms: [
     {
       en: 'Muscle protein synthesis (MPS)',

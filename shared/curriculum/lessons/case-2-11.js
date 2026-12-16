@@ -2,7 +2,7 @@
  * Ca 11: không tiến bộ 2–4 tuần — cây quyết định chỉnh giáo án.
  *
  * Tổng hợp các rule đã có ở nutr-1-1, nutr-6-1, nutr-6-2, phys-5-2, phys-6-1,
- * phys-6-2, rehab-1-2; bằng chứng E1/E4/E6/E7/E8 của PT Brain.
+ * phys-6-2, rehab-1-2; bằng chứng E1/E4/E6/E7/E8 của Exsmart.
  */
 export default {
   slug: 'case-2-11',

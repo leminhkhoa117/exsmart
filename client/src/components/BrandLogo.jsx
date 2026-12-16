@@ -1,5 +1,5 @@
 /**
- * Logo PT Brain: vòng tròn + quỹ đạo nguyên tử + người chạy (gym & science).
+ * Logo Exsmart: vòng tròn + quỹ đạo nguyên tử + người chạy (gym & science).
  * Dùng chung asset /logo-mark.png để header, favicon và icon PWA luôn khớp nhau.
  * Logo luôn đi kèm wordmark ở header/auth nên được đánh dấu trang trí (alt rỗng).
  */

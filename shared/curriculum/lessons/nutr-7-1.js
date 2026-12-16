@@ -2,7 +2,7 @@
  * Special populations & red flags dinh dưỡng: khi nào PT phải chuyển hướng.
  *
  * Nguồn: ACSM/AND position stand (cite-only), RDA & hướng dẫn lâm sàng
- * (cite-only), health conditions của PT Brain, NEDA (cite-only).
+ * (cite-only), health conditions của Exsmart, NEDA (cite-only).
  */
 export default {
   slug: 'nutr-7-1',

@@ -1,7 +1,7 @@
 /**
  * Tổng hợp bằng chứng tập luyện: volume, tần suất, RIR, nghỉ, deload.
  *
- * Nguồn: evidence base E1–E8 của PT Brain (đã kiểm chứng metadata qua
+ * Nguồn: evidence base E1–E8 của Exsmart (đã kiểm chứng metadata qua
  * Europe PMC) — Schoenfeld 2017/2016, Refalo 2023, Grgic 2018, McLeod 2024,
  * Pancar 2026.
  */

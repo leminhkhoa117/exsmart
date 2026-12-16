@@ -2,7 +2,7 @@
  * Gối: patellofemoral pain — chương trình theo consensus BJSM 2016.
  *
  * Nguồn: Crossley et al. 2016 BJSM consensus Part 2 (CC BY — DOI đã kiểm
- * chứng 10.1136/bjsports-2016-096268), điều kiện `knee_pain` của PT Brain.
+ * chứng 10.1136/bjsports-2016-096268), điều kiện `knee_pain` của Exsmart.
  */
 export default {
   slug: 'rehab-4-1',

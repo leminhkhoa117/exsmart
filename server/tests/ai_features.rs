@@ -143,6 +143,137 @@ async fn lesson_ai_flow() {
 }
 
 #[tokio::test]
+async fn module_quiz_ai_flow() {
+    let (_state, app, _db, _fake) = setup_with_fakes(&[]).await;
+    let cookie = register(&app, &unique_email("module-quiz-ai")).await;
+
+    // Ca cuon (module) -> 400 khi chapter khong ton tai, 404 khi module sai.
+    let (status, _, body) = call(
+        &app,
+        "POST",
+        "/api/curriculum/modules/khong-co/quiz-ai",
+        Some(&cookie),
+        Some(json!({ "count": 5 })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND, "unknown module: {body}");
+
+    let (status, _, body) = call(
+        &app,
+        "POST",
+        "/api/curriculum/modules/anat/quiz-ai",
+        Some(&cookie),
+        Some(json!({ "count": 5, "chapter": 99 })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "bad chapter: {body}");
+
+    let (status, _, body) = call(
+        &app,
+        "POST",
+        "/api/curriculum/modules/anat/quiz-ai",
+        Some(&cookie),
+        Some(json!({ "count": 5, "chapter": 1 })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "module quiz-ai: {body}");
+    assert_eq!(body["data"]["moduleKey"], "anat");
+    assert_eq!(body["data"]["chapter"], 1);
+    assert!(
+        body["data"]["lessonCount"].as_i64().unwrap_or(0) >= 1,
+        "body={body}"
+    );
+    assert_eq!(
+        body["data"]["quiz"]["questions"].as_array().unwrap().len(),
+        5,
+        "body={body}"
+    );
+
+    // Ca cuon khong truyen chapter cung tao duoc quiz tu noi dung giao trinh.
+    let (status, _, body) = call(
+        &app,
+        "POST",
+        "/api/curriculum/modules/phys/quiz-ai",
+        Some(&cookie),
+        Some(json!({ "count": 5 })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "whole-book quiz-ai: {body}");
+    assert!(body["data"]["chapter"].is_null(), "body={body}");
+    // Fake AI luôn trả 5 câu mẫu bất kể count yêu cầu (giống lesson_ai_flow).
+    assert_eq!(
+        body["data"]["quiz"]["questions"].as_array().unwrap().len(),
+        5,
+        "body={body}"
+    );
+}
+
+#[tokio::test]
+async fn module_ask_flow() {
+    let (_state, app, _db, _fake) = setup_with_fakes(&[]).await;
+    let cookie = register(&app, &unique_email("module-ask")).await;
+
+    let (status, _, body) = call(
+        &app,
+        "POST",
+        "/api/curriculum/modules/khong-co/ask/stream",
+        Some(&cookie),
+        Some(json!({ "message": "Hỏi gì đó" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND, "unknown module: {body}");
+
+    let (status, _, body) = call(
+        &app,
+        "POST",
+        "/api/curriculum/modules/anat/ask/stream",
+        Some(&cookie),
+        Some(json!({ "message": "Hỏi gì đó", "lesson": "nutr-1-1" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "foreign lesson: {body}");
+
+    let (status, _, body) = call(
+        &app,
+        "POST",
+        "/api/curriculum/modules/anat/ask/stream",
+        Some(&cookie),
+        Some(json!({ "message": "Hỏi gì đó", "chapter": 99 })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "bad chapter: {body}");
+
+    let (status, _, body) = call(
+        &app,
+        "POST",
+        "/api/curriculum/modules/anat/ask/stream",
+        Some(&cookie),
+        Some(json!({ "message": "   " })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "empty message: {body}");
+
+    let (status, _, streamed) = call_text(
+        &app,
+        "POST",
+        "/api/curriculum/modules/anat/ask/stream",
+        Some(&cookie),
+        Some(json!({ "message": "Giải thích mặt phẳng sagittal", "lesson": "anat-1-1" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "module ask/stream: {streamed}");
+    assert!(streamed.contains("event: delta"), "streamed={streamed}");
+    assert!(streamed.contains("event: done"), "streamed={streamed}");
+
+    let (status, _, body) = call(&app, "GET", "/api/me/ai-usage", Some(&cookie), None).await;
+    assert_eq!(status, StatusCode::OK, "ai-usage: {body}");
+    assert!(
+        body["data"]["curriculum"].as_i64().unwrap_or(0) >= 1,
+        "body={body}"
+    );
+}
+
+#[tokio::test]
 async fn quizzes_from_summary() {
     let (_state, app, _db, _fake) = setup_with_fakes(&[]).await;
     let cookie = register(&app, &unique_email("quizzes-summary")).await;

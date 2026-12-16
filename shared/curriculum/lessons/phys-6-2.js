@@ -3,7 +3,7 @@
  *
  * Khung MV/MEV/MAV/MRV là mô hình huấn luyện thực hành (expert framework),
  * không phải định luật sinh lý; bằng chứng nền cho volume/RIR/deload lấy từ
- * evidence base E1/E4/E6/E8 của PT Brain.
+ * evidence base E1/E4/E6/E8 của Exsmart.
  */
 export default {
   slug: 'phys-6-2',

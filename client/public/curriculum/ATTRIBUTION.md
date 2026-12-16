@@ -1,4 +1,4 @@
-# Attribution — ảnh minh hoạ giáo trình PT Brain
+# Attribution — ảnh minh hoạ giáo trình Exsmart
 
 Toàn bộ ảnh trong `/curriculum/images/` lấy từ Wikimedia Commons, đã kiểm tra
 license qua Commons API trước khi tải. Chi tiết hiển thị kèm từng bài trong UI.

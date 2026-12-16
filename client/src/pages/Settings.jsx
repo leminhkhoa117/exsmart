@@ -562,7 +562,7 @@ export default function Settings() {
       </Card>
 
       <p className="mt-6 text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-        PT Brain · Chỉ số và gợi ý chỉ mang tính ước lượng, không thay thế bác sĩ hoặc chuyên gia dinh dưỡng.
+        Exsmart · Chỉ số và gợi ý chỉ mang tính ước lượng, không thay thế bác sĩ hoặc chuyên gia dinh dưỡng.
         Bản tóm tắt AI (giai đoạn sau) có thể sai, cần đối chiếu bài gốc với kết luận quan trọng.
       </p>
     </div>

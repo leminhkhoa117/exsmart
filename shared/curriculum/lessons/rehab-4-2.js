@@ -2,7 +2,7 @@
  * Thoái hoá khớp (osteoarthritis) gối & hông: kháng lực an toàn là thuốc.
  *
  * Nguồn: ACSM Guidelines (cite-only), OARSI guidelines (cite-only),
- * health condition `knee_pain` của PT Brain.
+ * health condition `knee_pain` của Exsmart.
  */
 export default {
   slug: 'rehab-4-2',

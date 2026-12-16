@@ -29,7 +29,7 @@ export const sketch = stylex.defineVars({
   warnText: '#7a5200',
   shadow: '#1e1d1b',
   fontSans: "'Be Vietnam Pro', system-ui, sans-serif",
-  fontHand: "'Caveat', 'Be Vietnam Pro', cursive",
+  fontHand: "'Dancing Script', 'Be Vietnam Pro', cursive",
   fontMono: "'Roboto Mono', ui-monospace, monospace",
   radiusCard: '22px 18px 24px 20px',
   radiusControl: '16px',

@@ -2654,7 +2654,7 @@
       "keyTakeaways": [
         "Mô tả phản ứng tim mạch khi vận động: nhịp tim, cung lượng tim, huyết áp và phân bổ máu đến cơ.",
         "Dùng công thức Tanaka (HRmax = 208 − 0,7 × tuổi) và hiểu sai số của mọi công thức ước lượng.",
-        "Áp dụng 5 vùng nhịp tim (đúng như máy tính trong PT Brain) để đặt cường độ cardio cho từng mục tiêu."
+        "Áp dụng 5 vùng nhịp tim (đúng như máy tính trong Exsmart) để đặt cường độ cardio cho từng mục tiêu."
       ],
       "microQuiz": [
         {
@@ -2666,7 +2666,7 @@
             "150 bpm"
           ],
           "answer": 1,
-          "explain": "Tanaka: 208 − 0,7 × tuổi. Với 30 tuổi ≈ 187 bpm. Máy tính Nhịp tim của PT Brain dùng đúng công thức này."
+          "explain": "Tanaka: 208 − 0,7 × tuổi. Với 30 tuổi ≈ 187 bpm. Máy tính Nhịp tim của Exsmart dùng đúng công thức này."
         },
         {
           "q": "Vì sao %HRR (Karvonen) đôi khi phù hợp hơn %HRmax?",
@@ -3720,7 +3720,7 @@
             "0 kcal"
           ],
           "answer": 1,
-          "explain": "2.200 − 10% = 1.980 kcal. Máy tính Mục tiêu calo của PT Brain tự tính mức này theo mục tiêu chọn."
+          "explain": "2.200 − 10% = 1.980 kcal. Máy tính Mục tiêu calo của Exsmart tự tính mức này theo mục tiêu chọn."
         }
       ],
       "concepts": [

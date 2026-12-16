@@ -238,7 +238,7 @@ function muscleForConcept(concept) {
 }
 
 /**
- * Một cấu trúc duy nhất cho detail panel + chat: cơ (metadata PT Brain) hoặc
+ * Một cấu trúc duy nhất cho detail panel + chat: cơ (metadata Exsmart) hoặc
  * xương/mô liên kết (knowledge base shared/anatomy). Trả về null cho cơ quan
  * không thuộc 3 nhóm này.
  */
@@ -1011,7 +1011,7 @@ function AboutDialog({ atlas, onClose }) {
             web; phần mô tả chỉ mang tính giáo dục, không dùng để chẩn đoán hay phẫu thuật.
           </p>
           <div className="rounded-xl bg-amber-50/80 p-3 text-[11px] text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
-            Metadata 59 cơ của PT Brain được nối với Human Atlas qua FMA ID. 5 cơ trong metadata cũ
+            Metadata 59 cơ của Exsmart được nối với Human Atlas qua FMA ID. 5 cơ trong metadata cũ
             (latissimus dorsi, rectus abdominis, internal oblique, transversus abdominis,
             multifidus) không có hình học trong nguồn BodyParts3D 4.0.
           </div>
@@ -1194,7 +1194,7 @@ export default function HumanAtlasExplorer({
       ).filter(Boolean);
     }
 
-    // Vietnamese muscle names are a PT Brain convenience layer, not upstream
+    // Vietnamese muscle names are a Exsmart convenience layer, not upstream
     // concept names. A synthetic concept lets one result select every mesh of
     // that muscle while keeping the existing detail/isolate flow.
     const muscleResults = [];

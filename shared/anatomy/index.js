@@ -2,7 +2,7 @@
  * Kiến thức giải phẫu cho hệ xương và mô liên kết của Human Atlas 3D.
  *
  * Nguồn hình học/tên cấu trúc: BodyParts3D 4.0 + FMA (CC BY 4.0).
- * Mô tả, chức năng và ghi chú tập luyện là bản tóm tắt giáo dục do PT Brain
+ * Mô tả, chức năng và ghi chú tập luyện là bản tóm tắt giáo dục do Exsmart
  * biên soạn, tham chiếu OpenStax Anatomy & Physiology (CC BY-NC-SA, cite-only)
  * và Gray's Anatomy (public domain). Không dùng để chẩn đoán.
  *

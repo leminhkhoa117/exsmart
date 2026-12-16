@@ -1,4 +1,4 @@
-# PT Brain
+# Exsmart
 
 Web app cho người đang học/làm PT: tìm nghiên cứu khoa học, tóm tắt bài báo sang tiếng Việt, tính chỉ số, theo dõi cơ thể, lên giáo án và **học theo giáo trình PT Academy** — trong một nơi.
 
@@ -18,9 +18,9 @@ Web app cho người đang học/làm PT: tìm nghiên cứu khoa học, tóm t�
 
 ## Giao diện & logo
 
-- Logo riêng **PT Brain**: người chạy trong quỹ đạo nguyên tử trên vòng tròn navy — ghép chủ đề vận động và khoa học.
+- Logo riêng **Exsmart**: người chạy trong quỹ đạo nguyên tử trên vòng tròn navy — ghép chủ đề vận động và khoa học.
 - Asset: `client/public/logo-mark.png` (PNG, dùng cho header), `favicon.png`, icon PWA 192/512; component `BrandLogo` dùng chung nên mọi chỗ đều khớp logo.
-- Hệ thống giao diện **Sketchbook** (kế thừa trang giới thiệu): nền giấy `#fbf7ec` chấm bi, mực `#1e1d1b`, viền 2px + bóng cứng, màu phẳng vàng `#ffd84d` / đỏ `#ff6b5a` / xanh lá `#9bd770` / tím `#b79cff` / xanh dương `#7fc8f8`; UI Be Vietnam Pro (đậm 900 cho tiêu đề), chú thích tay Caveat, số liệu Roboto Mono. Style bằng **StyleX** (`client/src/styles/tokens.stylex.js`, primitive trong `components/ui.jsx`); các trang chưa chuyển hẳn dùng tạm class cầu nối sketch trong `index.css`. Điều hướng nằm trên **thanh header** (5 mục chính gồm Tổng quan; menu Tất cả chứa các mục còn lại), mobile dùng drawer + bottom nav 4 mục.
+- Hệ thống giao diện **Sketchbook** (kế thừa trang giới thiệu): nền giấy `#fbf7ec` chấm bi, mực `#1e1d1b`, viền 2px + bóng cứng, màu phẳng vàng `#ffd84d` / đỏ `#ff6b5a` / xanh lá `#9bd770` / tím `#b79cff` / xanh dương `#7fc8f8`; UI Be Vietnam Pro (đậm 900 cho tiêu đề), chú thích tay Dancing Script, số liệu Roboto Mono. Style bằng **StyleX** (`client/src/styles/tokens.stylex.js`, primitive trong `components/ui.jsx`); các trang chưa chuyển hẳn dùng tạm class cầu nối sketch trong `index.css`. Điều hướng nằm trên **thanh header** (5 mục chính gồm Tổng quan; menu Tất cả chứa các mục còn lại), mobile dùng drawer + bottom nav 4 mục.
 - Dark mode mặc định theo hệ thống, có nút chuyển sáng/tối; bản tối là sketch giấy tối/mực kem. Token và quy tắc nằm trong `DESIGN.md`, bối cảnh sản phẩm trong `PRODUCT.md`.
 - **Theme Studio** (`/studio`): đã cải tạo thành biến thể sketch — 5 sắc giấy (Giấy vàng/san hô/lá/trời/nho), cặp font, kiểu bo góc, hiệu ứng nền/chuyển động/con trỏ và tab **Vật liệu** cho Liquid Glass ở chrome phụ (header luôn glass). Chọn xong bấm **Áp dụng** để đổi token toàn app ngay, không cần tải lại; cấu hình lưu theo trình duyệt.
 - **Liquid Glass** (`client/src/glass`, lab tại `/glass-lab`): thanh header luôn dùng Liquid Glass (`BAR_GLASS_OPTICS`); bottom nav/drawer/modal giữ hành vi glass cũ khi material=liquid bật trong Theme Studio. Runtime không còn áp lens lên panel/button/input… hàng loạt. Lab thử vật liệu: `/glass-lab`. Quy tắc/kiến trúc cũ: [`docs/LIQUID_GLASS.md`](docs/LIQUID_GLASS.md), rollout: [`docs/LIQUID_GLASS_ROLLOUT.md`](docs/LIQUID_GLASS_ROLLOUT.md).
@@ -302,7 +302,7 @@ pt-brain/
 - **Sửa giáo án**: đổi tên/mục tiêu/deload, thêm/xóa ngày, thêm/xóa bài, chỉnh set/rep/RIR/rest; chọn bài bằng popup thay vì dropdown.
 - **AI đề xuất giáo án**: dựa trên hồ sơ, dụng cụ, thời gian và evidence base; preview, có thể lưu hoặc để hệ thống fallback theo quy tắc nếu AI lỗi.
 - **Chấm điểm giáo án**: điểm 0-100 + hạng, 7 subscore (volume, tần suất, cân bằng, RIR, hồi phục, đặc hiệu, tiến bộ), điểm mạnh/vấn đề/đề xuất và trích dẫn nghiên cứu.
-- **Human Atlas 3D tương tác**: trang `/muscles` dùng **2.234 mảnh giải phẫu, 3.432 cấu trúc, 15 hệ cơ quan** từ BodyParts3D 4.0 (CC BY 4.0); xoay/zoom, tìm kiếm toàn bộ cấu trúc, bật/tắt từng hệ, thu nhỏ bảng hệ cơ quan, tách giải phẫu 0–100%, isolate cấu trúc và xem metadata PT Brain (tên Việt – Anh, nhóm, chức năng, bài tập) cho 59 cơ đã map qua FMA; bảng thông tin kèm mô tả chức năng/cấu trúc của hệ cơ quan tương ứng.
+- **Human Atlas 3D tương tác**: trang `/muscles` dùng **2.234 mảnh giải phẫu, 3.432 cấu trúc, 15 hệ cơ quan** từ BodyParts3D 4.0 (CC BY 4.0); xoay/zoom, tìm kiếm toàn bộ cấu trúc, bật/tắt từng hệ, thu nhỏ bảng hệ cơ quan, tách giải phẫu 0–100%, isolate cấu trúc và xem metadata Exsmart (tên Việt – Anh, nhóm, chức năng, bài tập) cho 59 cơ đã map qua FMA; bảng thông tin kèm mô tả chức năng/cấu trúc của hệ cơ quan tương ứng.
 - **Hệ xương & mô liên kết trong Atlas**: knowledge base `shared/anatomy` phủ **315 concept xương/mô liên kết** (122 mục biên soạn + 193 sinh tên theo quy tắc; 0 missing) với tên Việt – Anh, nhóm, chức năng, ứng dụng tập luyện, lưu ý an toàn và cơ liên quan; bấm vào xương/gân/dây chằng/cân/sụn/đĩa đệm đều mở panel + nút **Hỏi AI** như cơ. Script `validate:atlas-anatomy` kiểm tra độ phủ trong CI.
 - **Chat AI theo cấu trúc**: chat nằm dưới mô hình, hỏi về kỹ thuật, bài tập, set/tuần, khởi động, phục hồi của **cơ, xương hoặc mô liên kết** đang chọn; AI nhận metadata đầy đủ (chức năng, bài tập, ghi chú, tải tập, lưu ý an toàn, xương/mô liên quan) + hồ sơ người dùng (mục tiêu, bệnh nền, ghi chú sức khỏe), trả lời tiếng Việt, có bằng chứng E1–E6 và quota riêng `muscle`. Đổi cấu trúc giữa lúc chờ sẽ bỏ qua câu trả lời của cấu trúc cũ.
 - **Nhập bữa ăn 2 cách**: chụp ảnh để AI ước tính, hoặc **nhập tay** từng món với kcal/P/C/F — không cần ảnh. Bữa nhập tay lưu `source=manual`, sửa lại món được, tổng ngày cập nhật ngay.
@@ -466,7 +466,7 @@ Thành công: `{ "data": ... }`. Lỗi: `{ "error": { code, message, details? } 
 - **Mô hình 3D nặng ~32 MB** (15 chunk gzip): mở trang chỉ tải hệ cơ + xương (~15 MB), các hệ khác tải khi bật; vẫn nên dùng CDN/S3 nếu lượng truy cập lớn.
 - BodyParts3D chỉ có **một mô hình nam trưởng thành**, không đại diện cho nữ, trẻ em hoặc biến thể giải phẫu; đây là mô hình học tập, không dùng để chẩn đoán.
 - **Chat cơ bắp** chỉ trả lời trong phạm vi giải phẫu/tập luyện của cơ đang chọn; không thay thế bác sĩ/chuyên gia, và có thể từ chối câu hỏi ngoài phạm vi.
-- **Human Atlas** hiển thị tên cấu trúc theo nguồn tiếng Anh; metadata PT Brain chỉ phủ 59 cơ đã biên soạn, các cấu trúc khác dùng mô tả cấp hệ cơ quan.
+- **Human Atlas** hiển thị tên cấu trúc theo nguồn tiếng Anh; metadata Exsmart chỉ phủ 59 cơ đã biên soạn, các cấu trúc khác dùng mô tả cấp hệ cơ quan.
 - Evidence base gồm 10 nguồn chọn lọc, không phải tổng quan toàn bộ tài liệu; điểm plan là công thức nội bộ, AI chỉ giải thích/đề xuất.
 - AI plan có thể trả về fallback theo quy tắc nếu model không trả JSON hợp lệ; UI hiển thị rõ nguồn.
 - Ảnh thể trạng/bữa ăn dùng chung cơ chế lưu trữ với ảnh tiến độ (đĩa hoặc GridFS); production Render dùng GridFS.
@@ -486,6 +486,6 @@ Thành công: `{ "data": ... }`. Lỗi: `{ "error": { code, message, details? } 
 - Hình học: **BodyParts3D 4.0**, © The Database Center for Life Science, giấy phép **CC BY 4.0** — được phép dùng thương mại nhưng phải ghi công; attribution hiển thị ngay dưới mô hình và trong README.
 - Viewer: **Three.js** (MIT), port từ kiến trúc Human Atlas; geometry được repack thành 15 chunk gzip theo hệ cơ quan để lazy-load.
 - `client/public/models/human-atlas/` chứa `atlas.json` + 15 file `.bin.gz` (~32 MB); khi phát hành lại sản phẩm cần giữ attribution BodyParts3D/DBCLS.
-- Metadata 59 cơ PT Brain được nối với concept Human Atlas qua **FMA ID**; 5 cơ không có hình học trong nguồn BodyParts3D 4.0: latissimus dorsi, multifidus, internal oblique, rectus abdominis, transversus abdominis.
+- Metadata 59 cơ Exsmart được nối với concept Human Atlas qua **FMA ID**; 5 cơ không có hình học trong nguồn BodyParts3D 4.0: latissimus dorsi, multifidus, internal oblique, rectus abdominis, transversus abdominis.
 - Nội dung mô tả cơ (tên Việt, chức năng, bài tập) do dự án biên soạn cho mục đích giáo dục, không phải mô tả lâm sàng đầy đủ.
 

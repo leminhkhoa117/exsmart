@@ -2,7 +2,7 @@
  * Cột sống: đường cong, tư thế và cơ sở khoa học của đau lưng.
  *
  * Nguồn: OpenStax A&P (cite-only), McGill — Low Back Disorders
- * (cite-only), health conditions của PT Brain.
+ * (cite-only), health conditions của Exsmart.
  */
 export default {
   slug: 'anat-5-1',

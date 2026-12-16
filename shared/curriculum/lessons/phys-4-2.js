@@ -2,7 +2,7 @@
  * Thích ứng thần kinh: vì sao người mới tập tăng lực nhanh.
  *
  * Nguồn: Sale 1988 (cite-only), Enoka (cite-only),
- * bài Tăng cơ & Motor unit của PT Brain.
+ * bài Tăng cơ & Motor unit của Exsmart.
  */
 export default {
   slug: 'phys-4-2',

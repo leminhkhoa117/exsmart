@@ -114,7 +114,7 @@ pub async fn download_pdf(
     };
     let logs = list_body_logs(&state, auth.user_id, &range).await?;
     let mut lines: Vec<crate::research::export::PdfLine> = vec![
-        crate::research::export::PdfLine::Title("Báo cáo Body Log — PT Brain".to_string()),
+        crate::research::export::PdfLine::Title("Báo cáo Body Log — Exsmart".to_string()),
         crate::research::export::PdfLine::Body(format!(
             "Người dùng: {} <{}>",
             user.name, user.email

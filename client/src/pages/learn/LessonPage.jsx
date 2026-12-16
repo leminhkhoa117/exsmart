@@ -15,6 +15,9 @@ import {
 import MarkdownText from '../../components/MarkdownText.jsx';
 import MuscleAtlasModal from '../../components/MuscleAtlasModal.jsx';
 import ApplyActionButton from '../../learning/ApplyActionButton.jsx';
+import LessonImage from '../../learning/LessonImage.jsx';
+import TermsCard from '../../learning/TermsCard.jsx';
+import { createFlashcard } from '../../api/learning.js';
 import { lessonLearningMeta } from '@shared/learning/contexts.js';
 import { MUSCLES } from '@shared/muscles/index.js';
 import { HEALTH_CONDITIONS } from '@shared/health/conditions.js';
@@ -26,8 +29,6 @@ import {
   markLessonProgress,
   submitLessonQuiz,
 } from '../../api/curriculum.js';
-import { createFlashcard } from '../../api/learning.js';
-import { createTerm } from '../../api/summaries.js';
 import { getErrorMessage } from '../../api/client.js';
 
 const MODULE_LABELS = {
@@ -95,220 +96,6 @@ function ReadingProgress() {
   );
 }
 
-function LessonImage({ image }) {
-  const [expanded, setExpanded] = useState(false);
-  const [scale, setScale] = useState(1);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const dragRef = useRef(null);
-
-  const resetZoom = () => {
-    setScale(1);
-    setOffset({ x: 0, y: 0 });
-  };
-
-  const close = () => {
-    setExpanded(false);
-    resetZoom();
-  };
-
-  useEffect(() => {
-    if (!expanded) return undefined;
-    const onKey = (event) => {
-      if (event.key === 'Escape') close();
-      if (event.key === '+' || event.key === '=') setScale((s) => Math.min(6, s * 1.25));
-      if (event.key === '-') setScale((s) => Math.max(0.3, s / 1.25));
-      if (event.key === '0') resetZoom();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [expanded]);
-
-  useEffect(() => {
-    if (!expanded) {
-      resetZoom();
-    }
-  }, [expanded]);
-
-  if (!image?.url) return null;
-
-  const onWheel = (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    const factor = event.deltaY < 0 ? 1.15 : 1 / 1.15;
-    setScale((s) => Math.min(6, Math.max(0.3, s * factor)));
-  };
-
-  const onPointerDown = (event) => {
-    if (scale <= 1) return;
-    dragRef.current = {
-      startX: event.clientX,
-      startY: event.clientY,
-      startOffsetX: offset.x,
-      startOffsetY: offset.y,
-    };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const onPointerMove = (event) => {
-    if (!dragRef.current) return;
-    const dx = event.clientX - dragRef.current.startX;
-    const dy = event.clientY - dragRef.current.startY;
-    setOffset({
-      x: dragRef.current.startOffsetX + dx,
-      y: dragRef.current.startOffsetY + dy,
-    });
-  };
-
-  const onPointerUp = () => {
-    dragRef.current = null;
-  };
-
-  const zoomPercent = Math.round(scale * 100);
-
-  return (
-    <>
-      <figure className="my-4">
-        <button
-          type="button"
-          onClick={() => setExpanded(true)}
-          className="group block mx-auto w-full max-w-full sm:max-w-[480px] rounded-lg border border-line bg-paper-2/50 p-2 transition-colors hover:border-line-strong dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/20"
-          title="Bấm để phóng to"
-        >
-          <img
-            src={image.url}
-            alt={image.caption || 'Minh hoạ bài học'}
-            loading="lazy"
-            className="mx-auto max-h-[300px] sm:max-h-[380px] lg:max-h-[420px] w-auto max-w-full rounded-md object-contain"
-          />
-          <span className="mt-1.5 flex items-center justify-center gap-1 text-[11px] font-medium uppercase tracking-wide text-slate-500 opacity-0 transition-opacity group-hover:opacity-100 dark:text-slate-400">
-            <Icon name="search" className="h-3 w-3" />
-            Bấm để phóng to
-          </span>
-        </button>
-        <figcaption className="mx-auto mt-1.5 max-w-[480px] text-center text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-          <span className="font-medium text-slate-500 dark:text-slate-400">{image.caption}</span>
-          {image.source && (
-            <>
-              {' · '}
-              <span>
-                Nguồn: {image.source}
-                {image.sourceUrl && (
-                  <>
-                    {' '}
-                    (
-                    <a
-                      href={image.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="underline underline-offset-2"
-                    >
-                      xem
-                    </a>
-                    )
-                  </>
-                )}{' '}
-                — {image.license}
-              </span>
-            </>
-          )}
-        </figcaption>
-      </figure>
-
-      {/* Lightbox zoomable: cuộn để zoom, kéo để pan, Esc để đóng */}
-      {expanded && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90"
-          role="dialog"
-          aria-modal="true"
-          aria-label={image.caption || 'Ảnh minh hoạ phóng to'}
-          onClick={close}
-          onWheel={onWheel}
-        >
-          {/* Thanh công cụ zoom */}
-          <div
-            className="absolute top-4 right-4 z-10 flex items-center gap-1 rounded-lg border border-white/15 bg-black/60 px-2 py-1 backdrop-blur-sm"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="grid h-7 w-7 place-items-center rounded text-white/70 transition hover:bg-white/15 hover:text-white"
-              onClick={() => setScale((s) => Math.max(0.3, s / 1.25))}
-              title="Thu nhỏ (−)"
-            >
-              −
-            </button>
-            <span className="min-w-[48px] text-center font-mono text-xs font-semibold tabular-nums text-white/80">
-              {zoomPercent}%
-            </span>
-            <button
-              type="button"
-              className="grid h-7 w-7 place-items-center rounded text-white/70 transition hover:bg-white/15 hover:text-white"
-              onClick={() => setScale((s) => Math.min(6, s * 1.25))}
-              title="Phóng to (+)"
-            >
-              +
-            </button>
-            <span className="mx-1 h-4 w-px bg-white/15" />
-            <button
-              type="button"
-              className="grid h-7 w-7 place-items-center rounded text-[11px] font-bold text-white/70 transition hover:bg-white/15 hover:text-white"
-              onClick={resetZoom}
-              title="Vừa màn hình (0)"
-            >
-              FIT
-            </button>
-            <span className="mx-1 h-4 w-px bg-white/15" />
-            <button
-              type="button"
-              className="grid h-7 w-7 place-items-center rounded text-white/70 transition hover:bg-white/15 hover:text-white"
-              onClick={close}
-              title="Đóng (Esc)"
-            >
-              <Icon name="lock" className="h-3.5 w-3.5 rotate-45" />
-            </button>
-          </div>
-
-          {/* Vùng ảnh: kéo để pan khi zoom > 1 */}
-          <div
-            className="flex max-h-full max-w-full items-center justify-center overflow-hidden"
-            style={{ cursor: scale > 1 ? 'grab' : 'default' }}
-            onClick={(e) => e.stopPropagation()}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerLeave={onPointerUp}
-          >
-            <img
-              src={image.url}
-              alt={image.caption || 'Minh hoạ bài học'}
-              draggable={false}
-              className="max-h-[85vh] max-w-full select-none rounded-lg transition-transform duration-150 ease-out"
-              style={{
-                transform: `scale(${scale}) translate(${offset.x / scale}px, ${offset.y / scale}px)`,
-                cursor: scale > 1 ? (dragRef.current ? 'grabbing' : 'grab') : 'default',
-              }}
-            />
-          </div>
-
-          {/* Hint + caption */}
-          <div
-            className="pointer-events-none absolute bottom-4 left-1/2 w-full max-w-[480px] -translate-x-1/2 px-4 text-center"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <p className="text-[11px] leading-relaxed text-white/50">
-              {image.caption}
-              <br />
-              <span className="text-[11px] text-white/30">
-                Cuộn chuột để zoom · Kéo để di chuyển · Esc để đóng
-              </span>
-            </p>
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
 
 function RelatedRow({ lesson, evidence }) {
   const navigate = useNavigate();
@@ -437,131 +224,6 @@ function RelatedRow({ lesson, evidence }) {
   );
 }
 
-function TermsCard({ terms }) {
-  const queryClient = useQueryClient();
-  const [notice, setNotice] = useState(null);
-  const [error, setError] = useState(null);
-
-  const clearNotice = () => {
-    setNotice(null);
-    setError(null);
-  };
-
-  useEffect(() => {
-    if (!notice && !error) return undefined;
-    const timer = window.setTimeout(clearNotice, 4000);
-    return () => window.clearTimeout(timer);
-  }, [notice, error]);
-
-  const addFlashcards = useMutation({
-    mutationFn: async () => {
-      let created = 0;
-      let skipped = 0;
-      for (const term of terms) {
-        try {
-          await createFlashcard({
-            front: `${term.en} — ${term.vi}`,
-            back: term.def,
-          });
-          created += 1;
-        } catch (err) {
-          // Trùng thẻ hoặc lỗi khác: đếm là bỏ qua, không dừng cả loạt.
-          if (err?.response?.status === 409) skipped += 1;
-          else throw err;
-        }
-      }
-      return { created, skipped };
-    },
-    onSuccess: ({ created, skipped }) => {
-      queryClient.invalidateQueries({ queryKey: ['flashcards'] });
-      setNotice(
-        skipped
-          ? `Đã thêm ${created} flashcard (${skipped} thẻ đã tồn tại).`
-          : `Đã thêm ${created} flashcard từ thuật ngữ của bài.`,
-      );
-      setError(null);
-    },
-    onError: (err) => {
-      setError(getErrorMessage(err));
-      setNotice(null);
-    },
-  });
-
-  const addTerm = useMutation({
-    mutationFn: (term) =>
-      createTerm({ en: term.en, vi: term.vi, explanation: term.def }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['terms'] });
-      setNotice('Đã lưu vào từ điển cá nhân.');
-      setError(null);
-    },
-    onError: (err) => {
-      setError(getErrorMessage(err));
-      setNotice(null);
-    },
-  });
-
-  return (
-    <Card className="overflow-hidden !p-0">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3.5 dark:border-white/[0.08]">
-        <h3 className="font-display text-[16px] font-semibold text-slate-900 dark:text-white">
-          Thuật ngữ của bài
-        </h3>
-        <button
-          type="button"
-          className="btn-secondary !py-1 !text-xs"
-          disabled={addFlashcards.isPending}
-          onClick={() => addFlashcards.mutate()}
-        >
-          {addFlashcards.isPending ? (
-            <Spinner className="h-3.5 w-3.5" />
-          ) : (
-            <Icon name="cards" className="h-3.5 w-3.5" />
-          )}
-          Tạo flashcard ({terms.length})
-        </button>
-      </div>
-
-      {(notice || error) && (
-        <div className="px-4 pt-3">
-          {notice && <Alert tone="success">{notice}</Alert>}
-          {error && <Alert tone="danger">{error}</Alert>}
-        </div>
-      )}
-
-      <div className="grid gap-px bg-line sm:grid-cols-2 dark:bg-white/[0.08]">
-        {terms.map((term) => (
-          <div
-            key={term.en}
-            className="group flex flex-col gap-1.5 bg-surface p-4"
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
-                  {term.en}
-                </p>
-                <p className="mt-0.5 font-display text-[14.5px] font-semibold leading-snug text-slate-800 dark:text-slate-100">
-                  {term.vi}
-                </p>
-              </div>
-              <button
-                type="button"
-                className="btn-ghost shrink-0 !px-2 !py-1 !text-[11px] opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100"
-                disabled={addTerm.isPending}
-                onClick={() => addTerm.mutate(term)}
-              >
-                + Từ điển
-              </button>
-            </div>
-            <p className="text-[12.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-              {term.def}
-            </p>
-          </div>
-        ))}
-      </div>
-    </Card>
-  );
-}
 
 function QuizSection({ lesson }) {
   const queryClient = useQueryClient();
@@ -1111,7 +773,7 @@ function LessonChat({ lesson }) {
   );
 }
 
-export default function LessonPage({ slug, onBack }) {
+export default function LessonPage({ slug, onBack, embedded = false, onNavigateLesson, hideQuiz = false, onGoToBookQuiz }) {
   const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();
   const surface = searchParams.get('surface') || '';
@@ -1177,6 +839,11 @@ export default function LessonPage({ slug, onBack }) {
   }, [curriculumQuery.data, slug]);
 
   const goToLesson = (nextSlug) => {
+    // Trong sách (embedded): BookReader điều hướng + lật trang thay vì đổi URL trực tiếp.
+    if (onNavigateLesson) {
+      onNavigateLesson(nextSlug);
+      return;
+    }
     const next = new URLSearchParams(searchParams);
     next.set('lesson', nextSlug);
     next.delete('focus');
@@ -1192,7 +859,7 @@ export default function LessonPage({ slug, onBack }) {
     return (
       <div className="space-y-4">
         <button type="button" className="btn-ghost" onClick={onBack}>
-          ← Giáo trình
+          {embedded ? '← Kệ sách' : '← Giáo trình'}
         </button>
         <Alert tone="danger">{getErrorMessage(lessonQuery.error)}</Alert>
       </div>
@@ -1209,15 +876,23 @@ export default function LessonPage({ slug, onBack }) {
     const next = new URLSearchParams(searchParams);
     next.delete('focus');
     setSearchParams(next);
-    window.scrollTo(0, 0);
+    if (embedded) {
+      requestAnimationFrame(() => {
+        document.querySelector('[data-book-scroll]')?.scrollTo({ top: 0 });
+      });
+    } else {
+      window.scrollTo(0, 0);
+    }
   };
 
-  if (focus === 'quiz') {
+  if (focus === 'quiz' && !hideQuiz) {
     return (
       <div className="space-y-5">
-        <button type="button" className="btn-ghost !px-2 !py-1 !text-xs" onClick={onBack}>
-          ← Giáo trình
-        </button>
+        {!embedded && (
+          <button type="button" className="btn-ghost !px-2 !py-1 !text-xs" onClick={onBack}>
+            ← Giáo trình
+          </button>
+        )}
         <PageHeader
           title={`Ôn tập: ${lesson.title}`}
           subtitle="Chế độ ôn tập chỉ hiện quiz cuối bài — làm lại để kiểm tra trí nhớ thay vì đọc lại từ đầu."
@@ -1256,12 +931,14 @@ export default function LessonPage({ slug, onBack }) {
 
   return (
     <div>
-      <ReadingProgress />
+      {!embedded && <ReadingProgress />}
 
       <div className="space-y-5 pt-1">
-        <button type="button" className="btn-ghost !px-2 !py-1 !text-xs" onClick={onBack}>
-          ← Giáo trình
-        </button>
+        {!embedded && (
+          <button type="button" className="btn-ghost !px-2 !py-1 !text-xs" onClick={onBack}>
+            ← Giáo trình
+          </button>
+        )}
 
         <PageHeader
           title={lesson.title}
@@ -1294,14 +971,14 @@ export default function LessonPage({ slug, onBack }) {
               disabled={mark.isPending}
               onClick={() => {
                 if (isCompleted) mark.mutate('reading');
-                else if (hasQuiz) mark.mutate('completed');
+                else if (hasQuiz || hideQuiz) mark.mutate('completed');
                 else scrollToQuiz();
               }}
             >
               {mark.isPending && <Spinner className="h-4 w-4" />}
               {isCompleted
                 ? '✓ Đã hoàn thành'
-                : hasQuiz
+                : hasQuiz || hideQuiz
                   ? 'Đánh dấu hoàn thành'
                   : 'Làm quiz để hoàn thành'}
             </button>
@@ -1417,7 +1094,21 @@ export default function LessonPage({ slug, onBack }) {
 
         <RelatedRow lesson={lesson} evidence={data.evidence || []} />
 
-        <QuizSection lesson={lesson} />
+        {!hideQuiz ? (
+          <QuizSection lesson={lesson} />
+        ) : onGoToBookQuiz ? (
+          <Card className="flex flex-wrap items-center gap-3 border-dashed">
+            <Icon name="cards" className="h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400" />
+            <p className="min-w-0 flex-1 text-[12.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <strong className="text-slate-800 dark:text-slate-100">Quiz nằm ở trang cuối cuốn.</strong>{' '}
+              Lật tới trang cuối để ôn toàn bộ cuốn bằng câu hỏi AI từ giáo trình.
+            </p>
+            <button type="button" className="btn-secondary !py-1.5 text-xs" onClick={onGoToBookQuiz}>
+              Tới trang quiz
+              <Icon name="chevronRight" className="h-4 w-4" />
+            </button>
+          </Card>
+        ) : null}
 
         <LessonChat lesson={lesson} />
 
@@ -1441,7 +1132,7 @@ export default function LessonPage({ slug, onBack }) {
         </Card>
 
         {/* Bài trước / bài sau — giữ nhịp học */}
-        {neighbours && (neighbours.prev || neighbours.next) && (
+        {!embedded && neighbours && (neighbours.prev || neighbours.next) && (
           <nav
             className="grid gap-3 border-t border-line pt-4 sm:grid-cols-2 dark:border-white/[0.08]"
             aria-label="Điều hướng bài học"

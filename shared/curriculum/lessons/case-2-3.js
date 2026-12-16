@@ -2,7 +2,7 @@
  * Ca 3: nam 46 tuổi, tăng huyết áp đang điều trị, ít vận động.
  * Ghép điều kiện `hypertension` của app (tránh Valsalva/1RM) + WHO + DASH-style.
  *
- * Nguồn (đã kiểm chứng): health condition hypertension của PT Brain,
+ * Nguồn (đã kiểm chứng): health condition hypertension của Exsmart,
  * WHO 2020, ACSM Guidelines (cite-only).
  */
 export default {
@@ -34,7 +34,7 @@ Phân tích archetype: **bệnh nền tim mạch + hoàn toàn mới** — an to
     },
     {
       heading: 'Ba quy tắc an toàn đắt giá nhất',
-      body: `Điều kiện "hypertension" của PT Brain tự động nhắc khi lập giáo án — nhưng PT phải hiểu vì sao để giám sát bằng mắt:
+      body: `Điều kiện "hypertension" của Exsmart tự động nhắc khi lập giáo án — nhưng PT phải hiểu vì sao để giám sát bằng mắt:
 
 1. **Không nín thở gắng sức (Valsalva)** — tăng áp lực lồng ngực/ổ bụng và huyết áp đột ngột (bài Vai trò của hơi thở). Thay vào đó: **thở ra khi phát lực**, hít vào pha hạ.
 2. **Không set 1RM / RIR 0** — quy tắc RIR 2–3: mọi set "còn 2–3 rep trong túi".

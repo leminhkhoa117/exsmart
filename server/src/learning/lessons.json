@@ -757,7 +757,7 @@
         },
         {
           "heading": "Điều chỉnh cho khách đau vai",
-          "body": "Quy tắc thực hành khi khách có tiền sử đau vai (kèm quy tắc an toàn đã có trong PT Brain khi lập giáo án):\n\n1. **Giữ cẳng tay trung tính hoặc hơi xoay trong** khi đẩy — giảm xoay ngoài tại vị trí vòm vai thấp.\n2. Ưu tiên bài đẩy có tựa (máy, ghế) trong giai đoạn còn đau; tạ tự do khi đã ổn định.\n3. Không bỏ qua bó sau: 2–3 bài kéo mỗi tuần (face pull, rear delt fly, row).\n4. Vẫn giữ tập kháng lực cho vùng khác — \"đau vai\" không có nghĩa \"nghỉ toàn thân\".\n5. Đau tăng khi tập hoặc đau về đêm kéo dài → dừng tăng tải và hướng khách đi bác sĩ/physio."
+          "body": "Quy tắc thực hành khi khách có tiền sử đau vai (kèm quy tắc an toàn đã có trong Exsmart khi lập giáo án):\n\n1. **Giữ cẳng tay trung tính hoặc hơi xoay trong** khi đẩy — giảm xoay ngoài tại vị trí vòm vai thấp.\n2. Ưu tiên bài đẩy có tựa (máy, ghế) trong giai đoạn còn đau; tạ tự do khi đã ổn định.\n3. Không bỏ qua bó sau: 2–3 bài kéo mỗi tuần (face pull, rear delt fly, row).\n4. Vẫn giữ tập kháng lực cho vùng khác — \"đau vai\" không có nghĩa \"nghỉ toàn thân\".\n5. Đau tăng khi tập hoặc đau về đêm kéo dài → dừng tăng tải và hướng khách đi bác sĩ/physio."
         }
       ],
       "applyBox": "**Gian tập thực hành — đánh giá nhanh động tác overhead của khách:**\n- Đứng nghiêng quan sát: khi khách đẩy overhead, xương sườn có bùng ra trước không (rib flare)? Nếu có → core chưa khóa, trước tiên fix brace + giảm tầm nâng xuống 80–90%.\n- Nghe tiếng \"cọ xát\" hoặc thấy khách né nâng tay ngang → thay bằng landmine press 2 tuần, thêm face pull 3 set × 15.\n- Chương trình cân bằng tối thiểu: số set kéo ≥ 2/3 số set đẩy mỗi tuần cho khách văn phòng ngồi nhiều.\n- Dùng nút \"Xem trong 3D\" bên dưới để chỉ cho khách vị trí deltoid/rotator cuff — khách hiểu nhanh hơn khi thấy hình.",
@@ -3354,7 +3354,7 @@
       "objectives": [
         "Mô tả phản ứng tim mạch khi vận động: nhịp tim, cung lượng tim, huyết áp và phân bổ máu đến cơ.",
         "Dùng công thức Tanaka (HRmax = 208 − 0,7 × tuổi) và hiểu sai số của mọi công thức ước lượng.",
-        "Áp dụng 5 vùng nhịp tim (đúng như máy tính trong PT Brain) để đặt cường độ cardio cho từng mục tiêu.",
+        "Áp dụng 5 vùng nhịp tim (đúng như máy tính trong Exsmart) để đặt cường độ cardio cho từng mục tiêu.",
         "Phân biệt đo theo %HRmax và theo %HRR (Karvonen) — và khi nào nên chọn cách nào."
       ],
       "sections": [
@@ -3365,11 +3365,11 @@
         },
         {
           "heading": "HRmax: công thức và sai số cần nhớ",
-          "body": "Công thức phổ biến trong app PT Brain (bài **Nhịp tim** của máy tính chỉ số):\n\n- **Tanaka**: HRmax ≈ **208 − 0,7 × tuổi** — chính xác hơn công thức \"220 − tuổi\" từng phổ cập.\n- **Karvonen (%HRR)**: tính theo **trừ HR nghỉ**: bpm mục tiêu = (HRmax − HRnghỉ) × % + HRnghỉ — phản ánh mức \"gắng\" thực sự tốt hơn cho người HR nghỉ cao/thấp bất thường.\n\nĐiều quan trọng hơn công thức: **mọi công thức ước lượng đều có sai số ±10–12 bpm**. Hai khách cùng tuổi có thể có HRmax chênh nhau 15 nhịp. Vì vậy:\n\n1. Dùng công thức làm điểm khởi đầu, không dùng làm \"khóa cứng\".\n2. Nếu khách dùng thiết bị đo HRmax thật (test đồng bộ bước tăng dần), ghi đè công thức — app cho nhập tay maxHr.\n3. Khi mô tả cường độ bằng \"nói được câu\" (talk test) mâu thuẫn với con số bpm, **tin dấu hiệu cơ thể trước, chỉnh vùng sau**."
+          "body": "Công thức phổ biến trong app Exsmart (bài **Nhịp tim** của máy tính chỉ số):\n\n- **Tanaka**: HRmax ≈ **208 − 0,7 × tuổi** — chính xác hơn công thức \"220 − tuổi\" từng phổ cập.\n- **Karvonen (%HRR)**: tính theo **trừ HR nghỉ**: bpm mục tiêu = (HRmax − HRnghỉ) × % + HRnghỉ — phản ánh mức \"gắng\" thực sự tốt hơn cho người HR nghỉ cao/thấp bất thường.\n\nĐiều quan trọng hơn công thức: **mọi công thức ước lượng đều có sai số ±10–12 bpm**. Hai khách cùng tuổi có thể có HRmax chênh nhau 15 nhịp. Vì vậy:\n\n1. Dùng công thức làm điểm khởi đầu, không dùng làm \"khóa cứng\".\n2. Nếu khách dùng thiết bị đo HRmax thật (test đồng bộ bước tăng dần), ghi đè công thức — app cho nhập tay maxHr.\n3. Khi mô tả cường độ bằng \"nói được câu\" (talk test) mâu thuẫn với con số bpm, **tin dấu hiệu cơ thể trước, chỉnh vùng sau**."
         },
         {
           "heading": "5 vùng nhịp tim — đúng như máy tính của bạn",
-          "body": "PT Brain chia 5 vùng theo %HRmax (Tanaka). Bảng dưới khớp 100% với máy tính **Nhịp tim** trong app — khách 30 tuổi, HRmax ≈ 187:\n\n| Vùng | %HRmax | Cảm giác | Dùng để |\n| --- | --- | --- | --- |\n| 1 — Rất nhẹ | 50–60% (~94–112) | Đi bộ nhanh, nói thoải mái | Hồi phục, ngày đầu trở lại |\n| 2 — Nhẹ | 60–70% (~112–131) | Nói trọn câu được | Xây base aerobic (Zone 2) |\n| 3 — Vừa | 70–80% (~131–150) | Nói được câu ngắn | Tim mạch cho sức bền chung |\n| 4 — Nặng | 80–90% (~150–168) | Chỉ nói được vài từ | Ngưỡng lactate, hiệp HIIT |\n| 5 — Tối đa | 90–100% (~168–187) | Không nói được | Sprint ngắn, đỉnh thi đấu |\n\nPhân bổ thực dụng cho khách phổ thông: đa số thời gian ở **Vùng 2** (nền), 10–20% tổng khối lượng ở **Vùng 4** (kích thích ngưỡng). Cái bẫy phổ biến nhất là \"vùng xám\" Vùng 3 kéo dài — đủ mệt để hạn chế khối lượng, không đủ gắt để tiến ngưỡng."
+          "body": "Exsmart chia 5 vùng theo %HRmax (Tanaka). Bảng dưới khớp 100% với máy tính **Nhịp tim** trong app — khách 30 tuổi, HRmax ≈ 187:\n\n| Vùng | %HRmax | Cảm giác | Dùng để |\n| --- | --- | --- | --- |\n| 1 — Rất nhẹ | 50–60% (~94–112) | Đi bộ nhanh, nói thoải mái | Hồi phục, ngày đầu trở lại |\n| 2 — Nhẹ | 60–70% (~112–131) | Nói trọn câu được | Xây base aerobic (Zone 2) |\n| 3 — Vừa | 70–80% (~131–150) | Nói được câu ngắn | Tim mạch cho sức bền chung |\n| 4 — Nặng | 80–90% (~150–168) | Chỉ nói được vài từ | Ngưỡng lactate, hiệp HIIT |\n| 5 — Tối đa | 90–100% (~168–187) | Không nói được | Sprint ngắn, đỉnh thi đấu |\n\nPhân bổ thực dụng cho khách phổ thông: đa số thời gian ở **Vùng 2** (nền), 10–20% tổng khối lượng ở **Vùng 4** (kích thích ngưỡng). Cái bẫy phổ biến nhất là \"vùng xám\" Vùng 3 kéo dài — đủ mệt để hạn chế khối lượng, không đủ gắt để tiến ngưỡng."
         },
         {
           "heading": "HR nghỉ và HR hồi phục — hai con số miễn phí",
@@ -3429,7 +3429,7 @@
             "150 bpm"
           ],
           "answer": 1,
-          "explain": "Tanaka: 208 − 0,7 × tuổi. Với 30 tuổi ≈ 187 bpm. Máy tính Nhịp tim của PT Brain dùng đúng công thức này."
+          "explain": "Tanaka: 208 − 0,7 × tuổi. Với 30 tuổi ≈ 187 bpm. Máy tính Nhịp tim của Exsmart dùng đúng công thức này."
         },
         {
           "q": "Vì sao %HRR (Karvonen) đôi khi phù hợp hơn %HRmax?",
@@ -4918,7 +4918,7 @@
         },
         {
           "heading": "Mở hộp TDEE: 4 vòi năng lượng ra",
-          "body": "**TDEE** (total daily energy expenditure) gồm:\n\n| Thành phần | Tỉ lệ điển hình | Ghi chú cho PT |\n| --- | --- | --- |\n| **BMR** — chuyển hoá cơ bản | ~60–70% | Giữ tim, não, thân nhiệt sống; giảm khi giảm cân → TDEE tự hạ |\n| **NEAT** — vận động ngoài tập | Biến động lớn nhất | Đi bộ, đứng lên ngồi xuống, cử chỉ tay; khách \"hardgainer\" thường NEAT cao |\n| **TEF** — tiêu hoá thức ăn | ~10% | Protein \"đắt\" nhất (~20–30% calo của nó để tiêu hoá) |\n| **EAT** — vận động tập luyện | Thường 5–15% | Buổi tập 500 kcal hiếm và nhỏ hơn khách tưởng |\n\nĐiểm thực hành quan trọng nhất: **NEAT thay đổi âm thầm theo diet** — khi deficit, khách vô tình đi ít hơn, đứng ít hơn; TDEE rơi và deficit \"tự biến mất\". Đây là lý do theo dõi bước chân/hoạt động quan trọng ngang theo dõi đồ ăn.\n\nPT Brain tính BMR theo **Mifflin-St Jeor** (công thức được ưa chuộng hiện nay cho dân số chung), TDEE = BMR × hệ số hoạt động — đúng hai máy tính trong app."
+          "body": "**TDEE** (total daily energy expenditure) gồm:\n\n| Thành phần | Tỉ lệ điển hình | Ghi chú cho PT |\n| --- | --- | --- |\n| **BMR** — chuyển hoá cơ bản | ~60–70% | Giữ tim, não, thân nhiệt sống; giảm khi giảm cân → TDEE tự hạ |\n| **NEAT** — vận động ngoài tập | Biến động lớn nhất | Đi bộ, đứng lên ngồi xuống, cử chỉ tay; khách \"hardgainer\" thường NEAT cao |\n| **TEF** — tiêu hoá thức ăn | ~10% | Protein \"đắt\" nhất (~20–30% calo của nó để tiêu hoá) |\n| **EAT** — vận động tập luyện | Thường 5–15% | Buổi tập 500 kcal hiếm và nhỏ hơn khách tưởng |\n\nĐiểm thực hành quan trọng nhất: **NEAT thay đổi âm thầm theo diet** — khi deficit, khách vô tình đi ít hơn, đứng ít hơn; TDEE rơi và deficit \"tự biến mất\". Đây là lý do theo dõi bước chân/hoạt động quan trọng ngang theo dõi đồ ăn.\n\nExsmart tính BMR theo **Mifflin-St Jeor** (công thức được ưa chuộng hiện nay cho dân số chung), TDEE = BMR × hệ số hoạt động — đúng hai máy tính trong app."
         },
         {
           "heading": "Đặt mức calo mục tiêu",
@@ -4943,7 +4943,7 @@
         {
           "en": "BMR",
           "vi": "Chuyển hoá cơ bản",
-          "def": "Năng lượng tối thiểu giữ sự sống lúc nghỉ hoàn toàn; chiếm ~60–70% TDEE; PT Brain dùng Mifflin-St Jeor."
+          "def": "Năng lượng tối thiểu giữ sự sống lúc nghỉ hoàn toàn; chiếm ~60–70% TDEE; Exsmart dùng Mifflin-St Jeor."
         },
         {
           "en": "TDEE",
@@ -4988,7 +4988,7 @@
             "0 kcal"
           ],
           "answer": 1,
-          "explain": "2.200 − 10% = 1.980 kcal. Máy tính Mục tiêu calo của PT Brain tự tính mức này theo mục tiêu chọn."
+          "explain": "2.200 − 10% = 1.980 kcal. Máy tính Mục tiêu calo của Exsmart tự tính mức này theo mục tiêu chọn."
         },
         {
           "q": "Tốc độ giảm cân an toàn theo E7 (Helms 2014) cho người tập là khoảng?",
@@ -5061,7 +5061,7 @@
           "license": "CC BY 4.0"
         },
         {
-          "label": "PT Brain — máy tính BMR/TDEE/Calo & macro (Mifflin-St Jeor)",
+          "label": "Exsmart — máy tính BMR/TDEE/Calo & macro (Mifflin-St Jeor)",
           "url": "https://openstax.org/books/anatomy-and-physiology/pages/24-1-overview-of-metabolic-reactions",
           "license": "cite-only (tham chiếu chuyển hoá năng lượng)"
         }
@@ -5089,7 +5089,7 @@
         },
         {
           "heading": "Bao nhiêu là đủ: từ RDA tới con số của người tập",
-          "body": "Khuyến nghị RDA 0,8 g/kg/ngày dành cho **dân số chung** — mức đủ để không bị thiếu hụt, không phải mức tối ưu cho người tập. Hai tài liệu lớn đưa ra con số cho người tập:\n\n- **Morton và cộng sự (2018)** — meta-analysis 49 nghiên cứu trên BJSM: lợi ích của protein lên khối cơ và sức mạnh đạt điểm gãy quanh **1,6 g/kg/ngày**; khoảng tin cậy trên tới ~2,2 g/kg. Trên mức này, lợi ích thêm rất nhỏ ở người khỏe mạnh (đây là nguồn E3 trong thư viện bằng chứng của PT Brain).\n- **ISSN Position Stand (2017)**: khuyến nghị **1,4–2,0 g/kg/ngày** cho người tập xây cơ.\n\nKhoang thực hành cho PT: đa số khách dùng tốt trong **1,6–2,2 g/kg/ngày** (1,4–2,0 là mức tối thiểu theo ISSN; 1,6–2,2 là khoang thực hành rộng hơn cho người tập đều). Khi khách **đang giảm calo sâu**, nhu cầu tăng lên để giữ cơ — Helms 2014 gợi ý người tập gầy, có nền tảng, đang cắt calo dùng tới **2,3–3,1 g/kg khối cơ (FFM)**. Lưu ý đơn vị: 2,5 g/kg *cân nặng* của người 30% mỡ là khác với 2,5 g/kg *khối cơ* của vận động viên 10% mỡ.\n\nVí dụ nhanh: khách 70 kg, cân nặng ổn định, tập 4 buổi/tuần → 112–154 g protein/ngày."
+          "body": "Khuyến nghị RDA 0,8 g/kg/ngày dành cho **dân số chung** — mức đủ để không bị thiếu hụt, không phải mức tối ưu cho người tập. Hai tài liệu lớn đưa ra con số cho người tập:\n\n- **Morton và cộng sự (2018)** — meta-analysis 49 nghiên cứu trên BJSM: lợi ích của protein lên khối cơ và sức mạnh đạt điểm gãy quanh **1,6 g/kg/ngày**; khoảng tin cậy trên tới ~2,2 g/kg. Trên mức này, lợi ích thêm rất nhỏ ở người khỏe mạnh (đây là nguồn E3 trong thư viện bằng chứng của Exsmart).\n- **ISSN Position Stand (2017)**: khuyến nghị **1,4–2,0 g/kg/ngày** cho người tập xây cơ.\n\nKhoang thực hành cho PT: đa số khách dùng tốt trong **1,6–2,2 g/kg/ngày** (1,4–2,0 là mức tối thiểu theo ISSN; 1,6–2,2 là khoang thực hành rộng hơn cho người tập đều). Khi khách **đang giảm calo sâu**, nhu cầu tăng lên để giữ cơ — Helms 2014 gợi ý người tập gầy, có nền tảng, đang cắt calo dùng tới **2,3–3,1 g/kg khối cơ (FFM)**. Lưu ý đơn vị: 2,5 g/kg *cân nặng* của người 30% mỡ là khác với 2,5 g/kg *khối cơ* của vận động viên 10% mỡ.\n\nVí dụ nhanh: khách 70 kg, cân nặng ổn định, tập 4 buổi/tuần → 112–154 g protein/ngày."
         },
         {
           "heading": "Chất lượng protein: amino acid và leucine",
@@ -5105,7 +5105,7 @@
           "body": "Giảm calo là trạng thái **phân giải tăng**: cơ thể ưu tiên giữ năng lượng hơn là giữ cơ bắp. Protein cao trong deficit làm ba việc:\n\n1. **Giữ khối cơ** khi kết hợp với tập kháng lực — lý do protein chiếm tỷ trọng cao hơn trong mọi giao thức cắt calo nghiêm túc.\n2. **No lâu hơn** — protein là macronutrient no nhất, giúp khách bám diet.\n3. **Tốn năng lượng tiêu hoá cao hơn** (TEF ~20–30% calo của protein, so với 5–10% carb và 0–3% fat).\n\nVới khách giảm mỡ thông thường: giữ protein ở **nửa trên của khoảng 1,6–2,2 g/kg**. Với khách đã gầy muốn \"cắt nét\": suy nghĩ theo g/kg FFM (Helms 2014) và theo dõi sức mạnh + vòng cơ thay vì chỉ cân."
         }
       ],
-      "applyBox": "**Áp dụng với khách — checklist buổi tư vấn dinh dưỡng:**\n1. Tính target: 1,6–2,2 g/kg cân nặng (nếu béo, cân nhắc theo FFM).\n2. Chia bữa: 3–5 bữa × ~0,4 g/kg; gắn vào bữa khách ăn sẵn thay vì thêm bữa mới.\n3. Kiểm tra ít nhất 2 nguồn complete/ngày; khách ăn chay thì ghép ngũ cốc + đậu và cân nhắc whey thực vật/đậu nành.\n4. Trong deficit: protein nửa trên khoảng + giữ volume tập; theo dõi 1RM/số rep để phát hiện mất cơ.\n5. Dùng máy tính **Calo & macro** của PT Brain để set con số cụ thể cho từng khách.",
+      "applyBox": "**Áp dụng với khách — checklist buổi tư vấn dinh dưỡng:**\n1. Tính target: 1,6–2,2 g/kg cân nặng (nếu béo, cân nhắc theo FFM).\n2. Chia bữa: 3–5 bữa × ~0,4 g/kg; gắn vào bữa khách ăn sẵn thay vì thêm bữa mới.\n3. Kiểm tra ít nhất 2 nguồn complete/ngày; khách ăn chay thì ghép ngũ cốc + đậu và cân nhắc whey thực vật/đậu nành.\n4. Trong deficit: protein nửa trên khoảng + giữ volume tập; theo dõi 1RM/số rep để phát hiện mất cơ.\n5. Dùng máy tính **Calo & macro** của Exsmart để set con số cụ thể cho từng khách.",
       "terms": [
         {
           "en": "Muscle protein synthesis (MPS)",
@@ -8855,7 +8855,7 @@
         },
         {
           "heading": "Ba quy tắc an toàn đắt giá nhất",
-          "body": "Điều kiện \"hypertension\" của PT Brain tự động nhắc khi lập giáo án — nhưng PT phải hiểu vì sao để giám sát bằng mắt:\n\n1. **Không nín thở gắng sức (Valsalva)** — tăng áp lực lồng ngực/ổ bụng và huyết áp đột ngột (bài Vai trò của hơi thở). Thay vào đó: **thở ra khi phát lực**, hít vào pha hạ.\n2. **Không set 1RM / RIR 0** — quy tắc RIR 2–3: mọi set \"còn 2–3 rep trong túi\".\n3. **Máy có tựa trước tạ tự do nặng** — kiểm soát tốt hơn khi kỹ thuật chưa có; deadlift máy/leg press/row tựa ngực.\n\nKèm quy tắc vận hành: đo huyết áp buổi sáng các ngày tập (khách có máy nhà); **sáng nào ≥ 180/110 → không tập, liên hệ bác sĩ; 140–159/90–99 → chỉ tập nhẹ, tránh Valsalva/1RM và báo bác sĩ điều trị** — số này là hợp đồng với bác sĩ của Hoà, không phải ý kiến của PT."
+          "body": "Điều kiện \"hypertension\" của Exsmart tự động nhắc khi lập giáo án — nhưng PT phải hiểu vì sao để giám sát bằng mắt:\n\n1. **Không nín thở gắng sức (Valsalva)** — tăng áp lực lồng ngực/ổ bụng và huyết áp đột ngột (bài Vai trò của hơi thở). Thay vào đó: **thở ra khi phát lực**, hít vào pha hạ.\n2. **Không set 1RM / RIR 0** — quy tắc RIR 2–3: mọi set \"còn 2–3 rep trong túi\".\n3. **Máy có tựa trước tạ tự do nặng** — kiểm soát tốt hơn khi kỹ thuật chưa có; deadlift máy/leg press/row tựa ngực.\n\nKèm quy tắc vận hành: đo huyết áp buổi sáng các ngày tập (khách có máy nhà); **sáng nào ≥ 180/110 → không tập, liên hệ bác sĩ; 140–159/90–99 → chỉ tập nhẹ, tránh Valsalva/1RM và báo bác sĩ điều trị** — số này là hợp đồng với bác sĩ của Hoà, không phải ý kiến của PT."
         },
         {
           "heading": "Giáo án \"bắt đầu từ bậc thang thấp nhất\"",
@@ -10678,7 +10678,7 @@
         },
         {
           "heading": "Giữ active với thoát vị: quy tắc của app đã có sẵn",
-          "body": "Hướng chung của y học hiện đại: **vận động có kiểm soát là một phần điều trị**, không phải kẻ thù. Điều kiện \"herniated_disc\" và \"low_back_pain\" trong PT Brain đã mã hoá quy tắc mà AI/wizard dùng khi lập giáo án:\n\n- **Tránh**: nén dọc cột sống nặng, gập/xoay cột sống có tải — barbell back squat, deadlift tạ đòn, barbell row, good morning... (bài học Vai trò của hơi thở & Cột sống đã giải thích vì sao nén + xoay là tổ hợp xấu).\n- **Giữ**: hip hinge nhẹ, máy có tựa, core isometric (plank, dead bug — bài Core), giảm ~30–40% volume các bài trục thân.\n- **Dừng và chuyển hướng**: đau lan xuống chân tăng, tê yếu tiến triển, rối loạn tiểu — red flags của bài Khoa học về đau.\n\nKhung này không phải \"đời tàn gym\" — là giai đoạn tải chọn lọc cho tới khi sức chịu tải trở lại."
+          "body": "Hướng chung của y học hiện đại: **vận động có kiểm soát là một phần điều trị**, không phải kẻ thù. Điều kiện \"herniated_disc\" và \"low_back_pain\" trong Exsmart đã mã hoá quy tắc mà AI/wizard dùng khi lập giáo án:\n\n- **Tránh**: nén dọc cột sống nặng, gập/xoay cột sống có tải — barbell back squat, deadlift tạ đòn, barbell row, good morning... (bài học Vai trò của hơi thở & Cột sống đã giải thích vì sao nén + xoay là tổ hợp xấu).\n- **Giữ**: hip hinge nhẹ, máy có tựa, core isometric (plank, dead bug — bài Core), giảm ~30–40% volume các bài trục thân.\n- **Dừng và chuyển hướng**: đau lan xuống chân tăng, tê yếu tiến triển, rối loạn tiểu — red flags của bài Khoa học về đau.\n\nKhung này không phải \"đời tàn gym\" — là giai đoạn tải chọn lọc cho tới khi sức chịu tải trở lại."
         },
         {
           "heading": "Rèn lại sức mạnh lưng theo thang tiêu chí",
@@ -10845,7 +10845,7 @@
         },
         {
           "heading": "Quy tắc an toàn của app cho neck_pain",
-          "body": "Điều kiện \"Đau cổ / thoát vị cổ\" trong PT Brain đã mã hoá quy tắc AI dùng khi lập giáo án:\n\n- **Tránh**: đòn tạ đặt lên vai/cổ (barbell back squat với thanh đè C7), nhún vai nặng, overhead press với thanh đòn khi cổ đang đau cấp.\n- **Giữ**: máy có tựa, dumbbell neutral grip, bài kéo ngồi/đứng giữ cổ trung tính.\n- **Dừng tăng tải**: đau tăng hoặc tê tay tiến triển.\n\nBa thay đổi lớn nhất cho khách văn phòng đang đau cổ:\n\n1. **Đổi thanh đòn → dumbbell/máy** cho upper body (barbell trên vai = tải trực tiếp lên đốt C7).\n2. **Overhead press → landmine press** giai đoạn đầu (hướng đẩy xiên, cổ không phải ngửa tối đa).\n3. **Coremỗi buổi** vẫn giữ nguyên — cổ yếu nhưng thân không nên yếu theo."
+          "body": "Điều kiện \"Đau cổ / thoát vị cổ\" trong Exsmart đã mã hoá quy tắc AI dùng khi lập giáo án:\n\n- **Tránh**: đòn tạ đặt lên vai/cổ (barbell back squat với thanh đè C7), nhún vai nặng, overhead press với thanh đòn khi cổ đang đau cấp.\n- **Giữ**: máy có tựa, dumbbell neutral grip, bài kéo ngồi/đứng giữ cổ trung tính.\n- **Dừng tăng tải**: đau tăng hoặc tê tay tiến triển.\n\nBa thay đổi lớn nhất cho khách văn phòng đang đau cổ:\n\n1. **Đổi thanh đòn → dumbbell/máy** cho upper body (barbell trên vai = tải trực tiếp lên đốt C7).\n2. **Overhead press → landmine press** giai đoạn đầu (hướng đẩy xiên, cổ không phải ngửa tối đa).\n3. **Coremỗi buổi** vẫn giữ nguyên — cổ yếu nhưng thân không nên yếu theo."
         },
         {
           "heading": "Thang rèn lại sức chịu tải cổ",

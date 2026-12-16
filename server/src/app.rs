@@ -294,19 +294,19 @@ mod tests {
     async fn serve_client_spa_fallback_va_api_404() {
         let dir = std::env::temp_dir().join(format!("ptbrain-static-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(dir.join("assets")).unwrap();
-        std::fs::write(dir.join("index.html"), "<title>PT Brain</title>").unwrap();
+        std::fs::write(dir.join("index.html"), "<title>Exsmart</title>").unwrap();
         std::fs::write(dir.join("assets").join("app.js"), "console.log(1)").unwrap();
 
         let app = build_app(static_state(&dir));
         let (status, cache, body) = get(app.clone(), "/").await;
         assert_eq!(status, StatusCode::OK);
-        assert!(body.contains("PT Brain"));
+        assert!(body.contains("Exsmart"));
         assert_eq!(cache, "no-cache");
 
         // Duong SPA khong co file thuc: tra index.html de client router xu ly.
         let (status, _, body) = get(app.clone(), "/dashboard").await;
         assert_eq!(status, StatusCode::OK);
-        assert!(body.contains("PT Brain"));
+        assert!(body.contains("Exsmart"));
 
         // Asset da hash cua Vite: cache immutable dai han.
         let (status, cache, body) = get(app.clone(), "/assets/app.js").await;
@@ -322,7 +322,7 @@ mod tests {
         // Traversal: khong duoc thoat khoi thu muc dist.
         let (status, _, body) = get(app.clone(), "/../app.rs").await;
         assert_eq!(status, StatusCode::OK);
-        assert!(body.contains("PT Brain"));
+        assert!(body.contains("Exsmart"));
 
         std::fs::remove_dir_all(&dir).ok();
     }

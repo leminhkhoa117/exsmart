@@ -1,6 +1,6 @@
 import { api, unwrap } from './client.js';
 
-/** Tra cứu sản phẩm đóng gói theo mã vạch (GTIN/EAN/UPC) qua backend PT Brain. */
+/** Tra cứu sản phẩm đóng gói theo mã vạch (GTIN/EAN/UPC) qua backend Exsmart. */
 export const getBarcodeProduct = (gtin) =>
   api.get(`/foods/barcode/${encodeURIComponent(gtin)}`).then(unwrap);
 

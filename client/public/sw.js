@@ -1,5 +1,5 @@
-/* PT Brain service worker — cache app shell + tài nguyên tĩnh, không cache API. */
-const CACHE = 'ptbrain-v5';
+/* Exsmart service worker — cache app shell + tài nguyên tĩnh, không cache API. */
+const CACHE = 'exsmart-v6';
 const SHELL = [
   '/',
   '/manifest.webmanifest',

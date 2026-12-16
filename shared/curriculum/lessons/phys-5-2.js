@@ -2,7 +2,7 @@
  * Hormone, quá tải và deload: dấu hiệu cảnh báo trong thực hành.
  *
  * Nguồn: Kreher & Schwartz 2012 (cite-only), Morton et al. (E3 đã kiểm
- * chứng), evidence base E8 (deload) của PT Brain.
+ * chứng), evidence base E8 (deload) của Exsmart.
  */
 export default {
   slug: 'phys-5-2',

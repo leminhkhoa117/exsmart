@@ -119,7 +119,7 @@ export default function ThemeStage({ vars, config, isDark }) {
         <div className="studio-mini-shell app-shell">
           <div className="studio-mini-brand">
             <span>PT</span>
-            <b>PT Brain</b>
+            <b>Exsmart</b>
           </div>
           {NAV.map((label, index) => (
             <div key={label} className="studio-mini-nav" data-active={index === 0}>

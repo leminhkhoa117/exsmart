@@ -14,7 +14,7 @@ adult male reference anatomy from the Database Center for Life Science
   for anatomical concepts*, Nucleic Acids Research.
   https://doi.org/10.1093/nar/gkn613
 
-## Adaptations in PT Brain
+## Adaptations in Exsmart
 
 - Repacked the upstream 15 mixed geometry batches into **15 system-level
   chunks** (`muscular.bin.gz`, `skeletal.bin.gz`, …) so the viewer can load
@@ -25,12 +25,12 @@ adult male reference anatomy from the Database Center for Life Science
   `tibialis posterior`, `fibularis longus`, `fibularis brevis`,
   `fibularis tertius`, `subscapularis`, `levator scapulae`) into the
   muscular display layer.
-- Added PT Brain Vietnamese labels, descriptions, and exercise metadata for
+- Added Exsmart Vietnamese labels, descriptions, and exercise metadata for
   59 curated muscles by joining FMA IDs.
 - Added `shared/anatomy/index.js`: a Vietnamese knowledge layer for **315
   skeletal + connective-tissue concepts** (120 curated entries + 195
   rule-generated names). Functional descriptions, load notes and safety notes
-  are original PT Brain summaries referencing **OpenStax Anatomy & Physiology**
+  are original Exsmart summaries referencing **OpenStax Anatomy & Physiology**
   (CC BY-NC-SA 4.0, cite-only) and **Gray's Anatomy** (public domain). FMA
   concept IDs and source geometry remain from BodyParts3D.
 - The upstream `atlas.json` concept names and source IDs are preserved.

@@ -17,6 +17,29 @@ export const generateLessonQuizAi = (slug, count = 5) =>
     .post(`/curriculum/lessons/${slug}/quiz-ai`, { count }, { timeout: AI_TIMEOUT_MS })
     .then(unwrap);
 
+/** Quiz AI từ nội dung giáo trình theo chương hoặc cả cuốn (module). */
+export const generateModuleQuizAi = (moduleKey, { count = 5, chapter } = {}) =>
+  api
+    .post(
+      `/curriculum/modules/${moduleKey}/quiz-ai`,
+      chapter ? { count, chapter } : { count },
+      { timeout: AI_TIMEOUT_MS },
+    )
+    .then(unwrap);
+
+/** Chat gia sư của cả cuốn sách (module), dạng stream; kèm bài/chương đang đọc để ưu tiên ngữ cảnh. */
+export const askModuleCoachStream = ({ moduleKey, message, history, lesson, chapter, onDelta, signal }) =>
+  streamSseJson(`/curriculum/modules/${moduleKey}/ask/stream`, {
+    body: {
+      message,
+      history,
+      ...(lesson ? { lesson } : {}),
+      ...(chapter ? { chapter } : {}),
+    },
+    signal,
+    onDelta,
+  });
+
 /** Chat hỏi đáp theo bài học, dạng stream như chat cơ bắp. */
 export const askLessonCoachStream = ({ slug, message, history, onDelta, signal }) =>
   streamSseJson(`/curriculum/lessons/${slug}/ask/stream`, {

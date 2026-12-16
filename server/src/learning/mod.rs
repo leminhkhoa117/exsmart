@@ -4,6 +4,8 @@ pub mod data;
 pub mod data_validate;
 pub mod doc;
 pub mod learning_progress;
+pub mod module_ask;
+pub mod module_quiz;
 pub mod quizzes;
 pub mod service;
 pub mod sm2;

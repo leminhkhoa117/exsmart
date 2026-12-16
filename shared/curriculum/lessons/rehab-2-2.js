@@ -1,7 +1,7 @@
 /**
  * Đau cổ & thoát vị đĩa đệm cổ (cervical disc).
  *
- * Nguồn: health condition `neck_pain` của PT Brain, OpenStax (cite-only),
+ * Nguồn: health condition `neck_pain` của Exsmart, OpenStax (cite-only),
  * ACSM Guidelines (cite-only), bài Cột sống & PEACE&LOVE của app.
  */
 export default {
@@ -37,7 +37,7 @@ Khách "làm laptop 8 tiếng" là archetype kinh điển: đầu nhô tới tr�
     },
     {
       heading: 'Quy tắc an toàn của app cho neck_pain',
-      body: `Điều kiện "Đau cổ / thoát vị cổ" trong PT Brain đã mã hoá quy tắc AI dùng khi lập giáo án:
+      body: `Điều kiện "Đau cổ / thoát vị cổ" trong Exsmart đã mã hoá quy tắc AI dùng khi lập giáo án:
 
 - **Tránh**: đòn tạ đặt lên vai/cổ (barbell back squat với thanh đè C7), nhún vai nặng, overhead press với thanh đòn khi cổ đang đau cấp.
 - **Giữ**: máy có tựa, dumbbell neutral grip, bài kéo ngồi/đứng giữ cổ trung tính.

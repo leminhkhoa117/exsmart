@@ -1,7 +1,7 @@
 /**
  * Human Atlas catalogue metadata.
  * Geometry and concept names come from BodyParts3D 4.0 (CC BY 4.0); the
- * Vietnamese labels/explanations here are PT Brain's presentation layer.
+ * Vietnamese labels/explanations here are Exsmart's presentation layer.
  */
 export const SYSTEMS = [
   {
@@ -193,7 +193,7 @@ export const SYSTEM_DETAILS = {
       'Cơ bụng – thân',
       'Cơ chi trên và chi dưới',
     ],
-    note: 'Mô hình có 416 mesh cơ. 5 cơ trong metadata PT Brain không có hình học nguồn: latissimus dorsi, multifidus, internal oblique, rectus abdominis, transversus abdominis.',
+    note: 'Mô hình có 416 mesh cơ. 5 cơ trong metadata Exsmart không có hình học nguồn: latissimus dorsi, multifidus, internal oblique, rectus abdominis, transversus abdominis.',
     related: ['skeletal', 'connective', 'nervous'],
   },
   skeletal: {

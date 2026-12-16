@@ -209,7 +209,7 @@ export default function JourneyMap() {
 
       <div className="mt-4 grid gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
         <div className="min-w-0">
-          <p aria-hidden="true" className="sketch-hand text-[22px] leading-[1.15] text-[#ff6b5a]">
+          <p aria-hidden="true" className="sketch-hand text-[26px] leading-[1.15] text-[#ff6b5a]">
             {current.mono}
           </p>
           <span className="sr-only" aria-live="polite" aria-atomic="true">
@@ -251,7 +251,7 @@ export default function JourneyMap() {
           </p>
 
           <div className="mt-5 inline-block max-w-[250px] -rotate-2 rounded-lg border-2 border-[#1e1d1b] bg-[#fffdf6] px-3.5 py-2.5 shadow-[3px_3px_0_rgba(30,29,27,0.9)]">
-            <p className="sketch-hand text-[19px] leading-tight text-[#1e1d1b]">
+            <p className="sketch-hand text-[22px] leading-tight text-[#1e1d1b]">
               “Đo lại sau 2 tuần — đừng đổi 3 thứ cùng lúc.”
             </p>
             <div className="mt-1 flex items-center gap-1.5">

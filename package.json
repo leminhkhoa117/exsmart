@@ -1,8 +1,8 @@
 {
-  "name": "pt-brain",
+  "name": "exsmart",
   "private": true,
   "type": "module",
-  "description": "PT Brain - app học và hành nghề PT: research, calculators, body tracking, planner",
+  "description": "Exsmart - app học và hành nghề PT: research, calculators, body tracking, planner",
   "scripts": {
     "install:all": "npm --prefix client install",
     "dev:server": "docker compose up server",

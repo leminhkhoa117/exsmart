@@ -55,7 +55,7 @@ const FONT_BOLD: &[u8] = include_bytes!("../../assets/fonts/NotoSans-Bold.ttf");
 /// Render cac dong da phan loai thanh PDF A4 tieng Viet.
 pub fn pdf_bytes_from_lines(lines: &[PdfLine]) -> Result<Vec<u8>, AppError> {
     let (doc, first_page, first_layer) =
-        PdfDocument::new("PT Brain", Mm(210.0), Mm(297.0), "Layer 1");
+        PdfDocument::new("Exsmart", Mm(210.0), Mm(297.0), "Layer 1");
     let font = doc
         .add_external_font(std::io::Cursor::new(FONT_REGULAR))
         .map_err(|e| {
@@ -199,7 +199,7 @@ pub fn summary_pdf_bytes(
 ) -> Result<Vec<u8>, AppError> {
     let markdown = summary_to_markdown(summary, paper);
     let mut lines: Vec<PdfLine> = vec![
-        PdfLine::Body("PT BRAIN · RESEARCH READER".to_string()),
+        PdfLine::Body("EXSMART · RESEARCH READER".to_string()),
         PdfLine::Blank,
     ];
     lines.extend(markdown_to_pdf_lines(&markdown));

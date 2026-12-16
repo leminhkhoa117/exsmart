@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, Card, Field, Icon, PageHeader, Spinner } from '../../components/ui.jsx';
 import {
@@ -9,11 +9,10 @@ import {
 } from '../../api/learning.js';
 import { getErrorMessage } from '../../api/client.js';
 import { formatDateKey } from '../../lib/date.js';
-import { QUALITY_LABELS } from '@shared/learning/sm2.js';
+import FlashcardDeck from './flashcards/FlashcardDeck.jsx';
 
 export default function FlashcardsPage() {
   const queryClient = useQueryClient();
-  const [revealed, setRevealed] = useState(false);
   const [notice, setNotice] = useState(null);
   const [error, setError] = useState(null);
   const [showForm, setShowForm] = useState(false);
@@ -33,14 +32,9 @@ export default function FlashcardsPage() {
   const current = queue[0];
   const stats = allQuery.data?.stats || { total: 0, due: 0 };
 
-  useEffect(() => {
-    setRevealed(false);
-  }, [current?._id]);
-
   const review = useMutation({
     mutationFn: ({ id, quality }) => reviewFlashcard(id, quality),
     onSuccess: (data) => {
-      setRevealed(false);
       setNotice(
         `Đã ôn. Lần tới sau ${data.review.intervalDays} ngày (ease ${data.review.ease}).`,
       );
@@ -70,7 +64,7 @@ export default function FlashcardsPage() {
   return (
     <div>
       <PageHeader
-        subtitle="Ôn tập ngắt quãng theo SM-2. Thẻ đến hạn sẽ xuất hiện đầu tiên."
+        subtitle="Ôn tập ngắt quãng theo SM-2: bấm thẻ để lật, kéo hoặc phím 1-5 để chấm mức nhớ."
         actions={
           <div className="flex items-center gap-2">
             <span className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
@@ -135,52 +129,12 @@ export default function FlashcardsPage() {
               <Spinner />
             </Card>
           ) : current ? (
-            <Card className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                Thẻ đến hạn · còn {queue.length}
-              </p>
-              <p className="mt-6 text-xl font-bold text-slate-900 dark:text-white">
-                {current.front}
-              </p>
-
-              {revealed ? (
-                <div className="mt-6">
-                  <p className="whitespace-pre-wrap text-base text-slate-600 dark:text-slate-300">
-                    {current.back}
-                  </p>
-                  <div className="mt-6">
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Bạn nhớ thẻ này ở mức nào?</p>
-                    <div className="mt-2 flex flex-wrap justify-center gap-2">
-                      {QUALITY_LABELS.map((item) => (
-                        <button
-                          key={item.value}
-                          type="button"
-                          className="btn-secondary !px-3 !py-1.5 text-xs"
-                          disabled={review.isPending}
-                          onClick={() =>
-                            review.mutate({ id: current._id, quality: item.value })
-                          }
-                        >
-                          {item.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  className="btn-primary mt-8"
-                  onClick={() => setRevealed(true)}
-                >
-                  Hiện đáp án
-                </button>
-              )}
-
-              <p className="mt-5 text-[11px] text-slate-500 dark:text-slate-400">
-                Ease {current.ease} · interval {current.intervalDays} ngày · reps {current.reps}
-              </p>
-            </Card>
+            <FlashcardDeck
+              queue={queue}
+              current={current}
+              reviewPending={review.isPending}
+              onReview={(quality) => review.mutate({ id: current._id, quality })}
+            />
           ) : (
             <Card className="py-12 text-center">
               <Icon name="checkCircle" className="mx-auto h-10 w-10 text-emerald-500" />

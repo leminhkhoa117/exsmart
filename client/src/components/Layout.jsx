@@ -82,26 +82,34 @@ const styles = stylex.create({
     color: sketch.ink,
     fontFamily: sketch.fontSans,
   },
+  // Header nổi dạng viên thuốc: tách khỏi mép trên, thu hai bên vào giữa như thanh nổi.
   headerBar: {
     position: 'sticky',
-    top: 0,
+    top: 'calc(10px + env(safe-area-inset-top))',
+    marginTop: 'calc(10px + env(safe-area-inset-top))',
     zIndex: 30,
-    borderBottomWidth: 2,
-    borderBottomStyle: 'solid',
-    borderBottomColor: sketch.ink,
-  },
-  headerInner: {
-    maxWidth: 1440,
+    width: 'calc(100% - 20px)',
+    maxWidth: 1180,
     marginLeft: 'auto',
     marginRight: 'auto',
-    height: 64,
+    borderRadius: sketch.radiusPill,
+    // Viền/bóng mực chuyển sang CSS theo chế độ vật liệu (Standard) để không đè lên
+    // hiệu ứng Liquid Glass (nền kính, sheen, specular, viền sáng) của header.
+    '@media (min-width: 640px)': { width: 'calc(100% - 40px)' },
+    '@media (min-width: 1280px)': { width: 'calc(100% - 96px)' },
+  },
+  headerInner: {
+    marginLeft: 'auto',
+    marginRight: 'auto',
+    height: 56,
+    width: '100%',
     display: 'flex',
     alignItems: 'center',
-    gap: 12,
-    paddingLeft: 16,
-    paddingRight: 16,
-    '@media (min-width: 640px)': { paddingLeft: 24, paddingRight: 24 },
-    '@media (min-width: 1280px)': { paddingLeft: 40, paddingRight: 40 },
+    gap: 8,
+    paddingLeft: 8,
+    paddingRight: 8,
+    '@media (min-width: 640px)': { paddingLeft: 12, paddingRight: 10, gap: 10 },
+    '@media (min-width: 1024px)': { paddingLeft: 14, paddingRight: 10 },
   },
   logoLink: {
     display: 'flex',
@@ -140,7 +148,8 @@ const styles = stylex.create({
   },
   wordmarkHand: {
     fontFamily: sketch.fontHand,
-    fontSize: 16,
+    fontWeight: 700,
+    fontSize: 19,
     lineHeight: 1.1,
     color: sketch.red,
     whiteSpace: 'nowrap',
@@ -643,7 +652,6 @@ export default function Layout({ children }) {
         as="header"
         variant="regular"
         optics={BAR_GLASS_OPTICS}
-        style={{ '--ts-header-bg': 'transparent', '--ts-header-blur': 'none' }}
         className={clsx('app-header', headerSx.className)}
       >
         <div {...stylex.props(styles.headerInner)}>
@@ -657,12 +665,12 @@ export default function Layout({ children }) {
             <Icon name="menu" className="h-4 w-4" />
           </button>
 
-          <Link to="/dashboard" aria-label="PT Brain" {...stylex.props(styles.logoLink)}>
+          <Link to="/dashboard" aria-label="Exsmart" {...stylex.props(styles.logoLink)}>
             <span {...stylex.props(styles.logoBox)}>
               <BrandLogo size={30} />
             </span>
             <span {...stylex.props(styles.wordmark)}>
-              <span {...stylex.props(styles.wordmarkName)}>PT Brain</span>
+              <span {...stylex.props(styles.wordmarkName)}>Exsmart</span>
               <span {...stylex.props(styles.wordmarkHand)}>sổ tay tập luyện</span>
             </span>
           </Link>
@@ -805,7 +813,7 @@ export default function Layout({ children }) {
                   <BrandLogo size={30} />
                 </span>
                 <span {...stylex.props(styles.wordmark)}>
-                  <span {...stylex.props(styles.wordmarkName)}>PT Brain</span>
+                  <span {...stylex.props(styles.wordmarkName)}>Exsmart</span>
                 </span>
               </Link>
               <button

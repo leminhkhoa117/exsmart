@@ -32,9 +32,9 @@ pub async fn send_password_reset_email(
     }
     let safe_name: String = name.chars().take(80).collect();
     let mut html = String::from("<div style=\"font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;color:#1e293b\">");
-    html.push_str("<h2 style=\"margin:0 0 12px\">Đặt lại mật khẩu PT Brain</h2>");
+    html.push_str("<h2 style=\"margin:0 0 12px\">Đặt lại mật khẩu Exsmart</h2>");
     html.push_str(&format!("<p>Chào {},</p>", escape_html(&safe_name)));
-    html.push_str("<p>Ai đó (có thể là bạn) đã yêu cầu đặt lại mật khẩu cho tài khoản PT Brain gắn với email này.</p>");
+    html.push_str("<p>Ai đó (có thể là bạn) đã yêu cầu đặt lại mật khẩu cho tài khoản Exsmart gắn với email này.</p>");
     html.push_str(&format!(
         "<p><a href=\"{}\">Đặt lại mật khẩu</a></p>",
         escape_html(reset_url)
@@ -47,7 +47,7 @@ pub async fn send_password_reset_email(
         "<p>Nếu không phải bạn, hãy bỏ qua email này. Mật khẩu hiện tại không thay đổi.</p>",
     );
     html.push_str(
-        "<p style=\"color:#64748b;font-size:12px\">PT Brain · Không trả lời email này.</p>",
+        "<p style=\"color:#64748b;font-size:12px\">Exsmart · Không trả lời email này.</p>",
     );
     html.push_str("</div>");
 
@@ -58,7 +58,7 @@ pub async fn send_password_reset_email(
         .json(&json!({
             "from": cfg.mail_from,
             "to": [to],
-            "subject": "Đặt lại mật khẩu PT Brain",
+            "subject": "Đặt lại mật khẩu Exsmart",
             "html": html,
         }))
         .send()

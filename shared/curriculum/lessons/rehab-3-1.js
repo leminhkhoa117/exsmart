@@ -1,7 +1,7 @@
 /**
  * Vai: subacromial pain & đường rèn lại cuff theo tiêu chí.
  *
- * Nguồn: điều kiện `shoulder_pain` của PT Brain, ACSM Guidelines
+ * Nguồn: điều kiện `shoulder_pain` của Exsmart, ACSM Guidelines
  * (cite-only), bài Cơ vai & Khoa học về đau của app.
  */
 export default {

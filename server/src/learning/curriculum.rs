@@ -41,7 +41,7 @@ use super::{
     validation::{validate_progress, validate_quiz_answers, ProgressInput, QuizSubmitInput},
 };
 
-fn bundle_or_internal() -> Result<&'static super::data::Bundle, AppError> {
+pub(super) fn bundle_or_internal() -> Result<&'static super::data::Bundle, AppError> {
     bundle().map_err(|e| {
         tracing::error!(error = %e, "Bundle giao trinh loi");
         AppError::internal()
@@ -429,7 +429,7 @@ pub async fn quiz_ai(
     quota::assert_quota(&state, auth.user_id, "quiz").await?;
     let content = json!({
         "tldr": lesson.subtitle,
-        "studyType": "Giáo trình PT Brain",
+        "studyType": "Giáo trình Exsmart",
         "mainResults": lesson
             .sections
             .iter()
@@ -536,9 +536,17 @@ pub fn router(state: AppState) -> Router<AppState> {
             "/lessons/{slug}/quiz-ai",
             post(quiz_ai).layer(ai_layer.clone()),
         )
+        .route(
+            "/modules/{key}/quiz-ai",
+            post(super::module_quiz::module_quiz_ai).layer(ai_layer.clone()),
+        )
         .route("/lessons/{slug}/ask", post(ask).layer(ai_layer.clone()))
         .route(
             "/lessons/{slug}/ask/stream",
-            post(ask_stream).layer(ai_layer),
+            post(ask_stream).layer(ai_layer.clone()),
+        )
+        .route(
+            "/modules/{key}/ask/stream",
+            post(super::module_ask::module_ask_stream).layer(ai_layer),
         )
 }

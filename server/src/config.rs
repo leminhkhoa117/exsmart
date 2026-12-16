@@ -159,7 +159,7 @@ impl Config {
             google_client_secret: get(env, "GOOGLE_CLIENT_SECRET", ""),
             google_redirect_uri: get(env, "GOOGLE_REDIRECT_URI", ""),
             resend_api_key: get(env, "RESEND_API_KEY", ""),
-            mail_from: get(env, "MAIL_FROM", "PT Brain <no-reply@ptbrain.local>"),
+            mail_from: get(env, "MAIL_FROM", "Exsmart <no-reply@ptbrain.local>"),
             password_reset_ttl_minutes: parse_num::<u64>(
                 env,
                 "PASSWORD_RESET_TTL_MINUTES",

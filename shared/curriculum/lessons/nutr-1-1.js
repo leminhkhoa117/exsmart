@@ -2,7 +2,7 @@
  * Năng lượng & energy balance — nền móng của mọi giao thức dinh dưỡng.
  *
  * Nguồn: Mifflin-St Jeor (cite-only), Helms 2014 (E7, đã kiểm chứng),
- * calculator BMR/TDEE/Calo của PT Brain.
+ * calculator BMR/TDEE/Calo của Exsmart.
  */
 export default {
   slug: 'nutr-1-1',
@@ -46,7 +46,7 @@ Mọi "bí kíp" giảm cân đều là cách tạo deficit; mọi "bí kíp" t�
 
 Điểm thực hành quan trọng nhất: **NEAT thay đổi âm thầm theo diet** — khi deficit, khách vô tình đi ít hơn, đứng ít hơn; TDEE rơi và deficit "tự biến mất". Đây là lý do theo dõi bước chân/hoạt động quan trọng ngang theo dõi đồ ăn.
 
-PT Brain tính BMR theo **Mifflin-St Jeor** (công thức được ưa chuộng hiện nay cho dân số chung), TDEE = BMR × hệ số hoạt động — đúng hai máy tính trong app.`,
+Exsmart tính BMR theo **Mifflin-St Jeor** (công thức được ưa chuộng hiện nay cho dân số chung), TDEE = BMR × hệ số hoạt động — đúng hai máy tính trong app.`,
     },
     {
       heading: 'Đặt mức calo mục tiêu',
@@ -101,7 +101,7 @@ Tín hiệu cần chỉnh:
     {
       en: 'BMR',
       vi: 'Chuyển hoá cơ bản',
-      def: 'Năng lượng tối thiểu giữ sự sống lúc nghỉ hoàn toàn; chiếm ~60–70% TDEE; PT Brain dùng Mifflin-St Jeor.',
+      def: 'Năng lượng tối thiểu giữ sự sống lúc nghỉ hoàn toàn; chiếm ~60–70% TDEE; Exsmart dùng Mifflin-St Jeor.',
     },
     {
       en: 'TDEE',
@@ -138,7 +138,7 @@ Tín hiệu cần chỉnh:
       choices: ['1.400 kcal', '1.980 kcal', '2.500 kcal', '0 kcal'],
       answer: 1,
       explain:
-        '2.200 − 10% = 1.980 kcal. Máy tính Mục tiêu calo của PT Brain tự tính mức này theo mục tiêu chọn.',
+        '2.200 − 10% = 1.980 kcal. Máy tính Mục tiêu calo của Exsmart tự tính mức này theo mục tiêu chọn.',
     },
     {
       q: 'Tốc độ giảm cân an toàn theo E7 (Helms 2014) cho người tập là khoảng?',
@@ -203,7 +203,7 @@ Tín hiệu cần chỉnh:
       license: 'CC BY 4.0',
     },
     {
-      label: 'PT Brain — máy tính BMR/TDEE/Calo & macro (Mifflin-St Jeor)',
+      label: 'Exsmart — máy tính BMR/TDEE/Calo & macro (Mifflin-St Jeor)',
       url: 'https://openstax.org/books/anatomy-and-physiology/pages/24-1-overview-of-metabolic-reactions',
       license: 'cite-only (tham chiếu chuyển hoá năng lượng)',
     },

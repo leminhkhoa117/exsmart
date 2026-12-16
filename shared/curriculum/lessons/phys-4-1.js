@@ -1,7 +1,7 @@
 /**
  * Tăng cơ: cơ chế và bằng chứng hiện tại.
  *
- * Nguồn: Schoenfeld 2010 (cite-only), evidence base PT Brain E1–E8
+ * Nguồn: Schoenfeld 2010 (cite-only), evidence base Exsmart E1–E8
  * (đã kiểm chứng metadata qua Europe PMC), Morton 2018 (BJSM, CC BY).
  */
 export default {

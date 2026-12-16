@@ -65,15 +65,25 @@ const welcomeStyles = stylex.create({
     color: sketch.ink,
     fontFamily: sketch.fontSans,
   },
+  // Header nổi dạng viên thuốc, tách khỏi mép trên và thu hai bên vào giữa.
   headerBar: {
     position: 'sticky',
-    top: 0,
+    top: 'calc(10px + env(safe-area-inset-top))',
+    marginTop: 'calc(10px + env(safe-area-inset-top))',
     zIndex: 50,
-    borderBottomWidth: 2,
-    borderBottomStyle: 'solid',
-    borderBottomColor: sketch.ink,
-    backgroundColor: 'rgba(251, 247, 236, 0.95)',
+    width: 'calc(100% - 20px)',
+    maxWidth: 1180,
+    marginLeft: 'auto',
+    marginRight: 'auto',
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: sketch.ink,
+    borderRadius: sketch.radiusPill,
+    backgroundColor: 'rgba(251, 247, 236, 0.94)',
     color: sketch.ink,
+    boxShadow: `3px 3px 0 ${sketch.shadow}`,
+    '@media (min-width: 640px)': { width: 'calc(100% - 40px)' },
+    '@media (min-width: 1280px)': { width: 'calc(100% - 96px)' },
   },
   logoImg: {
     width: 40,
@@ -96,10 +106,11 @@ const welcomeStyles = stylex.create({
     letterSpacing: '-0.01em',
     color: sketch.ink,
   },
-  hand18: { fontFamily: sketch.fontHand, fontSize: 18, lineHeight: 1.2, color: sketch.red },
+  hand18: { fontFamily: sketch.fontHand, fontWeight: 700, fontSize: 21, lineHeight: 1.2, color: sketch.red },
   hand26: {
     fontFamily: sketch.fontHand,
-    fontSize: { default: 22, '@media (min-width: 640px)': 26 },
+    fontWeight: 700,
+    fontSize: { default: 25, '@media (min-width: 640px)': 30 },
     lineHeight: 1.2,
     color: sketch.red,
   },
@@ -184,10 +195,10 @@ function Squiggle({ className = '', color = RED }) {
 function LandingHeader({ user, onStart, busy, primaryLabel }) {
   return (
     <header {...stylex.props(welcomeStyles.headerBar)}>
-      <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6 lg:px-10">
+      <div className="mx-auto flex h-[56px] w-full items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4">
         <a href="#top" className="flex min-w-0 items-center gap-2 rounded-xl sm:gap-3">
           <img src="/logo-mark.png" alt="" width="40" height="40" fetchpriority="high" decoding="async" className="shrink-0" {...stylex.props(welcomeStyles.logoImg)} />
-          <span {...stylex.props(welcomeStyles.wordmark)}>PT Brain</span>
+          <span {...stylex.props(welcomeStyles.wordmark)}>Exsmart</span>
           <span className="hidden items-center gap-2 sm:inline-flex">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#ff6b5a]" />
             <span {...stylex.props(welcomeStyles.hand18)}>sổ tay tập luyện</span>
@@ -283,7 +294,7 @@ export default function Welcome() {
                 <span className={clsx(stylex.props(welcomeStyles.marker).className, 'inline-block pb-1')}>khoa học.</span>
               </h1>
               <p className="mt-6 max-w-[54ch] text-[15px] leading-relaxed text-[#1e1d1b]/75 sm:text-base">
-                PT Brain gom việc đọc bài báo, tính chỉ số, theo dõi cân nặng – số đo – cardio và lên giáo án vào một chỗ. Không phải một app ghi chép thêm, mà là một vòng lặp học → áp dụng → đo lại.
+                Exsmart gom việc đọc bài báo, tính chỉ số, theo dõi cân nặng – số đo – cardio và lên giáo án vào một chỗ. Không phải một app ghi chép thêm, mà là một vòng lặp học → áp dụng → đo lại.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <button type="button" onClick={start} disabled={busy} className={clsx(stylex.props(welcomeStyles.btnBase, welcomeStyles.btnYellow, welcomeStyles.btnHero).className)}>
@@ -363,7 +374,7 @@ export default function Welcome() {
                 Khoa học không làm bạn yếu đi. <span className={clsx(stylex.props(welcomeStyles.marker).className, 'inline-block')}>Nó làm mỗi rep đáng giá hơn.</span>
               </h2>
               <p className="mt-5 max-w-[58ch] text-[14.5px] leading-relaxed text-[#1e1d1b]/75">
-                Phần lớn người tập phải mở quá nhiều tab: một trang đọc paper, một app đếm calo, một file Excel cân nặng và một ứng dụng ghi set. PT Brain nối chúng lại để mỗi quyết định đều có dữ liệu phía sau.
+                Phần lớn người tập phải mở quá nhiều tab: một trang đọc paper, một app đếm calo, một file Excel cân nặng và một ứng dụng ghi set. Exsmart nối chúng lại để mỗi quyết định đều có dữ liệu phía sau.
               </p>
               <div className="mt-7 grid gap-4 sm:grid-cols-2">
                 <div {...stylex.props(welcomeStyles.card, welcomeStyles.pad5)}>
@@ -533,7 +544,7 @@ export default function Welcome() {
         <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-7 sm:px-6 lg:px-10">
           <div className="flex items-center gap-3">
             <img src="/logo-mark.png" alt="" width="36" height="36" loading="lazy" decoding="async" className="h-9 w-9 rounded-lg border-2 border-[#1e1d1b] bg-[#fffdf6] p-0.5" />
-            <span className="text-[15px] font-black uppercase italic leading-none">PT Brain</span>
+            <span className="text-[15px] font-black uppercase italic leading-none">Exsmart</span>
             <span className="hidden items-center gap-2 sm:inline-flex">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#ff6b5a]" />
               <span {...stylex.props(welcomeStyles.hand18)}>sổ tay tập luyện</span>
@@ -557,7 +568,7 @@ export default function Welcome() {
               </>
             )}
           </div>
-          <p className="w-full font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#1e1d1b]/60 sm:w-auto">PT Brain · 2026</p>
+          <p className="w-full font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#1e1d1b]/60 sm:w-auto">Exsmart · 2026</p>
         </div>
       </footer>
     </div>

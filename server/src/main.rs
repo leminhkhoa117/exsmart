@@ -101,7 +101,7 @@ async fn main() -> ExitCode {
         }
     };
     info!(
-        "PT Brain API (Rust) dang chay tai http://localhost:{}",
+        "Exsmart API (Rust) dang chay tai http://localhost:{}",
         cfg.port
     );
     match axum::serve(

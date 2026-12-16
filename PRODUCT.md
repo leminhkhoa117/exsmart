@@ -35,7 +35,7 @@ PT dùng desktop khi đọc nghiên cứu, soạn giáo án, đánh giá plan; d
 
 ## Brand Commitments
 
-- Tên **PT Brain** và logo người chạy trong quỹ đạo nguyên tử trên vòng tròn navy là tài sản đã xác nhận, phải giữ.
+- Tên **Exsmart** và logo người chạy trong quỹ đạo nguyên tử trên vòng tròn navy là tài sản đã xác nhận, phải giữ.
 - Giọng điệu: điềm tĩnh, chính xác, dựa trên bằng chứng; không hype, không hứa hẹn y tế, không gamification.
 - Giao diện tiếng Việt; giữ thuật ngữ chuyên ngành khi cần.
 - Dark mode là lựa chọn bắt buộc, không phải tính năng phụ.

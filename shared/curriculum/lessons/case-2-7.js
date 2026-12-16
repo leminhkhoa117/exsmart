@@ -3,7 +3,7 @@
  * Case study đầy đủ: hồ sơ → MRI → thang phục hồi → giáo án ghép.
  *
  * Nguồn (đã kiểm chứng): Brinjikji 2015, Dubois & Esculier 2020,
- * health condition `herniated_disc` của PT Brain.
+ * health condition `herniated_disc` của Exsmart.
  */
 export default {
   slug: 'case-2-7',

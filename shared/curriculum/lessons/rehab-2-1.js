@@ -2,7 +2,7 @@
  * Đau lưng dưới & thoát vị đĩa đệm: sự thật trấn an và đường rèn lại lực.
  *
  * Nguồn: Brinjikji et al. 2015 (DOI đã kiểm chứng 10.3174/ajnr.a4173),
- * health conditions `low_back_pain` & `herniated_disc` của PT Brain.
+ * health conditions `low_back_pain` & `herniated_disc` của Exsmart.
  */
 export default {
   slug: 'rehab-2-1',
@@ -32,7 +32,7 @@ Việc của PT không phải đọc phim: là **đặt câu đúng** — "phim 
     },
     {
       heading: 'Giữ active với thoát vị: quy tắc của app đã có sẵn',
-      body: `Hướng chung của y học hiện đại: **vận động có kiểm soát là một phần điều trị**, không phải kẻ thù. Điều kiện "herniated_disc" và "low_back_pain" trong PT Brain đã mã hoá quy tắc mà AI/wizard dùng khi lập giáo án:
+      body: `Hướng chung của y học hiện đại: **vận động có kiểm soát là một phần điều trị**, không phải kẻ thù. Điều kiện "herniated_disc" và "low_back_pain" trong Exsmart đã mã hoá quy tắc mà AI/wizard dùng khi lập giáo án:
 
 - **Tránh**: nén dọc cột sống nặng, gập/xoay cột sống có tải — barbell back squat, deadlift tạ đòn, barbell row, good morning... (bài học Vai trò của hơi thở & Cột sống đã giải thích vì sao nén + xoay là tổ hợp xấu).
 - **Giữ**: hip hinge nhẹ, máy có tựa, core isometric (plank, dead bug — bài Core), giảm ~30–40% volume các bài trục thân.
