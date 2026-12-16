@@ -677,7 +677,8 @@ export default function Layout({ children }) {
 
           <nav aria-label="Điều hướng chính" {...stylex.props(styles.primaryNav)}>
             {PRIMARY.map((item) => {
-              const active = groupPathActive(item.group);
+              // Tổng quan không có trong GROUPS (chỉ ở header) nên phải khớp route trực tiếp của mục.
+              const active = isActive(item) || groupPathActive(item.group);
               return (
                 <Link
                   key={item.to}
