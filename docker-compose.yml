@@ -160,6 +160,9 @@ services:
       - server
     volumes:
       - ./client/src:/app/client/src
+      # Static public (ảnh curriculum, bìa sách...) mount live để thêm file mới
+      # là Vite trong container thấy ngay, không cần rebuild image.
+      - ./client/public:/app/client/public
       - ./shared:/app/shared
       # Config dev phải vào container ngay khi sửa (thêm dependency/package.json
       # vẫn cần build lại image để npm ci cài node_modules mới).

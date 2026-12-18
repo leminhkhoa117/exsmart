@@ -20,12 +20,26 @@ export const SMALL_GLASS_OPTICS = Object.freeze({
   specular: 0.6,
 });
 
-/** Thanh điều hướng ngang / header dính trên cùng. */
+const HEADER_DISPERSION = 0.18;
+
+/**
+ * Thanh điều hướng ngang / header dính trên cùng: lens dày gần hết chiều cao
+ * pill, khúc xạ mạnh, viền specular gắt và tán sắc RGB rõ ở mép kính.
+ */
 export const BAR_GLASS_OPTICS = Object.freeze({
-  bezel: 20,
-  refraction: 32,
-  dispersion: 0,
-  specular: 0.55,
+  bezel: 28,
+  refraction: 54,
+  dispersion: HEADER_DISPERSION,
+  specular: 1,
+});
+
+/**
+ * Độ tán sắc RGB khi runtime Liquid cấu hình lại lens theo từng component.
+ * Các nhóm khác giữ 0 để không tốn thêm filter; riêng header có viền cầu vồng
+ * mảnh ở mép kính như kính lỏng.
+ */
+export const LENS_DISPERSION = Object.freeze({
+  header: HEADER_DISPERSION,
 });
 
 /** Bottom navigation trên mobile. */

@@ -306,12 +306,17 @@ html[data-material='liquid']:not(.dark) .studio-status {
    Đây là surface duy nhất chạy lens toàn chiều ngang nên cần đọc được cả khi
    trang phía sau chỉ là giấy trắng. */
 html[data-material='liquid'] .lg.lg[data-lg-component='header'] {
+  /* Kính trong (tint thấp) nhưng nền phía sau mờ mềm và no màu hơn kiểu kính
+     lỏng: tách frost khỏi clarity để không đánh đổi độ trong với độ mờ. */
+  --lg-frost: calc(13px - 8px * var(--lg-clarity, 0.82));
+  --lg-frost-solo: calc(20px - 10px * var(--lg-clarity, 0.82));
+  --lg-saturate: 1.75;
   border-bottom-color: rgba(26, 33, 29, 0.16);
   border-bottom-width: 1px;
   background-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.5) 0%,
-    rgba(255, 255, 255, 0.12) 48%,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.06) 48%,
     transparent 100%
   );
   box-shadow:
@@ -321,12 +326,12 @@ html[data-material='liquid'] .lg.lg[data-lg-component='header'] {
 }
 
 html.dark[data-material='liquid'] .lg.lg[data-lg-component='header'] {
-  border-bottom-color: rgba(255, 255, 255, 0.12);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
   border-bottom-width: 1px;
   background-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0.02) 58%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.025) 48%,
     transparent 100%
   );
   box-shadow:

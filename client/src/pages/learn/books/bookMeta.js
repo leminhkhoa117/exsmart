@@ -1,14 +1,14 @@
 // Metadata hiển thị cho 6 cuốn sách giáo trình (1 cuốn = 1 module).
-// Màu bìa là 5 sắc phẳng của hệ Sketchbook + teal cho cuốn thứ 6;
-// chữ trên bìa luôn mực tối kể cả dark mode (theo DESIGN.md).
+// cover: ảnh bìa thật 4:5 (nguồn book-covers/, WebP 1200×1500 trong public/curriculum/covers).
+// Màu/icon vẫn dùng cho nội trang, fallback và các thành phần khác của trình đọc.
 
 export const BOOK_META = {
-  anat: { color: '#7fc8f8', soft: '#e0f2fd', icon: 'body' },
-  phys: { color: '#9bd770', soft: '#e9f6dc', icon: 'activity' },
-  nutr: { color: '#ffd84d', soft: '#fff3c4', icon: 'utensils' },
-  fit: { color: '#ff6b5a', soft: '#ffe1db', icon: 'target' },
-  rehab: { color: '#b79cff', soft: '#eae2ff', icon: 'checkCircle' },
-  case: { color: '#63d2c6', soft: '#d3f4ee', icon: 'notebook' },
+  anat: { color: '#7fc8f8', soft: '#e0f2fd', icon: 'body', cover: '/curriculum/covers/anat.webp' },
+  phys: { color: '#9bd770', soft: '#e9f6dc', icon: 'activity', cover: '/curriculum/covers/phys.webp' },
+  nutr: { color: '#ffd84d', soft: '#fff3c4', icon: 'utensils', cover: '/curriculum/covers/nutr.webp' },
+  fit: { color: '#ff6b5a', soft: '#ffe1db', icon: 'target', cover: '/curriculum/covers/fit.webp' },
+  rehab: { color: '#b79cff', soft: '#eae2ff', icon: 'checkCircle', cover: '/curriculum/covers/rehab.webp' },
+  case: { color: '#63d2c6', soft: '#d3f4ee', icon: 'notebook', cover: '/curriculum/covers/case.webp' },
 };
 
 const FALLBACK = { color: '#ffd84d', soft: '#fff3c4', icon: 'book' };

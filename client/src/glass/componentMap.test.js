@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buttonVariant } from './componentMap.js';
+import { LIQUID_COMPONENT_SELECTORS, buttonVariant } from './componentMap.js';
 
 function element(classes = [], closest = {}) {
   return {
@@ -8,6 +8,15 @@ function element(classes = [], closest = {}) {
     closest: (selector) => closest[selector] || null,
   };
 }
+
+test('header của app và landing dùng chung nhóm kính, nút landing không bị coi là chrome', () => {
+  const byKey = (key) => LIQUID_COMPONENT_SELECTORS.find((item) => item.key === key);
+  assert.match(byKey('header').selector, /\.app-header/);
+  assert.match(byKey('header').selector, /\.landing-header/);
+  assert.doesNotMatch(byKey('chrome').selector, /\.landing-header/);
+  assert.doesNotMatch(byKey('button').selector, /\.landing-header/);
+  assert.match(byKey('button').selector, /\.app-header button/);
+});
 
 test('nút primary giữ tinted kể cả khi nằm trong chrome', () => {
   const el = element(['btn-primary'], { '.app-header, .app-drawer': {} });

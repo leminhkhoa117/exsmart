@@ -7,7 +7,8 @@
  */
 
 export const LIQUID_COMPONENT_SELECTORS = [
-  { key: 'header', selector: '.app-header', macro: true, allowNested: false },
+  // Header trong app + header nổi của trang giới thiệu (landing) dùng chung nhóm kính.
+  { key: 'header', selector: '.app-header, .landing-header', macro: true, allowNested: false },
   {
     key: 'chrome',
     selector: '.app-header .header-control, .app-header .header-crumb',

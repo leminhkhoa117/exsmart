@@ -2179,7 +2179,7 @@
 /* Fade đặt ở lớp cha riêng: nếu animate opacity trên chính .book-cover-leaf (preserve-3d)
    thì Chrome ép flat và làm lộ mặt trước bị lật ngược thay vì mặt trong bìa. */
 .book-cover-fade { animation: bookCoverFade 860ms linear forwards; }
-@keyframes bookCoverFade { 0%, 76% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bookCoverFade { 0%, 62% { opacity: 1; } 100% { opacity: 0; } }
 .book-cover-leaf {
   position: absolute;
   inset: 0;
@@ -2193,6 +2193,9 @@
   0% { transform: rotateY(0deg); }
   100% { transform: rotateY(-165deg); }
 }
+/* Trong lúc mở bìa: chỉ thấy bìa, trang bên trong ẩn hoàn toàn; mở xong mới hiện nội dung. */
+.book-base { transition: opacity 160ms ease; }
+.book-stage.is-covering .book-base { opacity: 0; pointer-events: none; }
 
 /* --- Nút AI nổi kế bên cuốn sách + khung chat (như trang mô hình 3D) --- */
 .book-ai-fab {
@@ -2342,13 +2345,45 @@
    - Nền kính, blur, khúc xạ lens (SVG --lg-filter), specular (--lg-specular) và bóng mềm
      đều do hệ Glass + CSS gốc lo; ở đây chỉ thêm viền mực kiểu sketch cho chế độ Standard
      (chế độ Liquid bỏ viền để thuần kính như cũ). */
-.app-header { border-radius: 999px !important; }
-html:not([data-material='liquid']) .app-header.lg.lg[data-lg-variant] {
+.app-header,
+.landing-header { border-radius: 999px !important; }
+html:not([data-material='liquid']) :is(.app-header, .landing-header).lg.lg[data-lg-variant] {
   border: 2px solid #1e1d1b;
 }
-html:not([data-material='liquid']).dark .app-header.lg.lg[data-lg-variant] {
+html:not([data-material='liquid']).dark :is(.app-header, .landing-header).lg.lg[data-lg-variant] {
   border-color: #f3ecdb;
 }
-html[data-material='liquid'] .app-header.lg.lg[data-lg-component='header'] {
+html[data-material='liquid'] :is(.app-header, .landing-header).lg.lg[data-lg-component='header'] {
   border-width: 0;
+}
+
+/* Landing luôn là nền giấy sáng sketch (kể cả khi app ở dark mode): giữ header
+   kính tông sáng + viền mực để không thành kính tối / viền kem trên nền kem. */
+html:not([data-material='liquid']).dark .landing-header.lg.lg[data-lg-variant] {
+  border-color: #1e1d1b;
+}
+html.dark .landing-header.lg.lg[data-lg-variant] {
+  --lg-ink: oklch(0.22 0.02 265);
+  --lg-dense: 0.8;
+  --lg-thin: 0.04;
+  --lg-brightness: 1.04;
+  --lg-rim: rgba(26, 33, 29, 0.16);
+  --lg-rim-top: rgba(255, 255, 255, 0.78);
+  --lg-rim-bottom: rgba(26, 33, 29, 0.06);
+}
+html.dark[data-material='liquid'] .landing-header.lg.lg[data-lg-variant] {
+  --lg-ink: oklch(0.985 0.004 150);
+}
+html.dark[data-material='liquid'] .landing-header.lg.lg[data-lg-component='header'] {
+  border-bottom-color: rgba(26, 33, 29, 0.16);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.06) 48%,
+    transparent 100%
+  );
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim-top),
+    inset 0 -1px 0 var(--lg-rim-bottom),
+    0 10px 28px -26px oklch(0 0 0 / 0.4);
 }

@@ -6,6 +6,8 @@ import { sketch } from '../styles/tokens.stylex.js';
 import { Alert, Icon } from '../components/ui.jsx';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { getErrorMessage } from '../api/client.js';
+import Glass from '../glass/Glass.jsx';
+import { BAR_GLASS_OPTICS } from '../glass/config.js';
 import JourneyMap from './welcome/JourneyMap.jsx';
 import ScrollConnector from './welcome/ScrollConnector.jsx';
 import { FeatureArtGym } from './welcome/gymArt.jsx';
@@ -66,6 +68,8 @@ const welcomeStyles = stylex.create({
     fontFamily: sketch.fontSans,
   },
   // Header nổi dạng viên thuốc, tách khỏi mép trên và thu hai bên vào giữa.
+  // Nền kính, viền, bóng và khúc xạ do <Glass> + CSS .landing-header lo để
+  // landing dùng cùng chất liệu với header trong app (Standard lẫn Liquid).
   headerBar: {
     position: 'sticky',
     top: 'calc(10px + env(safe-area-inset-top))',
@@ -75,13 +79,8 @@ const welcomeStyles = stylex.create({
     maxWidth: 1180,
     marginLeft: 'auto',
     marginRight: 'auto',
-    borderWidth: 2,
-    borderStyle: 'solid',
-    borderColor: sketch.ink,
     borderRadius: sketch.radiusPill,
-    backgroundColor: 'rgba(251, 247, 236, 0.94)',
     color: sketch.ink,
-    boxShadow: `3px 3px 0 ${sketch.shadow}`,
     '@media (min-width: 640px)': { width: 'calc(100% - 40px)' },
     '@media (min-width: 1280px)': { width: 'calc(100% - 96px)' },
   },
@@ -194,7 +193,12 @@ function Squiggle({ className = '', color = RED }) {
 
 function LandingHeader({ user, onStart, busy, primaryLabel }) {
   return (
-    <header {...stylex.props(welcomeStyles.headerBar)}>
+    <Glass
+      as="header"
+      variant="regular"
+      optics={BAR_GLASS_OPTICS}
+      className={clsx('landing-header', stylex.props(welcomeStyles.headerBar).className)}
+    >
       <div className="mx-auto flex h-[56px] w-full items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4">
         <a href="#top" className="flex min-w-0 items-center gap-2 rounded-xl sm:gap-3">
           <img src="/logo-mark.png" alt="" width="40" height="40" fetchpriority="high" decoding="async" className="shrink-0" {...stylex.props(welcomeStyles.logoImg)} />
@@ -228,7 +232,7 @@ function LandingHeader({ user, onStart, busy, primaryLabel }) {
           )}
         </div>
       </div>
-    </header>
+    </Glass>
   );
 }
 

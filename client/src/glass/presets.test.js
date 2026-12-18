@@ -92,10 +92,10 @@ test('migrate Liquid defaults cũ nhưng giữ field người dùng đã chỉnh
     },
   });
 
-  assert.equal(normalized.glassComponents.header.clarity, 0.5);
-  assert.equal(normalized.glassComponents.header.opacity, 0.56);
-  assert.equal(normalized.glassComponents.header.bezel, 22);
-  assert.equal(normalized.glassComponents.header.refraction, 34);
+  assert.equal(normalized.glassComponents.header.clarity, 0.82);
+  assert.equal(normalized.glassComponents.header.opacity, 0.3);
+  assert.equal(normalized.glassComponents.header.bezel, 28);
+  assert.equal(normalized.glassComponents.header.refraction, 54);
   assert.equal(normalized.glassComponents.header.shape, 'pill');
   assert.equal(normalized.glassComponents.bottomNav.opacity, 0.6);
   assert.equal(normalized.glassComponents.sidebar.clarity, 0.06);
@@ -118,6 +118,61 @@ test('không migrate cấu hình Liquid đã được chỉnh rõ ràng', () => 
   assert.equal(normalized.glassComponents.header.opacity, 0.5);
   assert.equal(normalized.glassComponents.sidebar.clarity, 0.5);
   assert.equal(normalized.glassComponents.sidebar.opacity, 0.4);
+});
+
+test('migrate các default header cũ sang bản trong + khúc xạ mới, giữ field tự chỉnh', () => {
+  const previous = [
+    { clarity: 0.5, opacity: 0.56, bezel: 20, refraction: 30 },
+    { clarity: 0.68, opacity: 0.42, bezel: 22, refraction: 34 },
+    { clarity: 0.78, opacity: 0.34, bezel: 22, refraction: 34 },
+  ];
+  for (const pair of previous) {
+    const normalized = normalizeCustomization({
+      material: 'liquid',
+      glassComponents: { header: pair },
+    });
+    assert.equal(normalized.glassComponents.header.clarity, 0.82);
+    assert.equal(normalized.glassComponents.header.opacity, 0.3);
+    assert.equal(normalized.glassComponents.header.bezel, 28);
+    assert.equal(normalized.glassComponents.header.refraction, 54);
+  }
+
+  // Clarity/opacity đã là default mới nhưng optics còn default cũ: chỉ nâng optics.
+  const opticsOnly = normalizeCustomization({
+    material: 'liquid',
+    glassComponents: { header: { clarity: 0.82, opacity: 0.3, bezel: 22, refraction: 34 } },
+  });
+  assert.equal(opticsOnly.glassComponents.header.bezel, 28);
+  assert.equal(opticsOnly.glassComponents.header.refraction, 54);
+
+  // Chỉ default mới lưu clarity/opacity + optics cũ cũng được nâng optics.
+  const olderOptics = normalizeCustomization({
+    material: 'liquid',
+    glassComponents: { header: { clarity: 0.82, opacity: 0.3, bezel: 20, refraction: 30 } },
+  });
+  assert.equal(olderOptics.glassComponents.header.bezel, 28);
+  assert.equal(olderOptics.glassComponents.header.refraction, 54);
+
+  // Người dùng tự kéo bezel/refraction thì giữ nguyên khi clarity/opacity migrate.
+  const customOptics = normalizeCustomization({
+    material: 'liquid',
+    glassComponents: {
+      header: { clarity: 0.78, opacity: 0.34, bezel: 18, refraction: 60 },
+    },
+  });
+  assert.equal(customOptics.glassComponents.header.clarity, 0.82);
+  assert.equal(customOptics.glassComponents.header.opacity, 0.3);
+  assert.equal(customOptics.glassComponents.header.bezel, 18);
+  assert.equal(customOptics.glassComponents.header.refraction, 60);
+
+  const custom = normalizeCustomization({
+    material: 'liquid',
+    glassComponents: { header: { clarity: 0.7, opacity: 0.4, bezel: 30, refraction: 52 } },
+  });
+  assert.equal(custom.glassComponents.header.clarity, 0.7);
+  assert.equal(custom.glassComponents.header.opacity, 0.4);
+  assert.equal(custom.glassComponents.header.bezel, 30);
+  assert.equal(custom.glassComponents.header.refraction, 52);
 });
 
 function hexFromTriplet(value) {

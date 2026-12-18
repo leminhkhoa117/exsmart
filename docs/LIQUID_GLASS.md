@@ -52,6 +52,18 @@ Cấu hình Liquid cũ từng lưu trong `localStorage` (header ~0.96/0.14, side
 ở vùng trong suốt cũ, giữ các field người dùng đã chỉnh. Nhờ vậy người đã bật
 Liquid trước bản sửa không còn top bar/sidebar biến mất sau khi tải lại.
 
+Header mặc định thiên kính lỏng trong, bóng, khúc xạ mạnh: clarity 0.82 /
+opacity 0.30 (tint ~5%), bezel 28 / refraction 54, dispersion 0.18 (RGB split
+mảnh ở mép kính), specular 1.0; blur của riêng header tách khỏi clarity
+(`--lg-frost` ~6px) để nền phía sau vừa tan mềm vừa còn nhận ra màu. Các cặp
+default cũ (0.5 / 0.56, 0.68 / 0.42, 0.78 / 0.34) và optics cũ (20 / 30,
+22 / 34) được migrate khi người dùng chưa kéo slider khác.
+
+Header nổi của trang giới thiệu (`Welcome.jsx`, class `.landing-header`) cũng
+bọc `<Glass>` và dùng chung nhóm cấu hình `header` với top bar trong app; nền
+giấy sketch luôn sáng nên trong dark mode nó vẫn giữ kính tông sáng + viền mực.
+Nút bên trong landing không nằm trong selector `chrome`/`button` của top bar.
+
 ## Toán & quy ước
 
 - `t = 0` ở mép, `t = 1` ở chỗ bezel gặp mặt phẳng.

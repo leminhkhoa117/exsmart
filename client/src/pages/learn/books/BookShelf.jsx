@@ -6,6 +6,50 @@ function BookCover({ mod, index, opening = false }) {
   const meta = bookMeta(mod.key);
   const percent = bookPercent(mod);
   const done = mod.lessonCount > 0 && mod.completed === mod.lessonCount;
+
+  if (meta.cover) {
+    return (
+      <div className="book-scene">
+        <div
+          className="book-cover3d fc-deal-in relative aspect-[4/5] overflow-hidden rounded-r-[14px] rounded-l-[4px] border-2 border-[#1e1d1b] dark:border-[#f3ecdb]"
+          style={{
+            backgroundColor: meta.color,
+            animationDelay: index * 70 + 'ms',
+            boxShadow: '7px 8px 0 rgba(30,29,27,.9)',
+            transform: opening ? 'translateY(-16px) scale(1.06) rotateY(-14deg)' : undefined,
+          }}
+        >
+          <img
+            src={meta.cover}
+            alt=""
+            draggable="false"
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover"
+          />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-9 bg-gradient-to-r from-black/30 via-black/10 to-transparent sm:w-11" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-y-0 left-9 w-px bg-white/40 sm:left-11" aria-hidden="true" />
+          <div className="book-pages-edge pointer-events-none absolute inset-y-1.5 right-0 w-2.5 border-l border-black/25 bg-[#fffdf6]" aria-hidden="true" />
+        </div>
+        <div className="mx-1 mt-3 flex items-center gap-2.5">
+          <div
+            className="h-2.5 flex-1 overflow-hidden rounded-full border-2 border-[#1e1d1b] bg-[#fffdf6] dark:border-[#f3ecdb] dark:bg-[#23201a]"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={percent}
+            aria-label={'Tiến độ cuốn ' + mod.vi + ': ' + percent + '%'}
+          >
+            <div className="h-full rounded-full bg-[#1e1d1b] dark:bg-[#f3ecdb]" style={{ width: percent + '%' }} />
+          </div>
+          <span className="shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.05em] text-[#1e1d1b] dark:text-[#f3ecdb]">
+            {done ? 'Đã đọc hết' : mod.completed + '/' + mod.lessonCount + ' bài · ' + percent + '%'}
+          </span>
+        </div>
+      </div>
+    );
+  }
+
   const chaptersCount = mod.chapters?.length || 0;
 
   return (

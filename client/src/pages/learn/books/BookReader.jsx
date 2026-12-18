@@ -5,7 +5,6 @@ import clsx from 'clsx';
 import { Alert, Icon, LoadingBlock, Spinner } from '../../../components/ui.jsx';
 import { getCurriculum, getLesson, markLessonProgress } from '../../../api/curriculum.js';
 import { getErrorMessage } from '../../../api/client.js';
-import { useAuth } from '../../../hooks/useAuth.jsx';
 import { FlowPage, FlowProbe } from './BookFlowPage.jsx';
 import { EndPage, TocFlow, buildFlowElements } from './BookFlows.jsx';
 import BookAiCompanion from './BookAiCompanion.jsx';
@@ -64,19 +63,36 @@ function CoverFront({ mod, modIndex, meta }) {
   return (
     <div className="book-leaf-face absolute inset-0">
       <div className="absolute inset-0 flex flex-col overflow-hidden rounded-r-md" style={{ backgroundColor: meta.color }}>
-        <div className="absolute inset-y-0 left-0 w-9 bg-gradient-to-r from-black/35 via-black/10 to-transparent" aria-hidden="true" />
-        <div className="absolute inset-y-0 left-9 w-px bg-white/45" aria-hidden="true" />
-        <div className="book-pages-edge absolute inset-y-1.5 right-0 w-2.5 border-l border-black/25 bg-[#fffdf6]" aria-hidden="true" />
-        <div className="relative flex h-full flex-col items-center justify-center px-7 text-center text-[#1e1d1b]">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#1e1d1b]/70">
-            Tập {String(modIndex + 1).padStart(2, '0')} · {mod.en}
-          </p>
-          <span className="mt-5 grid h-16 w-16 place-items-center rounded-full border-2 border-[#1e1d1b] bg-[#fffdf6]">
-            <Icon name={meta.icon} className="h-8 w-8" />
-          </span>
-          <p className="mt-5 max-w-[80%] font-display text-[25px] font-black uppercase leading-[1.12]">{mod.vi}</p>
-          <p className="mt-4 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#1e1d1b]/70">Exsmart · Giáo trình</p>
-        </div>
+        {meta.cover ? (
+          <>
+            <img
+              src={meta.cover}
+              alt=""
+              draggable="false"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 h-full w-full select-none object-contain"
+            />
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-9 bg-gradient-to-r from-black/35 via-black/10 to-transparent" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-y-0 left-9 w-px bg-white/45" aria-hidden="true" />
+            <div className="book-pages-edge pointer-events-none absolute inset-y-1.5 right-0 w-2.5 border-l border-black/25 bg-[#fffdf6]" aria-hidden="true" />
+          </>
+        ) : (
+          <>
+            <div className="absolute inset-y-0 left-0 w-9 bg-gradient-to-r from-black/35 via-black/10 to-transparent" aria-hidden="true" />
+            <div className="absolute inset-y-0 left-9 w-px bg-white/45" aria-hidden="true" />
+            <div className="book-pages-edge absolute inset-y-1.5 right-0 w-2.5 border-l border-black/25 bg-[#fffdf6]" aria-hidden="true" />
+            <div className="relative flex h-full flex-col items-center justify-center px-7 text-center text-[#1e1d1b]">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#1e1d1b]/70">
+                Tập {String(modIndex + 1).padStart(2, '0')} · {mod.en}
+              </p>
+              <span className="mt-5 grid h-16 w-16 place-items-center rounded-full border-2 border-[#1e1d1b] bg-[#fffdf6]">
+                <Icon name={meta.icon} className="h-8 w-8" />
+              </span>
+              <p className="mt-5 max-w-[80%] font-display text-[25px] font-black uppercase leading-[1.12]">{mod.vi}</p>
+              <p className="mt-4 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#1e1d1b]/70">Exsmart · Giáo trình</p>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
@@ -160,7 +176,6 @@ export default function BookReader({ bookKey, slug, page: pageParam, focus = '',
 
 function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFocus, onNavigatePage, onOpenBook, onCloseBook }) {
   const queryClient = useQueryClient();
-  const { user } = useAuth();
   const meta = bookMeta(mod.key);
   const reducedMotion = useMemo(() => prefersReducedMotion(), []);
 
@@ -1015,7 +1030,6 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
   const pct = Math.min(100, Math.round((navBaseIdx / Math.max(1, totalPages)) * 100));
   const isOnToc = baseUnitId === 'toc';
   const isOnQuiz = baseUnitId === 'quiz';
-  const userName = user?.name || 'bạn';
   const showPages = detailsReady && probeDone && flowsById.size > 0;
 
   return createPortal(
@@ -1102,13 +1116,18 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
               </div>
             ) : (
               <div
-                className={clsx('book-stage relative select-none', flipActive && 'is-flipping', jump && 'is-jumping')}
+                className={clsx(
+                  'book-stage relative select-none',
+                  coverPhase !== 'done' && 'is-covering',
+                  flipActive && 'is-flipping',
+                  jump && 'is-jumping',
+                )}
                 style={{ width: spreadW + 4, height: bookH }}
               >
                 {showPages ? (
                   <>
                     <div
-                      className="absolute inset-0 flex justify-center"
+                      className="book-base absolute inset-0 flex justify-center"
                       style={{ perspective: showRight ? '3000px' : '2000px', perspectiveOrigin: '50% 50%' }}
                     >
                       <div className="relative overflow-hidden" style={{ width: pageW, height: pageH }}>
@@ -1208,7 +1227,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
                     )}
 
                     {/* Bìa sách lật mở khi vào cuốn */}
-                    {coverPhase === 'showing' && (
+                    {coverPhase !== 'done' && (
                       <div
                         className="book-cover-wrap pointer-events-none absolute inset-y-0 z-40"
                         style={step === 2 ? { left: '50%', width: '50%' } : { left: 0, width: '100%' }}
@@ -1218,7 +1237,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
                           <div className="book-cover-leaf absolute inset-0">
                             <CoverFront mod={mod} modIndex={modIndex} meta={meta} />
                           <div
-                            className="book-leaf-face book-leaf-back book-inside-cover absolute inset-0 flex flex-col items-center justify-center gap-2 px-8 text-center text-[#1e1d1b]"
+                            className="book-leaf-face book-leaf-back book-inside-cover absolute inset-0 flex flex-col items-center justify-center gap-2.5 px-8 text-center text-[#1e1d1b]"
                             style={{ backgroundColor: meta.soft }}
                           >
                             <span
@@ -1227,11 +1246,14 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
                             >
                               <Icon name={meta.icon} className="h-6 w-6" />
                             </span>
-                            <p className="font-hand text-[29px] leading-tight">Cuốn sách của {userName}</p>
-                              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#1e1d1b]/70">
-                                Exsmart · Sổ tay huấn luyện
-                              </p>
-                            </div>
+                            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#1e1d1b]/65">
+                              Tập {String(modIndex + 1).padStart(2, '0')} · {mod.en}
+                            </p>
+                            <p className="max-w-[85%] font-display text-[24px] font-black uppercase leading-[1.12]">{mod.vi}</p>
+                            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#1e1d1b]/55">
+                              Exsmart · PT Academy
+                            </p>
+                          </div>
                           </div>
                         </div>
                       </div>
@@ -1246,7 +1268,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
                 )}
 
                 {/* Vùng kéo/lật ở hai mép sách */}
-                {showPages && coverPhase !== 'showing' && prevLeaf && (
+                {showPages && coverPhase === 'done' && prevLeaf && (
                   <button
                     type="button"
                     aria-label={'Trang trước: ' + prevLabel}
@@ -1262,7 +1284,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
                     </span>
                   </button>
                 )}
-                {showPages && coverPhase !== 'showing' && nextLeaf && (
+                {showPages && coverPhase === 'done' && nextLeaf && (
                   <button
                     type="button"
                     aria-label={'Trang sau: ' + nextLabel}

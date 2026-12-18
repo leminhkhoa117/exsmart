@@ -480,8 +480,8 @@ export const GLASS_COMPONENT_DEFS = [
     label: 'Top bar',
     note: 'Header dính trên cùng.',
     defaults: {
-      enabled: true, variant: 'regular', clarity: 0.5, opacity: 0.56,
-      shape: 'sharp', lens: 'auto', bezel: 22, refraction: 34,
+      enabled: true, variant: 'regular', clarity: 0.82, opacity: 0.3,
+      shape: 'sharp', lens: 'auto', bezel: 28, refraction: 54,
     },
   },
   {
@@ -631,12 +631,55 @@ const LEGACY_GLASS_DEFAULTS = {
   metric: { clarity: 0.95, opacity: 0.08, bezel: 12, refraction: 0, shape: 'rounded' },
 };
 
+/**
+ * Header từng có các default cũ trong localStorage (khi bật Liquid hoặc bấm Áp
+ * dụng trong Studio): clarity/opacity cũ, kèm bezel/refraction cũ. Chỉ migrate
+ * đúng các cặp default đó sang default mới; field người dùng tự kéo thì giữ
+ * nguyên.
+ */
+const PREVIOUS_HEADER_DEFAULTS = [
+  { clarity: 0.5, opacity: 0.56, bezel: 20, refraction: 30 },
+  { clarity: 0.68, opacity: 0.42, bezel: 22, refraction: 34 },
+  { clarity: 0.78, opacity: 0.34, bezel: 22, refraction: 34 },
+];
+const PREVIOUS_HEADER_OPTICS = [
+  { bezel: 20, refraction: 30 },
+  { bezel: 22, refraction: 34 },
+];
+
 function migrateLegacyGlassComponent(key, input, next, def) {
+  const clarity = Number(input.clarity);
+  const opacity = Number(input.opacity);
+
+  if (key === 'header' && Number.isFinite(clarity) && Number.isFinite(opacity)) {
+    const previous = PREVIOUS_HEADER_DEFAULTS.find(
+      (pair) =>
+        Math.abs(clarity - pair.clarity) < 0.005 &&
+        Math.abs(opacity - pair.opacity) < 0.005,
+    );
+    if (previous) {
+      next.clarity = def.clarity;
+      next.opacity = def.opacity;
+      if (Number(input.bezel) === previous.bezel) next.bezel = def.bezel;
+      if (Number(input.refraction) === previous.refraction) next.refraction = def.refraction;
+    } else if (
+      Math.abs(clarity - def.clarity) < 0.005 &&
+      Math.abs(opacity - def.opacity) < 0.005
+    ) {
+      // Đã lưu clarity/opacity mới nhưng optics vẫn là default cũ: nâng optics.
+      const previousOptics = PREVIOUS_HEADER_OPTICS.find(
+        (pair) => Number(input.bezel) === pair.bezel && Number(input.refraction) === pair.refraction,
+      );
+      if (previousOptics) {
+        next.bezel = def.bezel;
+        next.refraction = def.refraction;
+      }
+    }
+  }
+
   const legacy = LEGACY_GLASS_DEFAULTS[key];
   if (!legacy) return next;
 
-  const clarity = Number(input.clarity);
-  const opacity = Number(input.opacity);
   const exact = clarity === legacy.clarity && opacity === legacy.opacity;
   // Người dùng có thể đã kéo slider quanh default cũ; bắt cả vùng "gần như
   // trong suốt" để top bar/sidebar không tiếp tục biến mất sau khi nâng cấp.

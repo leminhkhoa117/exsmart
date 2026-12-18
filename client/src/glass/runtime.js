@@ -9,6 +9,7 @@ import { getGlassShapeRadius } from '../theme/presets.js';
 import { attachGlass } from './engine.js';
 import { getGlassMode } from './mode.js';
 import { LIQUID_COMPONENT_SELECTORS, resolveVariant } from './componentMap.js';
+import { LENS_DISPERSION } from './config.js';
 
 const LENS_MIN_AREA = 6000;
 const LENS_BUDGET = 4;
@@ -222,7 +223,7 @@ function applyElement(element, definition, config, nested) {
       handle.update({
         bezel: config.bezel,
         refraction: config.refraction,
-        dispersion: 0,
+        dispersion: LENS_DISPERSION[key] ?? 0,
       });
     }
     element.dataset.lgLod = handle ? 'lens' : 'css';
