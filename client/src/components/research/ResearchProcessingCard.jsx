@@ -27,7 +27,14 @@ const styles = stylex.create({
     backgroundSize: '22px 22px',
     '@media (min-width: 640px)': { paddingTop: 52, paddingBottom: 56, paddingLeft: 32, paddingRight: 32 },
   },
-  doodle: { color: sketch.ink, lineHeight: 0 },
+  // Tailwind preflight đặt svg { display: block } nên text-align: center của card
+  // không căn giữa được doodle; dùng flex để luôn căn giữa theo chiều ngang.
+  doodle: {
+    display: 'flex',
+    justifyContent: 'center',
+    color: sketch.ink,
+    lineHeight: 0,
+  },
   squiggle: { display: 'block', width: 180, height: 12, marginLeft: 'auto', marginRight: 'auto', marginTop: 2, color: sketch.red },
   title: {
     marginTop: 18,

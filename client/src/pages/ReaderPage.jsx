@@ -43,8 +43,8 @@ import { usePersistentState } from '../hooks/usePersistentState.js';
 import { formatDateKey } from '../lib/date.js';
 import { formatNumber } from '../lib/format.js';
 
-const SUMMARY_STORAGE_KEY = 'ptbrain:research:last-summary';
-const DRAFT_STORAGE_PREFIX = 'ptbrain.reader.draft.v1.';
+const SUMMARY_STORAGE_KEY = 'exsmart:research:last-summary';
+const DRAFT_STORAGE_PREFIX = 'exsmart.reader.draft.v1.';
 
 const MODES = [
   { value: 'link', label: 'Link / DOI' },
@@ -711,8 +711,8 @@ export default function ReaderPage() {
               </div>
             </Alert>
           ) : (
-          <>
-          <div className="mb-4">
+          <div className="max-md:flex max-md:flex-col">
+          <div className="min-w-0 [overflow-wrap:anywhere] max-md:order-last md:[&:not(:empty)]:mb-4">
             <ContextLessonCard
               surface="research.reader"
               context={{
@@ -722,9 +722,10 @@ export default function ReaderPage() {
               variant="inline"
             />
           </div>
-          <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
-            <div className="min-w-0 space-y-4">
+          <div className="flex flex-col gap-5 pb-20 md:grid md:grid-cols-1 md:items-start md:pb-0 xl:grid-cols-[minmax(0,1fr)_360px] 2xl:grid-cols-[minmax(0,1fr)_380px]">
+            <div className="min-w-0 space-y-5">
               <SummaryView
+                key={active.summary._id}
                 summary={active.summary}
                 paper={active.paper}
                 savedTerms={savedTerms}
@@ -791,7 +792,7 @@ export default function ReaderPage() {
             {/* Desktop: bám theo khi cuộn bài. Mobile: thanh chat nổi phía trên bottom nav. */}
             <aside
               aria-label="Hỏi AI về bài này"
-              className="max-md:fixed max-md:inset-x-2 max-md:bottom-[calc(4rem+env(safe-area-inset-bottom))] max-md:z-40 xl:sticky xl:top-20 xl:self-start"
+              className="min-w-0 max-md:sticky max-md:bottom-[calc(4.5rem+env(safe-area-inset-bottom))] max-md:z-40 max-md:[&>div]:!p-3 xl:sticky xl:top-20 xl:self-start"
             >
               <AskPanel
                 summaryId={active.summary._id}
@@ -801,7 +802,7 @@ export default function ReaderPage() {
               />
             </aside>
           </div>
-          </>
+          </div>
           )}
           {applyOpen && active.summary.status === 'ready' && (
             <ApplyPlanModal

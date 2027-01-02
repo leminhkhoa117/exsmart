@@ -1,8 +1,8 @@
-# PT Brain production tren Render bang Docker image (quyet dinh D5, S7).
+# Exsmart production tren Render bang Docker image (quyet dinh D5, S7).
 # Image tu build client SPA + server Rust va server Rust tu phuc vu ca hai.
 services:
   - type: web
-    name: pt-brain
+    name: exsmart
     runtime: docker
     plan: free
     region: singapore

@@ -1,187 +1,231 @@
-/**
- * Ca 4: nữ 58 tuổi sau mãn kinh, loãng xương nhẹ — balance + kháng lực an toàn.
- *
- * Nguồn (đã kiểm chứng): WHO 2020 (older adults: balance ≥ 3 buổi/tuần),
- * bài Hệ xương & Thăng bằng của app, ACSM (cite-only).
- */
 export default {
-  slug: 'case-2-4',
-  module: 'case',
-  chapter: 2,
-  chapterTitle: 'Ca cụ thể',
-  order: 4,
-  title: 'Ca 4 — Nữ 58 tuổi loãng xương: sức mạnh và thăng bằng là "liều" tốt nhất',
-  subtitle:
-    'Mãn kinh làm mật độ xương trượt nhanh — kháng lực chọn lọc + balance ≥ 3 buổi/tuần là hai trụ chống té và giữ sự tự chủ.',
-  minutes: 12,
-  objectives: [
-    'Điều chỉnh giáo án cho loãng xương: kháng lực tăng từ từ, loại gập–xoay thân có tải, balance là ưu tiên hàng đầu.',
-    'Áp khuyến nghị WHO cho người lớn tuổi: aerobic vừa + kháng lực ≥ 2 buổi + balance ≥ 3 buổi/tuần.',
-    'Xây bài progression chống té: từ đứng một chân có vịn tới động, đo bằng giây.',
-    'Phối hợp bác sĩ về kết quả loãng xương và thuốc (kể cả mục tiêu mật độ dài hạn).',
+  "slug": "case-2-4",
+  "module": "case",
+  "chapter": 2,
+  "chapterTitle": "Ca cụ thể",
+  "order": 4,
+  "title": "Ca 4 — Bà Sáu, 58 tuổi: loãng xương, sức chân và phòng ngã",
+  "subtitle": "Xây lịch sức mạnh và thăng bằng cho bà Sáu sau một lần ngã, chọn mức hỗ trợ phù hợp và theo dõi khả năng tự chủ ngay tại nhà.",
+  "minutes": 18,
+  "objectives": [
+    "Giải thích loãng xương và gãy xương do chấn thương nhẹ qua ví dụ cụ thể.",
+    "Phân biệt vận động chịu trọng lượng với diện tích chân đế khi đọc tình huống.",
+    "Mô tả cách thực hiện bước “dọn lối và kiểm tra ghế” và điều kiện cần kiểm tra trước đó.",
+    "Ghi nhận cách dùng tay, độ vững lúc ngồi, lần suýt ngã để đối chiếu giữa các lần gặp.",
+    "Nhận diện tình huống cần dừng và chuyển nhân viên y tế."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Hồ sơ khách',
-      body: `**Bà Sáu, 58 tuổi, nội trợ + trông cháu. 155 cm, 58 kg (cân "ổn"). Mãn kinh 6 năm; khám định kỳ chẩn đoán loãng xương nhẹ, chưa dùng thuốc (bác sĩ "theo dõi trước"). Từng té 1 lần trong nhà tắm năm ngoái (không gãy, nhưng sợ). Ngủ 5–6 tiếng. Ăn ít sữa từ nhỏ.**
-
-**Battery điều chỉnh:** đứng một chân 8 giây (có vịn gần), đứng lên ghế không dùng tay 3 lần/5 thử, đi 1 dặm 16:40/HR 148, không test plank dài (wrist cũ), không test tạ tối đa.
-
-**Mục tiêu khách nói:** "Cháu bảo bà tập cho đừng té. Mà tập chi nhiều, tuổi này rồi."
-
-Phân tích archetype: **người lớn tuổi + xương yếu** — "tập" ở đây không phải thẩm mỹ, là **bảo hiểm đi lại độc lập** (bài 10 yếu tố thể chất). Câu chuyện bán cho bà Sáu: "Bắt cháu, bê giỏ chợ, không cần ai dắt" — mục tiêu bà cảm nhận được.`,
+      "heading": "Đi cầu thang có tay vịn có được tính là tiến bộ?",
+      "body": "Bà Sáu cao 155 cm, nặng 58 kg, mãn kinh sáu năm và vừa được chẩn đoán loãng xương. Sau lần trượt chân trong nhà tắm năm ngoái, bà ít ra chợ và ngại đứng lên lúc đang bế cháu. Con gái muốn đặt mục tiêu bỏ hẳn tay vịn trong ba tháng. Hãy hỏi bà trước: điều bà muốn là lên được phòng ngủ tầng trên một cách an toàn. Tay vịn phục vụ đúng mục tiêu đó. Trước khi tập, làm rõ tiền sử gãy xương do va chạm nhẹ, đau lưng mới, thuốc, thị lực, chóng mặt và hướng dẫn của bác sĩ về mức chịu lực, đặc biệt nếu từng gãy đốt sống.\n\nHỏi bà lần suýt ngã gần nhất diễn ra khi quay người, với đồ trên cao hay bước qua vũng nước. Nếu không gian là yếu tố chính, cần thay đổi ở nhà song song với bài tập. Không yêu cầu bà lặp lại tư thế mất thăng bằng trong nhà tắm để quay phim minh họa."
     },
     {
-      heading: 'Hai trụ của kế hoạch',
-      body: `**Trụ 1 — Balance ≥ 3 buổi/tuần** (WHO 2020 cho người lớn tuổi — đã verify ở bài Thăng bằng): mỗi buổi 5 phút cuối:
-
-1. Đứng một chân tay vịn gần, mỗi bên 3 × 20 giây → bỏ vịn khi vững.
-2. Kết hợp việc tay: bắt bóng nhẹ khi đứng một chân — não bận chân vững.
-3. Bước 4 hướng chậm (vẽ chữ thập trên sàn), bước qua "vạch" thấp.
-4. Ngồi–đứng từ ghế không dùng tay: 2 × 8 — đây vừa là balance vừa là sức chân.
-
-**Trụ 2 — Kháng lực 2 buổi/tuần** tăng tải từ từ (bài Hệ xương — tải là tín hiệu đắp xương):
-
-- Leg press máy nhẹ 2–3 × 10–12, sit-to-stand có thêm tải (cầm tạ đơn nhẹ trước ngực) 2 × 8, row tựa ngực, kéo dây kháng lực.
-- **Loại**: gập–xoay thân có tải (Russian twist nặng, sit-up kéo thân — bài Hệ xương), nhảy tiếp đất mạnh lúc nền chưa có.
-- **Nguyên tắc tăng**: 5–10% chỉ khi 2 buổi liền không khó chịu kéo dài (bài Tiến trình phục hồi).`,
+      "heading": "Giảm khả năng ngã và giảm hậu quả nếu ngã",
+      "body": "Lực từ hoạt động chịu trọng lượng và co cơ tạo kích thích cơ học cho xương. Đáp ứng diễn ra chậm và phụ thuộc vị trí. Trong khi đó, rèn cơ chân có thể giúp bà dễ đứng dậy hơn và tập kiểm soát tư thế giúp xử lý lúc đổi hướng. Các lợi ích này đáng theo đuổi ngay cả khi chưa có lần đo mật độ xương tiếp theo. Đi bộ có ích cho sức bền và thói quen ra ngoài, song chưa bao quát việc lấy lại thăng bằng hoặc đứng lên từ chỗ thấp. Đồng thuận của Anh khuyến nghị kết hợp sức mạnh, thăng bằng và tư thế; mức tác động cần phù hợp tiền sử gãy và nguy cơ té.\n\n**Loãng xương**. Sức bền của xương suy giảm khiến nguy cơ gãy tăng ngay cả sau lực tương đối nhỏ. Cần đánh giá y tế để quyết định điều trị và hạn chế riêng. Bà mang kết quả khám xương cho chuyên viên xem trước khi tăng tải.\n\n**Gãy xương do chấn thương nhẹ**. Gãy xảy ra sau lực thường không đủ gây gãy xương khỏe, chẳng hạn ngã từ tư thế đứng. Tiền sử này ảnh hưởng đánh giá nguy cơ gãy tiếp. Bạn hỏi bà từng gãy cổ tay sau lần trượt trong nhà hay chưa.\n\n**Vận động chịu trọng lượng**. Hoạt động trong đó chân hoặc chi khác nâng đỡ trọng lượng cơ thể chống lại trọng lực. Mức va đập có thể thấp hoặc cao tùy nhiệm vụ. Đi trên đường bằng là lựa chọn chịu trọng lượng dễ điều chỉnh cho bà.\n\n**Diện tích chân đế**. Vùng tạo bởi các điểm cơ thể tiếp xúc và tựa lên bề mặt đỡ. Thu hẹp vùng này thường tăng yêu cầu kiểm soát tư thế. Bà đứng hai chân rộng vừa phải rồi đưa một chân hơi lên trước cạnh tay vịn."
     },
     {
-      heading: 'Cardio + ăn theo đúng tuổi của bài toán',
-      body: `- **Cardio**: đi bộ 20–30 phút × 5 ngày (tăng từ 15 phút) — Zone 1, nói chuyện thoải mái; đúng khung WHO.
-- **Ăn (bàn với bác sĩ của bà)**:
-  - **Canxi + vitamin D** theo chỉ định — bà không uống sữa từ nhỏ, đây là "khoảng trống" thảo luận với y tế (bài Micronutrients).
-  - **Protein ~1,2–1,5 g/kg** (~75–85 g) — người lớn tuổi cần đủ đạm để giữ cơ (sarcopenia — bài 10 yếu tố), chia đều các bữa.
-  - Nước đều trong ngày — loãng xương đi kèm lo ngã tại nhà tắm trơn: phòng tắm chống trượt là "bài tập" ở ngoài phòng tập thật sự.`,
+      "heading": "Chọn việc tập ngay cạnh điểm tựa",
+      "body": "Dùng ghế chắc kê sát tường và giày bám sàn. Thử đứng lên có tay hỗ trợ, hạ xuống chậm, nghỉ trước khi mất kiểm soát. Bổ sung kéo dây đã neo chắc, nhón gót hai chân có vịn và bước lên bục thấp khi đã đủ an toàn. Lúc bà còn tỉnh táo, tập chuyển trọng lượng sang hai bên cạnh quầy vững có người bảo vệ. Tăng khoảng với một chút trước khi giảm hỗ trợ. Đứng nhắm mắt trên đệm mềm khiến việc cứu thăng bằng khó hơn và chưa phù hợp ở đây. Khi tập nhấc giỏ, để giỏ lên bục, giữ sát thân, gập từ hông và xoay bằng bước chân. Tránh gập cột sống sâu có tải, đặc biệt nếu có gãy đốt sống; không gieo ý nghĩ mọi chuyển động xoay thông thường đều nguy hiểm.\n\n**Một bước quay người khi đang bận tay**\n\nBà thường để túi đi chợ cạnh cửa rồi quay lại đóng cửa. Hãy phân tích bước **chuyển trọng lượng** khi một tay giữ túi còn tay kia với ra sau. Nếu túi va vào chân, bà phải điều chỉnh ngay trong lúc đang quay. Đề nghị đặt sẵn một ghế hoặc kệ chắc bên cạnh nhưng ngoài lối đi để có chỗ đặt đồ trước khi đóng cửa. Lúc tập, chỉ mô phỏng bước quay từng bước nhỏ, không cầm vật nặng, có hỗ trợ phù hợp. Không tái tạo một tình huống suýt ngã để thử phản xạ.\n\nMột việc khác bà cần là ngồi xuống cạnh cháu. **Kiểm soát pha hạ** có thể khó hơn đứng lên khi không nhìn rõ mép ghế phía sau. Hướng dẫn bà lùi tới khi cảm nhận được vị trí ghế, tìm tay vịn và ngồi xuống chậm. Kiểm tra ghế không bánh xe và không bị cháu kéo đi. Khi bà còn phải ngả người hoặc thả rơi ở đoạn cuối, chọn ghế khác. Thực hành khi hai tay rảnh; nhờ người lớn khác trông bé trong lúc tập. Không dùng cháu làm vật tăng sức cản."
     },
     {
-      heading: 'Mục tiêu SMART 12 tuần và cách đọc báo cáo',
-      body: `| Mục tiêu SMART | Đo bằng |
-| --- | --- |
-| Đứng một chân 8 giây → **25–30 giây mỗi bên** (có vịn gần giai đoạn đầu) | Stopwatch, mỗi 4 tuần |
-| Ngồi–đứng 3/5 → **10/5 lần không dùng tay** | Đếm, mỗi 4 tuần |
-| Đi 1 dặm 16:40 → **15:30–15:45** | Battery 12 tuần |
-| **Không té** trong 12 tuần + "không sợ" (hỏi trực tiếp) | Tự báo cáo mỗi buổi |
-
-Đọc báo cáo cho gia đình (khách thật của ca này là cả nhà): ba con số + câu "bà tự leo cầu thang không cần vịn". Ở tuổi này, **sự tự chủ là chỉ số hàng đầu** — cân nặng gần như không liên quan (bài 10 yếu tố thể chất).
-
-Bác sĩ: báo mốc 12 tuần kèm kế hoạch tăng tải tiếp theo; mọi triệu chứng đau lưng/hông mới — dừng tăng, khám trước.`,
+      "heading": "Đọc kết quả ở nhà sau ba tháng",
+      "body": "Bà đứng khỏi cùng chiếc ghế ít phải đẩy tay hơn, đi chợ với con gái và tự lên phòng bằng tay vịn. Đây là kết quả chức năng có ý nghĩa. Ba tháng không té chưa tự chứng minh nguy cơ đã hết: nếu bà không ra khỏi nhà thì cơ hội gặp tình huống khó cũng giảm. Ghi cả số lần suýt té và hoạt động đã quay lại. Hỏi lối ra nhà tắm có đủ sáng, thảm có trượt và cháu có để đồ chơi trên lối đi không. Với người ít uống sữa, có thể cùng đọc nhãn đồ uống đậu nành bổ sung canxi và hỏi về cá nhỏ ăn cả xương. Đánh giá nhu cầu canxi, vitamin D, thuốc và thời điểm đo xương thuộc đội chăm sóc.\n\n**Đọc nỗi sợ té trong bối cảnh gia đình**\n\nHỏi bà thấy an toàn nhất khi tự đi, khi có người theo bên cạnh hay khi được đỡ tay. **Niềm tin vào khả năng thực hiện** đôi khi thấp sau một lần trượt nền ướt dù sức chân trong phòng khá tốt. Nếu chỉ cho bà tập thêm máy đùi, bạn chưa xử lý được nỗi lo về mặt sàn. Gợi ý xem lại đường từ giường tới nhà vệ sinh lúc đêm, vị trí công tắc đèn và nơi để dép. Việc lắp tay vịn cần người có chuyên môn kiểm tra độ chắc của điểm neo.\n\nĐể **cùng ra quyết định**, mời người nhà tham gia khi bà đồng ý. Một người có thể muốn dìu bà mọi lúc; người khác lại muốn bà tự thử cho quen. Hãy hỏi bà muốn được giúp ở bước nào, thống nhất tín hiệu gọi hỗ trợ và để người nhà quan sát một lượt an toàn. Không chọn lúc bà mệt để thử giảm trợ giúp. Khi xem lại, hỏi bà có tự tin hơn trong việc vốn hay né và đã thực sự làm việc đó thường xuyên hơn chưa. Cảm giác an toàn và tần suất hoạt động bổ sung cho nhau."
     },
+    {
+      "heading": "Thử đổi một chi tiết trong tình huống",
+      "body": "Bà kể đứng một chân được tám giây cạnh bàn, còn ở nhà không dám buông tay để mặc quần. Hai tình huống khác nhau ở việc phải luồn chân, nhìn xuống và có thể vướng vải. Gợi ý ngồi trên ghế chắc để mặc đồ là thay đổi hữu ích ngay, trong khi vẫn tiếp tục tập thăng bằng ở khu vực có người bảo vệ.\n\nĐể đánh giá tiến bộ, hỏi thời gian bà tự chuẩn bị đi chợ và số lần phải gọi người hỗ trợ. Ghi luôn những hỗ trợ nên giữ, chẳng hạn đèn ngủ hoặc tay vịn cố định, để người nhà không hiểu nhầm rằng cần bỏ hết mới được coi là tự chủ.\n\n**Kiểm tra cách diễn giải.** Với ghi nhận “ba tháng không ghi nhận té”, bạn có thể nói gì khi khách hỏi về ý nghĩa của kết quả? Cần xem hoạt động thực tế và số lần suýt té. Nếu ghi thêm vào hồ sơ, hãy tách dữ kiện quan sát được khỏi lời giải thích còn cần kiểm tra.",
+      "image": "case-2-4-quyet-dinh.svg"
+    }
   ],
-  applyBox: `**Checklist chuyển thể cho ca "bà Sáu" của bạn:**
-1. Balance đặt cuối MỖI buổi (≥ 3 buổi/tuần) — chỉ 5 phút nhưng là trụ sống còn; có vịn trong tầm, không tạo tình huống té.
-2. Kháng lực: máy + bài ngồi–đứng; loại gập–xoay có tải; tăng 5–10% chỉ khi 2 buổi sạch.
-3. Bàn ăn với bác sĩ: canxi/vitamin D + protein chia đều bữa — hai khoảng trống thường gặp nhất tuổi này.
-4. "Bài tập ngoài phòng tập": sàn chống trượt nhà tắm, đèn đêm, giày vừa chân — kiểm tra một lần, giá trị dài hạn.`,
-  safetyBox:
-    'Loãng xương có mức độ khác nhau (kể cả tiền sử gãy): khởi đầu và mọi kế hoạch tăng tải cần duyệt bác sĩ; đau lưng/hông mới xuất hiện hoặc té ngã dù nhẹ → khám trước khi tiếp tục.',
-  terms: [
+  "applyBox": "**Bài thực hành.** Cùng bà chọn một chiếc ghế chắc và đoạn lối đi đủ sáng. Kiểm tra mặt sàn trước, đứng ở vị trí có thể hỗ trợ và để bà tự chọn dùng tay vịn.\n\n**Trình tự của ca minh họa**\n1. Hỏi tiền sử gãy xương.\n2. Dọn lối và kiểm tra ghế.\n3. Đứng lên có hỗ trợ.\n4. Theo dõi lần suýt ngã.\n\n**Gợi ý trao đổi**\n> “Bà cứ giữ tay vịn trên cầu thang. Hôm nay mình xem bà kiểm soát lúc ngồi xuống ghế thế nào và có chỗ nào trong nhà dễ mắc chân cần dọn trước không.”\n\n**Phiếu theo dõi.** Ghi ba mục: cách dùng tay; độ vững lúc ngồi; lần suýt ngã. Hỏi cả hoạt động bà đã quay lại và nơi bà còn sợ bước. Với sự đồng ý của bà, thống nhất cùng gia đình một việc có thể làm ngay để giảm nguy cơ trong nhà.",
+  "safetyBox": "Đau lưng đột ngột sau cúi nhấc nhẹ hoặc đau hông sau ngã cần dừng tập và khám khẩn để loại trừ gãy. Nếu không đứng được sau ngã, đau dữ dội hoặc nghi chấn thương cột sống, gọi cấp cứu và tránh tự đỡ đứng lên. Không thử nhảy hay vặn thân để kiểm tra độ chắc xương.",
+  "terms": [
     {
-      en: 'Fall-prevention priority',
-      vi: 'Ưu tiên chống té',
-      def: 'Với người lớn tuổi, không té là mục tiêu số một — balance ≥ 3 buổi/tuần theo WHO + sức chân để "chống ngã".',
+      "en": "Osteoporosis",
+      "vi": "Loãng xương",
+      "def": "Sức bền của xương suy giảm khiến nguy cơ gãy tăng ngay cả sau lực tương đối nhỏ. Cần đánh giá y tế để quyết định điều trị và hạn chế riêng.",
+      "example": "Bà mang kết quả khám xương cho chuyên viên xem trước khi tăng tải.",
+      "aliases": [
+        "loãng xương"
+      ]
     },
     {
-      en: 'Bone-safe loading',
-      vi: 'Tải an toàn cho xương',
-      def: 'Kháng lực tăng từ từ là tín hiệu đắp xương; loại gập–xoay thân có tải; tăng 5–10% theo tiêu chí 24h.',
+      "en": "Fragility fracture",
+      "vi": "Gãy xương do chấn thương nhẹ",
+      "def": "Gãy xảy ra sau lực thường không đủ gây gãy xương khỏe, chẳng hạn ngã từ tư thế đứng. Tiền sử này ảnh hưởng đánh giá nguy cơ gãy tiếp.",
+      "example": "Bạn hỏi bà từng gãy cổ tay sau lần trượt trong nhà hay chưa.",
+      "aliases": [
+        "gãy xương do chấn thương nhẹ"
+      ]
     },
     {
-      en: 'Functional independence',
-      vi: 'Tự chủ sinh hoạt',
-      def: 'Bắt cháu, bê giỏ chợ, leo cầu thang không cần vịn — chỉ số thật của kế hoạch tuổi này, cân nặng gần như không liên quan.',
+      "en": "Weight-bearing activity",
+      "vi": "Vận động chịu trọng lượng",
+      "def": "Hoạt động trong đó chân hoặc chi khác nâng đỡ trọng lượng cơ thể chống lại trọng lực. Mức va đập có thể thấp hoặc cao tùy nhiệm vụ.",
+      "example": "Đi trên đường bằng là lựa chọn chịu trọng lượng dễ điều chỉnh cho bà.",
+      "aliases": [
+        "vận động chịu trọng lượng"
+      ]
     },
     {
-      en: 'Sarcopenia protein split',
-      vi: 'Chia protein chống sa sút cơ',
-      def: 'Tuổi lớn cần đủ đạm chia đều các bữa (~1,2–1,5 g/kg) — cùng với tập để giữ khối cơ.',
+      "en": "Base of support",
+      "vi": "Diện tích chân đế",
+      "def": "Vùng tạo bởi các điểm cơ thể tiếp xúc và tựa lên bề mặt đỡ. Thu hẹp vùng này thường tăng yêu cầu kiểm soát tư thế.",
+      "example": "Bà đứng hai chân rộng vừa phải rồi đưa một chân hơi lên trước cạnh tay vịn.",
+      "aliases": [
+        "diện tích chân đế"
+      ]
     },
     {
-      en: 'Environmental fall audit',
-      vi: 'Kiểm tra môi trường chống té',
-      def: 'Sàn trơn, đèn đêm, giày — "bài tập" ngoài phòng tập có giá trị ngang trong ca chống té.',
+      "en": "Weight transfer",
+      "vi": "Chuyển trọng lượng",
+      "def": "Cơ thể phân bố lại lực giữa các điểm tiếp xúc để có thể nhấc một chân hoặc đổi hướng. Tay vịn tạo thêm điểm hỗ trợ khi cần.",
+      "example": "Khách đưa trọng lượng sang chân trụ trước khi nhấc chân kia lên bậc.",
+      "aliases": [
+        "chuyển trọng lượng"
+      ]
     },
+    {
+      "en": "Eccentric control",
+      "vi": "Kiểm soát pha hạ",
+      "def": "Cơ đang chịu lực dài ra có kiểm soát để hãm chuyển động do trọng lực hoặc tải ngoài. Khả năng nâng lên không bảo đảm khả năng hạ xuống êm.",
+      "example": "Khách đứng lên dễ nhưng phải dùng tay để ngồi xuống chậm.",
+      "aliases": [
+        "kiểm soát pha hạ"
+      ]
+    },
+    {
+      "en": "Self-efficacy",
+      "vi": "Niềm tin vào khả năng thực hiện",
+      "def": "Mức tin tưởng mình có thể làm được một nhiệm vụ cụ thể trong hoàn cảnh xác định. Cảm giác này có thể khác đáng kể giữa lúc có người hỗ trợ và khi tự tập.",
+      "example": "Khách tự tin làm bài cùng bạn nhưng chưa dám chỉnh thiết bị một mình.",
+      "aliases": [
+        "niềm tin vào khả năng thực hiện"
+      ]
+    },
+    {
+      "en": "Shared decision making",
+      "vi": "Cùng ra quyết định",
+      "def": "Khách và người hỗ trợ cân nhắc lợi ích, rủi ro cùng sở thích để chọn phương án trong giới hạn chuyên môn. Khách có thể từ chối thử mức mới.",
+      "example": "Khách chọn lặp bài quen thay vì tăng độ khó trong ngày thiếu ngủ.",
+      "aliases": [
+        "cùng ra quyết định"
+      ]
+    },
+    {
+      "en": "Near fall",
+      "vi": "Suýt ngã",
+      "def": "Tình huống mất thăng bằng nhưng kịp bám, bước bù hoặc được đỡ trước khi ngã. Vị trí và hoàn cảnh giúp tìm yếu tố cần sửa dù chưa có chấn thương.",
+      "example": "Bà kịp bám tay vịn khi chân vướng mép thảm trên lối đi.",
+      "aliases": [
+        "suýt té"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Mục tiêu số một của kế hoạch bà Sáu là gì?',
-      choices: [
-        'Giảm 5 kg cho cân đẹp',
-        'Không té + giữ tự chủ đi lại — strength & balance là hai trụ',
-        'Chạy 5 km',
-        'Lập kỷ lục deadlift tuổi 58',
-      ],
-      answer: 1,
-      explain:
-        'Với người lớn tuổi loãng xương, té là rủi ro sức khỏe lớn nhất; mọi quyết định kế hoạch xoay quanh trụ chống té + tự chủ.',
-    },
-    {
-      q: 'Vì sao bài gập–xoay thân có tải bị loại khỏi giáo án loãng xương?',
-      choices: [
-        'Vì bà không thích',
-        'Nén + xoay cùng lúc là tổ hợp lực xấu nhất cho thân xương yếu (bài Hệ xương) — thay bằng anti-rotation',
-        'Vì tốn thời gian',
-        'Vì khó học',
-      ],
-      answer: 1,
-      explain:
-        'Kháng lực đứng hai chân và máy phù hợp vẫn được khuyến khích — chỉ tổ hợp nén-xoay là cần loại, không phải toàn bộ kháng lực.',
-    },
-    {
-      q: 'Balance luyện bao nhiêu lần/tuần theo WHO cho người lớn tuổi?',
-      choices: [
-        'Khi nhớ thì luyện',
-        '≥ 3 buổi/tuần — đặt cuối mỗi buổi, chỉ 5 phút, có vịn trong tầm',
-        '1 buổi/tuần đủ',
-        'Chỉ cần đi bộ',
-      ],
-      answer: 1,
-      explain:
-        'WHO 2020 xếp balance thành khuyến nghị riêng ngang aerobic/kháng lực — luyện đều quan trọng hơn luyện lâu.',
-    },
-    {
-      q: 'Hai "khoảng trống ăn" thường gặp nhất của ca này cần bàn bác sĩ?',
-      choices: [
-        'Cafein và đường',
-        'Canxi/vitamin D (bà không uống sữa) + protein chia đều bữa chống sarcopenia',
-        'Chỉ nước',
-        'Không cần bàn',
-      ],
-      answer: 1,
-      explain:
-        'Hai mục của tuổi mãn kinh: nguyên liệu xương (khoáng + D theo chỉ định) và giữ cơ (đạm đủ chia đều) — đều có bài riêng trong giáo trình.',
-    },
-    {
-      q: 'Báo cáo 12 tuần đáng giá nhất gửi gia đình bà Sáu là gì?',
-      choices: [
-        'Bảng cân chi tiết từng ngày',
-        '"Bà tự leo cầu thang không cần vịn" + ba con số balance/đi bộ + không té',
-        'Ảnh so sánh cơ bắp',
-        'Số calo đã đốt',
-      ],
-      answer: 1,
-      explain:
-        'Sự tự chủ là chỉ số hàng đầu của tuổi này (bài 10 yếu tố) — câu nói đó là thứ gia đình thật sự muốn mua.',
-    },
+      "file": "case-2-4-quyet-dinh.svg",
+      "caption": "Đọc từ trên xuống: hỏi tiền sử gãy xương → dọn lối và kiểm tra ghế → đứng lên có hỗ trợ → theo dõi lần suýt ngã. Cột phải là ba mục cần đối chiếu.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: ['quadriceps', 'gluteus-maximus', 'gluteus-medius', 'erector-spinae'],
-    exercises: ['leg-press', 'seated-cable-row', 'walking-lunge'],
-    calculators: ['tdee'],
-    conditions: [],
-    evidence: [],
+  "quiz": [
+    {
+      "q": "Bà lên được phòng ngủ khi có vịn, bước tiếp theo hợp lý là gì?",
+      "choices": [
+        "Thử nhắm mắt trên cầu thang",
+        "Thêm tải nặng vào hai tay",
+        "Ghi nhận tự chủ và giữ hỗ trợ cần thiết",
+        "Bỏ tay vịn ngay lần tiếp"
+      ],
+      "answer": 2,
+      "explain": "Mục tiêu là di chuyển an toàn ở nhà. Bỏ tay vịn chỉ để đạt một chỉ tiêu có thể làm tăng nguy cơ ngã."
+    },
+    {
+      "q": "“Đi trên đường bằng là lựa chọn chịu trọng lượng dễ điều chỉnh cho bà.” Khái niệm nào sát nhất với ví dụ này?",
+      "choices": [
+        "Diện tích chân đế",
+        "Vận động chịu trọng lượng",
+        "Loãng xương",
+        "Gãy xương do chấn thương nhẹ"
+      ],
+      "answer": 1,
+      "explain": "Hoạt động trong đó chân hoặc chi khác nâng đỡ trọng lượng cơ thể chống lại trọng lực. Mức va đập có thể thấp hoặc cao tùy nhiệm vụ."
+    },
+    {
+      "q": "Từ dữ kiện “ba tháng không ghi nhận té”, cách diễn giải nào phù hợp nhất?",
+      "choices": [
+        "Cần xem hoạt động thực tế và số lần suýt té",
+        "Nguy cơ ngã đã bằng không",
+        "Nên cất hết dụng cụ hỗ trợ",
+        "Đã đo được mức tăng mật độ xương"
+      ],
+      "answer": 0,
+      "explain": "Cần xem hoạt động thực tế và số lần suýt té. Ít ra khỏi nhà cũng có thể làm giảm số cơ hội té nên cần hỏi thêm mức tham gia sinh hoạt."
+    },
+    {
+      "q": "Tình huống nào minh họa rõ nhất cho cùng ra quyết định?",
+      "choices": [
+        "Khách đưa trọng lượng sang chân trụ trước khi nhấc chân kia lên bậc.",
+        "Khách đứng lên dễ nhưng phải dùng tay để ngồi xuống chậm.",
+        "Khách tự tin làm bài cùng bạn nhưng chưa dám chỉnh thiết bị một mình.",
+        "Khách chọn lặp bài quen thay vì tăng độ khó trong ngày thiếu ngủ."
+      ],
+      "answer": 3,
+      "explain": "Khách và người hỗ trợ cân nhắc lợi ích, rủi ro cùng sở thích để chọn phương án trong giới hạn chuyên môn. Khách có thể từ chối thử mức mới."
+    },
+    {
+      "q": "Một đồng nghiệp hỏi cách hiểu “Osteoporosis” (loãng xương). Bạn chọn giải thích nào?",
+      "choices": [
+        "Hoạt động trong đó chân hoặc chi khác nâng đỡ trọng lượng cơ thể chống lại trọng lực.",
+        "Vùng tạo bởi các điểm cơ thể tiếp xúc và tựa lên bề mặt đỡ.",
+        "Sức bền của xương suy giảm khiến nguy cơ gãy tăng ngay cả sau lực tương đối nhỏ.",
+        "Gãy xảy ra sau lực thường không đủ gây gãy xương khỏe, chẳng hạn ngã từ tư thế đứng."
+      ],
+      "answer": 2,
+      "explain": "Sức bền của xương suy giảm khiến nguy cơ gãy tăng ngay cả sau lực tương đối nhỏ. Cần đánh giá y tế để quyết định điều trị và hạn chế riêng. Bà mang kết quả khám xương cho chuyên viên xem trước khi tăng tải."
+    }
+  ],
+  "related": {
+    "muscles": [
+      "quadriceps",
+      "gluteus-maximus",
+      "gluteus-medius",
+      "erector-spinae"
+    ],
+    "exercises": [
+      "leg-press",
+      "seated-cable-row",
+      "walking-lunge"
+    ],
+    "calculators": [
+      "tdee"
+    ],
+    "conditions": [],
+    "evidence": []
   },
-  sources: [
+  "sources": [
     {
-      label: 'WHO — Guidelines on physical activity (2020, older adults & bone health, URL đã kiểm chứng)',
-      url: 'https://www.who.int/publications/i/item/9789240015128',
-      license: 'cite-only',
+      "label": "Strong, steady and straight — Đồng thuận vận động cho người loãng xương",
+      "url": "https://doi.org/10.1136/bjsports-2021-104634",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: "ACSM's Guidelines — Exercise & bone health in older adults (cite-only)",
-      url: 'https://www.acsm.org/education-resources/books-and-multimedia-resources',
-      license: 'cite-only',
+      "label": "NHS — Loãng xương và phòng ngã",
+      "url": "https://www.nhs.uk/conditions/osteoporosis/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
-  ],
+    {
+      "label": "NHS — Đau hông ở người lớn",
+      "url": "https://www.nhs.uk/conditions/hip-pain/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "NHS — Hướng dẫn phối hợp nhóm thực phẩm Eatwell",
+      "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    }
+  ]
 };

@@ -36,6 +36,12 @@ pub struct LessonTerm {
     pub en: String,
     pub vi: String,
     pub def: String,
+    /// Vi du ngan, cu the trong phong tap (tuy chon, mac dinh rong).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub example: String,
+    /// Cac cach viet khac xuat hien trong bai (viet tat, cum tieng Viet...).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub aliases: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Deserialize)]

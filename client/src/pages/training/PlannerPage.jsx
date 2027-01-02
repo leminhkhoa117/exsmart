@@ -5,11 +5,16 @@ import { Alert, Badge, EmptyState, Field, Icon, InfoTip, PageHeader, Panel, Spin
 import { useAuth } from '../../hooks/useAuth.jsx';
 import AiPlanModal from './AiPlanModal.jsx';
 import ProgramEditorModal from './ProgramEditorModal.jsx';
+import ExerciseGuide from './ExerciseGuide.jsx';
+import { matchingRoles } from './programExercise.js';
+import { loadMovementData, loadSeedRoles } from '../muscles/movementData.js';
 import PlanEvaluationModal from './PlanEvaluationModal.jsx';
+import PlanExport from '../../components/PlanExport.jsx';
 import {
   createProgram,
   deleteProgram,
   getProgram,
+  listExercises,
   listPrograms,
   suggestProgram,
 } from '../../api/training.js';
@@ -87,11 +92,41 @@ function VolumeBars({ volume }) {
 }
 
 function ProgramDays({ days }) {
+  const [showGuides, setShowGuides] = useState(false);
+  const { data: library } = useQuery({
+    queryKey: ['exercises'],
+    queryFn: () => listExercises(),
+    enabled: showGuides,
+  });
+  const { data: roles } = useQuery({
+    queryKey: ['anatomy', 'exercise-seed-roles'],
+    queryFn: loadSeedRoles,
+    staleTime: Infinity,
+    enabled: showGuides,
+  });
+  const { data: movements } = useQuery({
+    queryKey: ['anatomy', 'movements'],
+    queryFn: loadMovementData,
+    staleTime: Infinity,
+    enabled: showGuides && days.some((day) => day.exercises.some((ex) => !ex.exerciseId)),
+  });
+  const guides = useMemo(() => {
+    const byId = new Map((library?.exercises || []).map((exercise) => [exercise._id, exercise]));
+    const byName = new Map(Object.entries(movements?.exerciseNames || []).map(([id, name]) => [name, id]));
+    return (row) => {
+      const exercise = byId.get(row.exerciseId);
+      if (exercise) return <ExerciseGuide exercise={exercise} roles={matchingRoles(roles, exercise.slug)} />;
+      // The API stores exercises outside the seed library by name only.
+      const aptId = !row.exerciseId && byName.get(row.name);
+      return aptId ? <ExerciseGuide exercise={{ nameVi: row.name }} roles={{ aptId }} /> : null;
+    };
+  }, [library, movements, roles]);
   return (
     <div className="space-y-2">
       {days.map((day) => (
         <details
           key={day.name}
+          onToggle={(event) => { if (event.currentTarget.open) setShowGuides(true); }}
           className="rounded-md border border-line dark:border-white/[0.08]"
         >
           <summary className="cursor-pointer px-3 py-2.5 text-[13px] font-semibold text-slate-700 dark:text-slate-200">
@@ -142,6 +177,7 @@ function ProgramDays({ days }) {
                   <tr key={`${day.name}-${exercise.name}`}>
                     <td className="py-1.5 font-medium text-slate-700 dark:text-slate-200">
                       {exercise.name}
+                      <div>{guides(exercise)}</div>
                     </td>
                     <td className="py-1.5 text-slate-500 dark:text-slate-400">
                       {MUSCLE_LABELS_VI[exercise.muscleGroup] || exercise.muscleGroup}
@@ -530,6 +566,7 @@ export default function PlannerPage() {
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-1">
+                  <PlanExport key={selectedId} kind="training" plan={detail.program} />
                   <button
                     type="button"
                     className="btn-ghost btn-sm"

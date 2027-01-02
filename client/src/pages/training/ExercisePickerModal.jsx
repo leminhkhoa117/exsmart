@@ -4,18 +4,16 @@ import { useQuery } from '@tanstack/react-query';
 import { Icon, Spinner } from '../../components/ui.jsx';
 import { listExercises } from '../../api/training.js';
 import { MUSCLE_LABELS_VI } from '@shared/training/planner.js';
+import { loadSeedRoles } from '../muscles/movementData.js';
+import { matchingRoles } from './programExercise.js';
+import ExerciseGuide from './ExerciseGuide.jsx';
 
 const GROUPS = [
   { value: 'all', label: 'Tất cả' },
   ...Object.entries(MUSCLE_LABELS_VI).map(([value, label]) => ({ value, label })),
 ];
 
-export default function ExercisePickerModal({
-  open,
-  onClose,
-  onSelect,
-  selectedName = '',
-}) {
+export default function ExercisePickerModal({ open, onClose, onSelect, selectedName = '' }) {
   const [group, setGroup] = useState('all');
   const [search, setSearch] = useState('');
   const [equipment, setEquipment] = useState('');
@@ -26,6 +24,12 @@ export default function ExercisePickerModal({
     enabled: open,
   });
   const all = useMemo(() => exercisesQuery.data?.exercises || [], [exercisesQuery.data]);
+  const roles = useQuery({
+    queryKey: ['anatomy', 'exercise-seed-roles'],
+    queryFn: loadSeedRoles,
+    staleTime: Infinity,
+    enabled: open,
+  });
 
   const equipmentList = useMemo(
     () => Array.from(new Set(all.flatMap((item) => item.equipment || []))).sort(),
@@ -79,7 +83,9 @@ export default function ExercisePickerModal({
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-100 p-4 dark:border-white/[0.06]">
           <div>
-            <h2 className="mt-1 font-display text-[20px] font-semibold text-slate-900 dark:text-white">Chọn bài tập</h2>
+            <h2 className="mt-1 font-display text-[20px] font-semibold text-slate-900 dark:text-white">
+              Chọn bài tập
+            </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Lọc theo nhóm cơ, tìm theo tên Việt/Anh và chọn bài phù hợp.
             </p>
@@ -99,7 +105,10 @@ export default function ExercisePickerModal({
                 onChange={(e) => setSearch(e.target.value)}
                 autoFocus
               />
-              <Icon name="search" className="absolute left-3 top-3 h-4 w-4 text-slate-500 dark:text-slate-400" />
+              <Icon
+                name="search"
+                className="absolute left-3 top-3 h-4 w-4 text-slate-500 dark:text-slate-400"
+              />
             </div>
             <select
               className="select max-w-[170px]"
@@ -144,47 +153,63 @@ export default function ExercisePickerModal({
               {filtered.map((item) => {
                 const selected = item.nameVi === selectedName;
                 return (
-                  <button
+                  <div
                     key={item._id}
-                    type="button"
-                    onClick={() => {
-                      onSelect(item);
-                      onClose();
-                    }}
-                    className={`rounded-xl border p-3 text-left transition ${
+                    className={`flex min-w-0 flex-col rounded-xl border text-left transition ${
                       selected
                         ? 'border-brand-400 bg-brand-50/70 dark:border-brand-700 dark:bg-brand-950/30'
                         : 'border-slate-200 hover:border-brand-300 hover:bg-slate-50 dark:border-slate-800 dark:hover:border-brand-800 dark:hover:bg-white/[0.03]'
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                          {item.nameVi}
-                        </p>
-                        <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{item.nameEn}</p>
-                      </div>
-                      <span
-                        className={`badge shrink-0 ${
-                          item.isCompound
-                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-                            : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
-                        }`}
-                      >
-                        {item.isCompound ? 'Compound' : 'Isolation'}
-                      </span>
-                    </div>
-                    <div className="mt-1.5 flex flex-wrap gap-1">
-                      {(item.primaryMuscles || []).map((muscle) => (
-                        <span key={muscle} className="badge bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                          {MUSCLE_LABELS_VI[muscle] || muscle}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onSelect(item);
+                        onClose();
+                      }}
+                      className="flex-1 rounded-xl p-3 text-left"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                            {item.nameVi}
+                          </p>
+                          <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
+                            {item.nameEn}
+                          </p>
+                        </div>
+                        <span
+                          className={`badge shrink-0 ${
+                            item.isCompound
+                              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                              : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+                          }`}
+                        >
+                          {item.isCompound ? 'Compound' : 'Isolation'}
                         </span>
-                      ))}
+                      </div>
+                      <div className="mt-1.5 flex flex-wrap gap-1">
+                        {(item.primaryMuscles || []).map((muscle) => (
+                          <span
+                            key={muscle}
+                            className="badge bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                          >
+                            {MUSCLE_LABELS_VI[muscle] || muscle}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                        {(item.equipment || []).join(', ')}
+                      </p>
+                    </button>
+                    <div className="border-t border-line px-1 py-1">
+                      <ExerciseGuide
+                        exercise={item}
+                        roles={matchingRoles(roles.data, item.slug)}
+                        newTab
+                      />
                     </div>
-                    <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                      {(item.equipment || []).join(', ')}
-                    </p>
-                  </button>
+                  </div>
                 );
               })}
             </div>

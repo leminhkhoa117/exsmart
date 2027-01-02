@@ -52,7 +52,6 @@ const AtlasScene = forwardRef(function AtlasScene(
     if (!el) return undefined;
 
     let disposed = false;
-    let frame = 0;
     let dirty = true;
     let ready = false;
     let readyEmitted = false;
@@ -84,7 +83,7 @@ const AtlasScene = forwardRef(function AtlasScene(
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, el.clientWidth < 768 ? 1.5 : 2));
     renderer.outputColorSpace = T.SRGBColorSpace;
     renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 0.87;
     el.appendChild(renderer.domElement);
     renderer.domElement.setAttribute(
       'aria-label',
@@ -123,7 +122,7 @@ const AtlasScene = forwardRef(function AtlasScene(
 
     const ground = new T.Mesh(
       new T.CircleGeometry(30, 96),
-      new T.MeshStandardMaterial({ color: 0xd5d9dc, roughness: 1 }),
+      new T.MeshBasicMaterial({ toneMapped: false }),
     );
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = -0.019;
@@ -131,7 +130,7 @@ const AtlasScene = forwardRef(function AtlasScene(
 
     const platform = new T.Mesh(
       new T.CylinderGeometry(0.68, 0.7, 0.028, 100),
-      new T.MeshStandardMaterial({ color: 0xeeeeec, metalness: 0.12, roughness: 0.67 }),
+      new T.MeshBasicMaterial({ toneMapped: false }),
     );
     platform.position.y = -0.016;
     scene.add(platform);
@@ -166,9 +165,8 @@ const AtlasScene = forwardRef(function AtlasScene(
       if (!renderer) return;
       const dark = mode === 'dark';
       renderer.setClearColor(dark ? '#0b1220' : '#f2f3f3');
-      ground.material.color.set(dark ? '#0f172a' : '#d5d9dc');
-      platform.material.color.set(dark ? '#111c2e' : '#eeeeec');
-      platform.material.metalness = dark ? 0.32 : 0.12;
+      ground.material.color.set(dark ? '#101a2a' : '#ecefef');
+      platform.material.color.set(dark ? '#182536' : '#f4f5f5');
       ring.material.color.set(dark ? '#64748b' : '#8c969f');
       innerRing.material.color.set(dark ? '#475569' : '#a4aeb8');
       hemi.intensity = dark ? 0.72 : 1.05;
@@ -285,7 +283,7 @@ const AtlasScene = forwardRef(function AtlasScene(
         );
         shader.fragmentShader = shader.fragmentShader.replace(
           '#include <color_fragment>',
-          '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.85, 0.78), partSelected * 0.75);',
+          '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.015, 0.22, 0.95), partSelected * 0.95);',
         );
       };
       materials.push(material);
@@ -415,10 +413,8 @@ const AtlasScene = forwardRef(function AtlasScene(
       } catch (error) {
         loadingChunks.delete(chunkIndex);
         chunkPromises.delete(chunkIndex);
-        if (!disposed && error?.name !== 'AbortError') {
-          fail.current?.(error?.message || 'Không tải được hình học giải phẫu.');
-        }
-        throw error;
+        if (disposed || error?.name === 'AbortError') return;
+        fail.current?.(error?.message || 'Không tải được hình học giải phẫu.');
       }
     };
 
@@ -479,17 +475,16 @@ const AtlasScene = forwardRef(function AtlasScene(
 
     const fit = (view, extent = 0) => {
       fitVersion += 1;
-      const mobile = el.clientWidth < 768;
-      const reservedHeight = mobile ? 330 : 270;
-      const horizontalReserve = mobile ? 40 : 320;
-      const normalDistance = mobile
-        ? Math.max(
-            4.5,
-            (1.8 * el.clientHeight) /
-              Math.max(160, el.clientHeight - reservedHeight) /
-              (2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2))),
-          )
-        : 4;
+      // The canvas excludes side panels and the dock. Only the floating
+      // toolbar overlaps it on narrow screens.
+      const mobile = el.clientWidth < 760;
+      const reservedHeight = mobile ? 88 : 42;
+      const horizontalReserve = 116;
+      const normalDistance = Math.max(
+        3.16,
+        1.65 / camera.aspect,
+        (2.95 * el.clientHeight) / Math.max(100, el.clientHeight - reservedHeight),
+      );
       const availableAspect = Math.max(
         0.35,
         (el.clientWidth - horizontalReserve) / Math.max(160, el.clientHeight - reservedHeight),
@@ -509,11 +504,7 @@ const AtlasScene = forwardRef(function AtlasScene(
             : view === 'side'
               ? new T.Vector3(1, 0.02, 0)
               : new T.Vector3(0.35, 0.06, 1).normalize();
-      controls.target.set(
-        extent > 0.1 && el.clientWidth > 767 ? -packingWidth * 0.12 : 0,
-        extent > 0.1 || mobile ? 0.85 : 0.68,
-        0,
-      );
+      controls.target.set(0, mobile ? 0.93 : 0.85, 0);
       camera.position.copy(controls.target).addScaledVector(direction, distance);
       controls.update();
       dirty = true;
@@ -528,7 +519,7 @@ const AtlasScene = forwardRef(function AtlasScene(
       );
       camera.aspect = el.clientWidth / Math.max(1, el.clientHeight);
       camera.updateProjectionMatrix();
-      renderer.setSize(el.clientWidth, el.clientHeight);
+      renderer.setSize(el.clientWidth, el.clientHeight, false);
       fit(latest.current.view, amount);
       // Resize đổi camera/aspect: buộc khối focus (isolate/focusSelection)
       // tính lại khung để không bị fit() trả về toàn thân.
@@ -629,14 +620,14 @@ const AtlasScene = forwardRef(function AtlasScene(
     renderer.domElement.addEventListener('pointerup', up);
     renderer.domElement.addEventListener('pointercancel', cancel);
 
-    const clock = new T.Clock();
+    let previousTime = 0;
     let lastExtent = -1;
     const projected = new T.Vector3();
 
-    const animate = () => {
+    const animate = (time) => {
       if (disposed) return;
-      frame = requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.05);
+      const dt = Math.min((time - previousTime) / 1000, 0.05);
+      previousTime = time;
       const nextState = latest.current;
       const changed =
         lastState?.visible !== nextState.visible ||
@@ -646,12 +637,14 @@ const AtlasScene = forwardRef(function AtlasScene(
         lastState?.highlightSelection !== nextState.highlightSelection;
       const moving = Math.abs(amount - nextState.explode) > 0.0001;
 
-      const required = stateChunks(nextState);
-      const requiredKey = [...required].sort((a, b) => a - b).join(',');
-      if (requiredKey !== lastRequiredKey) {
-        lastRequiredKey = requiredKey;
-        ensureChunks(required).catch(() => {});
-        emitStatus('loading');
+      if (changed) {
+        const required = stateChunks(nextState);
+        const requiredKey = [...required].sort((a, b) => a - b).join(',');
+        if (requiredKey !== lastRequiredKey) {
+          lastRequiredKey = requiredKey;
+          ensureChunks(required).catch(() => {});
+          emitStatus('loading');
+        }
       }
 
       if (moving) {
@@ -755,7 +748,7 @@ const AtlasScene = forwardRef(function AtlasScene(
 
       const focusMode = Boolean(nextState.isolate || nextState.focusSelection);
       const isolateKey = focusMode
-        ? `${nextState.selected.join(',')}:${nextState.reset}:${nextState.inspectorOpen}:${nextState.layersOpen}:${camera.aspect}:${fitVersion}`
+        ? `${nextState.selected.join(',')}:${nextState.reset}:${camera.aspect}:${fitVersion}`
         : '';
       if (isolateKey !== lastIsolate || (focusMode && moving)) {
         if (focusMode) {
@@ -776,61 +769,15 @@ const AtlasScene = forwardRef(function AtlasScene(
             const size = box.getSize(new T.Vector3());
             const w = el.clientWidth;
             const h = el.clientHeight;
-            const mobile = w < 768;
-            // The landscape shortcut is for phones on their side, not for a
-            // short desktop viewport. Without the `mobile` guard it steals the
-            // desktop layout and left-aligns the isolated structure.
-            const landscape = mobile && w > h && h <= 600;
-            let left = 20;
-            let right = w - 20;
-            let top = mobile ? 175 : 110;
-            let bottom = h - 170;
-            if (nextState.inspectorOpen) {
-              if (landscape) {
-                right = w - 335;
-                top = 100;
-                bottom = h - 125;
-              } else if (mobile) {
-                const sheet = document.querySelector('.atlas-detail')?.getBoundingClientRect();
-                const header = document.querySelector('.atlas-identity')?.getBoundingClientRect();
-                top = (header?.bottom ?? 94) + 16;
-                bottom = (sheet?.top ?? h * 0.58 - 139) - 16;
-              } else {
-                right = w - 370;
-                // Keep the isolated structure in the open area between the
-                // systems rail and the detail sheet. The old `w > 1100`
-                // threshold made 1,000–1,100 px screens center the model
-                // behind the systems rail.
-                left = nextState.layersOpen === false ? 25 : 285;
-              }
-            }
-            let availableWidth = Math.max(150, right - left);
-            let availableHeight = Math.max(40, bottom - top);
-            let centerX = (left + right) / 2;
-            let centerY = (top + bottom) / 2;
-
-            // On a roomy desktop, center on the actual screen instead of the
-            // midpoint of the remaining strip. Fit within symmetric margins so
-            // the zoomed structure still cannot run under either panel.
-            if (!mobile) {
-              const halfW = w / 2;
-              const halfH = h / 2;
-              const leftSpace = halfW - left;
-              const rightSpace = right - halfW;
-              const topSpace = halfH - top;
-              const bottomSpace = bottom - halfH;
-
-              if (leftSpace > 150 && rightSpace > 150) {
-                centerX = halfW;
-                availableWidth = 2 * Math.min(leftSpace, rightSpace);
-              }
-              if (topSpace > 100 && bottomSpace > 100) {
-                centerY = halfH;
-                availableHeight = 2 * Math.min(topSpace, bottomSpace);
-              }
-            }
-
-            camera.setViewOffset(w, h, w / 2 - centerX, h / 2 - centerY, w, h);
+            // Compact lesson modals still overlay their detail panel.
+            const compact = !el.closest('.atlas-workspace');
+            const sheet = compact && el.parentElement.querySelector('.atlas-detail');
+            const right = sheet && window.innerWidth >= 1280 ? sheet.offsetWidth + 24 : 0;
+            const bottom = sheet && !right ? sheet.offsetHeight + 12 : 0;
+            const top = compact ? 0 : 54;
+            const availableWidth = Math.max(150, w - right - 80);
+            const availableHeight = Math.max(80, h - top - bottom - 20);
+            camera.setViewOffset(w, h, right / 2, (bottom - top) / 2, w, h);
             const distance = Math.max(
               0.07,
               (Math.max(
@@ -919,7 +866,7 @@ const AtlasScene = forwardRef(function AtlasScene(
         dirty = false;
       }
     };
-    animate();
+    renderer.setAnimationLoop(animate);
 
     const contextLost = (event) => {
       event.preventDefault();
@@ -929,8 +876,10 @@ const AtlasScene = forwardRef(function AtlasScene(
 
     return () => {
       disposed = true;
+      queue.splice(0).forEach((item) => item.resolve());
       abort.abort();
-      cancelAnimationFrame(frame);
+      renderer.setAnimationLoop(null);
+      renderer.domElement.removeEventListener('webglcontextlost', contextLost);
       observer.disconnect();
       controls.dispose();
       geometries.forEach((geometry) => geometry.dispose());

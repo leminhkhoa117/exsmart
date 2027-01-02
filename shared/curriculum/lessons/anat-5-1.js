@@ -1,207 +1,238 @@
-/**
- * Cột sống: đường cong, tư thế và cơ sở khoa học của đau lưng.
- *
- * Nguồn: OpenStax A&P (cite-only), McGill — Low Back Disorders
- * (cite-only), health conditions của Exsmart.
- */
 export default {
-  slug: 'anat-5-1',
-  module: 'anat',
+  slug: "anat-5-1",
+  module: "anat",
   chapter: 5,
-  chapterTitle: 'Giải phẫu chức năng',
+  chapterTitle: "Giải phẫu chức năng",
   order: 1,
-  title: 'Cột sống, đường cong và tư thế: đọc đúng "trục" của mọi bài tập',
-  subtitle:
-    'Ba đường cong sinh lý, tư thế trung tính là gì thật sự, và vì sao "tư thế xấu" không tự động gây đau — nhưng tải lệch thì có thể.',
-  minutes: 12,
+  title: "Cột sống và tư thế: đường cong khi nghỉ và khi nâng vật",
+  subtitle: "Nhận biết các đường cong sinh lý, phân biệt gập hông với gập lưng và điều chỉnh vị trí vật nâng để thay đổi yêu cầu giữ thân.",
+  minutes: 17,
   objectives: [
-    'Mô tả ba đường cong sinh lý của cột sống và vai trò giảm chấn của chúng.',
-    'Định nghĩa "tư thế trung tính" theo nghĩa thực hành (khuôn so sánh, không phải đích thẩm mỹ).',
-    'Giải thích mối quan hệ giữa tư thế + tải + thời gian trong cơn đau lưng — thay vì đổ lỗi một mình "tư thế".',
-    'Áp dụng 4 nguyên tắc giữ trung tính trong các bài vác tải.',
+    "Giải thích vai trò của đường cong ưỡn và đường cong gù trong tình huống của bài.",
+    "Dùng đúng hai thuật ngữ: đoạn vận động cột sống và vòng sợi.",
+    "Liên hệ tư thế trung tính với nghiêng chậu trước sau qua một ví dụ cụ thể.",
+    "Nêu ý nghĩa thực hành của gập từ hông và cánh tay đòn.",
+    "Thiết kế phép so sánh để so sánh tư thế của mỗi người với chính họ."
   ],
   sections: [
     {
-      heading: 'Ba đường cong: lò xo giảm chấn của thân',
-      body: `Nhìn từ bên, cột sống không thẳng tắp — nó có **ba đường cong sinh lý**: cong ra trước ở cổ (lordosis), cong ra sau ở ngực (kyphosis), cong ra trước ở thắt lưng. Cộng lại, cột sống như một **lò xo chữ S** — mỗi bước chạy, chặng chấn được chia nhỏ thay vì dồn một điểm.
-
-Đường cong có "độ nhạy hoàn cảnh": tuổi tác, ngồi nhiều, mang vác lệch sẽ nghiêng chúng nhiều hơn — nhưng nghiêng nhẹ so với khuôn "bình thường dân số" không tự động là bệnh. Điều đáng đọc hơn là **cột sống của chính khách đó** hôm nay so với khi họ thoải mái.`,
-      image: 'anat-5-1-spine.png',
+      heading: "Nhìn nghiêng có bao nhiêu đường cong?",
+      body: "Hai người cùng nhấc hộp từ sàn nhưng lưng nhìn từ bên rất khác nhau. Cột sống vốn có nhiều đường cong và hình ảnh bên ngoài không đo được tải trong mô.\n\nChạy mắt từ gáy tới chậu trên hình bộ xương. Đường cong đổi chiều tại các vùng chuyển tiếp. Phần cổ và thắt lưng lồi về trước, phần ngực và cùng lồi về sau. Nếu hình minh họa chỉ tập trung vào ba vùng di động phía trên, đừng vì thế bỏ mất đường cong vùng cùng khi mô tả toàn cột sống.\n\n**Lordosis (đường cong ưỡn)**. Đường cong có mặt lồi hướng ra trước khi nhìn từ bên. Cổ và thắt lưng thường có dạng này với độ cong thay đổi giữa các cá nhân. Khoảng hở nhỏ phía sau thắt lưng khi tựa tường có thể phản ánh đường cong tự nhiên.\n\n**Kyphosis (đường cong gù)**. Đường cong có mặt lồi hướng ra sau, thường gặp ở vùng ngực và vùng cùng. Từ mô tả chiều cong tự nó chưa xác định bất thường. Khi nhìn nghiêng, phần ngực cong nhẹ ra sau ngay cả khi đứng thoải mái.\n\nĐộ dày mô mềm và cách đứng đều ảnh hưởng đường viền bên ngoài. Hình chụp mặc áo không cho biết chính xác góc giữa các đốt.",
+      image: "anat-5-1-spine.png"
     },
     {
-      heading: 'Trung tính là "khuôn so sánh", không phải đích thi',
-      body: `Tư thế trung tính (neutral spine) thường hiểu sai thành "ép lưng thẳng tuyệt đối". Thực hành hơn: trung tính là **vùng quanh đó đĩa đệm và khớp mảnh chịu tải đồng đều nhất** — lưng thắt lưng giữ đường cong tự nhiên, không võng quá, không mo quá.
-
-Cách tìm 30 giây cho khách:
-
-1. Đứng thẳng, hít vào "phình lưng xương sườn".
-2. Hít ra, để xương sườn hạ về trên chậu — không rặn bụng đẩy sườn phồng.
-3. Giữ nguyên "đường ống" sườn-chậu đó khi gập hông — gập từ khớp hông, lưng giữ nguyên hình dáng.
-
-Đây chính là hình thể lưng bạn muốn thấy trong squat, RDL, row: **đường cong không đổi từ đứng cho tới đáy động tác**, chỉ "xoay quanh khớp hông".`,
+      heading: "Chuyển động được chia giữa các đốt ra sao?",
+      body: "Hãy hình dung một chồng các khối nhỏ có lớp đệm và các mặt dẫn hướng phía sau. Mỗi chỗ nối chỉ cho một ít chuyển động. Cộng dồn chúng lại, đầu và vai có thể đi được một cung lớn. Mô hình còn thiếu một thành phần quan trọng: cơ bắc qua nhiều mức có thể thay đổi cách phân bố chuyển động theo nhiệm vụ.\n\n**Motion segment (đoạn vận động cột sống)**. Đơn vị chức năng gồm hai đốt kề nhau và các cấu trúc liên kết chúng. Ở vùng thắt lưng, đĩa đệm và cặp khớp phía sau cùng tham gia chịu lực. Một đoạn phim toàn thân khó cho thấy từng đoạn vận động đã gấp bao nhiêu.\n\n**Annulus fibrosus (vòng sợi)**. Các lớp sợi bao quanh nhân đĩa đệm với hướng sợi thay đổi giữa các lớp. Cấu trúc này góp phần giữ nhân và chống biến dạng khi chịu tải. Trên hình cắt ngang đĩa đệm, tìm những lớp ở rìa bao quanh phần giữa.\n\nMột phần chuyển động tưởng là gấp lưng thực ra có thể đến từ chậu xoay trên xương đùi. Hãy tìm mốc ở hông để đối chiếu."
     },
     {
-      heading: 'Tư thế + tải + thời gian: công thức của cơn đau',
-      body: `Nghiên cứu đau lưng hiện đại không đổ lỗi một mình "tư thế xấu": cùng một tư thế lệch, **rất nhẹ trong 2 giây** khác với **vác 30 kg giữ 30 giây lặp lại cả năm**. Ba biến số nhân lên nhau:
-
-- **Tư thế** (phân bố tải vào đâu),
-- **Tải** (nén lớn đến đâu),
-- **Thời gian + tần suất** (lặp bao lâu).
-
-Vì vậy hai khách cùng "võng lưng khi squat" có thể số phận khác nhau — một người tạ nhẹ vài tháng không sao, một người tạ nặng lặp nhiều năm thì phần mềm quanh cột sống phản ứng trước. PT kiểm soát được cả ba biến: kỹ thuật trung tính (tư thế), tăng tạ từng bước (tải), và volume hợp lý (thời gian).
-
-Đĩa đệm còn có "đồng hồ nước": ngày dài nó mất nước nhẹ, sáng cao hơn tối — khách cầm tạ buổi sáng sớm cần khởi động dài hơn vì mô quanh cột sống đang ít "bôi trơn" sau đêm nằm.`,
+      heading: "Dùng một tư thế tham chiếu thay vì ép thẳng lưng",
+      body: "Mời khách đứng tự nhiên rồi thử nghiêng chậu nhẹ tới lui. Họ sẽ cảm thấy độ ưỡn thắt lưng thay đổi. Chọn khoảng giữa dễ thở và dễ lặp lại để bắt đầu học nâng vật. Đây là cách đặt một mục tiêu vận động cụ thể cho buổi tập, không phải phép đo vị trí lý tưởng cho mọi mô.\n\n**Neutral spine (tư thế trung tính)**. Vùng tư thế tham chiếu gần đường cong quen thuộc, tránh chủ động đẩy tới hết tầm gấp hoặc duỗi. Nó hữu ích khi muốn giữ tương đối ổn định trong một nhiệm vụ. Khi mới học nâng hộp, bạn có thể lấy đường lưng lúc đứng thoải mái làm mốc.\n\n**Pelvic tilt (nghiêng chậu trước sau)**. Chuyển động xoay chậu trong mặt phẳng dọc làm thay đổi hướng xương cùng. Nó thường đi kèm thay đổi độ cong vùng thắt lưng. Khi khách cuộn nhẹ xương cụt về trước, khoảng hở thắt lưng với tường có thể giảm.\n\nNếu giữ đúng mốc khiến khách phải nín thở hoặc không với tới vật, nâng điểm xuất phát lên trước khi yêu cầu cố giữ lâu hơn."
     },
     {
-      heading: 'Bốn nguyên tắc giữ trung tính dưới tải',
-      body: `1. **Hinge trước khi squat**: đẩy hông về sau để hạ người — không "gập người xuống".
-2. **Brace trước khi vác**: hít vào bụng, siết thành hộp (bài Core) rồi mới rời rack.
-3. **Không tranh luận với ROM**: hết ROM hông là lưng bắt đầu "mượn" — dừng độ sâu ở đó hoặc nâng gót/đứng rộng hơn.
-4. **Giữ hình thể khi mệt**: kỹ thuật vỡ ở rep cuối tạ nặng nguy hiểm hơn rep đầu — hạ tạ khi form thay đổi, không phải khi tay mệt.
-
-Các điều kiện "Thoát vị đĩa đệm" và "Đau lưng dưới" trong app đã có sẵn quy tắc loại bài và cảnh báo khi bạn lập giáo án cho khách có bệnh nền.`,
+      heading: "Đổi vị trí hộp trước khi sửa từng đốt sống",
+      body: "Một chiếc hộp đặt xa mũi chân buộc hai tay với ra trước. Đường trọng lực của hộp cách xa vùng hông và lưng hơn nên xu hướng kéo thân gập tăng. Di chuyển hộp gần người có thể thay đổi nhiệm vụ tức thì. Hãy phân biệt tác dụng của khoảng cách này với tác dụng của việc thay hình dạng lưng.\n\n**Hip hinge (gập từ hông)**. Mẫu nghiêng thân nhờ chậu xoay trên đùi với hình dạng lưng tương đối ổn định. Nó cho phép tập phân biệt thay đổi góc hông với gấp cột sống. Đẩy hông ra sau để chạm cạnh bàn trong khi ngực nghiêng tới là một cách tập.\n\n**Moment arm (cánh tay đòn)**. Khoảng cách vuông góc từ trục đang xét tới đường tác dụng của lực. Với cùng lực, khoảng cách lớn hơn tạo mômen lớn hơn. Bê hộp sát bụng thường giảm mômen do hộp tạo ra quanh hông so với vươn tay xa.\n\nCơn đau là trải nghiệm cần hỏi trực tiếp. Không có phép nhân đơn giản giữa góc gập, số lần và khối lượng để tính ra ai sẽ đau.\n\nMột ảnh chụp không ghi được thời gian người tập giữ tư thế, số lần họ đã nâng trong ngày hoặc cảm giác ở lần trước. Khi khách muốn biết lưng mình có “đủ thẳng” không, hãy cho họ xem hai lần nâng cùng vật ở hai khoảng cách để giải thích thêm vai trò của tải."
     },
+    {
+      heading: "Học gập hông bằng ba điểm tiếp xúc",
+      body: "Dùng một thanh nhẹ, đặt dọc lưng sao cho chạm vùng sau đầu, phần ngực phía sau và xương cùng nếu tư thế tự nhiên cho phép. Để nguyên khoảng hở ở cổ và thắt lưng. Mục đích của thanh là cho phản hồi khi quan hệ giữa các đoạn thay đổi. Nếu phải ngửa cổ hoặc ép mạnh lưng mới có đủ ba điểm, bỏ mốc đầu hoặc chọn cách quan sát khác.\n\nĐứng cách tường phía sau một khoảng nhỏ và đưa hông về sau cho tới khi chạm tường. Gối hơi chùng, bàn chân còn tì đều và thân nghiêng tới. Nếu thanh rời xương cùng, thử giảm quãng đưa hông. Nếu thanh rời đầu, kiểm tra xem khách có đang cúi cổ để nhìn mũi chân không. Tránh yêu cầu nhìn thẳng vào gương suốt lượt vì điều đó có thể làm cổ ngửa thêm khi thân nghiêng.\n\nKhi khách hiểu chuyển động, bỏ thanh và nhờ họ tự chọn khoảng gập có thể trở lại dễ dàng. Đặt một vật nhẹ trên bục trong khoảng đó. Giữ được ba điểm với thanh không tải chưa bảo đảm điều khiển được vật xa hơn hoặc nặng hơn. Phản hồi chỉ có ích nếu sau cùng khách có thể tự kiểm soát nhiệm vụ mà không cần dụng cụ."
+    },
+    {
+      heading: "Từ bàn làm việc đến buổi nâng hộp",
+      body: "Một khách kể rằng cuối ngày họ thấy khó chịu khi ngồi lâu nhưng đi lại thì dễ hơn. Hãy hỏi sau khoảng làm việc nào cảm giác xuất hiện, có thay đổi nếu dùng tựa lưng hoặc đứng lên xen kẽ không, và những ngày ít ngồi có giống vậy không. Một bức ảnh chụp lúc họ mệt không cho biết tư thế đó đã kéo dài bao lâu hoặc cảm giác bắt đầu từ trước hay sau khi họ đổi tư thế.\n\nTại phòng tập, có thể dùng hai điểm xuất phát cho cùng một hộp nhẹ: mặt bàn và một bục thấp hơn. Giữ hộp gần người, để khách tự chọn cách phối hợp gối với hông. Ghi xem họ có thể đặt xuống êm, đứng lên thoải mái và lặp lại mà không phải đổi hẳn cách làm không. Nếu một độ cao phù hợp hơn, dùng nó để tập kỹ năng trước.\n\nĐừng biến lựa chọn tạm thời này thành lệnh cấm cúi người suốt đời. Cột sống có khả năng vận động và mỗi nhiệm vụ đòi hỏi một mức kiểm soát riêng. Khi người tập đau kéo dài, ảnh hưởng sinh hoạt hoặc xuất hiện triệu chứng mới, hãy hỗ trợ họ tìm đánh giá chuyên môn. Nhật ký về thời điểm, hoạt động liên quan và thay đổi chức năng hữu ích hơn một nhãn chẩn đoán suy từ hình dáng lưng."
+    }
   ],
-  applyBox: `**Gian tập thực hành — bài test "ống trung tính" không tạ:**
-1. Đứng cạnh gương soi nghiêng; tìm trung tính bằng 3 bước ở trên.
-2. Gập hông xuống chạm gối (broomstick ép nhẹ hai điểm trên lưng: sau đầu và giữa lưng) — thanh không rời hai điểm = hinge đúng.
-3. Làm 8 rep; mỗi rep dừng 2 giây kiểm tra.
-4. Chuyển sang RDL tạ nhẹ với cùng cảm giác đó; tăng tải chỉ khi thanh vẫn "dán" hai điểm suốt set.`,
-  safetyBox:
-    'Bài học nói về cơ sở khoa học của tư thế và đau lưng, không chẩn đoán. Đau lưng kèm tê yếu lan chân, rối loạn tiểu, sốt hoặc đau đêm kéo dài — dừng và chuyển hướng khách (bài Khoa học về đau & red flags).',
+  applyBox: "**So sánh tư thế của mỗi người với chính họ**\n\n1. **Chuẩn bị lượt thử.** Lấy hai mốc là lúc vừa chạm quai và lúc hộp bắt đầu rời mặt tựa. Để khách tự chọn khoảng đứng cho phép hộp gần chân. Nếu phải với thêm để chạm, kê hộp cao hoặc dịch lại gần rồi mới quan sát tiếp.\n2. **Quan sát.** Đặt hộp lên bục cao hơn và giữ gần chân. Câu hỏi cần trả lời là: hình dạng lưng đổi ở đoạn nào khi hộp rời bục? Cho khách nghỉ giữa hai lượt. Nếu phải thay cả tải lẫn tư thế để thực hiện thoải mái, ghi rõ hai thay đổi để tránh quy kết kết quả cho riêng một yếu tố.\n3. **Trao đổi với khách.** “Em đưa hông ra sau, giữ hộp gần người rồi đứng lên.” Hỏi khách điều gì dễ hơn, điều gì khó hơn. Dùng một câu mô tả kết quả có kèm điều kiện để người hướng dẫn khác tái hiện được lượt thử ở buổi sau.",
+  safetyBox: "Đau lưng kèm tê vùng quanh hậu môn hoặc sinh dục, mới khó tiểu, mất kiểm soát đại tiểu tiện hoặc yếu tê cả hai chân cần cấp cứu. Dừng buổi tập và gọi hỗ trợ y tế. Đừng dùng bài kéo giãn hay một lượt nâng nhẹ để kiểm tra xem triệu chứng có tự hết.",
   terms: [
     {
-      en: 'Lordosis / Kyphosis',
-      vi: 'Cong ra trước / ra sau',
-      def: 'Hai loại đường cong sinh lý của cột sống (cổ-thắt lưng ra trước, ngực ra sau) — hợp thành lò xo giảm chấn.',
+      en: "Lordosis",
+      vi: "Đường cong ưỡn",
+      def: "Đường cong có mặt lồi hướng ra trước khi nhìn từ bên. Cổ và thắt lưng thường có dạng này với độ cong thay đổi giữa các cá nhân.",
+      example: "Khoảng hở nhỏ phía sau thắt lưng khi tựa tường có thể phản ánh đường cong tự nhiên.",
+      aliases: [
+        "đường cong ưỡn"
+      ]
     },
     {
-      en: 'Neutral spine',
-      vi: 'Tư thế trung tính',
-      def: 'Vùng quanh đó tải phân bố đồng đều nhất; là khuôn so sánh cho mọi bài vác tải, không phải đích thẩm mỹ.',
+      en: "Kyphosis",
+      vi: "Đường cong gù",
+      def: "Đường cong có mặt lồi hướng ra sau, thường gặp ở vùng ngực và vùng cùng. Từ mô tả chiều cong tự nó chưa xác định bất thường.",
+      example: "Khi nhìn nghiêng, phần ngực cong nhẹ ra sau ngay cả khi đứng thoải mái.",
+      aliases: [
+        "đường cong gù"
+      ]
     },
     {
-      en: 'Hip hinge',
-      vi: 'Gập từ khớp hông',
-      def: 'Hạ người bằng cách đẩy hông về sau, giữ hình dạng lưng nguyên vẹn — nền của squat/RDL an toàn.',
+      en: "Motion segment",
+      vi: "Đoạn vận động cột sống",
+      def: "Đơn vị chức năng gồm hai đốt kề nhau và các cấu trúc liên kết chúng. Ở vùng thắt lưng, đĩa đệm và cặp khớp phía sau cùng tham gia chịu lực.",
+      example: "Một đoạn phim toàn thân khó cho thấy từng đoạn vận động đã gấp bao nhiêu.",
+      aliases: [
+        "đoạn vận động cột sống"
+      ]
     },
     {
-      en: 'Bracing',
-      vi: 'Siết thành hộp',
-      def: 'Hít vào bụng + siết thành bụng-lưng tạo áp lực ổ bụng ổn định cột sống trước khi vác (bài Core & thân).',
+      en: "Annulus fibrosus",
+      vi: "Vòng sợi",
+      def: "Các lớp sợi bao quanh nhân đĩa đệm với hướng sợi thay đổi giữa các lớp. Cấu trúc này góp phần giữ nhân và chống biến dạng khi chịu tải.",
+      example: "Trên hình cắt ngang đĩa đệm, tìm những lớp ở rìa bao quanh phần giữa.",
+      aliases: [
+        "vòng sợi"
+      ]
     },
     {
-      en: 'Posture-load-time model',
-      vi: 'Mô hình tư thế–tải–thời gian',
-      def: 'Cơn đau mô quanh cột sống phụ thuộc phép nhân của ba yếu tố, không một mình "tư thế xấu".',
+      en: "Neutral spine",
+      vi: "Tư thế trung tính",
+      def: "Vùng tư thế tham chiếu gần đường cong quen thuộc, tránh chủ động đẩy tới hết tầm gấp hoặc duỗi. Nó hữu ích khi muốn giữ tương đối ổn định trong một nhiệm vụ.",
+      example: "Khi mới học nâng hộp, bạn có thể lấy đường lưng lúc đứng thoải mái làm mốc.",
+      aliases: [
+        "tư thế trung tính"
+      ]
     },
     {
-      en: 'Disc hydration cycle',
-      vi: 'Chu kỳ nước đĩa đệm',
-      def: 'Đĩa đệm mất nước nhẹ trong ngày và bù lại khi nằm — lý do khởi động buổi sáng cần dài hơn.',
+      en: "Pelvic tilt",
+      vi: "Nghiêng chậu trước sau",
+      def: "Chuyển động xoay chậu trong mặt phẳng dọc làm thay đổi hướng xương cùng. Nó thường đi kèm thay đổi độ cong vùng thắt lưng.",
+      example: "Khi khách cuộn nhẹ xương cụt về trước, khoảng hở thắt lưng với tường có thể giảm.",
+      aliases: [
+        "nghiêng chậu trước sau"
+      ]
     },
+    {
+      en: "Hip hinge",
+      vi: "Gập từ hông",
+      def: "Mẫu nghiêng thân nhờ chậu xoay trên đùi với hình dạng lưng tương đối ổn định. Nó cho phép tập phân biệt thay đổi góc hông với gấp cột sống.",
+      example: "Đẩy hông ra sau để chạm cạnh bàn trong khi ngực nghiêng tới là một cách tập.",
+      aliases: [
+        "gập từ hông"
+      ]
+    },
+    {
+      en: "Moment arm",
+      vi: "Cánh tay đòn",
+      def: "Khoảng cách vuông góc từ trục đang xét tới đường tác dụng của lực. Với cùng lực, khoảng cách lớn hơn tạo mômen lớn hơn.",
+      example: "Bê hộp sát bụng thường giảm mômen do hộp tạo ra quanh hông so với vươn tay xa.",
+      aliases: [
+        "cánh tay đòn"
+      ]
+    }
   ],
   images: [
     {
-      file: 'anat-5-1-spine.png',
-      caption:
-        'Cột sống nhìn từ bên: 3 đường cong sinh lý — cổ, ngực, thắt lưng (bản khắc Gray\u2019s Anatomy, bản tô màu).',
+      file: "anat-5-1-spine.png",
+      caption: "Nhìn từ bên, theo dõi chiều cong ở cổ, ngực và thắt lưng rồi đối chiếu với đoạn cùng.",
       source: "Gray's Anatomy (H.V. Carter) / Wikimedia Commons",
-      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gray_111_-_Vertebral_column-coloured.png',
-      license: 'Public domain',
-    },
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Gray_111_-_Vertebral_column-coloured.png",
+      license: "Public domain"
+    }
   ],
   quiz: [
     {
-      q: 'Chức năng chính của ba đường cong sinh lý cột sống là gì?',
+      q: "Nhìn nghiêng, vùng nào thường lồi ra trước?",
       choices: [
-        'Làm đẹp dáng đứng',
-        'Hợp thành lò xo giảm chấn chia nhỏ lực theo từng khoáng',
-        'Giúp máu chảy nhanh hơn',
-        'Không có chức năng rõ',
+        "Ngực và cùng",
+        "Ngực và cổ",
+        "Cổ và thắt lưng",
+        "Toàn bộ cột sống"
       ],
-      answer: 1,
-      explain:
-        'Chữ S cong chia chặng chấn thành nhiều đoạn nhỏ — cùng cơ chế lò xo giảm xóc của thân xe.',
+      answer: 2,
+      explain: "Cổ và thắt lưng có đường cong ưỡn sinh lý. Ngực và cùng thường lồi về sau nên không cần ép toàn bộ lưng thẳng."
     },
     {
-      q: '"Tư thế trung tính" nên được hiểu thế nào cho thực hành?',
+      q: "“Các lớp sợi bao quanh nhân đĩa đệm với hướng sợi thay đổi giữa các lớp.” Mô tả này ứng với thuật ngữ nào?",
       choices: [
-        'Lưng phải thẳng tuyệt đối mọi lúc',
-        'Vùng quanh đó đĩa đệm và khớp mảnh chịu tải đồng đều nhất — khuôn so sánh cho mỗi bài vác tải',
-        'Tư thế của người mẫu trên tạp chí',
-        'Một tư thế duy nhất cho mọi người',
+        "Vòng sợi",
+        "Tư thế trung tính",
+        "Nghiêng chậu trước sau",
+        "Đường cong ưỡn"
       ],
-      answer: 1,
-      explain:
-        'Trung tính là vùng, không phải điểm tuyệt đối; hình dạng lưng giữ nguyên khi gập từ hông là tiêu chí kiểm tra tốt nhất.',
+      answer: 0,
+      explain: "Cấu trúc này góp phần giữ nhân và chống biến dạng khi chịu tải. Trên hình cắt ngang đĩa đệm, tìm những lớp ở rìa bao quanh phần giữa."
     },
     {
-      q: 'Hai khách cùng "võng lưng khi squat" nhưng một người đau, một người không. Mô hình nào giải thích?',
+      q: "Hai người cùng nhấc hộp từ sàn nhưng lưng nhìn từ bên rất khác nhau. Để so sánh tư thế của mỗi người với chính họ, bạn nên thử cách nào trước?",
+      answer: 3,
       choices: [
-        'Ai đau là do tâm lý cả',
-        'Tư thế × tải × thời gian nhân lên — cùng lệch nhưng tải và tần suất khác nhau cho số phận khác nhau',
-        'Xương hai người giống hệt',
-        'Không ai biết được vì sao',
+        "Mặc định rằng đường lưng càng thẳng càng an toàn",
+        "Đổi đồng thời nhiều yếu tố rồi quy kết cho đường cong ưỡn",
+        "Chỉ giữ kết quả tốt nhất, bỏ qua chênh lệch giữa các lượt",
+        "Đặt hộp lên bục cao hơn và giữ gần chân"
       ],
-      answer: 1,
-      explain:
-        'Phép nhân ba biến số: lệch nhẹ + tạ nhẹ + thỉnh thoảng thường ổn; lệch nhẹ + tạ nặng + lặp cả năm thì mô mềm phản ứng.',
+      explain: "Theo dõi xem hình dạng lưng đổi ở đoạn nào khi hộp rời bục. Cột sống vốn có nhiều đường cong và hình ảnh bên ngoài không đo được tải trong mô."
     },
     {
-      q: 'Khách buổi sáng sớm cầm tạ nặng ngay từ phút thứ 5. Điều chỉnh khôn ngoan là gì?',
+      q: "Trong sổ tay, mục nào nên có lời giải thích “Vùng tư thế tham chiếu gần đường cong quen thuộc, tránh chủ động đẩy tới hết tầm gấp hoặc duỗi”?",
       choices: [
-        'Không cần gì, đĩa đệm không quan trọng',
-        'Khởi động dài hơn — đĩa đệm và mô quanh cột sống mất nước nhẹ sau đêm nằm',
-        'Tăng tạ nhanh cho ấm người',
-        'Bỏ khởi động để giữ sức',
+        "Nghiêng chậu trước sau",
+        "Tư thế trung tính",
+        "Gập từ hông",
+        "Đường cong gù"
       ],
       answer: 1,
-      explain:
-        'Chu kỳ nước của đĩa đệm làm mô quanh cột sống "khô" buổi sáng — khởi động dài hơn và tăng tải chậm hơn buổi sáng là quy tắc thực dụng.',
+      explain: "Nó hữu ích khi muốn giữ tương đối ổn định trong một nhiệm vụ. Khi mới học nâng hộp, bạn có thể lấy đường lưng lúc đứng thoải mái làm mốc."
     },
     {
-      q: 'Trong squat, hết ROM hông thì điều gì xảy ra nếu vẫn cố hạ sâu?',
+      q: "Giữ cùng hộp, thay đổi nào thường làm giảm mômen do hộp tạo quanh hông?",
       choices: [
-        'Chỉ có cơ đùi sau căng thêm',
-        'Lưng bắt đầu "mượn" biên độ — vòng ra để bù: dừng độ sâu ở đó hoặc chỉnh chân rộng/gót nâng',
-        'Meniscus mọc thêm',
-        'Không có gì thay đổi',
+        "Đưa hộp lại gần thân",
+        "Vươn tay xa hơn",
+        "Tăng khoảng cách ngang",
+        "Chỉ đổi màu quai"
       ],
-      answer: 1,
-      explain:
-        'Khớp hết biên độ thì tải tìm đường khác — thường là lưng dưới; đây là ranh giới ROM từng khách, không phải sự lười kỹ thuật.',
-    },
-    {
-      q: 'Bài test "broomstick hai điểm ép trên lưng" đo điều gì?',
-      choices: [
-        'Độ cao xương sườn',
-        'Hình dạng lưng giữ nguyên trong suốt pha hinge — hai điểm thanh vẫn dán vào lưng',
-        'Sức bắp tay',
-        'Nhịp tim',
-      ],
-      answer: 1,
-      explain:
-        'Thanh gỗ ép sau đầu và giữa lưng: nếu thanh rời điểm khi hạ = lưng đổi hình dạng; giữ dán = hinge trung tính đúng.',
-    },
+      answer: 0,
+      explain: "Khi trọng lượng giữ nguyên, khoảng cách vuông góc tới đường lực quyết định mômen. Vươn ra xa thường làm khoảng cách này tăng."
+    }
   ],
   related: {
-    muscles: ['erector-spinae', 'multifidus', 'rectus-abdominis', 'transversus-abdominis'],
-    exercises: ['plank', 'side-plank', 'romanian-deadlift', 'conventional-deadlift'],
+    muscles: [
+      "erector-spinae",
+      "multifidus",
+      "rectus-abdominis",
+      "transversus-abdominis"
+    ],
+    exercises: [
+      "plank",
+      "side-plank",
+      "romanian-deadlift",
+      "conventional-deadlift"
+    ],
     calculators: [],
-    conditions: ['low_back_pain', 'herniated_disc'],
-    evidence: [],
+    conditions: [
+      "low_back_pain",
+      "herniated_disc"
+    ],
+    evidence: []
   },
   sources: [
     {
-      label: 'OpenStax Anatomy & Physiology — The vertebral column',
-      url: 'https://openstax.org/books/anatomy-and-physiology/pages/7-3-the-vertebral-column',
-      license: 'CC BY-NC-SA 4.0 (cite-only)',
+      label: "NHS · Back pain",
+      url: "https://www.nhs.uk/conditions/back-pain/",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'Stuart McGill — Low Back Disorders (nhóm nghiên cứu tư thế–tải)',
-      url: 'https://www.humankinetics.com/products/low-back-disorders-3rd-edition',
-      license: 'cite-only',
+      label: "OpenStax · Anatomy and Physiology 2e — 7.3 · the vertebral column",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
-  ],
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 9.6 · anatomy of selected synovial joints",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 11.3 · axial muscles of the head neck and back",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 11.1 · interactions of skeletal muscles their fascicle arrangement and their lever systems",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 9.5 · types of body movements",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    }
+  ]
 };

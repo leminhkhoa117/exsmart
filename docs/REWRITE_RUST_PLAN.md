@@ -1,4 +1,4 @@
-# PT Brain — Plan rewrite backend Node.js sang Rust (Axum)
+# Exsmart — Plan rewrite backend Node.js sang Rust (Axum)
 
 - **Nhánh:** rewrite/backend (tạo từ main @ ecba273)
 - **Ngày lập:** 2026-12-13
@@ -44,7 +44,7 @@ Mỗi guarantee phải có test bảo vệ tương ứng trong lát liên quan.
 
 ### 1.2 Nhóm B — Tài sản thiết kế: GIỮ NGUYÊN 100%
 
-- Toàn bộ client/: React app, DESIGN.md tokens (ink/paper/pine..., font Source Serif 4 / Be Vietnam Pro / Roboto Mono), components, Liquid Glass, Theme Studio, Human Atlas 3D, ảnh curriculum + ATTRIBUTION, logo PT Brain.
+- Toàn bộ client/: React app, DESIGN.md tokens (ink/paper/pine..., font Source Serif 4 / Be Vietnam Pro / Roboto Mono), components, Liquid Glass, Theme Studio, Human Atlas 3D, ảnh curriculum + ATTRIBUTION, logo Exsmart.
 - PRODUCT.md (người dùng, nguyên tắc sản phẩm, WCAG AA) là ràng buộc cho mọi lát.
 - Rewrite chỉ được đụng client/src/api theo từng lát (kiểu dữ liệu sinh tự động), không đổi hành vi UI.
 
@@ -73,7 +73,7 @@ Không bê nguyên code JS sang. Mỗi khối dưới đây viết lại thành 
 
 ### 2.1 Hình dạng hệ thống
 
-- **Một binary modular monolith:** crate pt-brain-server trong server/, chạy Tokio multi-thread. Không microservice, không message bus, không job queue ngoài tiến trình, không Redis/cache riêng khi chưa có bằng chứng cần (strategy mục 3).
+- **Một binary modular monolith:** crate exsmart-server trong server/, chạy Tokio multi-thread. Không microservice, không message bus, không job queue ngoài tiến trình, không Redis/cache riêng khi chưa có bằng chứng cần (strategy mục 3).
 - **MongoDB giữ nguyên** (local/Atlas hiện tại) qua driver chính thức mongodb 3.11.0 trên Tokio — dữ liệu, tài khoản và file GridFS cũ dùng tiếp, không chuyển đổi. Collection lồng nhau (Summary.content, MealPlan 7 ngày, Program days...) port từ Mongoose schema thành serde struct gần 1-1; ràng buộc đặt bằng index + validator + transaction trong code (Mục 2.3, 6).
 - **Client SPA giữ nguyên**, nói qua /api như cũ. SSE giữ đúng format event delta|done|error + data JSON vì client/src/api/sse.js đang đọc format này.
 
@@ -96,7 +96,7 @@ Không bê nguyên code JS sang. Mỗi khối dưới đây viết lại thành 
 | Thời gian/ID | chrono 0.4.46, uuid 1.29.3 (v4 mặc định; cân nhắc v7 ở M0) | date, khoá chính |
 | Tiền/số | rust_decimal 1.43.0 + Decimal128 của bson | costUsd tính bằng Decimal ở tầng app rồi lưu Decimal128 — không dùng f64 cho tiền |
 | PDF/XML/HTML | pdf-extract 0.12.1 (trên lopdf 0.48.0), printpdf 0.13.1, quick-xml 0.42.0, scraper 0.29.0 | Chỉ chốt ở lát Research sau spike với fixture PDF thật (Mục 10) |
-| Test | wiremock 0.6.5, mockall 0.15.0, axum-test 21.1.0 (tuỳ chọn) | Fake upstream loopback; tích hợp dùng MongoDB test thật (container riêng, database pt-brain-test) |
+| Test | wiremock 0.6.5, mockall 0.15.0, axum-test 21.1.0 (tuỳ chọn) | Fake upstream loopback; tích hợp dùng MongoDB test thật (container riêng, database exsmart-test) |
 
 ### 2.3 Đặc thù Axum/MongoDB driver phải tuân thủ (từ docs.rs bản đang dùng)
 
@@ -123,7 +123,7 @@ Không bê nguyên code JS sang. Mỗi khối dưới đây viết lại thành 
 ### 2.5 Cấu trúc module Rust
 
     server/
-      Cargo.toml            # một crate, binary pt-brain-server
+      Cargo.toml            # một crate, binary exsmart-server
       (không có migrations SQL — ràng buộc nằm ở src/db/indexes.rs + validator trong code)
       src/
         main.rs             # config → connect Mongo + tạo index → resume jobs → serve
@@ -152,7 +152,7 @@ Ranh giới (kiểm tra tự động ở gate): handler mỏng (extractor + gọ
 
 - GET /api/health: ping DB (timeout 2s) → 503 nếu DB down, giữ format cũ; GET /api/health/live: chỉ process. Bổ sung GET /api/ready (DB ping OK) cho healthcheck Docker/Render.
 - Lỗi có kiểu dạng JSON thống nhất; không trả bí mật ra client (1.1-2).
-- Dev cách ly: docker-compose bản rewrite giữ mongo:7 nhưng chạy dạng single-node replica set rs0 (loopback 27017 như cũ, cùng database pt-brain và dữ liệu dev hiện tại); test dùng Mongo riêng cổng 127.0.0.1:27018 với database pt-brain-test (được phép drop database test này giữa các suite — phạm vi đã duyệt sẵn, không đụng DB dev). Fake loopback cho AI/Resend/Google/OpenFoodFacts/research APIs khi test (7.3). Không test nào gọi AI/email thật.
+- Dev cách ly: docker-compose bản rewrite giữ mongo:7 nhưng chạy dạng single-node replica set rs0 (loopback 27017 như cũ, cùng database exsmart và dữ liệu dev hiện tại); test dùng Mongo riêng cổng 127.0.0.1:27018 với database exsmart-test (được phép drop database test này giữa các suite — phạm vi đã duyệt sẵn, không đụng DB dev). Fake loopback cho AI/Resend/Google/OpenFoodFacts/research APIs khi test (7.3). Không test nào gọi AI/email thật.
 - .env.example GIỮ NGUYÊN ánh xạ cũ (Phụ lục C): MONGO_URI giữ nguyên tên và giá trị, JWT_*, AI_*, GOOGLE_*, RESEND_*, CLIENT_ORIGIN không đổi — người vận hành không phải học lại cấu hình.
 
 ---
@@ -178,7 +178,7 @@ Phạm vi M0 (không nghiệp vụ người dùng ngoài health):
 
 1. Thay server/ Node bằng crate Rust tối thiểu (client/, shared/ giữ cho client): main khởi động, config fail-fast, tracing JSON, graceful shutdown.
 2. Axum: /api/health (ping DB timeout), /api/health/live, /api/ready; AppError thống nhất; tower Cors/Compression/Trace/CatchPanic; CSRF guard chuyển nguyên luật cũ sang middleware (Origin/Sec-Fetch-Site/X-Requested-With, nới localhost/LAN chỉ ngoài production).
-3. Kết nối MongoDB bằng driver chính thức với MONGO_URI hiện tại (giữ database pt-brain, dữ liệu cũ nguyên vẹn): db/indexes.rs tạo idempotent toàn bộ index của users/sessions + $jsonSchema validator cho users/sessions; chạy lại các backfill khởi động cũ (hasPassword/googleLinked) bằng update tương đương có log số bản ghi. Không migration SQL, không xoá dữ liệu.
+3. Kết nối MongoDB bằng driver chính thức với MONGO_URI hiện tại (giữ database exsmart, dữ liệu cũ nguyên vẹn): db/indexes.rs tạo idempotent toàn bộ index của users/sessions + $jsonSchema validator cho users/sessions; chạy lại các backfill khởi động cũ (hasPassword/googleLinked) bằng update tương đương có log số bản ghi. Không migration SQL, không xoá dữ liệu.
 4. Hợp đồng: contract/ với DTO mẫu (HealthResponse, UserProfile, AppErrorBody), xtask codegen sinh JSON Schema + client/src/api/generated.ts; CI kiểm tra freshness.
 5. Gate scripts/verify (PowerShell dev + cùng lệnh CI) theo Mục 7.1.
 6. docker-compose rewrite: mongo:7 single-node replica set rs0 (loopback 27017 như cũ) + mongo-test (27018); server build đa tầng (rust slim → debian-slim runtime, user không root), healthcheck /api/ready. render.yaml chưa đụng ở M0 (D5 ở M4).
@@ -249,11 +249,11 @@ Quy tắc mỗi lát: luồng chạy thật UI→DB, kiểm tra trình duyệt t
 
 ## 6. Dữ liệu (strategy mục 4) — bản plan đã điều chỉnh theo D1
 
-- **Quyết định D1 (chủ dự án, 2026-12-13): GIỮ NGUYÊN MongoDB hiện tại.** Không khởi động sạch, không script chuyển đổi. Rust server đọc/ghi cùng database pt-brain (local/Atlas), cùng collections, _id ObjectId như cũ; tài khoản và mật khẩu bcrypt cũ đăng nhập tiếp được ngay.
+- **Quyết định D1 (chủ dự án, 2026-12-13): GIỮ NGUYÊN MongoDB hiện tại.** Không khởi động sạch, không script chuyển đổi. Rust server đọc/ghi cùng database exsmart (local/Atlas), cùng collections, _id ObjectId như cũ; tài khoản và mật khẩu bcrypt cũ đăng nhập tiếp được ngay.
 - Điểm lệch có chủ đích: strategy mục 4 khuyến nghị khởi động sạch và ràng buộc toàn vẹn trong DB quan hệ. Đánh đổi được chấp nhận: toàn vẹn = unique/sparse/TTL index (tạo bằng code lúc khởi động, idempotent) + $jsonSchema validator cho collection chính + transaction khi cần (replica set) + test nhất quán. Ghi rõ để không ai quên là Mongo không có khoá ngoại.
 - Dữ liệu cũ dung sai: struct Rust khi ĐỌC chấp nhận field thừa (không đặt deny_unknown_fields) vì document cũ có thể thiếu/thừa field so với Mongoose schema; khi GHI luôn qua DTO đầy đủ. Các backfill nhẹ lúc khởi động của db.js cũ (hasPassword, googleLinked) chuyển thành update idempotent có log số bản ghi đổi.
 - Schema versioning: thêm trường schemaVersion vào document mới ghi từ Rust ở các collection nghiệp vụ chính khi chốt từng lát, để đường đi tiếp/đi ngược rõ ràng.
-- Thao tác phá huỷ (drop database/collection, xoá volume, xoá hàng loạt ngoài môi trường test) vẫn cần người chủ duyệt trước khi chạy. Riêng database test pt-brain-test ở cổng 27018 được phép drop giữa suite test tự động.
+- Thao tác phá huỷ (drop database/collection, xoá volume, xoá hàng loạt ngoài môi trường test) vẫn cần người chủ duyệt trước khi chạy. Riêng database test exsmart-test ở cổng 27018 được phép drop giữa suite test tự động.
 
 ## 7. Kiểm thử và gate (strategy mục 5)
 
@@ -263,7 +263,7 @@ scripts/verify.ps1 (dev) và CI cùng lệnh, thứ tự rẻ→đắt để fai
 2. Codegen freshness: xtask codegen rồi git diff --exit-code trên schema/TS đã sinh
 3. cargo clippy -- -D warnings
 4. cargo test --lib --bins (unit thuần, không DB)
-5. cargo test --tests (integration, MongoDB test riêng cổng 27018 database pt-brain-test, tự tạo index như khởi động thường)
+5. cargo test --tests (integration, MongoDB test riêng cổng 27018 database exsmart-test, tự tạo index như khởi động thường)
 6. Client: lint + test:glass + build (đảm bảo không phá frontend)
 7. Kiểm tra ranh giới: giới hạn kích thước file (~600 dòng, vượt thì tách module), cấm import chéo handler (danh sách module từ 2.5)
 8. Playwright journey chỉ theo lô khi xong lát hoặc trên CI, không chạy sau mỗi sửa nhỏ
@@ -371,7 +371,7 @@ Ràng buộc “ở DB” trong Mongo = index (unique/sparse/TTL/text) tạo b�
 
 ## Phụ lục C — Biến môi trường
 
-**Giữ nguyên toàn bộ ánh xạ cũ** từ server/src/config/env.js + .env.example (đã chốt ở D1/D2): MONGO_URI giữ nguyên tên và giá trị mặc định (mongodb://127.0.0.1:27017/pt-brain ở local, mongodb+srv qua driver khi deploy Atlas — driver bật sẵn dns-resolver). Không đổi: NODE_ENV, PORT, LOG_LEVEL, TRUST_PROXY, JWT_ACCESS_SECRET, JWT_REFRESH_SECRET, ACCESS_TOKEN_TTL, REFRESH_TOKEN_TTL_DAYS, SESSION_REFRESH_TTL_HOURS, CLIENT_ORIGIN, APP_PUBLIC_URL, COOKIE_SECURE, SERVE_CLIENT (M4 quyết lại), GOOGLE_CLIENT_ID/SECRET/REDIRECT_URI, RESEND_API_KEY, MAIL_FROM, PASSWORD_RESET_TTL_MINUTES, STORAGE_DRIVER (disk/mongo GridFS như cũ), AI_PROVIDER/BASE_URL/API_KEY/MODEL/VISION_MODEL/TIMEOUT_MS/DAILY_LIMIT_PER_USER, CONTACT_EMAIL, OPENFOODFACTS_USER_AGENT, PDF_MAX_MB, SENTRY_*. Bổ sung tuỳ chọn: RUST_LOG (độ chi tiết tracing; vẫn tôn trọng LOG_LEVEL). Production fail-fast nếu JWT secret còn giá trị mặc định — giữ luật cũ.
+**Giữ nguyên toàn bộ ánh xạ cũ** từ server/src/config/env.js + .env.example (đã chốt ở D1/D2): MONGO_URI giữ nguyên tên và giá trị mặc định (mongodb://127.0.0.1:27017/exsmart ở local, mongodb+srv qua driver khi deploy Atlas — driver bật sẵn dns-resolver). Không đổi: NODE_ENV, PORT, LOG_LEVEL, TRUST_PROXY, JWT_ACCESS_SECRET, JWT_REFRESH_SECRET, ACCESS_TOKEN_TTL, REFRESH_TOKEN_TTL_DAYS, SESSION_REFRESH_TTL_HOURS, CLIENT_ORIGIN, APP_PUBLIC_URL, COOKIE_SECURE, SERVE_CLIENT (M4 quyết lại), GOOGLE_CLIENT_ID/SECRET/REDIRECT_URI, RESEND_API_KEY, MAIL_FROM, PASSWORD_RESET_TTL_MINUTES, STORAGE_DRIVER (disk/mongo GridFS như cũ), AI_PROVIDER/BASE_URL/API_KEY/MODEL/VISION_MODEL/TIMEOUT_MS/DAILY_LIMIT_PER_USER, CONTACT_EMAIL, OPENFOODFACTS_USER_AGENT, PDF_MAX_MB, SENTRY_*. Bổ sung tuỳ chọn: RUST_LOG (độ chi tiết tracing; vẫn tôn trọng LOG_LEVEL). Production fail-fast nếu JWT secret còn giá trị mặc định — giữ luật cũ.
 
 ## Phụ lục D — Test cũ → đích đến
 

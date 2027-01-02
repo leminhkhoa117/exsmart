@@ -1,257 +1,254 @@
-/**
- * Volume landmarks & autoregulation — bài nối tiếp phys-6-1.
- *
- * Khung MV/MEV/MAV/MRV là mô hình huấn luyện thực hành (expert framework),
- * không phải định luật sinh lý; bằng chứng nền cho volume/RIR/deload lấy từ
- * evidence base E1/E4/E6/E8 của Exsmart.
- */
 export default {
-  slug: 'phys-6-2',
-  module: 'phys',
+  slug: "phys-6-2",
+  module: "phys",
   chapter: 6,
-  chapterTitle: 'Bằng chứng tập luyện',
+  chapterTitle: "Bằng chứng tập luyện",
   order: 2,
-  title: 'Volume landmarks & tự điều chỉnh: MEV, MAV, MRV và RPE/RIR',
-  subtitle:
-    '10–20 set là khung khởi đầu, không phải điểm dừng. Bài này dạy cách tìm ngưỡng volume của từng khách bằng dữ liệu buổi tập, RPE/RIR và tín hiệu hồi phục.',
-  minutes: 15,
+  title: "Tự điều chỉnh lượng tập: MV, MEV, MAV, MRV và thang RPE/RIR",
+  subtitle: "Sử dụng bốn mốc lượng tập như giả thuyết thực hành, ghép với thang gắng sức để chọn lúc thêm lần, tăng tạ, giữ nguyên hoặc giảm số hiệp.",
+  minutes: 17,
   objectives: [
-    'Phân biệt MV, MEV, MAV, MRV và biết đây là khung tham khảo, không phải số cố định.',
-    'Dùng RPE/RIR để điều chỉnh tạ và volume thay vì chỉ nhìn %1RM.',
-    'Tìm MEV/MAV/MRV cho một khách trong 4–6 tuần bằng log buổi tập.',
-    'Ra quyết định tăng volume, giữ nguyên hay deload khi hiệu suất thay đổi.',
-    'Nhận diện tín hiệu vượt MRV và thời điểm cần chuyển hướng/refer.',
+    "Giải thích vai trò của lượng tập duy trì và lượng tập hiệu quả tối thiểu trong tình huống của bài.",
+    "Dùng đúng hai thuật ngữ: vùng lượng tập thích ứng tốt nhất và giới hạn lượng tập có thể hồi phục.",
+    "Liên hệ số lần còn dự trữ với mức gắng cảm nhận qua một ví dụ cụ thể.",
+    "Nêu ý nghĩa thực hành của tăng tiến hai bước và tự điều chỉnh tải.",
+    "Thiết kế phép so sánh để quyết định giữ hay thay lượng tập."
   ],
   sections: [
     {
-      heading: '10–20 set chỉ là khung, không phải chìa khoá',
-      body: `Bài tổng kết E1 cho thấy volume có quan hệ liều–đáp với phì đại: nhiều set hơn (trong khoảng hợp lý) thường tốt hơn, nhưng lợi ích tăng chậm dần và **ngưỡng của mỗi người khác nhau**. Cùng 16 set/tuần, người ngủ 8 giờ và người ngủ 5 giờ không hồi phục như nhau.
-
-Con số cụ thể từ meta-analysis: mỗi set/tuần thêm vào tương ứng khoảng **+0,37% phì đại**, và nhóm volume cao so với thấp hơn khoảng **+3,9%**; **≥10 set/nhóm/tuần** là mốc thực hành cho hypertrophy. Nhưng đây là **trung bình nhóm**, không phải ngưỡng của từng khách.
-
-Vì vậy "10–20 set" là **khoảng khởi đầu để tìm**, không phải đích đến. Ngôn ngữ để tìm là bốn mốc volume (volume landmarks) — một mô hình thực hành phổ biến của giới coaching, cần dùng như **giả thuyết cá nhân hoá**, không phải bằng chứng sinh lý cứng:
-
-- **MV — Maintenance Volume:** lượng set tối thiểu để giữ cơ/lực khi không thể tăng.
-- **MEV — Minimum Effective Volume:** lượng set tối thiểu bắt đầu tạo tiến bộ rõ.
-- **MAV — Maximum Adaptive Volume:** vùng volume cho lợi ích lớn nhất mà vẫn hồi phục được.
-- **MRV — Maximum Recoverable Volume:** trần mà vượt qua sẽ tích mệt, hiệu suất đi xuống.
-
-Một "set" ở đây là **working set gần failure (RIR 1–3)**, không tính khởi động. Nếu set nào cũng RIR 5–6, số set không cùng nghĩa với bảng.`,
+      heading: "Duy trì kết quả khác với tạo tiến bộ",
+      body: "Khách muốn thêm hiệp vì chưa đạt một mốc trên mạng dù vẫn tiến bộ đều. Các mốc lượng tập là giả thuyết làm việc phụ thuộc bối cảnh.\n\nMột người sắp đi công tác muốn giữ sức hiện có. Người khác có lịch ổn định và muốn phát triển cơ đùi. Lượng công việc vừa đủ để người đầu giữ khả năng có thể thấp hơn lượng giúp người sau tiến bộ. Các chữ viết tắt dưới đây thuộc cách lập kế hoạch của giới huấn luyện, chưa phải những ngưỡng sinh học có xét nghiệm xác định.\n\n**Maintenance volume — MV (lượng tập duy trì)**. Mức công việc ước tính đủ giữ kết quả đã có trong một giai đoạn, viết đầy đủ là maintenance volume. Phải nêu rõ muốn giữ kích thước, lực hay kỹ năng. Trong kỳ bận việc, khách giữ được số lần ở mức tạ quen dù bớt một buổi phụ.\n\n**MEV (lượng tập hiệu quả tối thiểu)**. Mức thấp nhất được giả định vẫn tạo tiến bộ có thể nhận ra, từ minimum effective volume. Cần đủ thời gian và phép đo phù hợp để phân biệt tiến bộ với dao động. Nếu đang tiến bộ với sáu hiệp, ta chỉ biết sáu có thể đủ chứ chưa biết năm có đủ không."
     },
     {
-      heading: 'Bốn mốc volume — khung tham khảo',
-      body: `| Mốc | Khung tham khảo (set/nhóm/tuần) | Cách dùng |
-| --- | --- | --- |
-| **MV** | 4–8 | Tuần bận/duy trì; giữ tạ, không cần tăng |
-| **MEV** | 8–12 | Điểm bắt đầu block tăng cơ với người có nền |
-| **MAV** | 12–20 | Vùng "nhiều việc" nhất; theo dõi hiệu suất từng tuần |
-| **MRV** | 18–25 | Trần cá nhân; chỉ chạm ngắn hạn, có deload sau |
-
-Con số này là **điểm khởi đầu để hiệu chỉnh**, không phải chẩn đoán. Người mới thường ở cận dưới (8–12); người tập lâu, ngủ tốt, ít stress có thể lên 18–20; người đang cut hoặc nghề nặng có thể thấp hơn.
-
-Cách đọc: nếu khách tăng từ 10 → 14 set mà rep/tạ vẫn tăng, ngủ ổn, đau khớp không tăng — có thể còn dưới MAV. Nếu tăng 2 set mà hiệu suất rơi 2 tuần, đau khớp xuất hiện — đã chạm/vượt MRV.`,
+      heading: "Vì sao mức cho lợi ích tốt và mức chịu được khác nhau?",
+      body: "Giả sử thêm hai hiệp giúp khách làm được nhiều việc trong tuần nhưng các hiệp sau ngắn dần, buổi tới cũng khó giữ kỹ thuật. Khả năng cố làm hết lịch chưa trả lời phần thêm có cải thiện mục tiêu hay không. Ngay cả khi phục hồi được, khách có thể ưu tiên thời gian cho ngủ hoặc môn khác.\n\n**MAV (vùng lượng tập thích ứng tốt nhất)**. Khoảng lượng tập giả định cho mức tiến bộ thuận lợi nhất trong bối cảnh hiện tại, từ maximum adaptive volume. Đây là vùng cần kiểm nghiệm thay vì một con số bất biến. Hai lịch cho kết quả tương tự nhưng một lịch dễ duy trì hơn có thể dẫn tới lựa chọn khác nhau.\n\n**MRV (giới hạn lượng tập có thể hồi phục)**. Trần công việc ước tính còn cho phép hồi phục trong chu kỳ đang xét, từ maximum recoverable volume. Nó phụ thuộc mức gắng, lịch sống và tiêu chuẩn đánh giá. Một tuần làm thêm giờ có thể làm lịch vốn dễ chịu trở nên quá sức."
     },
     {
-      heading: 'Tìm MEV/MAV/MRV trong 4–6 tuần',
-      body: `**Tuần 0:** chọn mức khởi đầu theo trình độ (beginner 8–10, intermediate 10–14, advanced 12–16 set/nhóm/tuần), chia 2–3 buổi/nhóm.
-
-**Mỗi tuần:** thêm **1–2 set/nhóm** (không thêm tất cả nhóm cùng lúc) và ghi 4 dữ kiện:
-
-1. **e1RM/rep PR** của 1–2 bài chính mỗi nhóm.
-2. **RPE trung bình** của các set (1–10).
-3. **Đau khớp/đau cơ** 0–10 và thời gian hồi.
-4. **Ngủ, mood, HR nghỉ** nếu có.
-
-**Quy tắc đọc:**
-
-- Hiệu suất tăng + hồi phục ổn → tiếp tục tăng 1–2 set/tuần.
-- Hiệu suất phẳng 2 tuần dù ngủ/ăn ổn → giữ volume, kiểm tra kỹ thuật/nghỉ; đừng tự động thêm set.
-- Hiệu suất giảm + đau khớp/mệt tăng → đã vượt MRV: deload 1 tuần (giảm 40–50% volume, giữ tạ trung bình), rồi quay lại ở 80–90% volume cũ.
-- Đau > 3/10 hoặc kéo dài > 24 giờ → giảm tải/đổi bài, đánh giá theo bài rehab; không "tăng volume cho quen".
-
-Sau 4–6 tuần, bạn có **một dải cá nhân** thay vì con số chung: ví dụ "MEV ~10, MAV ~16–18, MRV ~20" cho khách đó. Ghi vào log/giáo án để block sau không phải mò lại.`,
+      heading: "Hai cách mô tả mức gắng trong một hiệp",
+      body: "Sau một hiệp, hỏi khách có thể hoàn tất thêm mấy lần nếu vẫn đi đủ tầm và không dùng đà. Nếu họ trả lời hai, hãy hỏi tiếp lần thứ ba sẽ hỏng ở đâu. Câu trả lời giúp bạn biết họ đang hình dung giới hạn do cơ, cảm giác nóng rát hay do sợ mất thăng bằng.\n\n**RIR (số lần còn dự trữ)**. Ước lượng số lần hợp lệ còn làm thêm được trước khi không thể tiếp tục, từ repetitions in reserve. Đây là phán đoán cần luyện và có thể sai. Sau tám lần khách cho rằng làm thêm được hai lần nữa thì ghi RIR 2.\n\n**RPE (mức gắng cảm nhận)**. Đánh giá chủ quan độ khó, từ rating of perceived exertion. Trong thang kháng lực gắn với số lần dự trữ, mức 10 tương ứng không còn lần hợp lệ nào. Trên thang dành cho hiệp tạ, còn khoảng hai lần thường được ghi RPE 8.",
+      image: "phys-6-2-reserve.svg"
     },
     {
-      heading: 'RPE/RIR — ngôn ngữ tự điều chỉnh',
-      body: `**RIR (repetitions in reserve)** là số rep còn có thể làm trước failure kỹ thuật; **RPE** là mức nỗ 1–10. Hai thang ánh xạ đơn giản:
-
-| RPE | RIR | Cảm giác |
-| --- | --- | --- |
-| 10 | 0 | Không thể thêm rep đúng form |
-| 9 | 1 | Còn đúng 1 rep |
-| 8 | 2 | Còn 2 rep |
-| 7 | 3 | Còn 3 rep |
-| 6 | 4 | Còn 4 rep, dễ chịu |
-
-Cách dùng thực tế:
-
-- **Set đầu:** ước RPE/RIR sau khi xong, không cần đo chính xác tuyệt đối.
-- **Set sau:** nếu RPE cao hơn dự kiến 1 bậc, giảm 2,5–5% tạ hoặc bỏ 1 rep; nếu thấp hơn, giữ hoặc tăng nhẹ.
-- **Progression:** đạt cận trên rep range với RIR ≥ 2 ở 2 buổi liên tiếp → tăng tạ nhỏ (2,5–5% compound, 1–2,5% isolation).
-- **Không dùng RPE cho người mới trong 2–4 tuần đầu:** dạy họ cảm giác gần failure trước, vì người mới thường ước RIR cao hơn thực tế.
-
-RPE/RIR không thay thế log tạ/rep; nó là **lớp điều chỉnh** khi thân nhiệt, giấc ngủ, stress thay đổi.`,
+      heading: "Thêm lần, thêm tạ hay thêm hiệp?",
+      body: "Chọn khoảng lặp minh họa từ tám đến mười với cùng tiêu chuẩn kỹ thuật. Nếu mới đạt tám, có thể thử thêm một lần ở lần tập tới. Nếu đã đạt mười ở mọi hiệp mà vẫn còn dư như dự định, thử tăng tạ một nấc nhỏ và chấp nhận quay về đầu khoảng. Không cần tăng cả ba yếu tố trong một lần.\n\n**Double progression (tăng tiến hai bước)**. Cách nâng số lần trong một khoảng đã chọn rồi tăng tạ khi đạt mục tiêu với chất lượng phù hợp. Đây là quy tắc tổ chức chứ không phải phác đồ duy nhất. Khách hoàn thành ba hiệp mười lần còn dư hai lần rồi thử tạ mới với tám lần mỗi hiệp.\n\n**Autoregulation (tự điều chỉnh tải)**. Điều chỉnh yêu cầu theo khả năng biểu hiện và cảm nhận hiện tại trong khuôn khổ mục tiêu. Nên có quy tắc trước để tránh đuổi theo dao động ngẫu nhiên. Nếu tải quen đã rất khó ngay hiệp đầu sau đêm thiếu ngủ, khách có thể giảm tải hôm đó.\n\nNếu khách liên tục hoàn thành thêm lần đúng kỹ thuật ở cùng mức dư, chưa có lý do phải tăng số hiệp chỉ vì thấp hơn lịch của người khác. Khi tiến bộ chững lại, hãy kiểm tra trước xem nỗ lực có tương đương, tải có tăng quá nhanh và những bài phụ có thay đổi hay không."
     },
     {
-      heading: 'Quyết định: thêm volume, giữ hay deload?',
-      body: `Cây quyết định 1 phút sau buổi tập:
-
-1. **Rep/tạ tăng so với tuần trước?** → giữ hoặc +1 set/nhóm; chưa cần deload.
-2. **Rep/tạ phẳng 2 tuần?** → kiểm tra ngủ, calo/protein, số buổi, kỹ thuật; nếu ổn, thử +1 set/nhóm hoặc đổi bài cùng pattern.
-3. **Rep/tạ giảm + RPE tăng + đau khớp?** → giảm 40–50% volume 1 tuần (deload), giữ tạ trung bình; sau đó quay lại 80–90% volume. Deload dùng khi có tín hiệu mệt, không theo lịch cứng; một số RCT cho thấy deload đầy đủ có thể làm chậm tăng sức mạnh, nên đừng lạm dụng.
-4. **Đau > 3/10 hoặc đau tăng sau 24h?** → giảm tải/đổi bài, kiểm tra theo module rehab; không tăng volume.
-5. **Mệt kéo dài + HR nghỉ tăng + ngủ xấu?** → xem bài Hormone/quá tải; có thể cần nghỉ dài và kiểm tra y tế nếu không hồi.
-
-Nguyên tắc: **mỗi lần một biến, chờ 2 tuần mới kết luận.** Tăng volume, tăng tạ, đổi bài và cắt calo cùng lúc sẽ không cho bạn biết cái nào có công.`,
+      heading: "Đọc ba tuần dữ liệu mà không tự gán ngưỡng",
+      body: "Giả sử khách tập cùng một bài kéo hai lần mỗi tuần. Tuần đầu có bốn hiệp làm việc, mỗi hiệp tám lần, còn dư khoảng hai lần. Tuần tiếp theo vẫn bốn hiệp nhưng đạt chín lần với cùng mức dư. Đây là bằng chứng có tiến bộ ở nhiệm vụ đã đo. Chưa thể kết luận bốn là mức tối thiểu vì chưa biết điều gì sẽ xảy ra với ba hiệp, cũng chưa đo trực tiếp kích thước cơ.\n\nTuần thứ ba, khách tăng lên sáu hiệp nhưng mất ngủ vì công việc. Hai hiệp cuối phải giảm tạ và buổi kế tiếp lại hụt số lần. Viết ngay “sáu hiệp vượt trần hồi phục” sẽ bỏ qua giấc ngủ và việc số hiệp vừa tăng một nửa. Một lựa chọn thận trọng là trở lại mức đã dung nạp, ổn định lịch rồi mới cân nhắc thêm từng hiệp nếu có mục tiêu rõ.\n\nNếu chỉ một nhóm cơ chậm tiến, xem các bài gián tiếp đã thay đổi ra sao. Ví dụ thêm nhiều bài kéo lưng có thể làm cẳng tay mỏi trước khi tới bài cuốn. Tăng tiếp hiệp cuốn vì nhìn thấy số hiệp trực tiếp thấp có thể khiến vấn đề nặng hơn. Sổ theo dõi cần giữ cả thứ tự bài, tải, số lần, mức dư và lý do dừng để bạn phân biệt các tình huống này."
     },
+    {
+      heading: "Hiệu chỉnh thang cảm nhận mà không ép tập tới thất bại",
+      body: "Trước buổi, thống nhất thế nào là một lần hợp lệ. Chẳng hạn với máy kéo, ngực còn tựa đệm, tay cầm đến cùng một mốc và không giật thân. Khi khách dừng, hỏi họ còn làm được bao nhiêu lần theo chính ba điều kiện ấy. Câu “em còn ba lần nếu ngả người” cần được ghi khác với ba lần đúng quy ước. Nếu khách không chắc, chấp nhận một khoảng ước tính thay vì buộc chọn số lẻ chính xác.\n\nGiả sử lượt đầu họ làm tám lần và nghĩ còn dư ba. Lượt sau cùng tải, sau nghỉ thích hợp, họ làm chín lần và thấy còn dư một. Bạn không thể lấy hai con số cộng lại để suy ra khả năng tối đa vì mệt đã thay đổi giữa các lượt. Hãy hỏi xem lý do dừng là cơ mục tiêu mỏi, bàn tay trượt, khó giữ tư thế hay ngại thất bại. Chỉ câu trả lời đầu tiên mới gần với điều thang đo đang muốn phản ánh ở cơ mục tiêu.\n\nỞ lần tập kế tiếp, thử cùng bài và thứ tự để so. Nếu ước tính liên tục dao động, dùng khoảng rộng hơn và dựa thêm vào đường đi, mức kiểm soát cùng lịch sử số lần. Đừng thử tới thất bại trong một bài mà người tập có thể bị kẹt dưới tạ chỉ để xác minh một điểm cảm nhận. Thang đo hữu ích khi làm quyết định an toàn và nhất quán hơn."
+    }
   ],
-  applyBox: `**Gian tập thực hành — block 7 tuần tìm volume cho khách intermediate:**
-1. Tuần 1: đặt 10–12 set/nhóm/tuần, RIR 2–3; log e1RM 2 bài chính + RPE + đau khớp.
-2. Tuần 2–5: mỗi tuần +1–2 set cho **một nhóm ưu tiên**, giữ nhóm khác; theo dõi 4 dữ kiện.
-3. Tuần 6: nếu hiệu suất còn tăng → giữ mức cao nhất; nếu phẳng → giữ, kiểm tra ngủ/ăn; nếu giảm → deload sớm.
-4. Tuần 7: deload 1 tuần (volume −40–50%, tạ trung bình) nếu đã chạm trần; ghi lại "MEV/MAV/MRV ước tính" vào log.
-5. Block sau bắt đầu ở 80–90% volume đỉnh, không quay lại mò từ 10 set.`,
-  safetyBox:
-    'Volume landmark là khung huấn luyện, không phải chỉ định y tế. Khách có đau khớp tăng, đau đêm, tê/yếu chi, bệnh tim mạch hoặc đang mang thai cần giảm tải và hỏi chuyên gia trước khi đẩy volume. PT không chẩn đoán chấn thương — dừng và chuyển hướng khi có red flag.',
+  applyBox: "**Quyết định giữ hay thay lượng tập**\n\n1. **Chuẩn bị dữ liệu.** Ghi ví dụ ba hiệp tám lần với khoảng hai lần còn dư. Viết trước quy tắc: chỉ thử tăng tạ khi cả ba hiệp đạt mười lần với cùng mức dư và biên độ. Nếu chưa đạt, xem lại chất lượng trước khi thêm hiệp.\n2. **Đối chiếu.** So các tuần có cùng bài và cùng tiêu chuẩn dừng hiệp. Câu hỏi cần trả lời là: thành tích có tăng mà chất lượng buổi kế tiếp vẫn ổn không? Tách những gì có thể đọc trực tiếp khỏi phần phải ước tính. Ghi rõ đơn vị và điều kiện dùng để so, kể cả khi hai kết quả nhìn qua có vẻ giống nhau.\n3. **Trao đổi với khách.** “Khi lịch hiện tại còn giúp em tiến bộ, mình cần lý do cụ thể để thêm hiệp.” Mời khách giải thích lại cách họ hiểu kết quả bằng lời của mình. Nếu họ cho rằng mỗi người phải tìm cho đủ một con số tối ưu cố định, hãy quay lại bước so sánh và chỉ rõ thông tin còn thiếu trước khi quyết định.",
+  safetyBox: "Sau một sự cố, hãy dừng bài nếu khách đau tăng, sưng nhiều hoặc khó sử dụng chi. Nếu khớp biến dạng, đầu chi lạnh, đổi màu hay mất cảm giác, cần chăm sóc cấp cứu. Đỡ chi ở tư thế dễ chịu, không tự nắn chỉnh hoặc cho khách nâng lại để tìm góc gây đau.",
   terms: [
     {
-      en: 'MV (Maintenance Volume)',
-      vi: 'Volume duy trì',
-      def: 'Lượng set tối thiểu để giữ cơ/lực khi không thể tăng — thường thấp hơn MEV.',
+      en: "Maintenance volume (MV)",
+      vi: "Lượng tập duy trì",
+      def: "Mức công việc ước tính đủ giữ kết quả đã có trong một giai đoạn, viết đầy đủ là maintenance volume. Phải nêu rõ muốn giữ kích thước, lực hay kỹ năng.",
+      example: "Trong kỳ bận việc, khách giữ được số lần ở mức tạ quen dù bớt một buổi phụ.",
+      aliases: [
+        "lượng tập duy trì"
+      ]
     },
     {
-      en: 'MEV (Minimum Effective Volume)',
-      vi: 'Volume hiệu quả tối thiểu',
-      def: 'Ngưỡng set bắt đầu tạo tiến bộ rõ; điểm khởi đầu của một block tăng cơ.',
+      en: "MEV",
+      vi: "Lượng tập hiệu quả tối thiểu",
+      def: "Mức thấp nhất được giả định vẫn tạo tiến bộ có thể nhận ra, từ minimum effective volume. Cần đủ thời gian và phép đo phù hợp để phân biệt tiến bộ với dao động.",
+      example: "Nếu đang tiến bộ với sáu hiệp, ta chỉ biết sáu có thể đủ chứ chưa biết năm có đủ không.",
+      aliases: [
+        "lượng tập hiệu quả tối thiểu"
+      ]
     },
     {
-      en: 'MAV (Maximum Adaptive Volume)',
-      vi: 'Volume thích ứng tối đa',
-      def: 'Vùng volume cho lợi ích lớn nhất mà vẫn hồi phục; cần theo dõi hiệu suất từng tuần.',
+      en: "MAV",
+      vi: "Vùng lượng tập thích ứng tốt nhất",
+      def: "Khoảng lượng tập giả định cho mức tiến bộ thuận lợi nhất trong bối cảnh hiện tại, từ maximum adaptive volume. Đây là vùng cần kiểm nghiệm thay vì một con số bất biến.",
+      example: "Hai lịch cho kết quả tương tự nhưng một lịch dễ duy trì hơn có thể dẫn tới lựa chọn khác nhau.",
+      aliases: [
+        "vùng lượng tập thích ứng tốt nhất"
+      ]
     },
     {
-      en: 'MRV (Maximum Recoverable Volume)',
-      vi: 'Volume hồi phục tối đa',
-      def: 'Trần cá nhân; vượt qua sẽ tích mệt, hiệu suất giảm, đau khớp tăng — cần deload.',
+      en: "MRV",
+      vi: "Giới hạn lượng tập có thể hồi phục",
+      def: "Trần công việc ước tính còn cho phép hồi phục trong chu kỳ đang xét, từ maximum recoverable volume. Nó phụ thuộc mức gắng, lịch sống và tiêu chuẩn đánh giá.",
+      example: "Một tuần làm thêm giờ có thể làm lịch vốn dễ chịu trở nên quá sức.",
+      aliases: [
+        "giới hạn lượng tập có thể hồi phục"
+      ]
     },
     {
-      en: 'RPE (Rating of Perceived Exertion)',
-      vi: 'Mức nỗ cảm nhận',
-      def: 'Thang 1–10 cho biết set khó đến đâu; RPE 10 = không còn rep đúng form.',
+      en: "RIR",
+      vi: "Số lần còn dự trữ",
+      def: "Ước lượng số lần hợp lệ còn làm thêm được trước khi không thể tiếp tục, từ repetitions in reserve. Đây là phán đoán cần luyện và có thể sai.",
+      example: "Sau tám lần khách cho rằng làm thêm được hai lần nữa thì ghi RIR 2.",
+      aliases: [
+        "số lần còn dự trữ"
+      ]
     },
     {
-      en: 'RIR (Repetitions in Reserve)',
-      vi: 'Số rep còn dư',
-      def: 'Số rep có thể làm thêm trước failure; RIR 1–3 là vùng làm việc chính cho hypertrophy.',
+      en: "RPE",
+      vi: "Mức gắng cảm nhận",
+      def: "Đánh giá chủ quan độ khó, từ rating of perceived exertion. Trong thang kháng lực gắn với số lần dự trữ, mức 10 tương ứng không còn lần hợp lệ nào.",
+      example: "Trên thang dành cho hiệp tạ, còn khoảng hai lần thường được ghi RPE 8.",
+      aliases: [
+        "mức gắng cảm nhận"
+      ]
     },
+    {
+      en: "Double progression",
+      vi: "Tăng tiến hai bước",
+      def: "Cách nâng số lần trong một khoảng đã chọn rồi tăng tạ khi đạt mục tiêu với chất lượng phù hợp. Đây là quy tắc tổ chức chứ không phải phác đồ duy nhất.",
+      example: "Khách hoàn thành ba hiệp mười lần còn dư hai lần rồi thử tạ mới với tám lần mỗi hiệp.",
+      aliases: [
+        "tăng tiến hai bước"
+      ]
+    },
+    {
+      en: "Autoregulation",
+      vi: "Tự điều chỉnh tải",
+      def: "Điều chỉnh yêu cầu theo khả năng biểu hiện và cảm nhận hiện tại trong khuôn khổ mục tiêu. Nên có quy tắc trước để tránh đuổi theo dao động ngẫu nhiên.",
+      example: "Nếu tải quen đã rất khó ngay hiệp đầu sau đêm thiếu ngủ, khách có thể giảm tải hôm đó.",
+      aliases: [
+        "tự điều chỉnh tải"
+      ]
+    }
   ],
-  images: [],
+  images: [
+    {
+      file: "phys-6-2-reserve.svg",
+      caption: "Đối chiếu mức gắng với số lần còn có thể thực hiện đúng kỹ thuật. Đây là quy ước cho hiệp tạ, khác thang gắng sức toàn buổi.",
+      source: "Exsmart — hình minh hoạ tự biên soạn",
+      sourceUrl: "https://creativecommons.org/licenses/by/4.0/",
+      license: "CC BY 4.0"
+    }
+  ],
   quiz: [
     {
-      q: 'MV, MEV, MAV, MRV khác nhau ở điểm cốt lõi nào?',
+      q: "Trên thang mức gắng của hiệp tạ, RPE 8 thường tương ứng bao nhiêu lần còn dư?",
       choices: [
-        'Là bốn tên gọi của cùng một mức volume',
-        'Là bốn mốc từ duy trì → bắt đầu tiến bộ → vùng tối ưu → trần hồi phục của từng cá nhân',
-        'Chỉ dùng cho vận động viên chuyên nghiệp',
-        'Là số set cố định cho mọi người',
+        "2",
+        "8",
+        "0",
+        "4"
       ],
-      answer: 1,
-      explain:
-        'Đây là khung thực hành để cá nhân hoá volume, không phải số cố định; mỗi người có dải MEV/MAV/MRV riêng.',
+      answer: 0,
+      explain: "Thang này quy ước mức 10 là không còn lần hợp lệ và mức 8 còn khoảng hai. Không dùng phép quy đổi này cho mọi thang gắng sức."
     },
     {
-      q: 'Khách tăng từ 14 lên 16 set/nhóm, sau 2 tuần rep giảm, RPE tăng, đau khớp xuất hiện. Đọc thế nào?',
+      q: "“Trần công việc ước tính còn cho phép hồi phục trong chu kỳ đang xét.” Mô tả này ứng với thuật ngữ nào?",
       choices: [
-        'Còn dưới MEV, tăng tiếp 4 set',
-        'Có thể đã chạm/vượt MRV — deload 1 tuần, giảm 40–50% volume rồi quay lại 80–90%',
-        'Đổi sang tập failure mọi set',
-        'Bỏ hết bài compound',
+        "Số lần còn dự trữ",
+        "Giới hạn lượng tập có thể hồi phục",
+        "Mức gắng cảm nhận",
+        "Lượng tập duy trì"
       ],
       answer: 1,
-      explain:
-        'Hiệu suất giảm + RPE/đau khớp tăng là tín hiệu vượt trần hồi phục; deload là phanh, không phải thất bại.',
+      explain: "Nó phụ thuộc mức gắng, lịch sống và tiêu chuẩn đánh giá. Một tuần làm thêm giờ có thể làm lịch vốn dễ chịu trở nên quá sức."
     },
     {
-      q: 'RPE 8 tương ứng với bao nhiêu RIR?',
-      choices: ['0 rep', '1 rep', '2 rep', '4 rep'],
+      q: "Khách muốn thêm hiệp vì chưa đạt một mốc trên mạng dù vẫn tiến bộ đều. Để quyết định giữ hay thay lượng tập, bạn nên thử cách nào trước?",
+      answer: 0,
+      choices: [
+        "So các tuần có cùng bài và cùng tiêu chuẩn dừng hiệp",
+        "Mặc định rằng mỗi người phải tìm cho đủ một con số tối ưu cố định",
+        "Đổi đồng thời nhiều yếu tố rồi quy kết cho lượng tập duy trì",
+        "Chỉ giữ kết quả tốt nhất, bỏ qua chênh lệch giữa các lượt"
+      ],
+      explain: "Theo dõi xem thành tích có tăng mà chất lượng buổi kế tiếp vẫn ổn không. Các mốc lượng tập là giả thuyết làm việc phụ thuộc bối cảnh."
+    },
+    {
+      q: "Trong sổ tay, mục nào nên có lời giải thích “Ước lượng số lần hợp lệ còn làm thêm được trước khi không thể tiếp tục”?",
+      choices: [
+        "Mức gắng cảm nhận",
+        "Tăng tiến hai bước",
+        "Số lần còn dự trữ",
+        "Lượng tập hiệu quả tối thiểu"
+      ],
       answer: 2,
-      explain:
-        'RPE 8 = còn 2 rep trước failure kỹ thuật. Đây là vùng làm việc phổ biến cho phần lớn set hypertrophy.',
+      explain: "Đây là phán đoán cần luyện và có thể sai. Sau tám lần khách cho rằng làm thêm được hai lần nữa thì ghi RIR 2."
     },
     {
-      q: 'Khi nào nên tăng tạ theo RIR?',
+      q: "Đang tiến bộ với sáu hiệp mỗi tuần, ta biết điều gì về MEV?",
       choices: [
-        'Mỗi buổi, bất kể cảm giác',
-        'Đạt cận trên rep range với RIR ≥ 2 ở 2 buổi liên tiếp',
-        'Khi RPE 10 ở set đầu',
-        'Khi đau cơ nhiều',
+        "MEV chắc chắn bằng sáu",
+        "MRV chắc chắn bằng sáu",
+        "Sáu có thể đủ nhưng chưa biết tối thiểu",
+        "Phải tăng ngay lên mười"
       ],
-      answer: 1,
-      explain:
-        'Progression dựa trên hiệu suất lặp lại: đạt rep mục tiêu mà vẫn còn dư 2 rep trong 2 buổi là tín hiệu tăng tải.',
-    },
-    {
-      q: 'Khách mới tập 2 tuần, bạn có nên dùng RPE/RIR làm công cụ chính?',
-      choices: [
-        'Có, ngay lập tức',
-        'Không vội — dạy cảm giác gần failure trước, vì người mới thường ước RIR cao hơn thực tế',
-        'Chỉ dùng RPE 10',
-        'Không cần log gì',
-      ],
-      answer: 1,
-      explain:
-        'Người mới chưa hiệu chuẩn được cảm giác nỗ lực; 2–4 tuần đầu nên dùng tạ/rep và video form làm chính.',
-    },
-    {
-      q: 'Sau deload, nên quay lại volume thế nào?',
-      choices: [
-        'Quay lại 100% ngay lập tức',
-        'Khoảng 80–90% volume đỉnh trước deload, rồi tăng dần lại',
-        'Bắt đầu lại từ 2 set',
-        'Bỏ volume, chỉ tập 1RM',
-      ],
-      answer: 1,
-      explain:
-        'Deload giữ nền; quay lại 80–90% giúp tiếp tục tiến bộ mà không rơi ngay vào quá tải.',
-    },
+      answer: 2,
+      explain: "Tiến bộ ở sáu hiệp không cho biết năm hiệp có đủ hay không. Cũng chưa có bằng chứng sáu là trần hồi phục."
+    }
   ],
   related: {
-    muscles: ['quadriceps', 'pectoralis-major', 'latissimus-dorsi', 'gluteus-maximus'],
-    exercises: ['barbell-back-squat', 'barbell-bench-press', 'pull-up', 'romanian-deadlift'],
-    calculators: ['volume', 'tonnage', 'one-rm'],
+    muscles: [
+      "quadriceps",
+      "pectoralis-major",
+      "latissimus-dorsi",
+      "gluteus-maximus"
+    ],
+    exercises: [
+      "barbell-back-squat",
+      "barbell-bench-press",
+      "pull-up",
+      "romanian-deadlift"
+    ],
+    calculators: [
+      "volume",
+      "tonnage",
+      "one-rm"
+    ],
     conditions: [],
-    evidence: ['E1', 'E4', 'E6', 'E8'],
+    evidence: [
+      "E1",
+      "E4",
+      "E6",
+      "E8"
+    ]
   },
   sources: [
     {
-      label: 'Schoenfeld et al. 2017 — Volume dose-response (E1, đã kiểm chứng)',
-      url: 'https://doi.org/10.1080/02640414.2016.1210197',
-      license: 'cite-only',
+      label: "NHS · Sprains and strains",
+      url: "https://www.nhs.uk/conditions/sprains-and-strains/",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'Refalo et al. 2023 — Proximity to failure (E4, đã kiểm chứng)',
-      url: 'https://doi.org/10.1007/s40279-022-01784-y',
-      license: 'cite-only',
+      label: "Schoenfeld và cộng sự · Weekly training volume and increases in muscle mass",
+      url: "https://doi.org/10.1080/02640414.2016.1210197",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'McLeod et al. 2024 — Umbrella review (E6, đã kiểm chứng)',
-      url: 'https://doi.org/10.1016/j.jshs.2023.06.005',
-      license: 'CC BY-NC-ND (cite-only)',
+      label: "ACSM · Resistance training prescription in healthy adults",
+      url: "https://doi.org/10.1249/MSS.0000000000003897",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'Pancar et al. 2026 — Deload (E8, đã kiểm chứng)',
-      url: 'https://doi.org/10.1038/s41598-026-40612-5',
-      license: 'cite-only',
+      label: "Refalo và cộng sự · Proximity to failure and skeletal muscle hypertrophy",
+      url: "https://doi.org/10.1007/s40279-022-01784-y",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'Currier et al. 2026 — ACSM position stand resistance training (S5)',
-      url: 'https://doi.org/10.1249/MSS.0000000000003897',
-      license: 'cite-only',
+      label: "Zourdos và cộng sự · Resistance training–specific rating of perceived exertion",
+      url: "https://doi.org/10.1519/JSC.0000000000001049",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'Zourdos et al. 2016 — RPE/RIR scale validation (S39)',
-      url: 'https://doi.org/10.1519/JSC.0000000000001049',
-      license: 'cite-only',
+      label: "Effects of deload periods in untrained young men",
+      url: "https://doi.org/10.1038/s41598-026-40612-5",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
-  ],
+    {
+      label: "McLeod và cộng sự · Resistance exercise training prescription variables",
+      url: "https://doi.org/10.1016/j.jshs.2023.06.005",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "Renaissance Periodization · Training volume landmarks (nguồn thuật ngữ thực hành)",
+      url: "https://rpstrength.com/blogs/articles/training-volume-landmarks-muscle-growth",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    }
+  ]
 };

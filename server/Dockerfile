@@ -14,14 +14,14 @@ COPY server ./server
 COPY shared ./shared
 COPY client/package.json ./client/package.json
 WORKDIR /build/server
-RUN --mount=type=cache,target=/usr/local/cargo/registry --mount=type=cache,target=/build/server/target cargo build --release -p pt-brain-server && cp /build/server/target/release/pt-brain-server /build/pt-brain-server
+RUN --mount=type=cache,target=/usr/local/cargo/registry --mount=type=cache,target=/build/server/target cargo build --release -p exsmart-server && cp /build/server/target/release/exsmart-server /build/exsmart-server
 
 FROM debian:trixie-slim AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --create-home --uid 10001 appuser
 WORKDIR /app
-COPY --from=builder /build/pt-brain-server /usr/local/bin/pt-brain-server
+COPY --from=builder /build/exsmart-server /usr/local/bin/exsmart-server
 COPY --from=client-builder /app/client/dist /app/client/dist
 # Production dung 1 container: API + SPA tinh (SERVE_CLIENT=true), khong can vite.
 ENV SERVE_CLIENT=true CLIENT_DIST_DIR=/app/client/dist
@@ -32,4 +32,4 @@ USER appuser
 EXPOSE 4000
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 --start-period=10s \
     CMD curl -fsS http://127.0.0.1:${PORT:-4000}/api/ready || exit 1
-CMD ["pt-brain-server"]
+CMD ["exsmart-server"]

@@ -1,6 +1,6 @@
 //! Golden fixture: doi chieu engine nutrition Rust voi JS cu (gtin + mealPlan thuong).
 
-use pt_brain_server::nutrition::{
+use exsmart_server::nutrition::{
     gtin::{
         is_valid_gtin_checksum, normalize_gtin, normalize_open_food_facts_product, parse_quantity,
         parse_serving, validate_gtin,

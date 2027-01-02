@@ -1,192 +1,244 @@
-/**
- * Hệ xương: phân loại, hệ trục/phần phụ và các xương liên quan phòng tập.
- *
- * Nguồn: Vesalius Fabrica p163 (public domain, 1543, đã kiểm tra license),
- * OpenStax A&P (cite-only).
- */
 export default {
-  slug: 'anat-3-1',
-  module: 'anat',
+  slug: "anat-3-1",
+  module: "anat",
   chapter: 3,
-  chapterTitle: 'Hệ xương',
+  chapterTitle: "Hệ xương",
   order: 1,
-  title: 'Hệ xương: khung chống mà bạn đang đặt tải lên mỗi buổi',
-  subtitle:
-    '206 xương chia hai hệ trục/phần phụ — và lý do vì sao tạ nặng là một trong những "thuốc" tốt nhất cho mật độ xương.',
-  minutes: 10,
+  title: "Hệ xương: cấu trúc sống và khả năng thích ứng với tải",
+  subtitle: "Từ cấu trúc vỏ và bè xương đến chu kỳ thay mô, bài học giải thích vì sao chuyển môn có thể làm tăng tải lên chân dù số phút tập không đổi.",
+  minutes: 18,
   objectives: [
-    'Phân biệt hệ trục (axial) và hệ phần phụ (appendicular) cùng vai trò riêng của mỗi hệ.',
-    'Nhận diện các xương liên quan trực tiếp tới kỹ thuật phòng tập: cột sống, xương đùi, xương chày, xương bả vai, xương bàn chân.',
-    'Giải thích cơ chế xương thích ứng tải (remodeling) và vì sao kháng lực tốt cho mật độ xương.',
-    'Nêu hai nguyên tắc an toàn đặt tải lên hệ xương của khách lớn tuổi hoặc loãng xương.',
+    "Giải thích vai trò của bộ xương trục và bộ xương chi trong tình huống của bài.",
+    "Dùng đúng hai thuật ngữ: xương đặc và xương xốp.",
+    "Liên hệ hủy cốt bào với tạo cốt bào qua một ví dụ cụ thể.",
+    "Nêu ý nghĩa thực hành của tái cấu trúc xương và tổn thương xương do tải lặp.",
+    "Thiết kế phép so sánh để so sánh yêu cầu chịu tải của hai môn."
   ],
   sections: [
     {
-      heading: 'Xương là mô sống, không phải "cột bê tông"',
-      body: `Người lớn có **206 xương** — mỗi cái là một cơ quan sống: có màng bao (periosteum) giàu thần kinh, mạch máu nuôi, và đội tế bào hằng ngày vừa **dọn (osteoclast)** vừa **đắp (osteoblast)**. Xương bạn nhìn trên ảnh hôm nay không còn nguyên xi như năm ngoái — nó đã được thay thế từng phần.
-
-Điều này tạo ra nguyên tắc vàng cho PT: **xương thích ứng theo tải bạn đặt lên nó**. Tải cơ học hợp lý (nhất là kháng lực + tác động gánh trọng lực) là tín hiệu đắp xương; nằm ngồi lười lâu ngày là tín hiệu dọn. Đây là lý do các hướng dẫn y tế xếp **tập kháng lực đều đặn** vào danh sách biện pháp duy trì mật độ xương.`,
-      image: 'anat-3-1-skeleton.webp',
+      heading: "Từ bàn chân lên thân, tải đi qua đâu?",
+      body: "Một khách vừa chuyển từ đạp xe sang chạy nhưng muốn giữ nguyên số phút vận động. Tim phổi và xương nhận các kiểu kích thích khác nhau khi chuyển môn.\n\nKhi một chân trụ, lực từ mặt đất truyền qua bàn chân, cẳng chân và xương đùi đến ổ cối, qua xương chậu về xương cùng. Trên đường đi, cơ kéo vào xương ở nhiều vị trí. Vì vậy lực bên trong một đoạn xương có thể rất khác trọng lượng quả tạ cầm ngoài tay.\n\n**Axial skeleton (bộ xương trục)**. Phần khung trung tâm gồm sọ, cột sống và lồng ngực cùng các xương liên quan. Nó nâng đỡ cơ thể và bảo vệ nhiều cơ quan. Khi mang ba lô, lồng ngực và cột sống cùng tham gia nhận tải.\n\n**Appendicular skeleton (bộ xương chi)**. Các xương chi trên, chi dưới cùng đai vai và đai chậu nối chi với trục thân. Cách liên kết ở hai đai khác nhau giúp đáp ứng những nhiệm vụ khác nhau. Khi bước lên bục, xương đùi truyền lực qua khớp háng tới đai chậu.\n\nCác mốc xương sờ được qua da giúp định hướng trên hình, nhưng cảm giác khi ấn không đo được mật độ khoáng.",
+      image: "anat-3-1-skeleton.webp"
     },
     {
-      heading: 'Hai hệ: trục và phần phụ',
-      body: `**Hệ trục (axial)** — trục giữa của thân:
-
-- Xương sọ bảo vệ não.
-- **Cột sống**: 24 đốt di động (cổ 7, ngực 12, thắt lưng 5) + xương cùng và cụt ở đáy.
-- Lồng ngực (xương ức + 12 cặp sườn) bọc tim phổi.
-
-**Hệ phần phụ (appendicular)** — chi và "đai gắn chi":
-
-- **Đai vai**: xương bả vai + xương đòn — bả vai "trôi nổi" trên lồng ngực bằng cơ, nhờ vậy vai linh hoạt (và dễ lệch như đã học ở bài Vai).
-- **Đai chậu**: hai xương hông + xương cùng khớp kín thành vòng chậu — truyền lực từ chân lên thân trong mỗi bước.
-- Xương chi: xương đùi (dài và mạnh nhất cơ thể), xương chày, xương bàn chân…
-
-Với PT: đai vai là **cấu trúc cơ giữ** (chuyển động ưu tiên), đai chậu là **cấu trúc khớp kín** (ổn định ưu tiên). Vì vậy lỗi kỹ thuật vai thường chữa bằng "cơ ổn định", còn lỗi hông-chậu thường chữa bằng "mở ROM + lực".`,
+      heading: "Vì sao xương có cả vỏ đặc và mạng bè?",
+      body: "Hãy hình dung cắt dọc một xương đùi. Giữa thân xương là khoang tủy, bao quanh bởi thành xương khá dày. Gần hai đầu, các thanh và tấm xương tạo mạng nhiều khoảng trống. Phân bố vật liệu ở xa trục giữa giúp thân xương chống uốn mà không cần lấp đầy toàn bộ khoang bằng mô đặc.\n\n**Cortical bone (xương đặc)**. Lớp mô xương sít tạo thành vỏ ngoài và phần lớn thành thân xương dài. Bên trong vẫn có hệ thống ống mang mạch máu và thần kinh. Trên mặt cắt thân xương đùi, vành dày quanh khoang tủy là xương đặc.\n\n**Trabecular bone (xương xốp)**. Mạng bè xương bao quanh các khoảng chứa tủy, thường thấy rõ gần đầu xương. Sự sắp xếp các bè góp phần phân phối lực theo nhiều hướng. Trong thân đốt sống, lớp vỏ bao quanh một mạng xương xốp.\n\nMàng xương bao phủ phần lớn mặt ngoài trừ diện khớp, chứa mạch và thần kinh. Đây cũng là vùng liên kết với nhiều gân và dây chằng."
     },
     {
-      heading: 'Những xương bạn "chạm" mỗi buổi tập',
-      body: `- **Cột sống thắt lưng (L1–L5)**: chịu tải nén trong squat/deadlift — kỹ thuật trung tính giữ đĩa đệm phần sau không bị dồn.
-- **Xương đùi + mỏm chuyển lớn**: điểm bám của mông lớn — đòn bẩy chính khi đẩy thân lên từ đáy squat.
-- **Xương chày + mặt khớp trên**: khớp gối trượt trên nền này — chân lệch trục lâu dài là tải lệch mặt khớp.
-- **Xương bả vai**: "tấm bệ di động" cho khớp vai — retraction/depression giữ bệ này phẳng khi đẩy.
-- **Xương bàn chân (3 vòm)**: hấp thu lực mỗi bước chạy; giày cứng/mặt phẳng thay đổi cách vòm làm việc.`,
+      heading: "Thay mô cũ bằng mô mới diễn ra thế nào?",
+      body: "Mô xương gồm nền hữu cơ giàu collagen và thành phần khoáng làm tăng độ cứng. Các tế bào nằm trong nền xương nhận biết biến dạng và góp phần điều hòa hoạt động tại chỗ. Khi cần thay mới, một vùng mô được dọn đi, nền mới được đặt xuống rồi dần khoáng hóa. Quá trình này cần thời gian.\n\n**Osteoclast (hủy cốt bào)**. Tế bào đa nhân chuyên phân giải mô xương trong quá trình đổi mới. Hoạt động này tạo khoảng cho mô mới và tham gia điều hòa khoáng chất. Khi giải thích tái tạo xương, bạn có thể vẽ một hốc nhỏ tượng trưng phần mô được lấy đi.\n\n**Osteoblast (tạo cốt bào)**. Tế bào tổng hợp nền hữu cơ mới cho xương và hỗ trợ khoáng hóa. Một số tế bào được bao trong nền rồi trở thành tế bào xương trưởng thành. Trong sơ đồ thay mới xương, lớp nền lấp vào hốc là sản phẩm của tạo cốt bào.\n\nNếu phần mô được thay ít hơn phần đã tiêu trong nhiều chu kỳ, tổng lượng xương có thể giảm dù quá trình tạo vẫn diễn ra."
     },
     {
-      heading: 'Đặt tải an toàn cho xương "đang mỏng"',
-      body: `Với khách lớn tuổi, phụ nữ sau mãn kinh, hoặc có chẩn đoán **loãng xương** — kháng lực vẫn là "thuốc", nhưng liều lượng thay đổi:
-
-1. **Tăng từ từ như mọi mô khác**: xương thích ứng chậm hơn cơ nhiều (theo tháng), tăng tải 5–10% chỉ khi buổi trước không khó chịu kéo dài.
-2. **Tránh mô-men nén + xoay cột sống cùng lúc**: gập-xoay thân có tải (ví dụ một số biến thể Russian twist nặng) là tư thế rủi ro nhất với cột sống yếu.
-3. Ưu tiên: máy có tỳ đỡ và bài đứng đối trọng hai chân giai đoạn đầu; bài gánh tải dốc (walking lunge nhẹ, step-up thấp) khi đã ổn.
-4. **Vết nứt nhỏ xương (stress fracture)** nghi ngờ: đau điểm cố định trên xương khi bước/nhảy — dừng tăng tải và khám, không phải "chạy cho quen".`,
+      heading: "Khi nào tải lặp lại trở thành vấn đề?",
+      body: "Tải cơ học là một trong nhiều tín hiệu duy trì mô xương. Tuổi, dinh dưỡng, tình trạng nội tiết và tiền sử tổn thương cũng quan trọng. Buổi chạy có vẻ nhẹ cho người quen đạp xe vì họ đã có sức bền tốt, nhưng số lần chân chạm đất lại có thể rất mới với xương cẳng chân.\n\n**Bone remodeling (tái cấu trúc xương)**. Quá trình phối hợp tiêu mô cũ và tạo mô mới tại nhiều vị trí. Cân bằng giữa hai phía ảnh hưởng cấu trúc xương theo thời gian. Khả năng nâng nặng hơn trong một tuần không phải phép đo tốc độ tái cấu trúc xương.\n\n**Bone stress injury (tổn thương xương do tải lặp)**. Phổ tổn thương khi vi hư hại do tải tích lũy vượt khả năng sửa chữa. Đau khu trú khi chịu lực là một lý do cần được đánh giá chuyên môn. Người mới tăng chạy thấy đau đúng một điểm trên xương chày nên ngừng chạy và đi khám.\n\nVới người đã có gãy xương do sang chấn nhẹ, hãy dựa vào giới hạn chịu tải được nhóm điều trị hướng dẫn khi chọn bài mới.\n\nHãy đặt cạnh nhau hai lịch cùng ba mươi phút: ngồi đạp xe đều và đi bộ xen chạy. Phút vận động bằng nhau nhưng số lần chân tiếp đất, tốc độ nhận lực và vị trí chịu lực khác nhau. Không có hệ số đổi phút giữa hai môn đủ để dự báo nguy cơ tổn thương xương."
     },
+    {
+      heading: "Đếm những lần nhận tải bị bỏ sót trong lịch tập",
+      body: "Một người vẫn giữ hai buổi tập chân như cũ nhưng vừa chuyển nơi làm việc. Họ phải đi bộ từ bãi xe xa hơn, lên cầu thang và chơi cầu lông sau giờ làm. Nhìn riêng sổ tạ, bạn thấy chương trình không đổi. Nhìn cả tuần, số lần chân phải tiếp nhận trọng lượng và đổi hướng đã khác. Đây là lý do cần hỏi cả những hoạt động khách không coi là tập luyện.\n\nThử ghi theo ba cột: loại hoạt động, số lần hoặc thời gian, điểm khác so với tuần quen thuộc. Không cộng một bước đi, một lần bật và một lần nâng tạ thành ba đơn vị tải tương đương. Khi tiếp đất, vận tốc trước va chạm và quãng đường hãm ảnh hưởng lực cần thiết để giảm tốc. Khi mang vật nặng, phần khối lượng thêm lại làm thay đổi yêu cầu ngay cả ở tốc độ thấp.\n\nNếu người tập khỏe và muốn bắt đầu một môn có bật nhảy, có thể thay một phần hoạt động cũ bằng đoạn làm quen ngắn thay vì cộng trọn một buổi mới. Giữ các điều kiện khác quen thuộc để xem phản ứng khi đi lại, lên cầu thang và trong buổi sau. Nếu xuất hiện đau khu trú tăng dần theo mỗi lần chịu lực, đừng dùng thêm một buổi nhảy để kiểm tra sức chịu đựng. Lịch sử tải giúp đặt câu hỏi đúng, không xác định được mô nào đã tổn thương."
+    },
+    {
+      heading: "Vì sao bơi, đạp xe, đi bộ và nâng tạ bổ sung cho nhau?",
+      body: "Trong nước, lực nổi đỡ một phần trọng lượng. Khách có thể vận động liên tục và tạo lực đáng kể để thắng sức cản nước trong khi chân nhận ít lần va chạm nền. Trên xe đạp, yên đỡ một phần cơ thể và chân tạo lực lên bàn đạp. Không nên mô tả cả hai môn là hoàn toàn không tải xương, vì cơ vẫn kéo vào điểm bám mỗi lần phát lực.\n\nKhi đi bộ, từng bên chân lần lượt nhận trọng lượng và truyền lực từ mặt đất lên. Tập kháng lực cho phép thay đổi thêm khối lượng, hướng lực và nhóm cơ tạo sức căng. Cùng một người có thể dùng xe đạp để tăng thời gian vận động mà không tăng bước, đồng thời tập đứng dậy có trợ giúp để làm quen chịu lực qua chân. Mục tiêu của hai phần bổ sung cho nhau.\n\nNếu khách đã được chẩn đoán loãng xương, hãy hỏi tiền sử gãy xương, nguy cơ té ngã và các giới hạn đã được hướng dẫn. Một bài đứng gần tay vịn có thể giúp luyện thăng bằng, trong khi một bài sức mạnh có điểm tựa giúp tập chân với ít yêu cầu thăng bằng hơn. Không cần chọn ngay bài bật nhảy chỉ vì tải cơ học có lợi cho xương. Tính phù hợp phụ thuộc cả khả năng nhận lực và hậu quả nếu mất thăng bằng."
+    }
   ],
-  applyBox: `**Gian tập thực hành — "audit tải xương" trong giáo án khách 55+:**
-1. Đếm số buổi có bài gánh trọng lực đứng (squat máy, step-up nhẹ) — mục tiêu tối thiểu 2 buổi/tuần.
-2. Kiểm tra mọi bài gập-xoay thân có tải: giữ hoặc bỏ — thay bằng anti-rotation (Pallof) an toàn hơn.
-3. Cân đối: mỗi tuần có ít nhất 3 × 10 phút đi bộ nhanh (tác động nhịp vừa đủ cho xương).
-4. Ghi tiến trình bằng bài test chứ không phải cảm giác: bước lên ghế 20 cm × 8 mỗi chân so sánh mỗi 8 tuần.`,
+  applyBox: "**So sánh yêu cầu chịu tải của hai môn**\n\n1. **Lấy mốc so sánh.** Vẽ hai cột cho tuần vừa qua và tuần sắp tới. Trong mỗi cột, tách đạp xe, đi làm, chạy và nhảy. Chọn một phần nhỏ thời gian đạp để thay bằng hoạt động mới nếu khách khỏe và không có chống chỉ định.\n2. **Đọc nhật ký.** Lập hai dòng riêng cho thời gian đạp xe và số đoạn chạy xen đi bộ. Câu hỏi cần trả lời là: số lần chân tiếp đất thay đổi ra sao so với lịch quen thuộc? Ghi lại phần khác với lịch quen thuộc, kể cả thay đổi ngoài giờ tập. Nếu thiếu dữ liệu, để trống thay vì lấy một ngày thuận lợi nhất làm đại diện cho cả tuần.\n3. **Trao đổi với khách.** “Mình sẽ ghi cả quãng chạy mới, kể cả khi em thấy rất nhẹ.” Hẹn lần xem lại trong điều kiện gần với mốc ban đầu. Nếu kết quả thay đổi, kiểm tra xem lịch thực hiện có khớp dự định hay không rồi mới quyết định giữ hay sửa chương trình.",
   terms: [
     {
-      en: 'Axial / Appendicular skeleton',
-      vi: 'Hệ xương trục / phần phụ',
-      def: 'Trục giữa (sọ-cột sống-lồng ngực) và phần chi kèm hai đai vai/chậu — hai hệ hai ưu tiên khác nhau.',
+      en: "Axial skeleton",
+      vi: "Bộ xương trục",
+      def: "Phần khung trung tâm gồm sọ, cột sống và lồng ngực cùng các xương liên quan. Nó nâng đỡ cơ thể và bảo vệ nhiều cơ quan.",
+      example: "Khi mang ba lô, lồng ngực và cột sống cùng tham gia nhận tải.",
+      aliases: [
+        "bộ xương trục"
+      ]
     },
     {
-      en: 'Periosteum',
-      vi: 'Màng xương',
-      def: 'Lớp bao ngoài xương giàu mạch và thần kinh — nơi bám gân và "cảm nhận" tải.',
+      en: "Appendicular skeleton",
+      vi: "Bộ xương chi",
+      def: "Các xương chi trên, chi dưới cùng đai vai và đai chậu nối chi với trục thân. Cách liên kết ở hai đai khác nhau giúp đáp ứng những nhiệm vụ khác nhau.",
+      example: "Khi bước lên bục, xương đùi truyền lực qua khớp háng tới đai chậu.",
+      aliases: [
+        "bộ xương chi"
+      ]
     },
     {
-      en: 'Bone remodeling',
-      vi: 'Tái tạo xương',
-      def: 'Cân bằng đắp (osteoblast) và dọn (osteoclast) theo tín hiệu tải cơ học — xương luôn được thay mới.',
+      en: "Cortical bone",
+      vi: "Xương đặc",
+      def: "Lớp mô xương sít tạo thành vỏ ngoài và phần lớn thành thân xương dài. Bên trong vẫn có hệ thống ống mang mạch máu và thần kinh.",
+      example: "Trên mặt cắt thân xương đùi, vành dày quanh khoang tủy là xương đặc.",
+      aliases: [
+        "xương đặc"
+      ]
     },
     {
-      en: 'Pelvic girdle',
-      vi: 'Đai chậu',
-      def: 'Vòng khớp kín hai xương hông + xương cùng — truyền lực chân lên thân mỗi bước đứng.',
+      en: "Trabecular bone",
+      vi: "Xương xốp",
+      def: "Mạng bè xương bao quanh các khoảng chứa tủy, thường thấy rõ gần đầu xương. Sự sắp xếp các bè góp phần phân phối lực theo nhiều hướng.",
+      example: "Trong thân đốt sống, lớp vỏ bao quanh một mạng xương xốp.",
+      aliases: [
+        "xương xốp"
+      ]
     },
     {
-      en: 'Wolff\u2019s law (concept)',
-      vi: 'Định luật Wolff (khái niệm)',
-      def: 'Xương thích ứng với tải đặt lên: tải hợp lý làm đặc xương, không tải làm mỏng dần.',
+      en: "Osteoclast",
+      vi: "Hủy cốt bào",
+      def: "Tế bào đa nhân chuyên phân giải mô xương trong quá trình đổi mới. Hoạt động này tạo khoảng cho mô mới và tham gia điều hòa khoáng chất.",
+      example: "Khi giải thích tái tạo xương, bạn có thể vẽ một hốc nhỏ tượng trưng phần mô được lấy đi.",
+      aliases: [
+        "hủy cốt bào"
+      ]
     },
     {
-      en: 'Stress fracture',
-      vi: 'Nứt ứng suất xương',
-      def: 'Vết nứt nhỏ do tải lặp vượt khả năng tái tạo; đau điểm cố định trên xương — cần giảm tải và thăm khám.',
+      en: "Osteoblast",
+      vi: "Tạo cốt bào",
+      def: "Tế bào tổng hợp nền hữu cơ mới cho xương và hỗ trợ khoáng hóa. Một số tế bào được bao trong nền rồi trở thành tế bào xương trưởng thành.",
+      example: "Trong sơ đồ thay mới xương, lớp nền lấp vào hốc là sản phẩm của tạo cốt bào.",
+      aliases: [
+        "tạo cốt bào"
+      ]
     },
+    {
+      en: "Bone remodeling",
+      vi: "Tái cấu trúc xương",
+      def: "Quá trình phối hợp tiêu mô cũ và tạo mô mới tại nhiều vị trí. Cân bằng giữa hai phía ảnh hưởng cấu trúc xương theo thời gian.",
+      example: "Khả năng nâng nặng hơn trong một tuần không phải phép đo tốc độ tái cấu trúc xương.",
+      aliases: [
+        "tái cấu trúc xương"
+      ]
+    },
+    {
+      en: "Bone stress injury",
+      vi: "Tổn thương xương do tải lặp",
+      def: "Phổ tổn thương khi vi hư hại do tải tích lũy vượt khả năng sửa chữa. Đau khu trú khi chịu lực là một lý do cần được đánh giá chuyên môn.",
+      example: "Người mới tăng chạy thấy đau đúng một điểm trên xương chày nên ngừng chạy và đi khám.",
+      aliases: [
+        "tổn thương xương do tải lặp"
+      ]
+    }
   ],
   images: [
     {
-      file: 'anat-3-1-skeleton.webp',
-      caption: 'Bộ xương người — bản khắc kinh điển của Vesalius (1543).',
-      source: 'Andreas Vesalius / Wikimedia Commons',
-      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Vesalius_Fabrica_p163.jpg',
-      license: 'Public domain',
-    },
+      file: "anat-3-1-skeleton.webp",
+      caption: "Bộ xương người — bản khắc kinh điển của Vesalius (1543).",
+      source: "Andreas Vesalius / Wikimedia Commons",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Vesalius_Fabrica_p163.jpg",
+      license: "Public domain"
+    }
   ],
   quiz: [
     {
-      q: 'Xương được mô tả chính xác nhất là gì?',
+      q: "Tế bào nào tạo nền hữu cơ mới khi xương đổi mới?",
       choices: [
-        'Vật liệu cứng bất biến từ khi sinh',
-        'Mô sống liên tục dọn-đắp theo tín hiệu tải cơ học',
-        'Chỉ gồm canaki vô mạch',
-        'Một dạng sụn đặc',
+        "Tạo cốt bào",
+        "Hủy cốt bào",
+        "Hồng cầu",
+        "Tế bào thần kinh vận động"
       ],
-      answer: 1,
-      explain:
-        'Xương có màng giàu mạch thần kinh và đội tế bào remodeling hằng ngày — tải hợp lý là tín hiệu "đắp", không tải là tín hiệu "dọn".',
+      answer: 0,
+      explain: "Tạo cốt bào tiết nền hữu cơ để khoáng hóa. Hủy cốt bào có nhiệm vụ phân giải phần mô cần thay."
     },
     {
-      q: 'Đai vai và đai chậu khác nhau ở ưu tiên nào?',
+      q: "“Mạng bè xương bao quanh các khoảng chứa tủy, thường thấy rõ gần đầu xương.” Mô tả này ứng với thuật ngữ nào?",
       choices: [
-        'Giống nhau hoàn toàn',
-        'Đai vai là cấu trúc cơ giữ ưu tiên linh hoạt; đai chậu là vòng khớp kín ưu tiên ổn định truyền lực',
-        'Đai chậu có thể tháo rời khi chạy',
-        'Đai vai không gắn với chi trên',
+        "Xương xốp",
+        "Hủy cốt bào",
+        "Tạo cốt bào",
+        "Bộ xương trục"
       ],
-      answer: 1,
-      explain:
-        'Bả vai "trôi nổi" nhờ cơ nên linh hoạt dễ lệch; vòng chậu khớp kín nên ổn định — hai cấu trúc, hai hướng xử lý kỹ thuật.',
+      answer: 0,
+      explain: "Sự sắp xếp các bè góp phần phân phối lực theo nhiều hướng. Trong thân đốt sống, lớp vỏ bao quanh một mạng xương xốp."
     },
     {
-      q: 'Vì sao kháng lực đều đặn được khuyến nghị cho mật độ xương?',
-      choices: [
-        'Vì đốt calo nhiều',
-        'Vì tải cơ học hợp lý là tín hiệu chính thúc osteoblast đắp xương — nguyên tắc hoạt động của Wolff',
-        'Vì làm da căng',
-        'Vì thay thế estrogen',
-      ],
+      q: "Một khách vừa chuyển từ đạp xe sang chạy nhưng muốn giữ nguyên số phút vận động. Để so sánh yêu cầu chịu tải của hai môn, bạn nên thử cách nào trước?",
       answer: 1,
-      explain:
-        'Xương thích ứng theo tải: gánh trọng lực + kháng lực là "liều" kích thích duy trì mật độ — đặc biệt quan trọng từ tuổi trung niên, và khách loãng xương vẫn tập được, chỉ cần tăng từ từ.',
+      choices: [
+        "Mặc định rằng đủ sức thở là đủ sức chịu mọi tải",
+        "Lập hai dòng riêng cho thời gian đạp xe và số đoạn chạy xen đi bộ",
+        "Đổi đồng thời nhiều yếu tố rồi quy kết cho bộ xương trục",
+        "Chỉ giữ kết quả tốt nhất, bỏ qua chênh lệch giữa các lượt"
+      ],
+      explain: "Theo dõi xem số lần chân tiếp đất thay đổi ra sao so với lịch quen thuộc. Tim phổi và xương nhận các kiểu kích thích khác nhau khi chuyển môn."
     },
     {
-      q: 'Với khách loãng xương, kiểu chuyển động nào cần loại/giảm đầu tiên?',
+      q: "Trong sổ tay, mục nào nên có lời giải thích “Tế bào đa nhân chuyên phân giải mô xương trong quá trình đổi mới”?",
       choices: [
-        'Máy đẩy chân',
-        'Gập-xoay thân có tải (nén + xoay cột sống cùng lúc)',
-        'Đi bộ nhanh',
-        'Pallof press chống xoay',
+        "Tạo cốt bào",
+        "Hủy cốt bào",
+        "Tái cấu trúc xương",
+        "Bộ xương chi"
       ],
       answer: 1,
-      explain:
-        'Nén kết hợp xoay là tổ hợp lực rủi ro nhất cho thân xương yếu; anti-rotation giữ kiểm soát mà không thêm mô-men xoay.',
+      explain: "Hoạt động này tạo khoảng cho mô mới và tham gia điều hòa khoáng chất. Khi giải thích tái tạo xương, bạn có thể vẽ một hốc nhỏ tượng trưng phần mô được lấy đi."
     },
     {
-      q: 'Khách chạy bộ đau điểm cố định một chỗ trên xương chày, đau tăng từng buổi. Việc đúng?',
+      q: "Khách đau lặp lại đúng một điểm trên xương chày sau đợt tăng chạy. Làm gì trước?",
       choices: [
-        'Tăng volume chạy để vượt qua',
-        'Dừng tăng tải và thăm khám — nghi nứt ứng suất xương',
-        'Chườm đá rồi chạy tiếp',
-        'Đổi giày là hết chuyện',
+        "Nhảy một chân đến khi tái hiện đau",
+        "Tăng thêm dốc",
+        "Ngừng hoạt động gây đau và đi khám",
+        "Cố chạy cho đủ phút cũ"
       ],
-      answer: 1,
-      explain:
-        'Đau điểm cố định trên xương tăng dần là dấu hiệu kinh điển của stress reaction/fracture — cần hình ảnh y tế, không phải "chạy cho quen".',
-    },
+      answer: 2,
+      explain: "Đau khu trú theo tải cần được đánh giá để loại trừ tổn thương xương. Thử nhảy thêm làm tăng tải mà không xác nhận được chẩn đoán."
+    }
   ],
   related: {
-    muscles: ['gluteus-maximus', 'quadriceps', 'erector-spinae'],
-    exercises: ['barbell-back-squat', 'leg-press', 'walking-lunge', 'overhead-press'],
+    muscles: [
+      "gluteus-maximus",
+      "quadriceps",
+      "erector-spinae"
+    ],
+    exercises: [
+      "barbell-back-squat",
+      "leg-press",
+      "walking-lunge",
+      "overhead-press"
+    ],
     calculators: [],
     conditions: [],
-    evidence: [],
+    evidence: []
   },
   sources: [
     {
-      label: 'OpenStax Anatomy & Physiology — Bone structure & remodeling',
-      url: 'https://openstax.org/books/anatomy-and-physiology/pages/6-4-bone-structure',
-      license: 'CC BY-NC-SA 4.0 (cite-only)',
+      label: "AAOS · Stress fractures",
+      url: "https://orthoinfo.aaos.org/en/diseases--conditions/stress-fractures/",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'Andreas Vesalius — De humani corporis fabrica (1543), ảnh bộ xương (đã kiểm tra license)',
-      url: 'https://commons.wikimedia.org/wiki/File:Vesalius_Fabrica_p163.jpg',
-      license: 'Public domain',
+      label: "OpenStax · Anatomy and Physiology 2e — 6.3 · bone structure",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 6.6 · exercise nutrition hormones and bone tissue",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-6-exercise-nutrition-hormones-and-bone-tissue",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 7.3 · the vertebral column",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 9.6 · anatomy of selected synovial joints",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 11.6 · appendicular muscles of the pelvic girdle and lower limbs",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "OpenStax · Divisions of the skeletal system",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "NHS · Osteoporosis",
+      url: "https://www.nhs.uk/conditions/osteoporosis/",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    }
   ],
+  safetyBox: "Đau tái diễn tại một điểm trên xương khi chịu tải, nhất là sau đợt tăng chạy nhảy, cần ngừng hoạt động gây đau và đi khám sớm. Không thử nhảy một chân nhiều lần để xác nhận tổn thương. Nếu đã được điều trị, hãy theo hướng dẫn trở lại chịu tải của nhóm chăm sóc."
 };

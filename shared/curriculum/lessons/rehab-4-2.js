@@ -1,182 +1,230 @@
-/**
- * Thoái hoá khớp (osteoarthritis) gối & hông: kháng lực an toàn là thuốc.
- *
- * Nguồn: ACSM Guidelines (cite-only), OARSI guidelines (cite-only),
- * health condition `knee_pain` của Exsmart.
- */
 export default {
-  slug: 'rehab-4-2',
-  module: 'rehab',
-  chapter: 4,
-  chapterTitle: 'Vùng gối & thoái hoá khớp',
-  order: 2,
-  title: 'Thoái hoá khớp (osteoarthritis): vận động là thuốc, nghỉ là phản tác dụng',
-  subtitle:
-    'OA gối/hông là nguyên nhân đau mạn phổ biến nhất tuổi trung-nhiều — và bằng chứng nói thẳng: kháng lực đúng liều là điều trị đầu tiên, trước cả thuốc giảm đau.',
-  minutes: 12,
-  objectives: [
-    'Giải thích vì sao vận động kháng lực là điều trị đầu tiên cho OA (theo hướng dẫn quốc tế).',
-    'Chọn bài an toàn cho OA gối/hông: máy có tựa, biên độ kiểm soát, tăng tải từ từ.',
-    'Phân biệt đau OA "bình thường khi tập" với tín hiệu cần điều chỉnh.',
-    'Ghép giảm mỡ nhẹ + kháng lực cho khách OA thừa cân: 1 kg giảm = 4 kg tải off khớp gối.',
+  "slug": "rehab-4-2",
+  "module": "rehab",
+  "chapter": 4,
+  "chapterTitle": "Vùng gối & thoái hoá khớp",
+  "order": 2,
+  "title": "Thoái hóa khớp gối và hông: chọn bài theo chức năng",
+  "subtitle": "Cách chọn ghế, chia quãng đi bộ và phối hợp sức mạnh với sức bền khi thoái hóa gối hoặc hông, kể cả ngày triệu chứng tăng.",
+  "minutes": 17,
+  "objectives": [
+    "Giải thích thoái hóa khớp và cứng khớp qua ví dụ cụ thể.",
+    "Phân biệt bài tập trị liệu với sức bền tim phổi khi đọc tình huống.",
+    "Mô tả cách thực hiện bước “chọn ghế có tay vịn” và điều kiện cần kiểm tra trước đó.",
+    "Ghi nhận đoạn đi liên tục, số lần cần nghỉ, khả năng đứng lên để đối chiếu giữa các lần gặp.",
+    "Nhận diện tình huống cần dừng và chuyển nhân viên y tế."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Paradox OA: khớp "mòn" nhưng cần vận động MORE, không phải LESS',
-      body: `Thoái hoá khớp (osteoarthritis) là bệnh khớp phổ biến nhất: sụn mòn, khoảng khớp hẹp, xương cạnh mọc gai, mô viêm nhẹ. Logic thường nói "khớp mòn rồi, đừng vận động nữa" — nhưng bằng chứng từ hàng chục RCT và hướng dẫn quốc tế (OARSI, ACR) nói điều **ngược lại**:
-
-- **Kháng lực đúng liều** cải thiện đau, chức năng và chất lượng sống của OA gối rõ rệt — thường ngang hoặc hơn thuốc giảm đau đơn thuần.
-- Cơ quanh khớp mạnh = **giảm tải trực tiếp lên mặt khớp**: quad mạnh "hút" một phần lực mỗi bước đi.
-- Sụn không có mạch nuôi nhưng **vận động bơm dịch khớp** nuôi sụn (bài Khớp & hành động khớp) — bất động làm sụn teo nhanh hơn.
-
-Điều kiện "Đau gối / chấn thương gối" trong app đã mã hoá quy tắc: giới hạn gập gối sâu, ưu tiên box squat/leg press biên độ an toàn, tăng tải chậm.`,
+      "heading": "Nếu khớp đã mòn, đi chợ có làm mòn nhanh hơn?",
+      "body": "Chú Bình bỏ đi chợ từ khi thấy kết quả chụp ghi hẹp khe khớp. Vài tháng sau, chú bớt gặp đoạn đường gây đau nhưng lại thấy đứng lên khỏi ghế khó hơn. Bác sĩ khuyên tập tăng sức mạnh và vận động vừa sức. Để xây kế hoạch, bạn cần biết quãng tới chợ, nơi có ghế nghỉ, số túi phải xách và lúc nào chú cứng nhất. Những chi tiết này giúp tách yêu cầu đi bộ khỏi yêu cầu mang đồ. Chuyến đầu có thể đi cùng người nhà và về tay không, trước khi tính tới việc xách túi.\n\nNhờ chú vẽ bản đồ đơn giản từ nhà đến sạp quen. Đoạn nào phải bước qua lề đường, đoạn nào có thể nghỉ, đèn sang đường có khiến chú phải đi thật nhanh không? Những điều trên giúp bạn chọn bài sát nhu cầu hơn so với việc chỉ tăng thời gian đạp xe vì dễ ghi trên máy."
     },
     {
-      heading: 'Chọn bài cho OA gối',
-      body: `| Bài | Vì sao an toàn | Chỉ dẫn |
-| --- | --- | --- |
-| **Leg press** (máy) | Tựa lưng, kiểm soát biên độ tốt | Bắt đầu nông → sâu dần theo tiêu chí 24h |
-| **Box squat cao** | Hạn chế gập sâu, ghế "chặn" an toàn | Xuống ngang ghế, không sâu hơn |
-| **Leg extension nhẹ** | Không nén dọc, chỉ quad | Tải vừa, rep 12–15, đau ≤ 3 |
-| **Hip thrust** | Không tải nén gối | An toàn tuyệt đối cho OA gối |
-| **Đi bộ mặt phẳng** | Dịch khớp nhẹ, bơm nuôi sụn | Bắt đầu 10–15 phút, tăng dần |
-
-**Tránh tạm**: squat sâu, nhảy tiếp đất, chạy dài trên mặt cứng — ba việc đặt tải nén/lặp lớn nhất lên mặt khớp đang hẹp.`,
+      "heading": "Thoái hóa ảnh hưởng cả khớp",
+      "body": "Sụn, xương dưới sụn, màng hoạt dịch và các mô quanh khớp đều có thể thay đổi. Sụn khớp bình thường không có hệ thần kinh cảm giác như nhiều mô lân cận. Đau do đó không tăng tuyến tính theo mức hẹp khe trên phim. Khi tránh đứng lên nhiều tuần, cơ đùi ít có dịp tạo lực. Mỗi lần rời ghế có thể chiếm phần lớn hơn trong khả năng hiện tại, khiến chú càng ngại đứng. Tập tăng sức mạnh giúp cùng công việc trở nên tương đối nhẹ hơn, ngay cả khi phim chưa thay đổi. Đừng hứa sụn sẽ mọc lại nhờ một động tác.\n\n**Thoái hóa khớp**. Bệnh lý liên quan biến đổi nhiều thành phần của khớp, thường kèm đau khi hoạt động và cứng khớp. Hướng điều trị phụ thuộc nhiều vào triệu chứng và chức năng. Chú Bình được hướng dẫn rèn sức chân để dễ đi chợ hơn.\n\n**Cứng khớp**. Cảm giác khó bắt đầu hoặc khó đi hết chuyển động thường rõ sau lúc bất động. Thời điểm xuất hiện và thời gian kéo dài giúp nhận ra thay đổi bất thường. Chú cần vài bước chậm sau khi rời ghế xem tivi.\n\n**Bài tập trị liệu**. Vận động được lựa chọn theo đánh giá chuyên môn để cải thiện một vấn đề sức khỏe cụ thể. Huấn luyện viên hỗ trợ thực hiện trong giới hạn được giao. Chuyên viên chọn đứng lên từ ghế phù hợp với khó khăn của chú.\n\n**Sức bền tim phổi**. Khả năng duy trì hoạt động nhờ hệ hô hấp, tuần hoàn và cơ sử dụng oxy. Có thể rèn bằng nhiều hình thức tùy khả năng chịu lực ở chân. Chú đạp xe nhẹ khi chưa đi được hết quãng đường tới chợ."
     },
     {
-      heading: 'OA hông: mở ROM trước, tải sau',
-      body: `OA hông thường hạn chế **khép vào và xoay trong** trước khi hạn chế gập. Khách squat "chân rộng cho dễ" đôi khi là bản năng tránh ROM hông đang hẹp — không phải lựa chọn kỹ thuật.
-
-Chuỗi cho OA hông:
-
-1. **Mobility không tải**: 90/90 hip switch, hình chữ nhật kéo dãn hông, xoay hông nằm — mỗi buổi 3–5 phút.
-2. **Tải trong ROM có sẵn**: leg press với biên độ khách đạt được, hip thrust, kéo cáp qua hông (bài Hông & mông).
-3. **Tiến dần**: mỗi 2–4 tuần thử mở biên độ thêm 5–10° khi 24h sạch (bài Tiến trình phục hồi).
-
-OA hông nặng (ROM < 50% bình thường + đêm đau + khập khiễng) → tham khảo bác sĩ về khớp thay; PT vẫn giữ khách mạnh CHỜ đợi và hỗ trợ SAU mổ.`,
+      "heading": "Hai cách giải quyết cùng một chiếc ghế",
+      "body": "Nếu gối khó chịu ở đoạn thấp, thử ghế chắc cao hơn và cho phép dùng tay vịn. Tách việc đứng lên khỏi việc kiểm soát ngồi xuống; có người đứng được nhưng thả rơi ở đoạn cuối. Với hông, thử khoảng cách hai chân tự nhiên và hướng bàn chân dễ chịu. Nếu gập hông sâu gây đau bẹn, điều chỉnh chiều cao ghế trước khi thêm sức cản. Không cần ép xoay hông tới hết tầm rồi mới được rèn cơ. Viện Y tế và Chăm sóc Xuất sắc Anh (NICE) khuyến nghị cá nhân hóa tập sức mạnh tại chỗ và sức bền chung. Đi bộ từng chặng hoặc xe đạp có yên vừa tầm là những lựa chọn, không có máy nào bắt buộc cho tất cả.\n\n**Luyện hai việc khác nhau trên cùng chiếc ghế**\n\nĐể đứng lên, chú cần đưa trọng tâm từ vùng ghế và hai bàn chân sang vùng hai chân đỡ người. Quan sát bước **chuyển trọng lượng** khi chú đưa thân về trước. Nếu hai chân đặt quá xa, chú có thể phải lấy đà nhiều hơn. Thử dịch bàn chân về gần ghế trong phạm vi chú thấy dễ, giữ tay vịn nếu cần. Kiểm tra mặt ghế không trượt và bàn chân chạm sàn vững. Nếu đau bẹn tăng khi cúi, đừng yêu cầu chú rướn xa hơn để đạt dáng giống người làm mẫu.\n\nKhi ngồi lại, hỏi chú có cảm thấy an tâm ở đoạn gần chạm ghế không. **Kiểm soát pha hạ** đòi hỏi cơ hông và đùi tạo lực trong khi khớp gập dần. Nếu chú phải ngồi phịch ở đoạn thấp, ghế cao hơn và tay vịn giúp cắt bớt đoạn khó. Ghi chiều cao thật thay vì chỉ ghi tên ghế, vì nệm mềm sẽ lún khi chịu trọng lượng. Khi ghế ở nhà thấp hơn nhiều, gia đình có thể cùng chuyên viên xem cách bố trí chỗ ngồi chắc và thuận tiện hơn."
     },
     {
-      heading: 'Cặp đôi: giảm mỡ + kháng lực cho OA thừa cân',
-      body: `Con số đáng nói với khách OA gối thừa cân: **mỗi 1 kg cân giảm = ~4 kg tải off khớp gối mỗi bước đi** (nghiên cứu đo lực khớp). Giảm 5 kg = nhẹ hơn 20 kg cho gối.
-
-Ghép hai việc:
-
-- **Deficit nhẹ** (~10–15%, không gắt — bài Giảm mỡ thực hành) + protein đủ để cơ không mất.
-- **2 buổi kháng lực cho quad/glute** (bảng trên) + đi bộ ngắn tăng dần — cardio vừa phải, không chạy.
-
-Kỳ vọng thực tế 12 tuần: đau giảm 30–50%, đi xa hơn, đứng lên ghế nhẹ hơn — báo cáo bằng **bộ ba số**: bước chân, thời gian đi bộ, điểm đau 0–10.`,
+      "heading": "Cân nặng và kỳ vọng thực tế",
+      "body": "Với người sống cùng thừa cân hoặc béo phì muốn bàn về cân nặng, NICE cho biết giảm một phần cân nặng có thể giúp triệu chứng và chức năng; giảm 10% có thể lợi hơn 5%. Đây là so sánh lợi ích trung bình, không phải điều kiện để bắt đầu tập. Số liệu về lực tại gối trong một nghiên cứu đi bộ không thể chuyển thành phép nhân cố định cho mỗi kilôgam ở mọi khớp, mọi động tác. Hãy hỏi chú có muốn gặp chuyên gia dinh dưỡng không, đồng thời giữ lịch rèn chân. Nếu chú đang sụt cân ngoài ý muốn, ưu tiên đánh giá y tế thay vì đặt mục tiêu giảm tiếp.\n\n**Phân biệt dao động quen thuộc với diễn biến mới**\n\nHỏi khách mô tả một ngày điển hình trước khi đánh giá **đợt tăng triệu chứng**. Sáng nào cũng cần vài bước để đi tự nhiên khác với đột nhiên không thể đặt chân xuống đất. Hỏi vị trí có đổi không, có chấn thương mới, sốt, sưng nóng hoặc mất lực không. Nếu có điều bất thường, dừng và chuyển đánh giá thích hợp. Nếu biểu hiện quen thuộc, đã được hướng dẫn cách xử trí và vẫn trong giới hạn đó, chọn phần dễ nhất khách từng làm ổn. Không ép hoàn thành kế hoạch cũ để chứng minh vẫn còn khỏe.\n\nCùng khách **phân bổ hoạt động** cho ngày bận. Chọn một việc bắt buộc, một việc có thể chia nhỏ và một việc nhờ người khác hỗ trợ. Ví dụ, ngồi nghỉ ở giữa quãng đi trước khi mệt tới mức đổi dáng bước. Sau đó xem cách chia có giúp khách hoàn thành việc cần làm mà vẫn sinh hoạt được vào buổi tối không. Ngày dễ chịu hơn cũng không cần dồn bù toàn bộ việc đã bỏ. Nếu các đợt tăng xuất hiện dày hơn, kéo dài hơn hoặc mức hoạt động quen thuộc cứ giảm dần, gửi nhật ký cho chuyên viên để xem lại kế hoạch."
     },
+    {
+      "heading": "Thử đổi một chi tiết trong tình huống",
+      "body": "Nếu chú báo đi bộ được mười phút, hỏi đó là một lượt liên tục hay hai lượt năm phút có nghỉ. Cả hai đều đóng góp vào hoạt động trong ngày. Tuy nhiên, để băng qua đoạn đường không có ghế, cần biết chú có thể đi liền bao xa. Đừng tăng phần đường liên tục đúng ngày chú phải mua thêm đồ cho cả nhà.\n\nKhi gối và hông cùng khó chịu, ghi riêng vị trí cản trở từng việc. Đau bẹn khi ngồi ghế thấp và đau gối lúc bước xuống lề có thể cần hai thay đổi khác nhau. Chuyển thông tin này cho chuyên viên nếu một trong hai vùng ngày càng hạn chế.\n\n**Kiểm tra cách diễn giải.** Với ghi nhận “đi chợ được lâu hơn”, bạn có thể nói gì khi khách hỏi về ý nghĩa của kết quả? Chức năng đi lại tốt hơn dù chưa biết thay đổi cấu trúc. Nếu ghi thêm vào hồ sơ, hãy tách dữ kiện quan sát được khỏi lời giải thích còn cần kiểm tra.",
+      "image": "rehab-4-2-quyet-dinh.svg"
+    }
   ],
-  applyBox: `**Gian tập thực hành — buổi chân cho khách OA gối ổn định:**
-1. Leg press nông 3 × 12 (RIR 2–3, đau ≤ 3/10) — sâu dần theo tiêu chí.
-2. Hip thrust 3 × 10 — mông gánh, gối không nén.
-3. Leg extension nhẹ 2 × 15 — quad co, sụn không nén.
-4. Box squat cao (ngang ghế) 2 × 8 khi leg press đã đạt 2 tuần sạch.
-5. Đi bộ 15–20 phút mặt phẳng — tăng 5 phút mỗi tuần.`,
-  safetyBox:
-    'OA có flare-up (đau tăng đột ngột, sưng nóng): giảm tải về mức chỉ đi bộ + isometric quad 5–7 ngày, rồi quay lại từ nấc trước. Đêm đau tăng, locking (khớp kẹt không duỗi được), hoặc sưng to — khám bác sĩ trước khi tiếp tục.',
-  terms: [
+  "applyBox": "**Bài thực hành.** Dùng tuyến đi chợ làm mục tiêu. Ghi điểm quay về gần nhất, ghế nghỉ và việc sẽ nhờ người thân làm thay khi chú muốn kết thúc sớm.\n\n**Trình tự của ca minh họa**\n1. Xác định quãng đi chợ.\n2. Chọn ghế có tay vịn.\n3. Chia chặng đi bộ.\n4. Thử mang đồ sau.\n\n**Gợi ý trao đổi**\n> “Chú muốn đi một đoạn liền hay chia hai chặng? Buổi này mình thử cách chú thấy thuận tiện rồi xem chú còn đủ sức đứng lên khỏi ghế sau khi về nhà không.”\n\n**Phiếu theo dõi.** Ghi ba mục: đoạn đi liên tục; số lần cần nghỉ; khả năng đứng lên. Đánh dấu nơi có ghế để chú chủ động kết thúc chặng sớm. Khi ghi kết quả, phân biệt tự đi, có người đi cùng và phải nhờ người khác xách đồ.",
+  "safetyBox": "Khớp đột ngột sưng nóng, đau dữ dội, kèm sốt hoặc không chịu được trọng lượng cần khám khẩn. Đau hông mới sau ngã, nhất là khi khó đứng, cần loại trừ gãy xương trước khi thử đi. Không tự tăng thuốc giảm đau để hoàn thành kế hoạch.",
+  "terms": [
     {
-      en: 'Osteoarthritis (OA)',
-      vi: 'Thoái hoá khớp',
-      def: 'Bệnh khớp mạn: sụn mòn, khoảng khớp hẹp, xương cạnh mọc gai — phổ biến nhất gối và hông.',
+      "en": "Osteoarthritis",
+      "vi": "Thoái hóa khớp",
+      "def": "Bệnh lý liên quan biến đổi nhiều thành phần của khớp, thường kèm đau khi hoạt động và cứng khớp. Hướng điều trị phụ thuộc nhiều vào triệu chứng và chức năng.",
+      "example": "Chú Bình được hướng dẫn rèn sức chân để dễ đi chợ hơn.",
+      "aliases": [
+        "thoái hóa khớp"
+      ]
     },
     {
-      en: 'Quad strengthening for OA',
-      vi: 'Rèn quad cho OA',
-      def: 'Cơ đùi trước mạnh "hút" tải off mặt khớp — bằng chứng xếp kháng lực là điều trị đầu tiên.',
+      "en": "Joint stiffness",
+      "vi": "Cứng khớp",
+      "def": "Cảm giác khó bắt đầu hoặc khó đi hết chuyển động thường rõ sau lúc bất động. Thời điểm xuất hiện và thời gian kéo dài giúp nhận ra thay đổi bất thường.",
+      "example": "Chú cần vài bước chậm sau khi rời ghế xem tivi.",
+      "aliases": [
+        "cứng khớp"
+      ]
     },
     {
-      en: 'Joint offloading (1kg = 4kg)',
-      vi: 'Giảm tải khớp (1kg = 4kg)',
-      def: 'Mỗi 1 kg cân giảm bớt ~4 kg lực trên khớp gối mỗi bước — lý do giảm mỡ là thuốc cho OA.',
+      "en": "Therapeutic exercise",
+      "vi": "Bài tập trị liệu",
+      "def": "Vận động được lựa chọn theo đánh giá chuyên môn để cải thiện một vấn đề sức khỏe cụ thể. Huấn luyện viên hỗ trợ thực hiện trong giới hạn được giao.",
+      "example": "Chuyên viên chọn đứng lên từ ghế phù hợp với khó khăn của chú.",
+      "aliases": [
+        "bài tập trị liệu"
+      ]
     },
     {
-      en: 'Flare-up management',
-      vi: 'Xử lý đợt đau tăng',
-      def: 'OA có đợt tăng đột ngột: giảm về đi bộ + isometric 5–7 ngày, không nghỉ zero, quay từ nấc trước.',
+      "en": "Aerobic fitness",
+      "vi": "Sức bền tim phổi",
+      "def": "Khả năng duy trì hoạt động nhờ hệ hô hấp, tuần hoàn và cơ sử dụng oxy. Có thể rèn bằng nhiều hình thức tùy khả năng chịu lực ở chân.",
+      "example": "Chú đạp xe nhẹ khi chưa đi được hết quãng đường tới chợ.",
+      "aliases": [
+        "sức bền tim phổi"
+      ]
     },
     {
-      en: 'ROM-first approach (hip OA)',
-      vi: 'Ưu tiên ROM (OA hông)',
-      def: 'OA hông hạn chế khép/xoay trước: mở mobility không tải, rồi tải trong ROM có sẵn, tiến dần.',
+      "en": "Weight transfer",
+      "vi": "Chuyển trọng lượng",
+      "def": "Cơ thể phân bố lại lực giữa các điểm tiếp xúc để có thể nhấc một chân hoặc đổi hướng. Tay vịn tạo thêm điểm hỗ trợ khi cần.",
+      "example": "Khách đưa trọng lượng sang chân trụ trước khi nhấc chân kia lên bậc.",
+      "aliases": [
+        "chuyển trọng lượng"
+      ]
     },
+    {
+      "en": "Eccentric control",
+      "vi": "Kiểm soát pha hạ",
+      "def": "Cơ đang chịu lực dài ra có kiểm soát để hãm chuyển động do trọng lực hoặc tải ngoài. Khả năng nâng lên không bảo đảm khả năng hạ xuống êm.",
+      "example": "Khách đứng lên dễ nhưng phải dùng tay để ngồi xuống chậm.",
+      "aliases": [
+        "kiểm soát pha hạ"
+      ]
+    },
+    {
+      "en": "Symptom flare",
+      "vi": "Đợt tăng triệu chứng",
+      "def": "Đau hoặc cứng tăng rõ hơn nền thường ngày, có thể làm giảm tạm thời khả năng hoạt động. Cần hỏi dấu hiệu đi kèm trước khi cho rằng đây là dao động quen thuộc.",
+      "example": "Sau ngày đi nhiều, khách khó bắt đầu bước hơn mọi sáng.",
+      "aliases": [
+        "đợt tăng triệu chứng"
+      ]
+    },
+    {
+      "en": "Pacing",
+      "vi": "Phân bổ hoạt động",
+      "def": "Chia công việc thành phần vừa sức và bố trí nghỉ để tránh chu kỳ làm dồn rồi phải nghỉ dài. Kế hoạch cần linh hoạt theo phản ứng thực tế.",
+      "example": "Khách chia việc mua sắm thành hai chuyến ngắn thay vì đi liên tục cả buổi.",
+      "aliases": [
+        "phân bổ hoạt động"
+      ]
+    },
+    {
+      "en": "Joint space narrowing",
+      "vi": "Hẹp khe khớp",
+      "def": "Khoảng giữa các đầu xương trên phim X quang hẹp hơn dự kiến có thể liên quan tới biến đổi sụn và các cấu trúc khác. Dấu hiệu này không trực tiếp đo mức đau.",
+      "example": "Chú đi được xa hơn dù báo cáo cũ vẫn ghi hẹp khe khớp.",
+      "aliases": [
+        "hẹp khe khớp"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Vì sao kháng lực là điều trị ĐẦU TIÊN cho OA gối (trước cả thuốc giảm đau)?',
-      choices: [
-        'Vì thuốc không có tác dụng',
-        'Cơ quad mạnh "hút" tải off mặt khớp + vận động bơm dịch khớp nuôi sụn — bằng chứng RCT rõ rệt',
-        'Vì PT không kê được thuốc',
-        'Vì kháng lực đốt calo',
-      ],
-      answer: 1,
-      explain:
-        'Hướng dẫn quốc tế (OARSI, ACR) xếp exercise therapy là điều trị nền — cơ mạnh giảm tải trực tiếp, dịch khớp nuôi sụn qua vận động.',
-    },
-    {
-      q: 'Mỗi 1 kg cân giảm = bao nhiêu kg lực off khớp gối mỗi bước?',
-      choices: ['1 kg', '2 kg', '~4 kg', '10 kg'],
-      answer: 2,
-      explain:
-        'Nghiên cứu đo lực khớp gối cho thấy tỷ lệ ~4:1 — giảm 5 kg = nhẹ hơn ~20 kg cho gối mỗi bước đi cả ngày.',
-    },
-    {
-      q: 'Bài nào AN TOÀN NHẤT cho OA gối đang hơi đau?',
-      choices: [
-        'Squat sâu tạ đòn',
-        'Chạy bộ đường dài',
-        'Hip thrust — không nén gối, mông gánh',
-        'Nhảy hộp',
-      ],
-      answer: 2,
-      explain:
-        'Hip thrust không đặt nén dọc lên mặt khớp gối đang hẹp — vẫn rèn được mông và chuỗi sau cho đi đứng mạnh hơn.',
-    },
-    {
-      q: 'OA gối có "flare-up" (đau tăng, sưng). Xử lý đúng?',
-      choices: [
-        'Nghỉ tuyệt đối 2 tuần',
-        'Giảm về đi bộ + isometric quad 5–7 ngày, rồi quay lại từ nấc trước — không nghỉ zero',
-        'Tăng tạ để "vượt qua"',
-        'Chỉ dùng thuốc',
-      ],
-      answer: 1,
-      explain:
-        'Flare-up là tín hiệu tạm, không phải hỏng thêm — giảm về mức chịu được giữ mô quen vận động, quay lại từ nấc trước khi sạch 24h.',
-    },
-    {
-      q: 'OA hông thường hạn chế hướng ROM nào TRƯỚC?',
-      choices: [
-        'Gập hông (đưa đùi lên)',
-        'Khép vào và xoay trong — khách squat "rộng cho dễ" là đang tránh đúng hướng này',
-        'Duỗi hông (đẩy về sau)',
-        'Không hạn chế',
-      ],
-      answer: 1,
-      explain:
-        'OA hông thu hẹp khép/xoay trước — mở mobility không tải trước, rồi tải trong ROM có sẵn (bài Khớp & hành động khớp).',
-    },
+      "file": "rehab-4-2-quyet-dinh.svg",
+      "caption": "Đọc từ trên xuống: xác định quãng đi chợ → chọn ghế có tay vịn → chia chặng đi bộ → thử mang đồ sau. Cột phải là ba mục cần đối chiếu.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: ['quadriceps', 'gluteus-maximus', 'gluteus-medius', 'adductor-magnus'],
-    exercises: ['leg-press', 'hip-thrust', 'leg-extension', 'walking-lunge'],
-    calculators: ['tdee', 'calories'],
-    conditions: ['knee_pain'],
-    evidence: [],
+  "quiz": [
+    {
+      "q": "Khách chưa giảm cân có cần đợi mới tập sức mạnh?",
+      "choices": [
+        "Chỉ tập sau khi phim bình thường",
+        "Bắt buộc hết cứng hoàn toàn mới tập",
+        "Bắt đầu vận động phù hợp khi đủ điều kiện",
+        "Chờ giảm đúng 10% mới đi bộ"
+      ],
+      "answer": 2,
+      "explain": "Tập có lợi cho chức năng ngay cả khi cân nặng chưa đổi. Đặt giảm cân làm điều kiện có thể kéo dài thời gian ít vận động."
+    },
+    {
+      "q": "“Chuyên viên chọn đứng lên từ ghế phù hợp với khó khăn của chú.” Khái niệm nào sát nhất với ví dụ này?",
+      "choices": [
+        "Sức bền tim phổi",
+        "Bài tập trị liệu",
+        "Thoái hóa khớp",
+        "Cứng khớp"
+      ],
+      "answer": 1,
+      "explain": "Vận động được lựa chọn theo đánh giá chuyên môn để cải thiện một vấn đề sức khỏe cụ thể. Huấn luyện viên hỗ trợ thực hiện trong giới hạn được giao."
+    },
+    {
+      "q": "Từ dữ kiện “đi chợ được lâu hơn”, cách diễn giải nào phù hợp nhất?",
+      "choices": [
+        "Chức năng đi lại tốt hơn dù chưa biết thay đổi cấu trúc",
+        "Sụn chắc chắn đã dày lại",
+        "Có thể bỏ thuốc ngay sau chuyến đi",
+        "Chỉ phim chụp mới cho biết có tiến bộ"
+      ],
+      "answer": 0,
+      "explain": "Chức năng đi lại tốt hơn dù chưa biết thay đổi cấu trúc. Quãng đi phản ánh nhiều yếu tố như sức cơ, thể lực và cách nghỉ; muốn biết cấu trúc cần đánh giá khác."
+    },
+    {
+      "q": "Tình huống nào minh họa rõ nhất cho phân bổ hoạt động?",
+      "choices": [
+        "Khách đưa trọng lượng sang chân trụ trước khi nhấc chân kia lên bậc.",
+        "Khách đứng lên dễ nhưng phải dùng tay để ngồi xuống chậm.",
+        "Sau ngày đi nhiều, khách khó bắt đầu bước hơn mọi sáng.",
+        "Khách chia việc mua sắm thành hai chuyến ngắn thay vì đi liên tục cả buổi."
+      ],
+      "answer": 3,
+      "explain": "Chia công việc thành phần vừa sức và bố trí nghỉ để tránh chu kỳ làm dồn rồi phải nghỉ dài. Kế hoạch cần linh hoạt theo phản ứng thực tế."
+    },
+    {
+      "q": "Một đồng nghiệp hỏi cách hiểu “Osteoarthritis” (thoái hóa khớp). Bạn chọn giải thích nào?",
+      "choices": [
+        "Vận động được lựa chọn theo đánh giá chuyên môn để cải thiện một vấn đề sức khỏe cụ thể.",
+        "Khả năng duy trì hoạt động nhờ hệ hô hấp, tuần hoàn và cơ sử dụng oxy.",
+        "Bệnh lý liên quan biến đổi nhiều thành phần của khớp, thường kèm đau khi hoạt động và cứng khớp.",
+        "Cảm giác khó bắt đầu hoặc khó đi hết chuyển động thường rõ sau lúc bất động."
+      ],
+      "answer": 2,
+      "explain": "Bệnh lý liên quan biến đổi nhiều thành phần của khớp, thường kèm đau khi hoạt động và cứng khớp. Hướng điều trị phụ thuộc nhiều vào triệu chứng và chức năng. Chú Bình được hướng dẫn rèn sức chân để dễ đi chợ hơn."
+    }
+  ],
+  "related": {
+    "muscles": [
+      "quadriceps",
+      "gluteus-maximus",
+      "gluteus-medius",
+      "adductor-magnus"
+    ],
+    "exercises": [
+      "leg-press",
+      "hip-thrust",
+      "leg-extension",
+      "walking-lunge"
+    ],
+    "calculators": [
+      "tdee",
+      "calories"
+    ],
+    "conditions": [
+      "knee_pain"
+    ],
+    "evidence": []
   },
-  sources: [
+  "sources": [
     {
-      label: "ACSM's Guidelines — Exercise & osteoarthritis (cite-only)",
-      url: 'https://www.acsm.org/education-resources/books-and-multimedia-resources',
-      license: 'cite-only',
+      "label": "NICE NG226 — Thoái hóa khớp: vận động và quản lý cân nặng",
+      "url": "https://www.nice.org.uk/guidance/ng226/chapter/Recommendations",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'OpenStax Anatomy & Physiology — Synovial joints (cite-only)',
-      url: 'https://openstax.org/books/anatomy-and-physiology/pages/9-1-classification-of-joints',
-      license: 'CC BY-NC-SA 4.0 (cite-only)',
+      "label": "NHS — Đau gối và dấu hiệu cần khám khẩn",
+      "url": "https://www.nhs.uk/conditions/knee-pain/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
-  ],
+    {
+      "label": "NHS — Đau hông ở người lớn",
+      "url": "https://www.nhs.uk/conditions/hip-pain/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    }
+  ]
 };

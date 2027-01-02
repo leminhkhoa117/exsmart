@@ -10,7 +10,9 @@ import { markLessonProgress } from '../../../api/curriculum.js';
 import { createFlashcard } from '../../../api/learning.js';
 import { createTerm } from '../../../api/summaries.js';
 import { getErrorMessage } from '../../../api/client.js';
+import GlossaryText from '../../../components/research/GlossaryText.jsx';
 import { bookMeta } from './bookMeta.js';
+import { buildBookGlossary } from './bookGlossary.js';
 
 function CompleteButton({ slug, completed }) {
   const queryClient = useQueryClient();
@@ -56,7 +58,10 @@ function BookTerms({ terms, color }) {
       let skipped = 0;
       for (const term of terms) {
         try {
-          await createFlashcard({ front: `${term.en} — ${term.vi}`, back: term.def });
+          await createFlashcard({
+            front: `${term.en} — ${term.vi}`,
+            back: term.example ? `${term.def}\nVí dụ: ${term.example}` : term.def,
+          });
           created += 1;
         } catch (err) {
           if (err?.response?.status === 409) skipped += 1;
@@ -123,6 +128,9 @@ function BookTerms({ terms, color }) {
             {error}
           </Alert>
         )}
+        <p className="book-text-muted mt-1.5 text-[12px] leading-relaxed">
+          Rê chuột hoặc chạm vào từ gạch chân trong bài để mở giải thích nhanh, ví dụ và lưu vào từ điển.
+        </p>
       </div>
       {terms.map((term) => (
         <div key={term.en} className="book-keep book-term-row group">
@@ -143,6 +151,11 @@ function BookTerms({ terms, color }) {
             </button>
           </div>
           <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-600 dark:text-slate-300">{term.def}</p>
+          {term.example && (
+            <p className="mt-1 rounded-lg bg-[#b79cff]/15 px-2.5 py-1.5 text-[12px] italic leading-relaxed text-slate-600 dark:text-slate-300">
+              Ví dụ: {term.example}
+            </p>
+          )}
         </div>
       ))}
     </>
@@ -167,6 +180,7 @@ export default function BookLessonFlow({ mod, unit, detail, treeLesson }) {
   }, [lesson]);
 
   const learningMeta = useMemo(() => lessonLearningMeta(lesson), [lesson]);
+  const glossary = useMemo(() => buildBookGlossary(lesson.slug, lesson.terms), [lesson.slug, lesson.terms]);
 
   return (
     <>
@@ -176,7 +190,11 @@ export default function BookLessonFlow({ mod, unit, detail, treeLesson }) {
           <span className="opacity-60"> · Bài {unit.orderInChapter}/{unit.countInChapter}</span>
         </p>
         <h1 className="book-title mt-2">{lesson.title}</h1>
-        {lesson.subtitle && <p className="book-lede mt-2.5">{lesson.subtitle}</p>}
+        {lesson.subtitle && (
+          <p className="book-lede mt-2.5">
+            <GlossaryText text={lesson.subtitle} glossary={glossary} />
+          </p>
+        )}
         <div className="book-lesson-meta mt-3.5">
           <span className="inline-flex items-center gap-1">
             <Icon name="clock" className="h-3.5 w-3.5" />
@@ -206,7 +224,9 @@ export default function BookLessonFlow({ mod, unit, detail, treeLesson }) {
               <span className="mt-[3px] shrink-0 font-mono text-[10.5px] font-bold tabular-nums text-slate-500 dark:text-slate-400">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <span className="text-[13.5px] leading-relaxed text-slate-700 dark:text-slate-200">{objective}</span>
+              <span className="text-[13.5px] leading-relaxed text-slate-700 dark:text-slate-200">
+                <GlossaryText text={objective} glossary={glossary} />
+              </span>
             </li>
           ))}
         </ol>
@@ -221,7 +241,9 @@ export default function BookLessonFlow({ mod, unit, detail, treeLesson }) {
             <h2 className="book-h2">{section.heading}</h2>
           </div>
           <div className={clsx('book-section-body', index === 0 && 'book-dropcap')}>
-            <BookMarkdown className="book-md">{section.body}</BookMarkdown>
+            <BookMarkdown className="book-md" glossary={glossary}>
+              {section.body}
+            </BookMarkdown>
             {section.imageUrl && (
               <LessonImage eager image={imageByFile.get(section.image) || { url: section.imageUrl }} />
             )}
@@ -238,7 +260,9 @@ export default function BookLessonFlow({ mod, unit, detail, treeLesson }) {
             <h2 className="book-h2">Áp dụng vào phòng tập</h2>
           </div>
           <div className="mt-2.5">
-            <BookMarkdown className="book-md">{lesson.applyBox}</BookMarkdown>
+            <BookMarkdown className="book-md" glossary={glossary}>
+              {lesson.applyBox}
+            </BookMarkdown>
           </div>
         </section>
       )}
@@ -250,7 +274,9 @@ export default function BookLessonFlow({ mod, unit, detail, treeLesson }) {
             Lưu ý an toàn &amp; ranh giới chuyên môn
           </h2>
           <div className="mt-2">
-            <BookMarkdown compact>{lesson.safetyBox}</BookMarkdown>
+            <BookMarkdown compact glossary={glossary}>
+              {lesson.safetyBox}
+            </BookMarkdown>
           </div>
         </aside>
       )}

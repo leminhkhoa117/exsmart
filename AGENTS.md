@@ -14,7 +14,7 @@ Rules:
 
 ## Backend Rust (rewrite/backend)
 
-- server/ la crate Rust pt-brain-server (Axum 0.8 + driver mongodb 3.11), giu nguyen MongoDB va database hien tai.
+- server/ la crate Rust exsmart-server (Axum 0.8 + driver mongodb 3.11), giu nguyen MongoDB va database hien tai.
 - May dev khong co linker MSVC nen cargo chay trong Docker: lenh gate duy nhat la scripts/verify.ps1 (hoac npm run verify).
 - Index tao idempotent luc khoi dong trong server/src/db.rs; unique index drift thi fail-fast.
 - Contract sinh tu dong: cargo run -p xtask (trong container) sinh contract/schemas/*.json va client/src/api/generated/*.ts; commit ca file sinh, gate kiem tra freshness.

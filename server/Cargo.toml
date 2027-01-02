@@ -1,5 +1,5 @@
 [package]
-name = "pt-brain-server"
+name = "exsmart-server"
 version = "0.1.0"
 edition = "2021"
 
@@ -27,9 +27,11 @@ sha2 = "0.10"
 base64 = "0.22"
 reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "stream", "form", "charset", "http2"] }
 pdf-extract = "0.12"
+ttf-parser = "0.25.1"
 lopdf = "0.39"
 printpdf = "0.7"
 futures-util = "0.3"
+regex = "1"
 
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }

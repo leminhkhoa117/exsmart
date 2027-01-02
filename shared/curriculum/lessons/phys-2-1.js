@@ -1,199 +1,232 @@
-/**
- * Ba hệ năng lượng: vì sao sprint khác marathon.
- *
- * Nguồn: OpenStax A&P (cite-only), Kenney/Wilmore — Physiology of Sport and
- * Exercise (cite-only), ISSN creatine position stand (đã kiểm chứng).
- */
 export default {
-  slug: 'phys-2-1',
-  module: 'phys',
+  slug: "phys-2-1",
+  module: "phys",
   chapter: 2,
-  chapterTitle: 'Hệ năng lượng',
+  chapterTitle: "Hệ năng lượng",
   order: 1,
-  title: 'Ba hệ năng lượng: đọc đúng "đồng hồ đốt nhiên liệu" của cơ thể',
-  subtitle:
-    'Phosphagen cho cú nổ 10 giây, glycolytic cho cữ 2 phút, oxidative cho mọi thứ dài hơn — và cả ba luôn chạy cùng nhau.',
-  minutes: 12,
+  title: "Ba hệ năng lượng: cơ tái tạo ATP khi tăng tốc và hồi phục thế nào?",
+  subtitle: "Kết nối phản ứng phosphocreatin, đường phân và chuyển hóa oxy hóa với sự thay đổi công suất khi tăng tốc, đạp đều và nghỉ giữa các lượt.",
+  minutes: 18,
   objectives: [
-    'Giải thích ATP là "đồng tiền năng lượng" duy nhất cơ co sử dụng và vì sao dự trữ trong cơ chỉ đủ vài giây.',
-    'Gọi tên 3 hệ năng lượng kèm thời gian chủ đạo và đặc điểm công suất của mỗi hệ.',
-    'Hiểu lactate là nhiên liệu được tái sử dụng, không phải "chất độc gây mệt" — và ngưỡng lactate nghĩa là gì.',
-    'Chọn thời gian nghỉ giữa set và cấu trúc cardio dựa trên hệ năng lượng mục tiêu.',
+    "Giải thích vai trò của adenosine triphosphate và luân chuyển ATP trong tình huống của bài.",
+    "Dùng đúng hai thuật ngữ: phosphocreatin và enzym creatine kinase.",
+    "Liên hệ đường phân với glycogen cơ qua một ví dụ cụ thể.",
+    "Nêu ý nghĩa thực hành của phosphoryl hóa oxy hóa và hệ phosphagen.",
+    "Thiết kế phép so sánh để so sánh tác dụng của thời gian nghỉ."
   ],
   sections: [
     {
-      heading: 'ATP: đồng tiền duy nhất của cơ',
-      body: `Mọi chuyển động — từ nhấc ly cà phê tới cú snatch tối đa — cơ đều phải **nạp năng lượng bằng ATP (adenosine triphosphate)**. Cắt đứt một nhóm phosphate của ATP giải phóng năng lượng cho đầu cơ (myosin) kéo sợi actin; ATP còn cần để **thả** đầu cơ ra nữa.
-
-Vấn đề: lượng ATP trong cơ tại một thời điểm chỉ đủ cho **vài giây** công suất tối đa. Cơ thể không thể tích trữ nhiều ATP, nên nó phải **tái tạo ATP liên tục** từ 3 đường, mỗi đường có tốc độ và "dung tích bình xăng" khác nhau. Sức mạnh = tốc độ tái tạo ATP; sức bền = khả năng duy trì tốc độ đó.`,
-      image: 'phys-2-1-atp.svg',
+      heading: "Tại sao cơ cần tái tạo năng lượng liên tục?",
+      body: "Khách đạp xe tăng tốc tốt ở lượt đầu rồi giảm công suất ở các lượt sau. Các con đường tái tạo năng lượng chồng lấp ngay từ đầu.\n\nTrong một lần đạp, các đầu myosin phải tách khỏi actin rồi được chuẩn bị cho lượt kéo mới. Bơm ion cũng làm việc để đưa canxi trở về kho và duy trì chênh lệch ion qua màng. Các công việc này đều đòi hỏi năng lượng ngay tại tế bào. Thức ăn còn trong ruột không thể trực tiếp làm đầu myosin chuyển động.\n\n**ATP (adenosine triphosphate, phân tử mang năng lượng)**. Phân tử có ba nhóm phosphat, khi thủy phân có thể cung cấp năng lượng tự do cho hoạt động tế bào. Lượng có sẵn trong cơ nhỏ so với nhu cầu khi gắng sức. Ngay cả lúc giữ bàn đạp đứng yên có lực, cơ vẫn sử dụng ATP.\n\n**ATP turnover (luân chuyển ATP)**. Quá trình sử dụng và tái tổng hợp ATP liên tục trong tế bào. Nồng độ có thể ít thay đổi dù tốc độ sử dụng tăng rất mạnh. Tăng công suất trên xe đạp làm tăng nhu cầu tái tạo ATP trong cơ đang làm việc.\n\nSự khác nhau giữa tốc độ tái tạo và tổng lượng có thể cung cấp giải thích vì sao công suất đỉnh rất khó duy trì.",
+      image: "phys-2-1-atp.svg"
     },
     {
-      heading: 'Hệ 1 — Phosphagen (ATP–PCr): cú nổ 10 giây',
-      body: `Trong cơ còn lưu **phosphocreatine (PCr)** — một "pin dự phòng" phosphate gắn sẵn. Khi ATP cạn, enzyme creatine kinase chuyển phosphate từ PCr sang ADP để tạo ATP ngay lập tức, **không cần oxy, chỉ một bước phản ứng**.
-
-Đặc tính: công suất **cao nhất** của cả 3 hệ nhưng bình rất nhỏ — tối đa cho cữ **~10 giây** hết sức (sprint 100 m, cú jump, set 1–3 rep tạ tối đa). Sau đó cần phút để "nạp lại PCr".
-
-Đây là hệ mà supplement **creatine** tác động vào: tăng dự trữ PCr ~20–40% giúp cữ tốc-độ-lực lặp lại nhiều hơn (chi tiết trong bài Supplement của module Dinh dưỡng).`,
+      heading: "Lượt tăng tốc đầu tiên lấy phosphat ở đâu?",
+      body: "Sau thủy phân, ATP thường để lại ADP (adenosine diphosphate) và phosphat vô cơ. Một hợp chất dự trữ trong cơ có thể chuyển nhanh một nhóm phosphat cho ADP. Phản ứng cần ít bước nên đáp ứng rất nhanh khi công suất tăng, nhưng lượng chất cho phosphat có hạn. Trong lúc nghỉ, chiều phản ứng có thể đảo lại.\n\n**Phosphocreatine (phosphocreatin)**. Hợp chất giàu năng lượng thường viết tắt là PCr, dự trữ trong cơ. Nó cho nhóm phosphat để tái tạo ATP nhanh khi nhu cầu tăng đột ngột. Khi xe vừa bắt đầu tăng tốc, dự trữ phosphocreatin góp phần đáp ứng công suất cao.\n\n**Creatine kinase (enzym creatine kinase)**. Enzym xúc tác chuyển nhóm phosphat thuận nghịch giữa hệ creatin và các nucleotide adenin. Chiều phản ứng phụ thuộc điều kiện chuyển hóa tại chỗ. Trong đoạn nghỉ, phản ứng theo chiều tạo lại PCr giúp chuẩn bị cho lần tăng tốc sau.\n\nTên hệ năng lượng chỉ con đường góp sức nổi bật. Không có thời điểm đúng mười giây mà phản ứng trên đồng loạt dừng ở mọi sợi."
     },
     {
-      heading: 'Hệ 2 — Glycolytic: cữ 10 giây đến 2 phút',
-      body: `Khi cữ kéo dài hơn PCr gánh được, cơ bẻ gãy **glucose/glycogen** (carb dự trữ trong cơ) qua đường phân giải (glycolysis) để tạo ATP nhanh, **không cần oxy**.
-
-Đặc tính: công suất cao hơn một chút và bình to hơn phosphagen, nhưng sản phẩm phụ **lactate + proton tích luỹ** làm môi trường cơ chua dần — bạn cảm giác nóng rát, giảm lực. Cữ điển hình: **~10 giây tới ~2 phút** (sprint 400 m, set 8–15 rep tới cạn, HIIT 30 giây/tiếng).
-
-**Sửa một hiểu lầm lớn:** lactate không phải "chất độc". Lactate là **nhiên liệu**: cơ và tim đốt nó làm năng lượng, gan tái tạo nó thành glucose (vòng Cori). Vấn đề của mệt mỏi là môi trường acid đi kèm sự tích luỹ và tín hiệu não-trung ương, không phải bản thân lactate. "Ngưỡng lactate" (lactate threshold) là mức cường độ mà lactate bắt đầu dồn nhanh hơn cơ thể dọn — mốc vàng để chia vùng tập cardio.`,
+      heading: "Khi dòng phân giải đường tăng nhanh",
+      body: "Glucose từ máu hoặc nguyên liệu từ kho carbohydrate trong cơ đi qua nhiều bước ở dịch tế bào để tạo pyruvat. Một số bước tạo ATP trực tiếp. Chuyển pyruvat thành lactat giúp tái tạo dạng chất nhận electron cần để dòng phản ứng tiếp tục. Quá trình này vẫn diễn ra khi cơ nhận được oxy.\n\n**Glycolysis (đường phân)**. Chuỗi phản ứng chuyển glucose thành pyruvat và tạo một lượng ATP ròng. Bản thân chuỗi này không cần dùng oxy trực tiếp nhưng có thể cung cấp nguyên liệu cho ty thể. Khi khách tăng tốc giữa buổi đạp dài, tốc độ đường phân có thể tăng.\n\n**Glycogen (glycogen cơ)**. Dạng dự trữ nhiều đơn vị glucose nối thành chuỗi phân nhánh trong sợi cơ. Nó cung cấp nguyên liệu tại chỗ khi nhu cầu sử dụng carbohydrate tăng. Hai buổi dùng nhiều cơ chân gần nhau có thể cùng dựa vào kho glycogen cơ.\n\nCảm giác nóng ở chân chịu ảnh hưởng của nhiều biến đổi trong cơ. Nó không phải dụng cụ định lượng lactat và cũng không báo hiệu đau muộn hôm sau."
     },
     {
-      heading: 'Hệ 3 — Oxidative: mọi thứ dài hơn 2 phút',
-      body: `Từ ~2 phút trở lên, phần năng lượng lớn nhất đến từ **phân giải oxy hóa (oxidative system)**: đốt carb và chất béo **cùng oxy** trong ty thể. Công suất thấp nhất nhưng bình "vô tận" (chất béo dự trữ hàng chục nghìn kcal) và không tích phế độc chua.
-
-Đặc tính: duy trì mãi được ở cường độ vừa — đi bộ, chạy dài, đạp xe bền. Đây là **nền móng của mọi hệ**: cả khách tập tạ lẫn vận động viên sprint vẫn cần base aerobic để hồi phục giữa set, giữa buổi và để "tống" lactate đi đốt.
-
-Ba hệ **không bật/tắt rời rạc** — cả ba luôn chạy đồng thời, chỉ **tỷ lệ đóng góp** thay đổi theo cường độ và thời gian. Sprint 6 giây vẫn có chút oxidative; marathon vẫn đốt chút phosphagen mỗi lúc băng đường đông người.`,
+      heading: "Oxy hỗ trợ cả đoạn làm việc lẫn đoạn nghỉ",
+      body: "Trong ty thể, sản phẩm từ chuyển hóa đường và chất béo cung cấp electron cho chuỗi vận chuyển. Năng lượng được dùng để tạo chênh lệch proton qua màng trong. Dòng proton trở về qua enzym tổng hợp ATP giúp gắn phosphat vào ADP. Oxy nhận electron ở cuối chuỗi, cho phép quá trình tiếp tục.\n\n**Oxidative phosphorylation (phosphoryl hóa oxy hóa)**. Cơ chế tạo ATP dựa vào chênh lệch proton do chuỗi vận chuyển electron hình thành. Nó góp phần quan trọng khi vận động kéo dài và trong hồi phục. Đạp chậm giữa các lượt nhanh vẫn cần chuyển hóa oxy hóa để cung cấp ATP.\n\n**Phosphagen system (hệ phosphagen)**. Hệ cung cấp năng lượng tức thời dựa vào ATP có sẵn và phản ứng của PCr. Công suất tái tạo nhanh đi cùng dung lượng dự trữ hạn chế. Một lần bật ngắn dựa nhiều vào hệ phosphagen nhưng các hệ khác vẫn tham gia.\n\nChuyển hóa oxy hóa đã góp sức trong các lượt ngắn. Phần đóng góp tương đối thay đổi theo công suất, độ dài lượt và trạng thái hồi phục trước đó.\n\nCông suất giảm ở lần tăng tốc sau không cho biết chính xác còn bao nhiêu PCr trong cơ. Mức cản, nhịp đạp, chiến lược phân phối sức và thời gian nghỉ đều ảnh hưởng kết quả. Hãy dùng dữ liệu để điều chỉnh buổi đạp trước khi thử suy ra nguyên nhân ở cấp phân tử."
     },
     {
-      heading: 'Hệ quả trực tiếp lên giáo án của bạn',
-      body: `**Nghỉ giữa set theo mục tiêu:**
-
-| Mục tiêu | Hệ chịu tải chính | Nghỉ gợi ý |
-| --- | --- | --- |
-| Sức mạnh tối đa (1–3 rep) | Phosphagen | 2–5 phút để nạp lại PCr |
-| Tăng cơ (6–12 rep gần cạn) | Phosphagen + glycolytic | 1–3 phút |
-| Sức bền cơ (15+ rep) | Glycolytic + oxidative | 30 giây–1 phút |
-
-**Chọn cardio:** HIIT 20–40 giây/cữ đánh mạnh glycolytic + ngưỡng lactate; steady state Zone 2 xây base oxidative. Khách mới nên ưu tiên base trước — nền oxy hóa tốt giúp mọi bài khác mệt ít hơn.
-
-**Giải thích cho khách bằng hình ảnh đơn giản:** phosphagen là "tiền mặt trong túi", glycolytic là "thẻ tín dụng trả nhanh", oxidative là "lương chuyển khoản" — chậm nhưng không bao giờ cạn.`,
+      heading: "Cùng một chiếc xe, ba cách đọc nỗ lực",
+      body: "Trên xe đạp có hiển thị công suất, một người giữ 100 oát bằng cách đạp đều với mức cản nhẹ. Người khác cũng tạo 100 oát nhưng quay chậm hơn và dùng lực lớn hơn mỗi vòng. Đây là ví dụ tính chất công việc bên ngoài vẫn giống ở một mặt nhưng khác ở mặt khác. Công suất cơ học bằng mômen quay nhân tốc độ góc; khi tốc độ góc giảm, muốn giữ công suất phải tăng mômen trung bình.\n\nNếu đang so hai lượt của cùng khách, ghi cả nhịp đạp, chiều cao yên và cách chọn mức cản. Yên thay đổi làm góc hông và gối thay đổi. Đứng lên khỏi yên cho phép dùng trọng lượng thân theo cách khác. Một lần đạp được nhiều oát hơn nhờ đổi hẳn tư thế vẫn là thành tích có thật, nhưng không trả lời được câu hỏi cơ thể phản ứng thế nào với cùng bài cũ.\n\nTiếp theo, đặt số đo công suất cạnh nhịp thở và cảm giác ở chân. Nếu chân mỏi rõ trong khi khách còn nói chuyện được, hãy kiểm tra xem họ có vô tình để mức cản cao và quay rất chậm không. Nếu thở gấp trong khi chân còn nhẹ, xem lại độ dài đoạn vừa thực hiện và phần khởi động. Không có biểu hiện riêng lẻ nào cho phép chia chính xác bao nhiêu phần trăm năng lượng đến từ từng con đường chuyển hóa."
     },
+    {
+      heading: "Phân tích một chuỗi làm việc xen nghỉ",
+      body: "Giả sử người đã quen đạp xe thực hiện các đoạn tăng tốc ngắn dưới mức tối đa. Mỗi đoạn được xen bằng đạp rất nhẹ, đủ để họ lấy lại khả năng kiểm soát. Đừng chỉ ghi công suất cao nhất. Một đỉnh rất cao ở đầu đoạn rồi tụt nhanh khác với đường công suất thấp hơn đôi chút nhưng giữ đều tới cuối. Nếu mục tiêu là lặp lại tốc độ, bạn cần xem cả mức tụt giữa các đoạn lẫn diễn biến trong từng đoạn.\n\nLấy ví dụ số học: công suất trung bình ba đoạn cùng thời lượng lần lượt là 200, 190 và 170 oát. Đoạn cuối thấp hơn đầu 30 oát, tức 15% nếu lấy 200 làm mẫu số. Đây là phép mô tả dữ liệu giả định, không phải ngưỡng phải dừng. Trước khi giải thích bằng khả năng phục hồi, kiểm tra xem người tập có xuất phát quá nhanh hoặc xe có đổi chế độ cản tự động hay không.\n\nỞ lần tập tương đương tiếp theo, nếu muốn khảo sát tác dụng của nghỉ, chỉ kéo dài đoạn đạp nhẹ và giữ mục tiêu công suất đầu như cũ. Nếu các đoạn sau ổn định hơn, bạn đã có căn cứ thực hành để chọn khoảng nghỉ cho nhiệm vụ đó. Vẫn không thể kết luận dự trữ trong cơ đã hồi lại hoàn toàn. Cảm giác dễ thở hơn, khả năng tạo lực và phục hồi các chất dự trữ không nhất thiết diễn ra cùng nhịp."
+    }
   ],
-  applyBox: `**Gian tập thực hành — thiết kế nghỉ theo hệ năng lượng:**
-1. Buổi sức mạnh 1–3 rep: đồng hồ nghỉ 3 phút thật sự (khách hay đọc mạng 90 giây rồi vào — thưa hết công suất phosphagen).
-2. Buổi tăng cơ: nghỉ 90 giây–2 phút; quan sát rep cuối mỗi set không rơi quá 1–2 rep so với set đầu.
-3. Cardio cho khách giảm mỡ: 2 buổi Zone 2 (nói được câu trọn vẹn khi chạy) + 1 buổi HIIT sau khi có base ≥ 4 tuần.
-4. Test nhanh với máy đo nhịp tim: sau cữ glycolytic, HR hồi về Zone 2 trong < 2 phút là dấu hiệu base aerobic ổn.`,
+  applyBox: "**So sánh tác dụng của thời gian nghỉ**\n\n1. **Chuẩn bị lượt thử.** Chọn mức cản và nhịp đạp quen, không yêu cầu nước rút tối đa. Ghi công suất trung bình thay vì chỉ chép đỉnh. So hai lượt có cùng thời gian làm việc, khác khoảng nghỉ và giữ nguyên cách đạp trong đoạn nhẹ.\n2. **Quan sát.** Giữ đoạn tăng tốc quen thuộc nhưng cho thêm thời gian đạp rất nhẹ. Câu hỏi cần trả lời là: công suất ở cuối lượt có gần với đầu lượt hơn không? So công suất đầu và cuối mỗi đoạn theo cùng một đơn vị. Đừng so công suất đỉnh của đoạn trước với số trung bình của đoạn sau.\n3. **Trao đổi với khách.** “Em giữ cùng mức cản để mình xem phần nghỉ thay đổi được gì.” Hỏi khách điều gì dễ hơn, điều gì khó hơn. Dùng một câu mô tả kết quả có kèm điều kiện để người hướng dẫn khác tái hiện được lượt thử ở buổi sau.",
   terms: [
     {
-      en: 'ATP',
-      vi: 'Adenosine triphosphate',
-      def: 'Đơn vị năng lượng duy nhất cơ sử dụng; dự trữ tại chỗ chỉ đủ vài giây nên phải tái tạo liên tục.',
+      en: "ATP",
+      vi: "Phân tử mang năng lượng ATP",
+      def: "Phân tử có ba nhóm phosphat, khi thủy phân có thể cung cấp năng lượng tự do cho hoạt động tế bào. Lượng có sẵn trong cơ nhỏ so với nhu cầu khi gắng sức.",
+      example: "Ngay cả lúc giữ bàn đạp đứng yên có lực, cơ vẫn sử dụng ATP.",
+      aliases: [
+        "adenosine triphosphate"
+      ]
     },
     {
-      en: 'Phosphocreatine (PCr)',
-      vi: 'Phosphocreatine',
-      def: '"Pin phosphate" dự phòng trong cơ; tái tạo ATP cực nhanh cho cữ ~10 giây — đích tác động của supplement creatine.',
+      en: "ATP turnover",
+      vi: "Luân chuyển ATP",
+      def: "Quá trình sử dụng và tái tổng hợp ATP liên tục trong tế bào. Nồng độ có thể ít thay đổi dù tốc độ sử dụng tăng rất mạnh.",
+      example: "Tăng công suất trên xe đạp làm tăng nhu cầu tái tạo ATP trong cơ đang làm việc.",
+      aliases: [
+        "luân chuyển ATP"
+      ]
     },
     {
-      en: 'Glycolysis',
-      vi: 'Phân giải đường',
-      def: 'Đường bẻ glucose/glycogen tạo ATP không cần oxy; gánh cữ ~10 giây đến 2 phút.',
+      en: "Phosphocreatine",
+      vi: "Phosphocreatin",
+      def: "Hợp chất giàu năng lượng thường viết tắt là PCr, dự trữ trong cơ. Nó cho nhóm phosphat để tái tạo ATP nhanh khi nhu cầu tăng đột ngột.",
+      example: "Khi xe vừa bắt đầu tăng tốc, dự trữ phosphocreatin góp phần đáp ứng công suất cao.",
+      aliases: [
+        "phosphocreatin"
+      ]
     },
     {
-      en: 'Lactate threshold',
-      vi: 'Ngưỡng lactate',
-      def: 'Cường độ mà lactate tích tụ nhanh hơn khả năng dọn; mốc chia vùng tập cardio hiệu quả.',
+      en: "Creatine kinase",
+      vi: "Enzym creatine kinase",
+      def: "Enzym xúc tác chuyển nhóm phosphat thuận nghịch giữa hệ creatin và các nucleotide adenin. Chiều phản ứng phụ thuộc điều kiện chuyển hóa tại chỗ.",
+      example: "Trong đoạn nghỉ, phản ứng theo chiều tạo lại PCr giúp chuẩn bị cho lần tăng tốc sau.",
+      aliases: [
+        "enzym creatine kinase"
+      ]
     },
     {
-      en: 'Oxidative system',
-      vi: 'Hệ oxy hóa',
-      def: 'Đốt carb và chất béo bằng oxy trong ty thể; công suất thấp nhưng duy trì được rất lâu.',
+      en: "Glycolysis",
+      vi: "Đường phân",
+      def: "Chuỗi phản ứng chuyển glucose thành pyruvat và tạo một lượng ATP ròng. Bản thân chuỗi này không cần dùng oxy trực tiếp nhưng có thể cung cấp nguyên liệu cho ty thể.",
+      example: "Khi khách tăng tốc giữa buổi đạp dài, tốc độ đường phân có thể tăng.",
+      aliases: [
+        "đường phân"
+      ]
     },
     {
-      en: 'Phosphagen system',
-      vi: 'Hệ phosphagen',
-      def: 'Đường ATP–PCr: công suất cao nhất, dung tích nhỏ nhất (~10 giây hết sức).',
+      en: "Glycogen",
+      vi: "Glycogen cơ",
+      def: "Dạng dự trữ nhiều đơn vị glucose nối thành chuỗi phân nhánh trong sợi cơ. Nó cung cấp nguyên liệu tại chỗ khi nhu cầu sử dụng carbohydrate tăng.",
+      example: "Hai buổi dùng nhiều cơ chân gần nhau có thể cùng dựa vào kho glycogen cơ.",
+      aliases: [
+        "glycogen cơ"
+      ]
     },
+    {
+      en: "Oxidative phosphorylation",
+      vi: "Phosphoryl hóa oxy hóa",
+      def: "Cơ chế tạo ATP dựa vào chênh lệch proton do chuỗi vận chuyển electron hình thành. Nó góp phần quan trọng khi vận động kéo dài và trong hồi phục.",
+      example: "Đạp chậm giữa các lượt nhanh vẫn cần chuyển hóa oxy hóa để cung cấp ATP.",
+      aliases: [
+        "phosphoryl hóa oxy hóa"
+      ]
+    },
+    {
+      en: "Phosphagen system",
+      vi: "Hệ phosphagen",
+      def: "Hệ cung cấp năng lượng tức thời dựa vào ATP có sẵn và phản ứng của PCr. Công suất tái tạo nhanh đi cùng dung lượng dự trữ hạn chế.",
+      example: "Một lần bật ngắn dựa nhiều vào hệ phosphagen nhưng các hệ khác vẫn tham gia.",
+      aliases: [
+        "hệ phosphagen"
+      ]
+    }
   ],
   images: [
     {
-      file: 'phys-2-1-atp.svg',
-      caption: 'Cấu trúc hóa học của ATP — adenosin gắn 3 nhóm phosphate; cắt một phosphate giải phóng năng lượng cho cơ co.',
-      source: 'Mysid / Wikimedia Commons',
-      sourceUrl: 'https://commons.wikimedia.org/wiki/File:ATP_structure.svg',
-      license: 'Public domain',
-    },
+      file: "phys-2-1-atp.svg",
+      caption: "Cấu trúc hóa học của ATP — adenosin gắn 3 nhóm phosphate; cắt một phosphate giải phóng năng lượng cho cơ co.",
+      source: "Mysid / Wikimedia Commons",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:ATP_structure.svg",
+      license: "Public domain"
+    }
   ],
   quiz: [
     {
-      q: 'Vì sao cơ thể không thể "tích trữ sẵn" một cục ATP lớn?',
+      q: "Trong vài giây đầu tăng tốc, chất nào cho phosphat nhanh để tái tạo ATP từ ADP?",
       choices: [
-        'ATP bị mất qua mồ hôi',
-        'ATP chỉ dùng được trong não',
-        'Lượng ATP lưu tại cơ chỉ đủ vài giây và cơ thể ưu tiên tái tạo liên tục thay vì tích trữ',
-        'ATP chỉ tồn tại ở thực vật',
+        "Oxy",
+        "Lactat",
+        "Nước",
+        "PCr"
       ],
-      answer: 2,
-      explain:
-        'Cơ không dự trữ ATP nhiều — cơ chế sinh tồn của nó là 3 đường tái tạo nhanh/chậm khác nhau, mở ra toàn bộ khoa học huấn luyện.',
+      answer: 3,
+      explain: "PCr chuyển nhóm phosphat qua phản ứng do creatine kinase xúc tác. Oxy có vai trò cuối chuỗi vận chuyển electron chứ không trực tiếp cho nhóm này."
     },
     {
-      q: 'Sprint 100 m và set 1–3 rep tạ tối đa chủ yếu rút hệ nào?',
-      choices: ['Oxidative', 'Phosphagen (ATP–PCr)', 'Glycolytic', 'Không dùng ATP'],
-      answer: 1,
-      explain:
-        'Cố sức ~10 giây là đúng "bình" của phosphagen — công suất cực đại, tái tạo chỉ một bước từ PCr.',
-    },
-    {
-      q: 'Phát biểu nào về lactate là ĐÚNG?',
+      q: "“Enzym xúc tác chuyển nhóm phosphat thuận nghịch giữa hệ creatin và các nucleotide adenin.” Mô tả này ứng với thuật ngữ nào?",
       choices: [
-        'Lactate là chất độc gây mệt và nên bị loại hoàn toàn',
-        'Lactate là nguyên nhân trực tiếp của DOMS',
-        'Lactate là nhiên liệu được cơ, tim đốt và gan tái tạo thành glucose',
-        'Lactate chỉ xuất hiện khi cơ bị chấn thương',
+        "Enzym creatine kinase",
+        "Đường phân",
+        "Glycogen cơ",
+        "Adenosine triphosphate"
       ],
-      answer: 2,
-      explain:
-        'Lactate được tái sử dụng làm năng lượng (vòng Cori). Mệt mỏi đến từ môi trường acid kèm theo và tín hiệu trung ương, không phải lactate.',
+      answer: 0,
+      explain: "Chiều phản ứng phụ thuộc điều kiện chuyển hóa tại chỗ. Trong đoạn nghỉ, phản ứng theo chiều tạo lại PCr giúp chuẩn bị cho lần tăng tốc sau."
     },
     {
-      q: 'Set 12 rep tới cạn (khoảng 40 giây) thuộc vùng chuyển tiếp nào?',
-      choices: ['Chỉ phosphagen', 'Chỉ oxidative', 'Phosphagen + glycolytic là chính', 'Chỉ glycolytic thuần túy'],
-      answer: 2,
-      explain:
-        'Cữ ~40 giây gần hết sức do glycolytic gánh chính, phosphagen trợ lực đầu cữ — nhiệt rát cuối set chính là môi trường acid tích luỹ.',
-    },
-    {
-      q: 'Muốn khách nâng được số rep không rơi giữa các set sức mạnh tối đa, PT nên để nghỉ bao lâu?',
-      choices: ['30 giây', '45 giây', '2–5 phút để nạp lại PCr', 'Không nghỉ, liên tục'],
-      answer: 2,
-      explain:
-        'PCr cần khoảng 2–5 phút để nạp lại phần lớn; cắt nghỉ khiến công suất phosphagen chưa hồi, rep rơi nhanh.',
-    },
-    {
-      q: 'Creatine supplement cải thiện hiệu quả tập chủ yếu qua cơ chế nào?',
+      q: "Khách đạp xe tăng tốc tốt ở lượt đầu rồi giảm công suất ở các lượt sau. Để so sánh tác dụng của thời gian nghỉ, bạn nên thử cách nào trước?",
+      answer: 0,
       choices: [
-        'Đốt mỡ trực tiếp',
-        'Tăng dự trữ PCr trong cơ, cho cữ tốc-độ-lực lặp lại nhiều hơn',
-        'Thay thế protein xây cơ',
-        'Tăng số lượng sợi cơ tức thì',
+        "Giữ đoạn tăng tốc quen thuộc nhưng cho thêm thời gian đạp rất nhẹ",
+        "Mặc định rằng hết một mốc giây thì cơ chuyển hẳn sang hệ khác",
+        "Đổi đồng thời nhiều yếu tố rồi quy kết cho adenosine triphosphate",
+        "Chỉ giữ kết quả tốt nhất, bỏ qua chênh lệch giữa các lượt"
+      ],
+      explain: "Theo dõi xem công suất ở cuối lượt có gần với đầu lượt hơn không. Các con đường tái tạo năng lượng chồng lấp ngay từ đầu."
+    },
+    {
+      q: "Trong sổ tay, mục nào nên có lời giải thích “Chuỗi phản ứng chuyển glucose thành pyruvat và tạo một lượng ATP ròng”?",
+      choices: [
+        "Glycogen cơ",
+        "Đường phân",
+        "Phosphoryl hóa oxy hóa",
+        "Luân chuyển ATP"
       ],
       answer: 1,
-      explain:
-        'ISSN position stand: creatine tăng creatine nội cơ ~20–40%, củng cố hệ phosphagen — giúp tập chất lượng hơn, từ đó thích ứng tốt hơn.',
+      explain: "Bản thân chuỗi này không cần dùng oxy trực tiếp nhưng có thể cung cấp nguyên liệu cho ty thể. Khi khách tăng tốc giữa buổi đạp dài, tốc độ đường phân có thể tăng."
     },
+    {
+      q: "Từ 200 xuống 170 oát, công suất giảm bao nhiêu so với đầu?",
+      choices: [
+        "30%",
+        "15%",
+        "85%",
+        "17%"
+      ],
+      answer: 1,
+      explain: "Chênh lệch 30 chia cho mốc 200 bằng 0,15. Con số 85% là phần công suất còn lại, không phải mức giảm."
+    }
   ],
   related: {
     muscles: [],
     exercises: [],
-    calculators: ['hr-zones'],
+    calculators: [
+      "hr-zones"
+    ],
     conditions: [],
-    evidence: [],
+    evidence: []
   },
   sources: [
     {
-      label: 'OpenStax Anatomy & Physiology — Overview of Metabolic Reactions',
-      url: 'https://openstax.org/books/anatomy-and-physiology/pages/24-1-overview-of-metabolic-reactions',
-      license: 'CC BY-NC-SA 4.0 (cite-only)',
+      label: "NHS · Shortness of breath",
+      url: "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'Kenney, Wilmore & Costill — Physiology of Sport and Exercise (ch. Energy systems)',
-      url: 'https://us.human-kinetics.com/products/physiology-of-sport-and-exercise',
-      license: 'cite-only',
+      label: "OpenStax · Anatomy and Physiology 2e — 10.3 · muscle fiber contraction and relaxation",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'Kreider et al. 2017 — ISSN position stand: creatine (đã kiểm chứng)',
-      url: 'https://doi.org/10.1186/s12970-017-0173-z',
-      license: 'CC BY 4.0',
+      label: "OpenStax · Anatomy and Physiology 2e — 24.2 · carbohydrate metabolism",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-2-carbohydrate-metabolism",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 10.6 · exercise and muscle performance",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-6-exercise-and-muscle-performance",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "Gastin · Energy system interaction and relative contribution during maximal exercise",
+      url: "https://doi.org/10.2165/00007256-200131100-00003",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "Brooks · The science and translation of lactate shuttle theory",
+      url: "https://doi.org/10.1016/j.cmet.2018.03.008",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "CDC · How to measure physical activity intensity",
+      url: "https://www.cdc.gov/physical-activity-basics/measuring/index.html",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    }
   ],
+  safetyBox: "Nếu khách khó thở dữ dội đến mức không nói được, ngực nặng tức, da hoặc môi tái xanh hay đột ngột lú lẫn, dừng tập và gọi cấp cứu. Đừng chờ đồng hồ báo bất thường. Với khó thở mới xuất hiện khi làm việc quen thuộc, hoãn tăng tải và khuyên khách đi khám."
 };

@@ -102,13 +102,18 @@ pub(crate) fn validate_bundle(bundle: &Bundle) -> Result<(), String> {
                 return Err(format!("{slug}: safetyBox không hợp lệ"));
             }
         }
-        if !(3..=12).contains(&lesson.terms.len())
+        if !(3..=16).contains(&lesson.terms.len())
             || lesson.terms.iter().any(|t| {
                 trimmed_len(&t.en) < 1
                     || trimmed_len(&t.en) > 120
                     || trimmed_len(&t.vi) < 1
                     || trimmed_len(&t.vi) > 160
-                    || !(5..=600).contains(&trimmed_len(&t.def))
+                    || !(5..=800).contains(&trimmed_len(&t.def))
+                    || trimmed_len(&t.example) > 400
+                    || t.aliases.len() > 8
+                    || t.aliases
+                        .iter()
+                        .any(|a| !(1..=100).contains(&trimmed_len(a)))
             })
         {
             return Err(format!("{slug}: terms không hợp lệ"));

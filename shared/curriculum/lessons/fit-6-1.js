@@ -1,222 +1,231 @@
-/**
- * Battery test tiêu chuẩn: đo thể chất khách bằng test trường.
- *
- * Nguồn: ACSM Guidelines (cite-only), Rockport 1-mile walk (Kline et al.
- * 1987, cite-only), YMCA/Y's Way to Physical Fitness (cite-only).
- */
 export default {
-  slug: 'fit-6-1',
-  module: 'fit',
-  chapter: 6,
-  chapterTitle: 'Đánh giá thể chất',
-  order: 1,
-  title: 'Battery test tiêu chuẩn: đo trước, rồi mới lên giáo án',
-  subtitle:
-    'Bộ test trường không cần phòng lab: push-up, plank, sit-and-reach, đi bộ 1 dặm, HR recovery — chạy đúng chuẩn và biến số liệu thành mục tiêu.',
-  minutes: 12,
-  objectives: [
-    'Chạy đúng protocol 5 test trường: push-up, plank, sit-and-reach, đi bộ 1 dặm, nhịp tim hồi phục.',
-    'Giữ điều kiện test lặp lại được (giờ, mặt sàn, khởi động) để so sánh giữa các lần.',
-    'Đọc kết quả theo thang tham chiếu và đặt mục tiêu 6–8 tuần cụ thể cho từng yếu tố.',
-    'Biết khi nào không nên test (đau cấp, bệnh nền chưa duyệt) và khi nào cần bài thay thế.',
+  "slug": "fit-6-1",
+  "module": "fit",
+  "chapter": 6,
+  "chapterTitle": "Đánh giá thể chất",
+  "order": 1,
+  "title": "Bộ kiểm tra thể lực: đo đúng nhiệm vụ và lặp lại được",
+  "subtitle": "An chống đẩy được 12 lần ở nhà nhưng chỉ đạt 8 lần khi đến phòng tập, trong khi hai buổi cách nhau vài ngày. Sức bền thực sự giảm hay hai nơi đang đo hai việc khác nhau?",
+  "minutes": 17,
+  "objectives": [
+    "Giải thích sự khác nhau giữa bộ kiểm tra thể lực và độ giá trị.",
+    "Phân tích tình huống: Sức bền thực sự giảm hay hai nơi đang đo hai việc khác nhau?",
+    "Áp dụng quy trình: chuẩn hoá bài chống đẩy trên mặt tựa.",
+    "Chọn cách theo dõi phù hợp: Lưu số lần hợp lệ, chiều cao mặt tựa, khoảng cách chân và lý do dừng để buổi sau tái hiện được."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Nguyên tắc của một battery test',
-      body: `Một battery test tốt phải **an toàn, lặp lại được, và đo đúng thứ bạn muốn cải thiện**:
-
-- **An toàn**: khách đau cấp, bệnh nền chưa được duyệt y tế (bài Health conditions của app tự cảnh báo khi lập giáo án) → đổi bài hoặc hoãn test.
-- **Lặp lại được**: cùng giờ trong ngày, cùng mặt sàn, cùng quy trình khởi động 5 phút. Con số chỉ có nghĩa khi điều kiện "giống hệt" lần sau.
-- **Đo đúng thứ**: muốn cải thiện sức bền cơ thì test sức bền cơ; đừng đo cân rồi tuyên bố "khách yếu hơn".
-
-Lịch gợi ý: buổi đầu tiên (khách mới) làm 20–30 phút battery; test lại **6–8 tuần** một lần, không phải mỗi tuần — biến số thật cần thời gian vượt qua nhiễu.`,
+      "heading": "Chọn bộ kiểm tra nhỏ nhưng có ích",
+      "body": "An chống đẩy được 12 lần ở nhà nhưng chỉ đạt 8 lần khi đến phòng tập, trong khi hai buổi cách nhau vài ngày. Sức bền thực sự giảm hay hai nơi đang đo hai việc khác nhau?\n\n**Bộ kiểm tra thể lực**. Đây là nhóm phép thử được chọn để trả lời các câu hỏi khác nhau về cùng người tập. Thứ tự, hướng dẫn và khoảng nghỉ cần xác định trước vì bài đầu có thể ảnh hưởng kết quả bài sau.\n\nAn kiểm tra vận động vai trước rồi mới chống đẩy và đi bộ dài. Nếu đổi thứ tự ở lần sau, ghi rõ sai khác. Một bài làm mỏi vai trước chống đẩy có thể làm số lần thấp dù khả năng nền không đổi.\n\n**Độ giá trị**. Khái niệm này phản ánh mức bằng chứng hỗ trợ cách diễn giải kết quả cho mục đích cụ thể. Đo chính xác một nhiệm vụ chưa chắc trả lời được câu hỏi về nhiệm vụ khác.\n\nSố lần chống đẩy của An không xác định được lực kéo tối đa ở lưng. Nếu khách cần xách vali, hãy xem thêm khả năng cầm nắm và di chuyển có tải. Chỉ dùng chống đẩy vì dễ đếm có thể bỏ sót mục tiêu thật.\n\nVới khách muốn đi bộ du lịch và tự mang hành lý, bạn có thể cần một lượt đi bộ chuẩn hoá và một bài nâng mang an toàn. Nếu một kết quả không làm đổi cách kê bài, hãy cân nhắc thời gian, sự riêng tư và mức mệt phải trả để thu nó."
     },
     {
-      heading: 'Sức mạnh & sức bền cơ',
-      body: `**Push-up test (theo chuẩn YMCA):** chống tay chuẩn — thân thẳng, ngực chạm nắm tay của bạn đặt cạnh vai khách; đếm số rep **li tục tới khi mất form** (khi hông võng hoặc không hạ đủ). Phụ nữ/chưa đủ lực: dạng modified chống bằng đầu gối — ghi rõ dạng nào để lần sau so cùng dạng.
-
-**Plank hold:** đo thời gian giữ chuẩn (hông không võng, không nhô cao lên). Dừng khi form vỡ — thời gian form-vỡ quan trọng hơn thời gian "gồng chết".
-
-**Sức mạnh (1RM ước lượng):** với khách đã tập: dùng bài compound an toàn (leg press, chest press máy) ấm rồi làm 1 set 5–10 rep tới gần cạn → máy tính **1RM** của app ước lượng từ số rep (Epley/Brzycki). Không test 1RM thật ở người mới.`,
+      "heading": "Sức mạnh và sức bền: ghi rõ phiên bản",
+      "body": "**Kiểm tra dưới tối đa**. Đây là phép thử giới hạn mức tải hoặc mức gắng sức để thu thông tin mà không đòi hỏi thành tích tối đa. Kết quả phụ thuộc tiêu chuẩn dừng và không mặc nhiên tương đương kỷ lục cá nhân.\n\nAn nâng một tải quen thuộc năm lần rồi báo mức khó khi vẫn còn khả năng làm thêm. Ghi cả số lần, tải và cảm giác. Nếu lần sau cùng nhiệm vụ dễ hơn, có thể xem xét tăng tải chứ chưa cần dự đoán chính xác mức nâng tối đa.\n\n**Chống đẩy điều chỉnh**. Đây là biến thể đổi điểm tựa để thay đổi yêu cầu lực hoặc phù hợp khả năng hiện tại. Phải mô tả cách điều chỉnh vì chống gối và chống tay lên bàn là hai nhiệm vụ khác nhau.\n\nAn chống tay trên thanh ngang cố định cách sàn 80 cm. Đo vị trí chân so với thanh vì đưa chân xa hơn làm góc thân đổi. Chọn tiêu chí thân ổn định và độ sâu trước, không thay giữa chừng để đạt mục tiêu số lần.\n\nKhi hạ thấp mặt tựa trong chống đẩy, phân bố trọng lượng giữa tay và chân thay đổi. Chống từ gối cũng làm thay đổi đòn bẩy so với từ mũi chân. Không có hệ số đơn giản quy số lần giữa các phiên bản cho mọi chiều cao và tỉ lệ cơ thể.",
+      "image": "fit-6-1-quy-trinh.svg"
     },
     {
-      heading: 'Uốn dẻo và tim mạch',
-      body: `**Sit-and-reach:** ngồi duỗi chân, từ từ với tay về phía bàn chân dọc thước; đo khoảng cách fingertips vượt/kém mốc bàn chân (cm). Ghi cả hai bên lệch nhau nhiều là tín hiệu cần xem thêm — chứ không phán "bị gì đó".
-
-**Đi bộ 1 dặm (Rockport, ~1,6 km):** mặt phẳng, đi nhanh nhất có thể; ghi **thời gian** + **nhịp tim ngay lúc đích**. Máy chính thức tính VO2max ước lượng từ công thức Rockport; với PT, bảng đơn giản sau đủ dùng để xếp nhóm:
-
-| Kết quả | Nhóm |
-| --- | --- |
-| Dặm < 12 phút, HR đích < 110 | Tim mạch tốt |
-| 12–15 phút | Trung bình — cần cải thiện |
-| > 15 phút hoặc đau ngực/chóng mặt khi đi nhanh | Bắt đầu chậm + kiểm tra y tế nếu có yếu tố nguy cơ |
-
-**Nhịp tim hồi phục (HR recovery):** sau cữ nhanh nhất của bài đi/chạy, ngồi xuống đếm 60 giây — mức rơi từ đỉnh càng nhiều càng tốt (rơi > 20–25 bpm trong 1 phút là base tốt). Lưu lại trong app để so sánh dài hạn.`,
+      "heading": "Đi bộ một dặm và với tay: tránh suy diễn",
+      "body": "**Bài đi bộ Rockport**. Đây là bài thực địa dùng thành tích đi bộ một dặm và đáp ứng nhịp tim cùng thông tin cá nhân để ước tính thể lực hiếu khí. Kết quả là dự đoán chứ không đo khí hô hấp trực tiếp.\n\nAn đi bộ trên đường đã đo chiều dài và ghi nhịp tim lúc về đích. Nhịp đo sau khi nghỉ không thể thay cho nhịp cuối bài. Thuốc làm thay đổi đáp ứng nhịp tim có thể khiến công thức không phù hợp.\n\n**Bài ngồi với tay**. Người tập ngồi duỗi chân rồi đưa tay về trước theo thước có mốc quy định. Kết quả chịu ảnh hưởng của vận động hông, cột sống và tỉ lệ chiều dài tay chân.\n\nAn với xa hơn khi đổi hộp có vạch số không ở vị trí khác. Đối chiếu mốc thước trước khi so. Bài này không đo riêng độ dài một cơ và không thay cho đánh giá cổ chân nếu khách muốn cải thiện động tác ngồi xổm.\n\nNếu dùng quy trình Rockport, người phù hợp đi bộ nhanh nhất có thể mà không chạy trên đường bằng một dặm, khoảng 1,61 km. Ghi thời gian cùng nhịp tim cuối bài theo quy trình. Việc ước tính khả năng sử dụng oxy còn cần các dữ liệu cá nhân và công thức đã kiểm định cho nhóm thích hợp."
     },
     {
-      heading: 'Thành phần cơ thể — không cần máy đắt',
-      body: `Bộ đo miễn phí nhưng tin cậy về **xu hướng**:
-
-- **Cân mỗi sáng** (cùng điều kiện, 5–7 ngày/tuần) → MA7 trong tab Theo dõi cơ thể làm mượt nhiễu.
-- **Vòng bụng** ngang rốn hoặc điểm giữa xương sườn dưới–cánh chậu (chọn một, giữ nhất quán) mỗi 2 tuần; nam > 94 cm, nữ > 80 cm là ngưỡng cảnh báo sức khỏe trao đổi thường được nhắc.
-- **Máy tính % mỡ Navy** của app từ vòng cổ/vòng bụng/vòng mông — sai số cá nhân ổn định nên hợp lý để theo xu hướng.
-- **Ảnh tiến độ** 4 tuần/lần cùng góc, ánh sáng — cái "thước" khách tin nhất.
-
-Ghi rõ cùng một buổi: đo buổi sáng sau vệ sinh cá nhân, trước ăn uống — mọi chỉ số body composition đều nhạy theo bữa tối hôm trước và muối.`,
+      "heading": "Khi nào thay đổi đủ để hành động?",
+      "body": "**Độ tin cậy khi đo lại**. Đây là mức nhất quán giữa các lần đo khi đại lượng thực chưa thay đổi đáng kể. Làm quen và chuẩn hoá giúp giảm biến thiên do người đo, thiết bị hoặc cách hiểu nhiệm vụ.\n\nHai lần An thực hiện cùng quy trình cho kết quả gần nhau sau khi đã quen bài. Hai số gần nhau ở một người không chứng minh độ tin cậy cho mọi khách. Muốn kết luận về phương pháp cần nghiên cứu phù hợp với nhóm và bối cảnh sử dụng.\n\n**Sai số đo**. Đây là phần khác biệt giữa kết quả quan sát và giá trị cần ước tính do dụng cụ, người đo hoặc dao động trong quá trình thực hiện. Sai lệch có thể ngẫu nhiên hoặc luôn theo một hướng.\n\nThước bị đặt chéo khiến vòng eo của An lớn hơn dù cơ thể chưa đổi. Nếu chỉ thay đổi rất ít, kiểm tra cách đo và lặp lại khi phù hợp. Không đặt một mức chênh lệch tối thiểu chung cho số lần chống đẩy, vòng eo và thời gian đi bộ.\n\nNếu khách đồng ý đo vòng eo, chọn cùng mốc giải phẫu, tư thế, độ căng thước và thời điểm hô hấp. Ghi phương pháp thay vì chỉ ghi số. Một ngưỡng theo giới từ quần thể khác không đủ để chỉ định giảm cân cho một cá nhân chưa được đánh giá toàn diện."
     },
     {
-      heading: 'Từ số liệu thành mục tiêu giáo án',
-      body: `Bảng chuyển kết quả → ưu tiên:
-
-| Test yếu nhất | Ưu tiên 6–8 tuần tới |
-| --- | --- |
-| Push-up thấp | Thêm 2 buổi upper body, bắt đầu từ modified |
-| Plank vỡ sớm | Core anti-movement cuối mỗi buổi |
-| Sit-and-reach kém | Mobility 5 phút/quan trọng mỗi buổi + chỉnh kỹ thuật theo ROM |
-| Dặm chậm, HR đích cao | Zone 2 2 buổi/tuần + HIIT sau khi có base |
-| HR recovery rơi ít | Giảm mật độ HIIT, thêm ngày nghỉ — base chưa đủ |
-| Vòng bụng cao | Lên plan calo deficit theo module Dinh dưỡng |
-
-Chỉ đổi **một ưu tiên chính** mỗi cycle; test lại cùng điều kiện sau 6–8 tuần; so cùng dạng test (modified với modified, plank với plank).`,
-    },
+      "heading": "Cách viết phiếu đo để đồng nghiệp có thể làm lại",
+      "body": "Hãy thử giao phiếu cho một đồng nghiệp chưa gặp An. Dòng “Chống đẩy: 8” không cho biết chống từ gối hay tay trên bàn, nhịp nhanh hay chậm, dừng do mỏi hay do đau. Nếu đồng nghiệp phải gọi điện hỏi lại từng chi tiết, phiếu chưa đủ để nối hai buổi đánh giá.\n\nMột cách ghi gọn hơn là: “Tay trên thanh cố định cao 80 cm, chân ở dấu sàn, ngực chạm mốc mềm, thân giữ thành một đường, trở lại vị trí tay duỗi thoải mái. Tám lần hợp lệ; lần chín hông võng nên dừng. Không đau.” Nếu cần nhịp cố định, ghi cả cách người đếm phát nhịp. Khi thiết bị có nhiều nấc giống nhau, thêm mã máy hoặc vị trí chốt.\n\nĐối với đi bộ, phiếu cần chiều dài và loại đường, cách hướng dẫn tốc độ, thời gian, thời điểm đo nhịp và những lần phải dừng. Nếu lần đầu đường phẳng trong nhà còn lần sau đi ngoài trời nóng có dốc, chênh lệch thời gian phản ánh cả điều kiện. Bạn vẫn có thể lưu cả hai nhưng nên phân thành hai phiên bản thay vì vẽ như cùng một chuỗi tiến bộ.\n\nTrước khi kết thúc, đọc lại cho An nghe mục tiêu phép thử và điều sẽ thay đổi trong giáo án. Chẳng hạn, anh duy trì được thân trong tám lần nhưng khó ở lần sau, nên bắt đầu với các lượt ngắn hơn và dừng trước khi hông võng. Giữ kết quả riêng tư và chỉ thu thập dữ liệu cần dùng. Phiếu hữu ích vừa giúp lần đo tiếp theo đáng tin hơn vừa trả lời vì sao hôm nay bạn chọn mức bài đó."
+    }
   ],
-  applyBox: `**Gian tập thực hành — chạy battery 25 phút chuẩn:**
-1. Khởi động chung 5 phút (đi bộ + vài động tác đa khớp nhẹ).
-2. Push-up test 1 phút → nghỉ 2 phút → Plank hold.
-3. Nghỉ 3 phút → Sit-and-reach (2 lần lấy lần tốt hơn).
-4. Đi bộ 1 dặm nhanh nhất + HR đích ngay sau đó + HR sau 60 giây.
-5. Cân + vòng bụng (sáng hôm đó). Ghi cả 5 số vào Sổ tay trong tab Học tập với tag "battery" kèm ngày; đặt lịch test lại 6–8 tuần sau trong app lịch cá nhân.`,
-  safetyBox:
-    'Không test khi khách đang đau cấp, sốt, mới phẫu thuật, hoặc có yếu tố nguy cơ tim mạch chưa được duyệt y tế (đau/ngất khi gắng, huyết áp rất cao). Khách có bệnh nền: dùng phiên bản bài thang thấp và hỏi bác sĩ về ngưỡng an toàn trước.',
-  terms: [
+  "applyBox": "1. **Làm rõ tình huống.** Hỏi An chiều cao mặt tựa, vị trí chân, độ sâu và bài đã làm trước đó. Cùng thực hiện một lần mẫu, thống nhất điểm chạm và dấu hiệu dừng trước khi bắt đầu đếm.\n2. **Thực hiện.** Chọn mặt tựa chắc chắn, đánh dấu vị trí tay chân và dùng điểm chạm mềm an toàn. Cho làm quen rồi nghỉ trước khi kiểm tra; người đếm chỉ tính lần giữ được thân ổn định và trở về đủ tầm.\n3. **Nếu điều kiện thay đổi.** Khi phòng tập đổi thiết bị, tìm mặt tựa cùng chiều cao và kiểm tra độ bám. Nếu không tái hiện được, lấy mốc mới cho biến thể khác thay vì quy đổi tuỳ ý.\n4. **Theo dõi và điều chỉnh.** Lưu số lần hợp lệ, chiều cao mặt tựa, khoảng cách chân và lý do dừng để buổi sau tái hiện được. Nếu số lần tăng nhưng độ sâu giảm, chưa ghi nhận tiến bộ. Nếu kết quả ổn định và thao tác dễ, có thể thêm phiên bản khó hơn với mốc riêng.",
+  "safetyBox": "Sàng lọc triệu chứng, bệnh đã biết và mức hoạt động trước khi chọn bài. Tránh kiểm tra gắng sức tối đa ở người chưa phù hợp. Dừng ngay khi khách yêu cầu, đau, choáng, mất phối hợp hoặc khó thở bất thường. Đau ngực kéo dài, ngất hoặc khó thở nặng cần gọi cấp cứu. Không dùng kết quả tốt để loại trừ bệnh.",
+  "terms": [
     {
-      en: 'Field test',
-      vi: 'Test trường',
-      def: 'Bài đo thể chất ngoài phòng lab, cần ít dụng cụ; đổi độ chính xác lấy tính khả thi và lặp lại được.',
+      "en": "Test battery",
+      "vi": "Bộ kiểm tra thể lực",
+      "def": "Đây là nhóm phép thử được chọn để trả lời các câu hỏi khác nhau về cùng người tập. Thứ tự, hướng dẫn và khoảng nghỉ cần xác định trước vì bài đầu có thể ảnh hưởng kết quả bài sau.",
+      "example": "An kiểm tra vận động vai trước rồi mới chống đẩy và đi bộ dài.",
+      "aliases": [
+        "bộ kiểm tra thể lực"
+      ]
     },
     {
-      en: 'Modified push-up',
-      vi: 'Push-up chỉnh (chống gối)',
-      def: 'Phiên bản hỗ trợ cho khách chưa đủ lực; chỉ so sánh kết quả cùng một phiên bản.',
+      "en": "Validity",
+      "vi": "Độ giá trị",
+      "def": "Khái niệm này phản ánh mức bằng chứng hỗ trợ cách diễn giải kết quả cho mục đích cụ thể. Đo chính xác một nhiệm vụ chưa chắc trả lời được câu hỏi về nhiệm vụ khác.",
+      "example": "Số lần chống đẩy của An không xác định được lực kéo tối đa ở lưng.",
+      "aliases": [
+        "độ giá trị"
+      ]
     },
     {
-      en: 'Rockport 1-mile walk test',
-      vi: 'Test đi bộ 1 dặm Rockport',
-      def: 'Đi 1,6 km nhanh nhất, ghi thời gian + HR đích để ước lượng VO2max và nhóm tim mạch.',
+      "en": "Submaximal test",
+      "vi": "Kiểm tra dưới tối đa",
+      "def": "Đây là phép thử giới hạn mức tải hoặc mức gắng sức để thu thông tin mà không đòi hỏi thành tích tối đa. Kết quả phụ thuộc tiêu chuẩn dừng và không mặc nhiên tương đương kỷ lục cá nhân.",
+      "example": "An nâng một tải quen thuộc năm lần rồi báo mức khó khi vẫn còn khả năng làm thêm.",
+      "aliases": [
+        "kiểm tra dưới tối đa"
+      ]
     },
     {
-      en: 'HR recovery',
-      vi: 'Nhịp tim hồi phục',
-      def: 'Mức nhịp giảm sau gắng; rơi nhanh là base aerobic tốt, rơi chậm dần là tín hiệu quá tải.',
+      "en": "Modified push-up",
+      "vi": "Chống đẩy điều chỉnh",
+      "def": "Đây là biến thể đổi điểm tựa để thay đổi yêu cầu lực hoặc phù hợp khả năng hiện tại. Phải mô tả cách điều chỉnh vì chống gối và chống tay lên bàn là hai nhiệm vụ khác nhau.",
+      "example": "An chống tay trên thanh ngang cố định cách sàn 80 cm.",
+      "aliases": [
+        "chống đẩy điều chỉnh"
+      ]
     },
     {
-      en: 'Sit-and-reach',
-      vi: 'Test với tay về bàn chân',
-      def: 'Đo uốn dẻo lưng—khớp háng bằng khoảng cách fingertips vượt/kém mốc bàn chân (cm).',
+      "en": "Rockport walk test",
+      "vi": "Bài đi bộ Rockport",
+      "def": "Đây là bài thực địa dùng thành tích đi bộ một dặm và đáp ứng nhịp tim cùng thông tin cá nhân để ước tính thể lực hiếu khí. Kết quả là dự đoán chứ không đo khí hô hấp trực tiếp.",
+      "example": "An đi bộ trên đường đã đo chiều dài và ghi nhịp tim lúc về đích.",
+      "aliases": [
+        "bài đi bộ Rockport"
+      ]
     },
     {
-      en: 'Test-retest reliability',
-      vi: 'Độ tin cậy giữa các lần test',
-      def: 'Điều kiện giống hệt nhau (giờ, sàn, khởi động, dạng bài) mới cho phép so sánh kết quả.',
+      "en": "Sit-and-reach test",
+      "vi": "Bài ngồi với tay",
+      "def": "Người tập ngồi duỗi chân rồi đưa tay về trước theo thước có mốc quy định. Kết quả chịu ảnh hưởng của vận động hông, cột sống và tỉ lệ chiều dài tay chân.",
+      "example": "An với xa hơn khi đổi hộp có vạch số không ở vị trí khác.",
+      "aliases": [
+        "bài ngồi với tay"
+      ]
     },
+    {
+      "en": "Test–retest reliability",
+      "vi": "Độ tin cậy khi đo lại",
+      "def": "Đây là mức nhất quán giữa các lần đo khi đại lượng thực chưa thay đổi đáng kể. Làm quen và chuẩn hoá giúp giảm biến thiên do người đo, thiết bị hoặc cách hiểu nhiệm vụ.",
+      "example": "Hai lần An thực hiện cùng quy trình cho kết quả gần nhau sau khi đã quen bài.",
+      "aliases": [
+        "độ tin cậy khi đo lại"
+      ]
+    },
+    {
+      "en": "Measurement error",
+      "vi": "Sai số đo",
+      "def": "Đây là phần khác biệt giữa kết quả quan sát và giá trị cần ước tính do dụng cụ, người đo hoặc dao động trong quá trình thực hiện. Sai lệch có thể ngẫu nhiên hoặc luôn theo một hướng.",
+      "example": "Thước bị đặt chéo khiến vòng eo của An lớn hơn dù cơ thể chưa đổi.",
+      "aliases": [
+        "sai số đo"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Vì sao nên test lại mỗi 6–8 tuần thay vì mỗi tuần?',
-      choices: [
-        'Để khách quên cách làm bài',
-        'Vì thay đổi thật cần thời gian vượt qua nhiễu ngày; test dày chỉ đo nhiễu và làm mất động lực',
-        'Vì mỗi lần test tốn tiền',
-        'Không có lý do cụ thể',
-      ],
-      answer: 1,
-      explain:
-        'Nhiễu nước/giấc ngủ/mood dao động hàng ngày; 6–8 tuần là khoảng tối thiểu để tiến bộ thật vượt lên nhiễu của cùng một điều kiện test.',
-    },
-    {
-      q: 'Test push-up chuẩn cần điều kiện nào để rep được tính?',
-      choices: [
-        'Chỉ cần chạm sàn bằng bất kỳ cách nào',
-        'Thân thẳng, ngực chạm nắm tay đặt cạnh vai, dừng khi form vỡ',
-        'Mỗi 2 giây một rep bất chấp form',
-        'Chống bằng đầu gối với mọi khách',
-      ],
-      answer: 1,
-      explain:
-        'Rep chỉ tính khi đủ biên độ và giữ thân thẳng; "số rep form-vỡ" mới là số có nghĩa so sánh được giữa các lần.',
-    },
-    {
-      q: 'Test đi bộ 1 dặm cần ghi lại những con số nào?',
-      choices: [
-        'Chỉ thời gian',
-        'Thời gian + nhịp tim ngay tại đích (từ đó ước lượng nhóm tim mạch + HR recovery)',
-        'Chỉ cảm giác',
-        'Số bước chân',
-      ],
-      answer: 1,
-      explain:
-        'Rockport dùng thời gian + HR đích để ước lượng VO2max; đo thêm HR sau 60 giây cho base hồi phục — hai thông tin miễn phí từ một bài test.',
-    },
-    {
-      q: 'Khách test push-up chống gối (modified) lần đầu. Lần test lại nên thế nào?',
-      choices: [
-        'Ép chuyển sang chống thẳng để "thử thách"',
-        'So sánh cùng dạng modified trước khi đổi; chuyển dạng chỉ khi đã đạt ngưỡng mục tiêu',
-        'Bỏ luôn push-up',
-        'Đổi sang sit-up',
-      ],
-      answer: 1,
-      explain:
-        'So sánh khác dạng là so "táo với cam"; đạt ngưỡng modified trước rồi nâng chuẩn — con số mới có ý nghĩa.',
-    },
-    {
-      q: 'Vòng bụng của khách nam đo tại rốn là 102 cm. Điều này gợi ý ưu tiên gì?',
-      choices: [
-        'Chỉ cần tập bụng nhiều hơn',
-        'Vượt ngưỡng cảnh báo sức khỏe thường nhắc (> 94 cm nam) — ưu tiên plan deficit + cardio + theo dõi MA7',
-        'Không quan trọng nếu BMI thường',
-        'Ngưng tập tạ',
-      ],
-      answer: 1,
-      explain:
-        'Vòng bụng là chỉ số mỡ nội tạng liên quan sức khỏe trao đổi; ưu tiên giảm mỡ qua deficit + vận động, không phải "bài tập bụng".',
-    },
-    {
-      q: 'Yếu tố nào làm một battery test "lặp lại được"?',
-      choices: [
-        'Dụng cụ đắt tiền',
-        'Cùng giờ, cùng mặt sàn, cùng khởi động, cùng dạng bài giữa các lần',
-        'Test càng lâu càng tốt',
-        'Thay bài mỗi lần cho đỡ nhàm',
-      ],
-      answer: 1,
-      explain:
-        'Muốn so sánh tiến bộ, mọi điều kiện ngoại trừ "khách tiến bộ" phải giữ nguyên — nếu không khác biệt chỉ là phương pháp đo.',
-    },
+      "file": "fit-6-1-quy-trinh.svg",
+      "caption": "Đọc ba bước theo thứ tự: cố định điểm tựa, thống nhất mốc chạm rồi ghi cả số lần hợp lệ và lý do dừng.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: [],
-    exercises: ['plank', 'push-up', 'side-plank'],
-    calculators: ['one-rm', 'navy-body-fat', 'hr-zones', 'bmi'],
-    conditions: ['hypertension'],
-    evidence: [],
+  "quiz": [
+    {
+      "q": "Mô tả sau nói đến khái niệm nào? Khái niệm này phản ánh mức bằng chứng hỗ trợ cách diễn giải kết quả cho mục đích cụ thể.",
+      "choices": [
+        "Kiểm tra dưới tối đa",
+        "Bài đi bộ Rockport",
+        "Sai số đo",
+        "Độ giá trị"
+      ],
+      "answer": 3,
+      "explain": "Số lần chống đẩy của An không xác định được lực kéo tối đa ở lưng. Đo chính xác một nhiệm vụ chưa chắc trả lời được câu hỏi về nhiệm vụ khác."
+    },
+    {
+      "q": "Phiếu cũ chỉ ghi “chống đẩy: 8”. Thông tin cần bổ sung trước khi so lần mới là gì?",
+      "choices": [
+        "Màu áo hôm đo",
+        "Biến thể, điểm tựa, độ sâu và quy tắc dừng",
+        "Tên nhạc trong phòng",
+        "Giá thẻ tập"
+      ],
+      "answer": 1,
+      "explain": "Biến thể và tiêu chuẩn quyết định yêu cầu lực cũng như cách đếm. Cùng tám lần có thể là hai nhiệm vụ khác nhau."
+    },
+    {
+      "q": "Bạn chọn thuật ngữ nào cho mô tả này? Đây là phép thử giới hạn mức tải hoặc mức gắng sức để thu thông tin mà không đòi hỏi thành tích tối đa.",
+      "choices": [
+        "Kiểm tra dưới tối đa",
+        "Chống đẩy điều chỉnh",
+        "Bài ngồi với tay",
+        "Bộ kiểm tra thể lực"
+      ],
+      "answer": 0,
+      "explain": "An nâng một tải quen thuộc năm lần rồi báo mức khó khi vẫn còn khả năng làm thêm. Kết quả phụ thuộc tiêu chuẩn dừng và không mặc nhiên tương đương kỷ lục cá nhân."
+    },
+    {
+      "q": "Trong bài đi bộ Rockport, có thể lấy nhịp sau khi nghỉ thay nhịp cuối bài không?",
+      "choices": [
+        "Có vì nhịp luôn giữ nguyên",
+        "Có nếu đo sau bữa trưa",
+        "Không, hai thời điểm phản ánh đáp ứng khác nhau",
+        "Có nếu đi cùng giày"
+      ],
+      "answer": 2,
+      "explain": "Nhịp giảm trong quá trình hồi phục nên không thay thế được giá trị cuối bài trong công thức. Cùng giày không sửa được sai lệch thời điểm đo."
+    },
+    {
+      "q": "Khái niệm nào phù hợp nhất? Đây là mức nhất quán giữa các lần đo khi đại lượng thực chưa thay đổi đáng kể.",
+      "choices": [
+        "Sai số đo",
+        "Độ giá trị",
+        "Bài đi bộ Rockport",
+        "Độ tin cậy khi đo lại"
+      ],
+      "answer": 3,
+      "explain": "Hai lần An thực hiện cùng quy trình cho kết quả gần nhau sau khi đã quen bài. Làm quen và chuẩn hoá giúp giảm biến thiên do người đo, thiết bị hoặc cách hiểu nhiệm vụ."
+    }
+  ],
+  "related": {
+    "muscles": [],
+    "exercises": [
+      "plank",
+      "push-up",
+      "side-plank"
+    ],
+    "calculators": [
+      "one-rm",
+      "navy-body-fat",
+      "hr-zones",
+      "bmi"
+    ],
+    "conditions": [
+      "hypertension"
+    ],
+    "evidence": []
   },
-  sources: [
+  "sources": [
     {
-      label: "ACSM's Guidelines for Exercise Testing and Prescription — Field tests & norms",
-      url: 'https://www.acsm.org/education-resources/books-and-multimedia-resources',
-      license: 'cite-only',
+      "label": "Hopkins — Measures of reliability in sports medicine and science",
+      "url": "https://doi.org/10.2165/00007256-200030010-00001",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'Kline et al. 1987 — Rockport 1-mile walk test',
-      url: 'https://doi.org/10.1249/00005768-198710000-00003',
-      license: 'cite-only',
+      "label": "Topend Sports — Rockport Fitness Test, quy trình và tài liệu của Kline cùng cộng sự",
+      "url": "https://www.topendsports.com/testing/tests/rockport.htm",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'YMCA — Y\u2019s Way to Physical Fitness (push-up protocol)',
-      url: 'https://www.ymca.org/',
-      license: 'cite-only',
+      "label": "WHO — Guidelines on physical activity and sedentary behaviour",
+      "url": "https://www.who.int/publications/i/item/9789240015128",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
-  ],
+    {
+      "label": "NHS — Chest pain",
+      "url": "https://www.nhs.uk/conditions/chest-pain/",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    },
+    {
+      "label": "OpenStax — Exercise and Muscle Performance",
+      "url": "https://openstax.org/books/anatomy-and-physiology/pages/10-6-exercise-and-muscle-performance",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    },
+    {
+      "label": "NHS — Physical activity guidelines for adults",
+      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    }
+  ]
 };

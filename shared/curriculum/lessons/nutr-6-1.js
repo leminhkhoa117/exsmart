@@ -1,287 +1,236 @@
-/**
- * Giảm mỡ thực hành: deficit bền, giữ cơ, giữ sức mạnh.
- *
- * Nguồn: Helms et al. 2014 (E7 — đã kiểm chứng), bài Năng lượng & Protein
- * của app, evidence base Exsmart.
- */
 export default {
-  slug: 'nutr-6-1',
-  module: 'nutr',
-  chapter: 6,
-  chapterTitle: 'Chiến lược thay đổi cơ thể',
-  order: 1,
-  title: 'Giảm mỡ thực hành: giữ cơ, giữ sức mạnh, giữ khách với plan dài hơi',
-  subtitle:
-    'Từ con số deficit tới mốc 5–10%, xử lý plateau và sai lầm làm đổ adherence — quy trình giảm mỡ mà khách bám được cả 12 tuần.',
-  minutes: 14,
-  objectives: [
-    'Đặt deficit, tốc độ và protein chuẩn cho một chu kỳ giảm (0,5–1%/tuần, E7).',
-    'Chia mục tiêu thành mốc 5% và 10% cân nặng, kèm timeline thực tế theo kg.',
-    'Thiết kế phần tập để GIỮ cơ trong deficit: tạ giữ ưu tiên, cardio làm công cụ phụ.',
-    'Nhận diện 4 sai lầm phá adherence phổ biến và cách thay thế.',
-    'Xử lý plateau đúng thứ tự: kiểm tra dữ liệu → NEAT → calo → hồi phục, mỗi lần một biến.',
-    'Biết khi nào kết thúc cut và chuyển sang maintain/diet break.',
+  "slug": "nutr-6-1",
+  "module": "nutr",
+  "chapter": 6,
+  "chapterTitle": "Chiến lược thay đổi cơ thể",
+  "order": 1,
+  "title": "Giảm mỡ: giữ sức tập và xử lý khi cân đứng",
+  "subtitle": "Hải giảm từ 80 xuống 78 kg, sau đó cân đứng dù vẫn tập đều; gần đây anh hay bỏ dở bài chân. Nên giảm thêm thức ăn hay xem lại khả năng hồi phục?",
+  "minutes": 17,
+  "objectives": [
+    "Giải thích sự khác nhau giữa thâm hụt năng lượng và tốc độ giảm cân.",
+    "Phân tích tình huống: Nên giảm thêm thức ăn hay xem lại khả năng hồi phục?",
+    "Áp dụng quy trình: xử lý khi cân đứng.",
+    "Chọn cách theo dõi phù hợp: Theo dõi cân trung bình nếu khách thoải mái, một bài tạ quen thuộc và cảm giác đói trước khi ngủ."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Ba con số mở đầu chu kỳ',
-      body: `Trước khi đụng tới bất kỳ "mẹo" nào, ba con số (đã có bài riêng — bài này ghép chúng thành quy trình):
-
-1. **Deficit 10–25%** so TDEE (máy tính Mục tiêu calo của app) — mức sâu hơn dành cho khách mỡ cao.
-2. **Tốc độ 0,5–1%/tuần cân nặng** (E7 — Helms 2014); khách càng gầy càng ở cận dưới.
-3. **Protein nửa trên 1,6–2,2 g/kg** — giữ cơ khi năng lượng thiếu (bài Protein).
-
-Mọi thứ khác (carb/fat phân bổ, bữa mấy giờ, foods "sạch") là **phong cách** — chỉ cần khách làm được bền. Quy trình thắng mẹo.`,
+      "heading": "Đặt tốc độ trong đúng bối cảnh",
+      "body": "Hải giảm từ 80 xuống 78 kg, sau đó cân đứng dù vẫn tập đều; gần đây anh hay bỏ dở bài chân. Nên giảm thêm thức ăn hay xem lại khả năng hồi phục?\n\n**Thâm hụt năng lượng**. Đây là chênh lệch khi tổng năng lượng ăn vào thấp hơn tiêu hao trong khoảng đang xét. Cơ thể lấy phần thiếu từ dự trữ và có thể điều chỉnh cả mức tiêu hao khi cân giảm.\n\nHải giảm món uống thêm buổi chiều nhưng sau đó lại ăn nhiều hơn vào tối muộn. Bỏ một món chưa xác nhận có thâm hụt cả ngày. Hỏi mức đói sau thay đổi để tránh thiết kế cách ăn chỉ duy trì được vài ngày.\n\n**Tốc độ giảm cân**. Lấy mức giảm giữa hai thời điểm chia cho cân ban đầu rồi quy theo thời gian. Dùng số trung bình trong điều kiện tương đương giúp giảm tác động của nước và lượng thức ăn trong ruột.\n\nVới 80 kg, mức 0,5% tương ứng 0,4 kg trong một tuần. Nếu tuần đầu giảm nhanh sau khi cắt cơm, một phần có thể là nước đi kèm dự trữ glycogen. Không suy ra lượng mỡ mất bằng đúng chênh lệch trên cân.\n\nTổng quan của Helms về chuẩn bị thi thể hình tự nhiên nêu khoảng 0,5–1% cân nặng mỗi tuần nhằm hạn chế mất khối nạc. Người đã rất ít mỡ thường cần thận trọng hơn. Đây là bối cảnh thi đấu cụ thể, không phải chuẩn an toàn hay tốc độ tối thiểu cho khách phổ thông.",
+      "image": "nutr-6-1-quy-trinh.svg"
     },
     {
-      heading: 'Mốc 5–10%: mục tiêu nhỏ, timeline thật',
-      body: `Đừng bán "giảm 10 kg" ngay từ buổi đầu. Với phần lớn khách, chia mục tiêu thành **5% rồi 10% cân nặng** dễ giữ adherence và có mốc sức khỏe rõ hơn:
-
-| Cân nặng | Mốc 5% | Mốc 10% | Thời gian ở 0,5–1%/tuần |
-| --- | --- | --- | --- |
-| 60 kg | 3 kg | 6 kg | 5–10 tuần / 10–20 tuần |
-| 80 kg | 4 kg | 8 kg | 5–10 tuần / 10–20 tuần |
-| 100 kg | 5 kg | 10 kg | 5–10 tuần / 10–20 tuần |
-
-Cách đọc bảng: cột thời gian là **khoảng**, không phải deadline. Tuần đầu có thể rơi nhanh hơn do nước/glycogen; từ tuần 2–3 mới đọc MA7. Mốc 5% thường đã đủ để quần áo khác đi, huyết áp/đường huyết nhích theo hướng tốt; đạt 5% rồi mới quyết định có đi tiếp 10% hay chuyển sang maintain.
-
-Ví dụ 80 kg, mục tiêu 8 kg (10%): 0,4–0,8 kg/tuần → **10–16 tuần** là thực tế; mốc 12 tuần đầu nên là **−4–5 kg**, không phải −8 kg. Kế hoạch tổng thể nên tính **3–6 tháng** cho mốc 5–10%, vì còn plateau, du lịch, lễ và tuần giữ cân. Đặt mốc nhỏ đúng giúp khách thấy thắng ở tuần 6 thay vì thấy mình "thất bại" ở tuần 8.`,
+      "heading": "Giữ cơ cần cả kích thích lẫn nguyên liệu",
+      "body": "**Bảo toàn khối nạc**. Mục tiêu là hạn chế mất các mô ngoài mỡ trong quá trình giảm cân, đặc biệt là cơ xương. Nước cũng góp phần vào số đo khối nạc nên máy đo sau buổi đổ mồ hôi có thể gây hiểu nhầm.\n\nMáy báo Hải giảm khối nạc ngay sau chạy nhưng sức nâng vẫn ổn. Đo lại khi trạng thái nước tương tự và kết hợp diễn biến nhiều buổi. Sức mạnh cũng phụ thuộc kỹ thuật và giấc ngủ nên chỉ là một phần bằng chứng.\n\n**Tập kháng lực**. Cơ phải tạo lực chống lại tải ngoài như tạ, dây hoặc trọng lượng cơ thể. Kích thích lặp lại giúp duy trì khả năng tạo lực khi khẩu phần năng lượng bị giảm.\n\nHải giữ bài ngồi xuống đứng lên có tạ trong lịch tuần thay vì đổi toàn bộ sang chạy. Chia nguồn đạm qua các bữa giúp có nguyên liệu sửa chữa. Bổ sung đạm không bù được việc bỏ mọi kích thích cơ học hoặc thiếu ngủ kéo dài.\n\nTại phòng tập, hãy giữ một vài bài khách đã thành thạo để so sánh. Khi năng lượng hạn chế, cố lập kỷ lục ở mọi buổi dễ làm mệt tích luỹ. Có thể giảm bớt số hiệp phụ trong khi giữ bài chính ở mức vẫn kiểm soát tốt đường đi và biên độ."
     },
     {
-      heading: 'Phần tập: tạ là "thuốc giữ cơ"',
-      body: `Nguyên tắc số một của cut: **cơ giữ lại bằng tín hiệu "còn cần cơ"** — tín hiệu đó là tạ nặng, không phải cardio.
-
-- **Tạ**: giữ volume hiệu quả (~10–15 set/nhóm/tuần) và **tăng độ nặng tương đối** — sức mạnh giữ được là chỉ báo quan trọng nhất rằng cơ đang được bảo toàn. Rep giảm nhẹ khi sâu vào cut là bình thường; **rơi nhanh 2 tuần liền** = deficit quá gắt hoặc hồi phục thiếu.
-- **Cardio**: làm công cụ "đóng cửa deficit" — ưu tiên NEAT (bước chân) và Zone 2; HIIT 1 buổi khi khách khỏe và thích, không phải mặc định.
-- Sai lầm kinh điển: giữ nguyên tạ cho "lửa đốt" cardio — cơ mất tín hiệu cần thiết thì trả giá bằng kg nạc.`,
+      "heading": "Kiểm tra điểm chững mà không quy lỗi",
+      "body": "**Giai đoạn chững cân**. Đây là lúc xu hướng cân không còn giảm qua nhiều lần đo tương đương dù mục tiêu vẫn là giảm. Cần phân biệt với vài ngày giữ nước do thay đổi muối, chu kỳ kinh hay tải tập.\n\nCân Hải đứng hai sáng sau bữa lẩu chưa đủ để gọi là chững cân. So những tuần có cả ngày làm việc lẫn ngày nghỉ. Nếu eo giảm và sức tập ổn, việc tiếp tục quan sát có thể hợp lý hơn giảm khẩu phần ngay.\n\n**Bù trừ vận động**. Khi tăng tập, một số người mệt và giảm hoạt động tự phát trong thời gian còn lại. Vì vậy mức tăng tiêu hao cả ngày có thể nhỏ hơn chi phí buổi tập mới.\n\nSau khi chạy sáng, Hải chuyển từ đi bộ mua cơm sang đặt giao tận bàn. Kiểm tra cả thời gian ngồi và quãng đi lại. Đừng cộng nguyên lượng năng lượng đồng hồ báo rồi mặc định cả ngày tiêu thêm đúng số đó.\n\nGiả sử năm ngày làm việc mỗi ngày thiếu 200 kcal (kilocalo), tổng thiếu là 1.000 kcal. Nếu hai ngày nghỉ mỗi ngày dư 500 kcal so với mức duy trì thì chênh lệch cả tuần bằng không. Mục đích phép tính là chọn cách phân bổ lại, không biến bữa ăn gia đình thành lỗi."
     },
     {
-      heading: 'Bốn sai lầm phá adherence',
-      body: `1. **Deficit quá gắt đầu tiên** ("cắt 40% cho nhanh"): mệt, đói, tập đổ — adherence chết tuần 3. Bắt đầu 15–20% là đủ để thấy MA7 đi xuống.
-2. **Phạt cardio sau khi ăn quá** ("được ăn thêm phải trả"): biến gym thành hình phạt — khách bỏ. Thay bằng: bước chân nền + 1–2 buổi Zone 2 cố định.
-3. **Cheat DAY thay cheat meal**: một ngày 3.000 kcal dư xoá gần cả tuần deficit về mặt toán. Bữa tự do 1 bữa/tuần giữ được hành vi mà không phá số.
-4. **Đổi mọi thứ cùng lúc** (tập + ăn + ngủ + supplement): không biết thứ nào có công. Đổi 1–2 biến số mỗi 2 tuần, đọc MA7 rồi quyết định.`,
+      "heading": "Thiết kế giai đoạn sau giảm",
+      "body": "**Khả năng duy trì cách ăn**. Đây là mức độ thực hiện được phương án đã chọn trong đời sống thật. Đói, chi phí, ca làm và bối cảnh gia đình có thể ảnh hưởng nhiều hơn hiểu biết về dinh dưỡng.\n\nHải thường bỏ bữa phụ đã lên kế hoạch vì không có tủ lạnh ở công trường. Đổi sang món bảo quản được trong điều kiện thực tế giải quyết đúng trở ngại. Yêu cầu ghi chép chi tiết hơn không làm xuất hiện chỗ cất thực phẩm.\n\n**Duy trì cân nặng**. Mục tiêu là giữ xu hướng cân trong khoảng chấp nhận được khi năng lượng vào và ra gần cân bằng. Nhu cầu sau giảm có thể khác trước vì khối lượng và mức hoạt động đã đổi.\n\nHải thử giữ cân khi sức tập giảm thay vì lập tức nhắm mốc nhẹ hơn. Thống nhất trước dấu hiệu cần xem lại như đói kéo dài hoặc cân đổi hướng qua nhiều tuần. Một bữa mặn làm cân tăng sáng hôm sau không phải thất bại của giai đoạn này.\n\nTrước khi giảm thêm, hỏi Hải muốn giữ được điều gì khi không còn ghi từng món. Chọn bữa sáng dễ lặp, cách gọi món khi đi làm và lịch tập trong tuần bận. Thử các kỹ năng đó khi còn được hỗ trợ giúp phát hiện điểm khó trước khi kết thúc hợp đồng."
     },
     {
-      heading: 'Plateau: kiểm tra gì trước khi cắt calo',
-      body: `**Định nghĩa làm việc:** MA7 không giảm (hoặc giảm dưới ~0,2%/tuần) trong **3 tuần liên tiếp**, sau khi đã có ít nhất 10–14 ngày log ăn uống đáng tin. Một tuần phẳng không phải plateau; nếu log thiếu hoặc khách giảm rất chậm, chờ thêm 1 tuần trước khi kết luận.
-
-Năm nguyên nhân thường gặp — kiểm tra theo thứ tự, đừng mặc định "do chuyển hoá":
-
-1. **Adherence/logging:** bữa cuối tuần, dầu sốt, đồ ăn ngoài, "cắn thử" khi nấu. Kiểm tra 7 ngày log đầy đủ, kể cả cuối tuần.
-2. **Nước/glycogen/chu kỳ:** muối, carb, du lịch, chu kỳ kinh, táo bón. Nhìn vòng bụng + ảnh 2–3 tuần thay vì một buổi sáng.
-3. **NEAT giảm:** khách đi ít hơn, nghỉ trưa ít vận động, nghề thay đổi. Đếm bước chân trung bình 7 ngày.
-4. **Deficit thực đã nhỏ đi:** TDEE giảm sau khi cân nặng giảm; tính lại TDEE mỗi 4–6 kg.
-5. **Hồi phục/ngủ/stress:** ngủ < 6,5 giờ, stress công việc, volume tập tăng. Sửa hồi phục trước khi cắt sâu.
-
-**Thứ tự chỉnh — mỗi lần MỘT biến, chờ 10–14 ngày:**
-
-- **Bước 0:** audit adherence + log 7 ngày; giữ nguyên calo.
-- **Bước 1:** nếu adherence tốt → thêm **2.000–3.000 bước/ngày** hoặc 1 buổi Zone 2 20–30 phút.
-- **Bước 2:** nếu vẫn phẳng → giảm **200–300 kcal** (không cắt quá 300 kcal/lần; khách gầy/giảm chậm dùng cận dưới), giữ protein 1,6–2,2 g/kg.
-- **Bước 3:** nếu mệt, ngủ kém, RPE tăng → **diet break 5–7 ngày** thay vì cắt sâu.
-- **Bước 4:** sau 2 lần chỉnh không hiệu quả → xem lại TDEE/measurement, đổi cách đo hoặc chuyển hướng chuyên gia; đừng cắt thêm.
-
-Không có "calo ma thuật" nào thay được bước 0: phần lớn plateau là **dữ liệu ăn uống chưa đủ tốt**, không phải cơ thể hỏng.`,
-    },
-    {
-      heading: 'Đo, dừng và chuyển',
-      body: `**Đo bằng ba thước, cùng điều kiện:**
-
-- **Cân:** 5–7 ngày/tuần, sáng sau vệ sinh, trước ăn; dùng **MA7**, không đọc một buổi.
-- **Vòng bụng:** ngang rốn, thở ra hết, cùng giờ mỗi 2 tuần; sai số thực tế ~1 cm nên chỉ so xu hướng 4 tuần.
-- **Ảnh:** 4 tuần/lần, cùng góc/ánh sáng/quần áo.
-- **Sức mạnh:** giữ một bài compound chuẩn, so e1RM cùng kỹ thuật; dao động 2–3% là nhiễu, không phải mất cơ.
-
-**Khi nào kết thúc cut**:
-
-- Đạt mốc 5% hoặc 10% đã đặt — kết thúc có chủ đích, không "cắt tới chán".
-- Sức mạnh rơi liên tục, ngủ/mood xuống, HR nghỉ tăng (bài Hormone) — tín hiệu cắt quá gắt.
-- Đã dưới ngưỡng mỡ hợp lý vì sức khỏe — tiếp tục deep cut không còn lợi ròng.
-
-Kết thúc đúng cách: chuyển về **maintain 2–4 tuần** (ăn bằng TDEE hiện tại, protein giữ) trước khi nghĩ tiếp — nhảy từ cut thẳng sang bulk là cách tạo vòng yo-yo kinh điển.`,
-    },
+      "heading": "Đọc ba tuần dữ liệu khi mục tiêu là giữ sức mạnh",
+      "body": "Giả sử Hải ghi cân trung bình ba tuần lần lượt là 78,4; 78,1 và 78,2 kg. Bài đẩy chân ở cùng tải đạt mười, chín rồi bảy lần trước khi phải dừng. Tuần cuối công ty chuyển ca, anh ngủ ít và ăn trưa muộn. Nếu chỉ nhìn chênh lệch 0,1 kg giữa hai tuần sau, bạn có thể bỏ qua diễn biến đáng quan tâm hơn ở phòng tập.\n\nTrước tiên kiểm tra bài đẩy chân có cùng máy, vị trí ghế, độ sâu và thời gian nghỉ không. Nếu đổi máy, hãy thiết lập lại mốc. Nếu cùng điều kiện, hỏi về cảm giác đau và lý do dừng. Đau khớp cần cách xử lý khác với đói, ngáp liên tục và không còn sức ở cuối buổi. Một con số giảm chưa đủ để kết luận mất cơ.\n\nGiả sử mọi điều kiện đo đều giống nhau và Hải không đau. Hãy thử giữ khẩu phần, sắp lại giờ tập xa ca đêm nhất có thể và giảm phần chạy thêm cuối buổi. Cùng chọn một món dễ chuẩn bị để anh không bỏ bữa trưa. Khi lịch ổn hơn, quan sát khả năng hoàn thành bài chân và sinh hoạt cuối ngày trước khi nghĩ đến cắt thêm.\n\nMột diễn biến khác là Hải vẫn hoàn thành mười lần chắc chắn, không đói quá mức, cân trung bình và vòng eo không đổi qua nhiều tuần. Khi đó hãy rà lại lượng ăn và đi lại, rồi cùng chọn một thay đổi nhỏ nếu mục tiêu vẫn phù hợp. Hai trường hợp có đường cân gần giống nhau nhưng cách xử lý khác nhau vì sức khoẻ và chi phí duy trì khác nhau. Giải thích điều đó giúp khách hiểu tại sao bạn không giao mức ăn thấp hơn mỗi khi cân đứng."
+    }
   ],
-  applyBox: `**Gian tập thực hành — chu trình cut 12 tuần mẫu:**
-1. Tuần 0: chốt **mốc 5% trước** (ví dụ 80 kg → −4 kg), rồi mới bàn 10%; đặt deficit 15–20%, protein 2 g/kg, tốc độ mục tiêu 0,5–0,8%/tuần.
-2. Tuần 0: chụp ảnh + vòng bụng + battery cơ bản; dặn khách cân 5–7 ngày/tuần và chỉ đọc MA7.
-3. Tuần 1–6: giữ nguyên; mỗi Chủ nhật đọc MA7. Nếu **3 tuần phẳng**: kiểm tra log 7 ngày trước, rồi chỉ đổi MỘT biến (+2.000–3.000 bước hoặc −200–300 kcal) và chờ 10–14 ngày.
-4. Nếu mệt/ngủ kém/RPE tăng: diet break 5–7 ngày ăn maintain thay vì cắt sâu.
-5. Tuần 7–12: tiếp tục nếu sức mạnh giữ; đạt 5% → quyết định maintain 2–3 tuần hay đi tiếp 10%.
-6. Tuần 12: so bộ ba số (cân/vòng/ảnh) + battery; chuyển maintain 3 tuần rồi mới bàn "kế tiếp làm gì".`,
-  terms: [
+  "applyBox": "1. **Làm rõ tình huống.** Kiểm tra điều kiện cân, bữa cuối tuần, lượng đi lại và số lần nâng ở cùng tải. Đặc biệt hỏi xem Hải bỏ bài vì đau, thiếu thời gian hay không còn đủ sức.\n2. **Thực hiện.** Nếu Hải vừa tăng số buổi chạy và ngủ ít, thử trả lịch về mức từng phục hồi tốt. Giữ bữa có đạm, rau và phần cơm quanh giờ tập để đánh giá sức chân khi bớt mệt.\n3. **Nếu điều kiện thay đổi.** Nếu lịch làm việc không cho phép tập dài, giữ các bài kháng lực chính và rút phần phụ. Không dùng chạy phạt để bù cho một bữa liên hoan.\n4. **Theo dõi và điều chỉnh.** Theo dõi cân trung bình nếu khách thoải mái, một bài tạ quen thuộc và cảm giác đói trước khi ngủ. Nếu sức tập tiếp tục giảm hoặc mệt lan sang sinh hoạt, tạm dừng giảm cân và đề nghị đánh giá y tế trước khi bàn mức ăn thấp hơn.",
+  "terms": [
     {
-      en: 'Deficit (sustainable)',
-      vi: 'Thiếu hụt bền',
-      def: 'Deficit vừa đủ để MA7 đi xuống đều — thắng deficit sâu mà khách bỏ sau 3 tuần.',
+      "en": "Energy deficit",
+      "vi": "Thâm hụt năng lượng",
+      "def": "Đây là chênh lệch khi tổng năng lượng ăn vào thấp hơn tiêu hao trong khoảng đang xét. Cơ thể lấy phần thiếu từ dự trữ và có thể điều chỉnh cả mức tiêu hao khi cân giảm.",
+      "example": "Hải giảm món uống thêm buổi chiều nhưng sau đó lại ăn nhiều hơn vào tối muộn.",
+      "aliases": [
+        "thâm hụt năng lượng"
+      ]
     },
     {
-      en: 'Lean mass preservation',
-      vi: 'Bảo toàn khối nạc',
-      def: 'Tạ nặng + protein cao là hai công cụ chính; sức mạnh giữ được là chỉ báo quan trọng nhất.',
+      "en": "Rate of weight loss",
+      "vi": "Tốc độ giảm cân",
+      "def": "Lấy mức giảm giữa hai thời điểm chia cho cân ban đầu rồi quy theo thời gian. Dùng số trung bình trong điều kiện tương đương giúp giảm tác động của nước và lượng thức ăn trong ruột.",
+      "example": "Với 80 kg, mức 0,5% tương ứng 0,4 kg trong một tuần.",
+      "aliases": [
+        "tốc độ giảm cân"
+      ]
     },
     {
-      en: 'NEAT-first cardio',
-      vi: 'Cardio ưu tiên NEAT',
-      def: 'Bước chân và Zone 2 làm "đóng cửa deficit" trước khi thêm HIIT — chi phí hồi phục thấp.',
+      "en": "Lean mass retention",
+      "vi": "Bảo toàn khối nạc",
+      "def": "Mục tiêu là hạn chế mất các mô ngoài mỡ trong quá trình giảm cân, đặc biệt là cơ xương. Nước cũng góp phần vào số đo khối nạc nên máy đo sau buổi đổ mồ hôi có thể gây hiểu nhầm.",
+      "example": "Máy báo Hải giảm khối nạc ngay sau chạy nhưng sức nâng vẫn ổn.",
+      "aliases": [
+        "bảo toàn khối nạc"
+      ]
     },
     {
-      en: 'Cheat meal vs cheat day',
-      vi: 'Bữa tự do vs ngày tự do',
-      def: 'Một bữa/tuần giữ tinh thần mà không xoá cả tuần deficit; cả NGÀY tự do là con số phá plan.',
+      "en": "Resistance training",
+      "vi": "Tập kháng lực",
+      "def": "Cơ phải tạo lực chống lại tải ngoài như tạ, dây hoặc trọng lượng cơ thể. Kích thích lặp lại giúp duy trì khả năng tạo lực khi khẩu phần năng lượng bị giảm.",
+      "example": "Hải giữ bài ngồi xuống đứng lên có tạ trong lịch tuần thay vì đổi toàn bộ sang chạy.",
+      "aliases": [
+        "tập kháng lực"
+      ]
     },
     {
-      en: 'Diet exit strategy',
-      vi: 'Chiến lược thoát cut',
-      def: 'Kết thúc có chủ đích + maintain 2–4 tuần trước khi đổi hướng — chống yo-yo.',
+      "en": "Weight-loss plateau",
+      "vi": "Giai đoạn chững cân",
+      "def": "Đây là lúc xu hướng cân không còn giảm qua nhiều lần đo tương đương dù mục tiêu vẫn là giảm. Cần phân biệt với vài ngày giữ nước do thay đổi muối, chu kỳ kinh hay tải tập.",
+      "example": "Cân Hải đứng hai sáng sau bữa lẩu chưa đủ để gọi là chững cân.",
+      "aliases": [
+        "giai đoạn chững cân"
+      ]
     },
     {
-      en: 'Weight-loss plateau',
-      vi: 'Điểm phẳng cân',
-      def: 'MA7 không giảm trong 3 tuần liên tiếp sau khi đã kiểm tra log/nước/chu kỳ — không phải cứ phẳng là do chuyển hoá hỏng.',
+      "en": "Activity compensation",
+      "vi": "Bù trừ vận động",
+      "def": "Khi tăng tập, một số người mệt và giảm hoạt động tự phát trong thời gian còn lại. Vì vậy mức tăng tiêu hao cả ngày có thể nhỏ hơn chi phí buổi tập mới.",
+      "example": "Sau khi chạy sáng, Hải chuyển từ đi bộ mua cơm sang đặt giao tận bàn.",
+      "aliases": [
+        "bù trừ vận động"
+      ]
     },
     {
-      en: 'Adherence audit',
-      vi: 'Kiểm tra tuân thủ',
-      def: 'Rà 7 ngày log đầy đủ (kể cả cuối tuần, dầu sốt, đồ ăn ngoài) trước khi cắt calo — bước 0 của mọi plateau.',
+      "en": "Dietary adherence",
+      "vi": "Khả năng duy trì cách ăn",
+      "def": "Đây là mức độ thực hiện được phương án đã chọn trong đời sống thật. Đói, chi phí, ca làm và bối cảnh gia đình có thể ảnh hưởng nhiều hơn hiểu biết về dinh dưỡng.",
+      "example": "Hải thường bỏ bữa phụ đã lên kế hoạch vì không có tủ lạnh ở công trường.",
+      "aliases": [
+        "khả năng duy trì cách ăn"
+      ]
     },
     {
-      en: 'Measurement noise',
-      vi: 'Nhiễu đo lường',
-      def: 'Dao động nước/muối/glycogen làm cân nhảy ~1 kg/ngày, vòng bụng ~1 cm; chỉ xu hướng 2–4 tuần mới đáng ra quyết định.',
-    },
+      "en": "Weight maintenance",
+      "vi": "Duy trì cân nặng",
+      "def": "Mục tiêu là giữ xu hướng cân trong khoảng chấp nhận được khi năng lượng vào và ra gần cân bằng. Nhu cầu sau giảm có thể khác trước vì khối lượng và mức hoạt động đã đổi.",
+      "example": "Hải thử giữ cân khi sức tập giảm thay vì lập tức nhắm mốc nhẹ hơn.",
+      "aliases": [
+        "duy trì cân nặng"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Theo E7, tốc độ giảm an toàn cho người tập là khoảng nào?',
-      choices: ['0,5–1% cân nặng/tuần', '3–5%/tuần', '1 kg mỗi ngày', 'Không giới hạn'],
-      answer: 0,
-      explain:
-        'Giảm chậm giữ được khối nạc và sức mạnh; khách càng gầy càng nên ở cận dưới của khoảng (Helms 2014).',
-    },
-    {
-      q: 'Trong cut, phần TẠ giữ vai trò gì?',
-      choices: [
-        'Đốt calo chính',
-        'Tín hiệu "còn cần cơ" để bảo toàn khối nạc — cardio chỉ là công cụ phụ',
-        'Không quan trọng khi đang ăn ít',
-        'Chỉ để giữ thói quen',
-      ],
-      answer: 1,
-      explain:
-        'Cơ giữ lại bằng tín hiệu sử dụng: giảm tạ để "đốt thêm" cardio là đổi kg nạc lấy vài trăm kcal.',
-    },
-    {
-      q: 'Chỉ báo quan trọng nhất cho biết khách đang mất cơ trong cut?',
-      choices: [
-        'Cân giảm nhanh là mất cơ chắc chắn',
-        'Sức mạnh tạ rơi nhanh 2 tuần liền + ngủ/mood xuống — tín hiệu deficit quá gắt',
-        'Đau cơ sau buổi',
-        'Đi ngoài nhiều',
-      ],
-      answer: 1,
-      explain:
-        'Rep giảm nhẹ là bình thường sâu trong cut; RƠI NHANH liên tục mới là còi cảnh báo cần chỉnh deficit hoặc hồi phục.',
-    },
-    {
-      q: 'Vì sao cheat DAY nguy hiểm hơn cheat meal về mặt số học?',
-      choices: [
-        'Không khác gì',
-        'Một ngày dư ~2.000–3.000 kcal xoá gần cả tuần deficit — còn một bữa chỉ lắc nhẹ trung bình',
-        'Vì ngày có 24 giờ',
-        'Chỉ nguy hiểm với khách gầy',
-      ],
-      answer: 1,
-      explain:
-        'Adherence là bài toán trung bình dài hạn: một bữa tự do giữ được hành vi mà không phá trục MA7.',
-    },
-    {
-      q: 'Kết thúc cut đúng cách là gì?',
-      choices: [
-        'Nhảy thẳng sang bulk cho "lấp liếm"',
-        'Chuyển maintain 2–4 tuần với protein giữ nguyên rồi mới bàn hướng tiếp theo',
-        'Cắt calo tiếp tới khi khách chán',
-        'Bỏ tập một tháng',
-      ],
-      answer: 1,
-      explain:
-        'Vòng cut → maintain → quyết định là cách chống yo-yo; nhảy đột ngột hướng sinh ra cú tăng mỡ hoàn trả.',
-    },
-    {
-      q: 'Khách 80 kg đặt mốc giảm 10%. Mốc 5% đầu tiên là bao nhiêu và mất khoảng bao lâu ở 0,5–1%/tuần?',
-      choices: [
-        '2 kg trong 2–4 tuần',
-        '4 kg trong khoảng 5–10 tuần',
-        '8 kg trong 2 tuần',
-        '10 kg trong 1 tuần',
-      ],
-      answer: 1,
-      explain:
-        '5% của 80 kg là 4 kg; ở 0,5–1%/tuần (0,4–0,8 kg/tuần) mốc này thường mất 5–10 tuần. Kế hoạch tổng thể nên tính 3–6 tháng cho mốc 5–10%, vì còn plateau và tuần giữ cân.',
-    },
-    {
-      q: 'MA7 phẳng 3 tuần, khách ăn đúng và log đầy đủ. Bước đầu tiên nên làm gì?',
-      choices: [
-        'Cắt ngay 500 kcal',
-        'Kiểm tra adherence/nước/chu kỳ, rồi thêm 2.000–3.000 bước hoặc −200–300 kcal — mỗi lần một biến, chờ 10–14 ngày',
-        'Bỏ cardio và tăng calo',
-        'Đổi toàn bộ giáo án',
-      ],
-      answer: 1,
-      explain:
-        'Plateau là bài toán chẩn đoán trước khi chỉnh. Thêm NEAT thường rẻ hơn cắt calo sâu; mỗi lần một biến để biết cái gì có công.',
-    },
-    {
-      q: 'Khách đang cut, MA7 phẳng nhưng ngủ kém, RPE mọi bài tăng, mood xuống. Ưu tiên nào đúng?',
-      choices: [
-        'Cắt thêm 300 kcal',
-        'Diet break 5–7 ngày ăn maintain rồi đánh giá lại — đừng cắt sâu thêm',
-        'Tăng volume tập gấp đôi',
-        'Bỏ protein để giảm calo',
-      ],
-      answer: 1,
-      explain:
-        'Khi có tín hiệu quá tải, cắt sâu thêm chỉ làm adherence và hiệu suất xấu hơn; diet break là công cụ đúng để hồi NEAT và đầu óc.',
-    },
+      "file": "nutr-6-1-quy-trinh.svg",
+      "caption": "Đọc tình trạng hồi phục trước khi quyết định giảm thêm khẩu phần. Cân đứng kèm sức tập giảm cần cách xử lý riêng.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: [],
-    exercises: ['barbell-back-squat', 'barbell-bench-press', 'pull-up'],
-    calculators: ['tdee', 'calories', 'macro', 'one-rm'],
-    conditions: [],
-    evidence: ['E7'],
+  "quiz": [
+    {
+      "q": "Mô tả sau nói đến khái niệm nào? Đây là chênh lệch khi tổng năng lượng ăn vào thấp hơn tiêu hao trong khoảng đang xét.",
+      "choices": [
+        "Tốc độ giảm cân",
+        "Tập kháng lực",
+        "Khả năng duy trì cách ăn",
+        "Thâm hụt năng lượng"
+      ],
+      "answer": 3,
+      "explain": "Hải giảm món uống thêm buổi chiều nhưng sau đó lại ăn nhiều hơn vào tối muộn. Cơ thể lấy phần thiếu từ dự trữ và có thể điều chỉnh cả mức tiêu hao khi cân giảm."
+    },
+    {
+      "q": "Cân gần như đứng, sức tập giảm sau nhiều ca đêm. Việc đầu tiên nên làm là gì?",
+      "choices": [
+        "Cắt ngay bữa trưa",
+        "Kiểm tra điều kiện đo và phục hồi",
+        "Tăng chạy mỗi buổi",
+        "Kết luận mất cơ chắc chắn"
+      ],
+      "answer": 1,
+      "explain": "Lịch ngủ và cách đo có thể làm thành tích giảm. Cắt thêm khi chưa kiểm tra dễ làm mệt nặng hơn."
+    },
+    {
+      "q": "Bạn chọn thuật ngữ nào cho mô tả này? Cơ phải tạo lực chống lại tải ngoài như tạ, dây hoặc trọng lượng cơ thể.",
+      "choices": [
+        "Tập kháng lực",
+        "Giai đoạn chững cân",
+        "Khả năng duy trì cách ăn",
+        "Tốc độ giảm cân"
+      ],
+      "answer": 0,
+      "explain": "Hải giữ bài ngồi xuống đứng lên có tạ trong lịch tuần thay vì đổi toàn bộ sang chạy. Kích thích lặp lại giúp duy trì khả năng tạo lực khi khẩu phần năng lượng bị giảm."
+    },
+    {
+      "q": "Năm ngày mỗi ngày thiếu 200 kcal, hai ngày mỗi ngày dư 500 kcal. Cán cân tuần là bao nhiêu?",
+      "choices": [
+        "Thiếu 1.000 kcal",
+        "Dư 1.000 kcal",
+        "Gần 0 kcal",
+        "Thiếu 500 kcal"
+      ],
+      "answer": 2,
+      "explain": "Năm ngày cộng lại thiếu 1.000 kcal và hai ngày sau dư đúng lượng đó. Chỉ tính ngày làm việc sẽ bỏ sót phần bù cuối tuần."
+    },
+    {
+      "q": "Khái niệm nào phù hợp nhất? Đây là lúc xu hướng cân không còn giảm qua nhiều lần đo tương đương dù mục tiêu vẫn là giảm.",
+      "choices": [
+        "Bù trừ vận động",
+        "Duy trì cân nặng",
+        "Bảo toàn khối nạc",
+        "Giai đoạn chững cân"
+      ],
+      "answer": 3,
+      "explain": "Cân Hải đứng hai sáng sau bữa lẩu chưa đủ để gọi là chững cân. Cần phân biệt với vài ngày giữ nước do thay đổi muối, chu kỳ kinh hay tải tập."
+    }
+  ],
+  "related": {
+    "muscles": [],
+    "exercises": [
+      "barbell-back-squat",
+      "barbell-bench-press",
+      "pull-up"
+    ],
+    "calculators": [
+      "tdee",
+      "calories",
+      "macro",
+      "one-rm"
+    ],
+    "conditions": [],
+    "evidence": [
+      "E7"
+    ]
   },
-  sources: [
+  "sources": [
     {
-      label: 'Helms et al. 2014 — Contest preparation (E7, đã kiểm chứng)',
-      url: 'https://doi.org/10.1186/1550-2783-11-20',
-      license: 'CC BY 4.0',
+      "label": "Helms và cộng sự — Chuẩn bị thi thể hình tự nhiên",
+      "url": "https://doi.org/10.1186/1550-2783-11-20",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'Morton et al. 2018 — Protein (E3, đã kiểm chứng)',
-      url: 'https://doi.org/10.1136/bjsports-2017-097608',
-      license: 'CC BY 4.0',
+      "label": "Morton và cộng sự — Bổ sung đạm khi tập kháng lực",
+      "url": "https://doi.org/10.1136/bjsports-2017-097608",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'NHS 2026 — Overweight and obesity in adults (0,5–1 kg/tuần, mốc 5–10%)',
-      url: 'https://www.nhs.uk/conditions/obesity/treatment/',
-      license: 'cite-only',
+      "label": "ISSN — Protein and exercise",
+      "url": "https://doi.org/10.1186/s12970-017-0177-8",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'Fogarasi et al. 2022 — Rate of weight loss, body composition and metabolism',
-      url: 'https://doi.org/10.1007/s13679-022-00470-4',
-      license: 'cite-only',
+      "label": "IOC — Relative Energy Deficiency in Sport, 2023",
+      "url": "https://doi.org/10.1136/bjsports-2023-106994",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'Steinberg et al. 2013 — Daily self-weighing intervention (–6,55% at 6 months)',
-      url: 'https://doi.org/10.1002/oby.20396',
-      license: 'cite-only',
+      "label": "NHS — Eating disorders",
+      "url": "https://www.nhs.uk/conditions/eating-disorders/",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'Burke et al. 2011 — Self-monitoring in weight loss (systematic review)',
-      url: 'https://doi.org/10.1016/j.jada.2010.10.008',
-      license: 'cite-only',
+      "label": "ACSM — Progression models in resistance training for healthy adults",
+      "url": "https://doi.org/10.1249/MSS.0b013e3181915670",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
+    {
+      "label": "Mifflin và cộng sự — Ước tính tiêu hao năng lượng khi nghỉ",
+      "url": "https://doi.org/10.1093/ajcn/51.2.241",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    }
   ],
+  "safetyBox": "Dừng giai đoạn giảm cân khi xuất hiện ngất, rối loạn kinh nguyệt mới, hành vi nôn bù hoặc ám ảnh thức ăn ảnh hưởng sinh hoạt. Giới thiệu bác sĩ và chuyên gia dinh dưỡng có kinh nghiệm phù hợp. Không áp dụng mục tiêu giảm cân của người thi thể hình cho trẻ đang lớn, thai phụ hoặc người đang điều trị rối loạn ăn uống."
 };

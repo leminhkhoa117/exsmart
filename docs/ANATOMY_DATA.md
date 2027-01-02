@@ -1,7 +1,7 @@
 # Dữ liệu Hệ xương & Mô liên kết cho Human Atlas 3D
 
-> Nguồn hình học/tên cấu trúc: **BodyParts3D 4.0 + FMA** (DBCLS, CC BY 4.0).  
-> Lớp tiếng Việt/chức năng/tập luyện: PT Brain biên soạn, tham chiếu **OpenStax Anatomy & Physiology** (CC BY-NC-SA 4.0, cite-only) và **Gray's Anatomy** (public domain).  
+> Nguồn hình học/tên cấu trúc: **BodyParts3D 4.0 + FMA** (DBCLS, CC BY 4.0).
+> Lớp tiếng Việt/chức năng/tập luyện: Exsmart biên soạn, tham chiếu **OpenStax Anatomy & Physiology** (CC BY-NC-SA 4.0, cite-only) và **Gray's Anatomy** (public domain).
 > Cập nhật: 21/11/2026.
 
 ## 1. Phạm vi
@@ -42,7 +42,7 @@ Mỗi entry chuẩn hóa:
 
 - **122 entry biên soạn tay**: xương lớn, sọ/mặt, cột sống, lồng ngực, chi trên/dưới, sụn thanh quản; toàn bộ 40 mảnh mô liên kết (gân, dây chằng, cân, màng gian cốt, đĩa đệm, đường ráp, ròng rọc…).
 - **193 entry sinh tên theo quy tắc**: đốt sống, sườn, sụn sườn, xương bàn tay/bàn chân, đốt ngón, răng, lợi, xương vừng — đủ để mọi mảnh trong atlas đều có nhãn Việt và mô tả cấp nhóm.
-- Mỗi entry có **chức năng, ứng dụng tập luyện, lưu ý an toàn**; các xương lớn có thêm `attachments` liên kết ngược tới 59 cơ PT Brain.
+- Mỗi entry có **chức năng, ứng dụng tập luyện, lưu ý an toàn**; các xương lớn có thêm `attachments` liên kết ngược tới 59 cơ Exsmart.
 
 ## 3. Những gì đã bổ sung cho AI
 

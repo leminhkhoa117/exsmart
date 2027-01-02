@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
+import { startTransition, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 
 /** Số cột (trang) của một dòng nội dung dựa trên bề rộng tràn của cột CSS. */
@@ -129,10 +129,30 @@ export function FlowPage({
  * Đo ngay lập tức rồi đo lại khi ảnh/font tải xong; chỉ báo "settled" khi
  * mọi ảnh đã có kích thước thật (hoặc hết thời gian chờ) để số trang khỏi nhảy.
  */
-export function FlowProbe({ units, flows, dims, onMeasured, onSettled }) {
+export function FlowProbe({ units, flows, dims, onMeasured, onSettled, progressive = false }) {
   const refs = useRef(new Map());
+  // Let the browser paint between groups of large lesson trees. Keep the
+  // final measurement atomic so page numbers never reflect a partial probe.
+  const batchSize = 2;
+  const [limit, setLimit] = useState(progressive ? batchSize : units.length);
+  const complete = limit >= units.length;
+  useEffect(() => {
+    if (complete) return;
+    const frame = requestAnimationFrame(() => startTransition(() => setLimit(n => n + batchSize)));
+    return () => cancelAnimationFrame(frame);
+  }, [complete, limit]);
 
   useLayoutEffect(() => {
+    const start = progressive ? Math.max(0, limit - batchSize) : 0;
+    for (const unit of units.slice(start, limit)) {
+      refs.current.get(unit.id)?.querySelectorAll('img[loading="lazy"]').forEach(img => {
+        img.loading = 'eager';
+      });
+    }
+  }, [units, limit, progressive, flows]);
+
+  useLayoutEffect(() => {
+    if (!complete) return;
     const measure = () => {
       const counts = {};
       for (const unit of units) {
@@ -142,11 +162,6 @@ export function FlowProbe({ units, flows, dims, onMeasured, onSettled }) {
       }
       onMeasured(counts);
     };
-    for (const el of refs.current.values()) {
-      el.querySelectorAll('img').forEach((img) => {
-        if (img.loading === 'lazy') img.loading = 'eager';
-      });
-    }
     measure();
     const waiters = [];
     for (const el of refs.current.values()) {
@@ -190,11 +205,11 @@ export function FlowProbe({ units, flows, dims, onMeasured, onSettled }) {
       cancelAnimationFrame(raf);
       window.clearTimeout(fallback);
     };
-  }, [units, flows, dims.flowW, dims.flowH, onMeasured, onSettled]);
+  }, [complete, units, flows, dims.flowW, dims.flowH, onMeasured, onSettled]);
 
   return (
     <div className="book-probe" aria-hidden="true">
-      {units.map((unit) =>
+      {units.slice(0, limit).map((unit) =>
         unit.static ? null : (
           <div
             key={unit.id}

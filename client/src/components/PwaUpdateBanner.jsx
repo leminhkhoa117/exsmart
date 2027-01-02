@@ -86,7 +86,7 @@ export default function PwaUpdateBanner() {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(() => {
     try {
-      return window.sessionStorage.getItem('ptbrain:pwa-banner-dismissed') === '1';
+      return window.sessionStorage.getItem('exsmart:pwa-banner-dismissed') === '1';
     } catch {
       return false;
     }
@@ -132,7 +132,7 @@ export default function PwaUpdateBanner() {
         onClick={() => {
           setDismissed(true);
           try {
-            window.sessionStorage.setItem('ptbrain:pwa-banner-dismissed', '1');
+            window.sessionStorage.setItem('exsmart:pwa-banner-dismissed', '1');
           } catch {
             /* chỉ mất trạng thái đóng khi tải lại trang */
           }

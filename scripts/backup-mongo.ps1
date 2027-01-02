@@ -1,15 +1,15 @@
 param(
-  [string]$Container = 'pt-brain-mongo',
-  [string]$Database = 'pt-brain',
-  [string]$OutDir = (Join-Path $env:USERPROFILE 'PTBrainBackups'),
+  [string]$Container = 'exsmart-mongo',
+  [string]$Database = 'exsmart',
+  [string]$OutDir = (Join-Path $env:USERPROFILE 'ExsmartBackups'),
   [int]$KeepDays = 30
 )
 
 $ErrorActionPreference = 'Stop'
 
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$archivePath = "/tmp/pt-brain-$stamp.gz"
-$localPath = Join-Path $OutDir "pt-brain-$stamp.gz"
+$archivePath = "/tmp/exsmart-$stamp.gz"
+$localPath = Join-Path $OutDir "exsmart-$stamp.gz"
 
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
@@ -34,7 +34,7 @@ docker exec $Container rm -f $archivePath | Out-Null
 $hash = (Get-FileHash -Path $localPath -Algorithm SHA256).Hash
 "$hash  $(Split-Path $localPath -Leaf)" | Out-File -FilePath "$localPath.sha256" -Encoding ascii
 
-Get-ChildItem -Path $OutDir -Filter 'pt-brain-*.gz' |
+Get-ChildItem -Path $OutDir -Filter 'exsmart-*.gz' |
   Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-$KeepDays) } |
   Remove-Item -Force
 

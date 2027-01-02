@@ -818,6 +818,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "exsmart-server"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "axum-extra",
+ "base64 0.22.1",
+ "bcrypt",
+ "bson",
+ "chrono",
+ "cookie",
+ "futures-util",
+ "jsonwebtoken",
+ "lopdf 0.39.0",
+ "mongodb",
+ "pdf-extract",
+ "printpdf",
+ "regex",
+ "reqwest",
+ "schemars",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror",
+ "tokio",
+ "tower",
+ "tower-http 0.7.1",
+ "tracing",
+ "tracing-subscriber",
+ "ts-rs",
+ "ttf-parser 0.25.1",
+ "uuid",
+ "wiremock",
+]
+
+[[package]]
 name = "find-msvc-tools"
 version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2210,39 +2245,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
 dependencies = [
  "unicode-ident",
-]
-
-[[package]]
-name = "pt-brain-server"
-version = "0.1.0"
-dependencies = [
- "axum",
- "axum-extra",
- "base64 0.22.1",
- "bcrypt",
- "bson",
- "chrono",
- "cookie",
- "futures-util",
- "jsonwebtoken",
- "lopdf 0.39.0",
- "mongodb",
- "pdf-extract",
- "printpdf",
- "reqwest",
- "schemars",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror",
- "tokio",
- "tower",
- "tower-http 0.7.1",
- "tracing",
- "tracing-subscriber",
- "ts-rs",
- "uuid",
- "wiremock",
 ]
 
 [[package]]
@@ -3919,7 +3921,7 @@ dependencies = [
 name = "xtask"
 version = "0.1.0"
 dependencies = [
- "pt-brain-server",
+ "exsmart-server",
  "schemars",
  "serde_json",
  "ts-rs",

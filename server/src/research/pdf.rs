@@ -9,6 +9,7 @@ use crate::{app::AppState, error::AppError};
 
 use super::doc::FigureHintDoc;
 use super::http::normalize_text;
+mod symbols;
 
 pub const MAX_PDF_PAGES: usize = 150;
 pub(super) const BROWSER_UA: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36";
@@ -198,8 +199,28 @@ pub fn extract_figure_hints_from_pages(page_texts: &[String]) -> Vec<FigureHintD
             if !first.is_ascii_digit() {
                 continue;
             }
-            let label_words: Vec<&str> = trimmed.split_whitespace().take(2).collect();
-            let label = label_words.join(" ");
+            // PDF tables can lose every space between columns. Never use the
+            // next whitespace boundary as the end of the figure identifier.
+            let digits: String = rest.chars().take_while(char::is_ascii_digit).collect();
+            if digits.len() > 4 {
+                continue;
+            }
+            let tail = &rest[digits.len()..];
+            let panel = match tail.as_bytes() {
+                [c, next, ..] if c.is_ascii_alphabetic() && !next.is_ascii_alphanumeric() => {
+                    &tail[..1]
+                }
+                [c] if c.is_ascii_alphabetic() => tail,
+                _ => "",
+            };
+            let prefix = if kind == "table" { "Table" } else { "Figure" };
+            let label = format!("{prefix} {digits}{panel}");
+            let caption = tail[panel.len()..].trim_start_matches(['.', ':', ' ']);
+            let caption = if caption.is_empty() {
+                label.clone()
+            } else {
+                format!("{label} {}", caption.chars().take(280).collect::<String>())
+            };
             if out
                 .iter()
                 .any(|h| h.label == label && h.page == (index + 1) as i64)
@@ -210,7 +231,7 @@ pub fn extract_figure_hints_from_pages(page_texts: &[String]) -> Vec<FigureHintD
                 label,
                 kind: kind.to_string(),
                 page: (index + 1) as i64,
-                caption: trimmed.chars().take(300).collect(),
+                caption,
             });
             if out.len() >= 12 {
                 return out;
@@ -224,6 +245,16 @@ pub fn extract_figure_hints(text: &str) -> Vec<FigureHintDoc> {
     extract_figure_hints_from_pages(&[text.to_string()])
 }
 
+#[test]
+fn table_columns_are_not_part_of_the_label() {
+    let hints = extract_figure_hints(
+        "Table12Characteristics.Age65.9BMI28.3\nFig. 3a: Exercise\nFigure 3b. Control",
+    );
+    assert_eq!(hints[0].label, "Table 12");
+    assert_eq!(hints[1].label, "Figure 3a");
+    assert_eq!(hints[2].label, "Figure 3b");
+}
+
 /// Trich text tu PDF. PDF scan khong co text se tra loi ro rang (chua ho tro OCR).
 pub fn parse_pdf_buffer(bytes: &[u8], filename: &str) -> Result<ParsedPdf, AppError> {
     if bytes.is_empty() {
@@ -234,21 +265,25 @@ pub fn parse_pdf_buffer(bytes: &[u8], filename: &str) -> Result<ParsedPdf, AppEr
     if !head.windows(5).any(|w| w == b"%PDF-") {
         return Err(AppError::bad_request("File không phải PDF hợp lệ"));
     }
-    if let Ok(doc) = lopdf::Document::load_mem(bytes) {
+    let mut corrected = None;
+    if let Ok(mut doc) = lopdf::Document::load_mem(bytes) {
         let pages = doc.get_pages().len();
         if pages > MAX_PDF_PAGES {
             return Err(AppError::bad_request(format!(
                 "PDF quá dài (tối đa {MAX_PDF_PAGES} trang)"
             )));
         }
+        corrected = symbols::extraction_copy(&mut doc);
     }
-    let page_texts = pdf_extract::extract_text_from_mem_by_pages(bytes).map_err(|e| {
-        AppError::coded(
-            StatusCode::UNPROCESSABLE_ENTITY,
-            "PDF_PARSE_FAILED",
-            format!("Không đọc được PDF: {e}"),
-        )
-    })?;
+    let page_texts =
+        pdf_extract::extract_text_from_mem_by_pages(corrected.as_deref().unwrap_or(bytes))
+            .map_err(|e| {
+                AppError::coded(
+                    StatusCode::UNPROCESSABLE_ENTITY,
+                    "PDF_PARSE_FAILED",
+                    format!("Không đọc được PDF: {e}"),
+                )
+            })?;
     let page_texts: Vec<String> = if page_texts.is_empty() {
         vec![String::new()]
     } else {

@@ -1,0 +1,97 @@
+.station-tabs {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  color: var(--ink, #23211f);
+  background: currentColor;
+  border-bottom: 2px solid;
+}
+
+.station-tab--doc  { --paper: #fff9e3; --active: #ffdb65; --motion: station-open; }
+.station-tab--tinh { --paper: #faf5f4; --active: #d3baff; --motion: station-tap; }
+.station-tab--do   { --paper: #f4f8f5; --active: #a4d8ff; --motion: station-pulse; }
+.station-tab--plan { --paper: #f6fae9; --active: #b3e99a; --motion: station-nod; }
+
+.station-tabs .station-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 58px;
+  margin: 0;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.station-tab[aria-checked="true"] { background: var(--active); }
+.station-tab:focus-visible { outline: 2px dashed currentColor; outline-offset: -5px; }
+
+.station-tab__mark {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 11px/1 ui-monospace, monospace;
+}
+
+.station-tab svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.station-tab__label { position: relative; }
+.station-tab__label svg {
+  position: absolute;
+  top: 100%;
+  left: -5%;
+  width: 110%;
+  height: 7px;
+  stroke-dasharray: 1;
+}
+
+@container (max-width: 540px) {
+  .station-tabs .station-tab {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+    padding-bottom: 5px;
+  }
+  .station-tab__mark svg { width: 17px; height: 17px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .station-tab__label svg path { animation: station-draw 350ms ease-out; }
+  .station-tab[aria-checked="true"] .station-tab__mark svg {
+    animation: var(--motion) 480ms ease-in-out;
+  }
+}
+
+@keyframes station-draw { from { stroke-dashoffset: 1; } }
+@keyframes station-open {
+  0% { transform: scaleX(.55) rotate(-12deg); }
+  65% { transform: scaleX(1.12) rotate(5deg); }
+}
+@keyframes station-tap {
+  25%, 70% { transform: translateY(2px) scale(.9); }
+  48% { transform: translateY(-2px); }
+}
+@keyframes station-pulse {
+  25%, 70% { transform: scaleY(1.25); }
+  50% { transform: scaleY(.55); }
+}
+@keyframes station-nod {
+  30% { transform: translateY(-3px) rotate(15deg); }
+  65% { transform: rotate(-9deg); }
+}

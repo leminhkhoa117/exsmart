@@ -1,196 +1,242 @@
-/**
- * Thích ứng sức bền aerobe: tim, mao mạch, mitochondria.
- *
- * Nguồn: Animal mitochondrion diagram en.svg (public domain, Mariana Ruiz
- * Villarreal — đã kiểm tra license), OpenStax (cite-only), ACSM (cite-only).
- */
 export default {
-  slug: 'phys-4-3',
-  module: 'phys',
+  slug: "phys-4-3",
+  module: "phys",
   chapter: 4,
-  chapterTitle: 'Thích ứng khi tập luyện',
+  chapterTitle: "Thích ứng khi tập luyện",
   order: 3,
-  title: 'Thích ứng sức bền aerobe: tim to bơm, mao mạch dày, mitochondria đông',
-  subtitle:
-    'Zone 2 đều đặn đổi hình dạng cả hệ thống: SV lên, HR nghỉ xuống, sợi cơ làm việc trong "nhà máy oxy" dày hơn.',
-  minutes: 11,
+  title: "Thích ứng sức bền: từ thể tích nhát bóp đến mao mạch và ty thể",
+  subtitle: "Kết nối thay đổi ở tim, mạng mao mạch và ty thể với khả năng đi xa hơn hoặc đạp cùng công suất ở mức gắng thấp hơn.",
+  minutes: 17,
   objectives: [
-    'Mô tả thích ứng trung ương: SV tăng, HR nghỉ giảm, Q tối đa tăng.',
-    'Mô tả thích ứng ngoại vi: mật độ mao mạch, myoglobin, mitochondria và enzyme oxy hoá.',
-    'Giải thích vì sao người tập lâu đốt mỡ tốt hơn ở cùng cường độ (dịch chuyển sử dụng nhiên liệu).',
-    'Dùng ba con số theo dõi trong app để xác nhận thích ứng đang diễn ra: HR nghỉ, HR hồi phục, tốc độ cùng Zone.',
+    "Giải thích vai trò của thể tích nhát bóp và hồi lưu tĩnh mạch trong tình huống của bài.",
+    "Dùng đúng hai thuật ngữ: phát triển mạng mao mạch và khai thác oxy.",
+    "Liên hệ sinh tổng hợp ty thể với năng lực oxy hóa qua một ví dụ cụ thể.",
+    "Nêu ý nghĩa thực hành của tính kinh tế vận động và sử dụng cơ chất.",
+    "Thiết kế phép so sánh để đọc dấu hiệu thích ứng sức bền."
   ],
   sections: [
     {
-      heading: 'Trung ương: quả tim bơm sâu hơn',
-      body: `Tập aerobe đều đặn 8–12 tuần thay đổi trái tim theo hướng **bơm ít lần, sâu hơn**:
-
-- **Lượng mỗi nhát (SV) tăng** — buồng tim đầy hơn và co hiệu quả hơn.
-- **HR nghỉ giảm** (người tập lâu năm thường 40–60 bpm): cùng một công việc, tim dùng ít nhịp hơn vì mỗi nhát bơm nhiều hơn.
-- **Q tối đa tăng** nhờ SV: phần lớn "dung tích động cơ" VO2max của người mới nằm ở chỗ này (bài VO2max & Fick).
-
-Đây là lý do số **HR nghỉ** là chỉ số theo dõi miễn phí trong tab Theo dõi cơ thể của app — xu hướng giảm dần theo các tuần Zone 2 là bằng thích ứng thật.`,
+      heading: "Một phút bơm máu có nhiều cách thực hiện",
+      body: "Khách đạp cùng công suất với nhịp tim thấp hơn sau một thời gian tập đều. Thay đổi có thể đến từ cả tim, cơ, điều kiện đo và cách đạp.\n\nGiả sử cơ thể cần cung lượng 12 lít mỗi phút. Bơm 100 mL mỗi nhịp ở 120 nhịp mỗi phút hoặc 120 mL mỗi nhịp ở 100 nhịp mỗi phút đều cho cùng kết quả. Ví dụ này giúp hiểu vì sao tim có thể đập chậm hơn khi làm việc quen thuộc. Nó không chứng minh cung lượng thật luôn giống nhau giữa hai buổi.\n\n**Stroke volume (thể tích nhát bóp)**. Lượng máu một tâm thất tống ra mỗi nhịp. Thay đổi về đổ đầy và khả năng bơm sau tập sức bền có thể làm tăng lượng này. Với cùng cung lượng, thể tích nhát bóp cao hơn cho phép số nhịp mỗi phút thấp hơn.\n\n**Venous return (hồi lưu tĩnh mạch)**. Dòng máu từ hệ tĩnh mạch trở về tim, góp phần quyết định lượng máu làm đầy thất. Co cơ chân và thay đổi áp suất khi thở hỗ trợ dòng về. Trong lúc đạp xe, cơ chân co nhịp nhàng góp phần đẩy máu tĩnh mạch trở về."
     },
     {
-      heading: 'Ngoại vi: xây "nhà máy oxy" trong sợi cơ',
-      body: `Bên trong sợi cơ, tập aerobe làm:
-
-- **Mao mạch quanh sợi dày thêm** (capillarization): đường vận chuyển oxy vào cơ rộng hơn.
-- **Myoglobin tăng**: kho oxy tại chỗ của sợi sâu hơn.
-- **Mitochondria nhân lên và to thêm** (mitochondrial biogenesis): "lò đốt oxy" trong mỗi sợi nhiều hơn — mỗi lò đốt được cả carb lẫn mỡ.
-- **Enzyme oxy hoá tăng**: dây chuyền chuyển hoá chạy trơn hơn.
-
-Kết quả net: cùng một tốc độ chạy, cơ của người tập chuyển sang **dùng mỡ nhiều hơn, tiết kiệm glycogen** — "tiết kiệm nhiên liệu" là thích ứng thật, không phải thần thoại.`,
-      image: 'phys-4-3-mitochondrion.svg',
+      heading: "Từ mạch lớn đến sát sợi cơ",
+      body: "Đưa nhiều máu ra khỏi tim mới là một phần nhiệm vụ. Máu phải được phân bố tới vùng cơ đang làm việc, sau đó oxy vượt qua thành mạch và mô để tới nơi sử dụng. Khi mạng mạch quanh sợi phát triển, diện tích thuận lợi cho trao đổi có thể tăng. Thích ứng này có tính tại chỗ nên nhóm cơ được tập thường xuyên rất quan trọng.\n\n**Capillarization (phát triển mạng mao mạch)**. Thay đổi số lượng và phân bố các mạch nhỏ quanh sợi cơ. Có thể đánh giá bằng số mao mạch trên mỗi sợi hoặc trên diện tích mô, hai cách không hoàn toàn tương đương. Khi sợi cơ lớn lên, mật độ theo diện tích có thể thay đổi dù số mạch quanh mỗi sợi giữ nguyên.\n\n**Oxygen extraction (khai thác oxy)**. Quá trình mô lấy oxy từ máu đi qua để phục vụ chuyển hóa. Lượng oxy còn lại trong máu tĩnh mạch phụ thuộc cả mức sử dụng lẫn lưu lượng. Hai nhóm cơ nhận cùng lưu lượng vẫn có thể lấy lượng oxy khác nhau."
     },
     {
-      heading: 'Ba con số xác nhận thích ứng đang diễn ra',
-      body: `Không cần máy đắt — ba con số miễn phí, mỗi cái ở một tầng của hệ thống:
-
-| Con số | Tầng phản ánh | Cách đo trong app |
-| --- | --- | --- |
-| HR nghỉ | Trung ương (SV) | Mỗi sáng trước xuống giường, ghi theo dõi cơ thể |
-| HR hồi phục 60s | Trung ương + ngoại vi | Sau cữ gắt, đo mức rơi (bài Tim mạch) |
-| Tốc độ cùng Zone 2 | Toàn hệ thống | Cùng tuyến đường/hiện tượng, HR tương đương — tốc nhích lên là tiến bộ |
-
-Mốc kỳ vọng: **HR nghỉ giảm dần theo tuần**; HR hồi phục rơi sâu hơn; cùng HR, tốc/đạp nhanh hơn sau 6–8 tuần Zone 2 + 1 buổi ngưỡng (bài Ngưỡng lactate).`,
+      heading: "Điều gì thay đổi bên trong sợi cơ?",
+      body: "Các lần co lặp lại làm thay đổi nhu cầu năng lượng và tín hiệu canxi trong tế bào. Qua nhiều lần tập và hồi phục, bộ máy sử dụng oxy được điều chỉnh. Nếp gấp của màng trong ty thể là nơi đặt nhiều thành phần tạo ATP (phân tử cung cấp năng lượng cho tế bào). Diện tích và thành phần của hệ này đều có ý nghĩa.\n\n**Mitochondrial biogenesis (sinh tổng hợp ty thể)**. Quá trình tạo thêm các thành phần của hệ ty thể và mở rộng khả năng chuyển hóa. Chỉ đếm số cấu trúc tách rời có thể bỏ sót thay đổi trong mạng liên kết. Tập đạp xe đều có thể làm tăng lượng protein ty thể ở cơ chân.\n\n**Oxidative capacity (năng lực oxy hóa)**. Khả năng tạo năng lượng nhờ các phản ứng chuyển hóa phụ thuộc oxy. Nó liên quan đến lượng ty thể, hoạt tính enzym và khả năng cung cấp nguyên liệu. Khi làm lại đoạn dốc quen, cơ có thể đáp ứng nhu cầu năng lượng với mức xáo trộn nhỏ hơn.",
+      image: "phys-4-3-mitochondrion.svg"
     },
     {
-      heading: 'Đặt vào giáo án đúng liều',
-      body: `Chuỗi nhân quả: **thể tích Zone 2 → mitochondrial + SV → cùng tốc độ "nhẹ hơn" → chạy nhanh hơn không mệt hơn**. Liều cho khách phổ thông:
-
-- 2–3 buổi Zone 2/tuần, 30–45 phút (nói trọn câu — bài Vùng nhịp tim).
-- 1 buổi có tempo/4×4 nâng ngưỡng khi đã có ≥ 4 tuần nền.
-- Không "ăn hết tiến bộ trong 1 tuần": thích ứng mito cần số buổi tích lũy, như MPS cần bữa ăn tích lũy.
-
-Lưu ý tạ nặng: cardio cường độ lớn sát buổi tạ nặng nhất tuần làm hai bên tranh khôi phục — xếp Zone 2 xa buổi chân nặng hoặc sau buổi tay.`,
+      heading: "Vì sao đi nhanh hơn mà vẫn thấy nhẹ?",
+      body: "Nếu năng lực tối đa tăng, cùng một tốc độ cũ có thể chiếm phần nhỏ hơn trong khả năng hiện tại. Ngoài ra khách có thể đạp đều hơn, bớt chuyển động thừa hoặc thay đổi cách sử dụng nguyên liệu. Muốn phân biệt, cần nhiều phép đo hơn một con số nhịp tim lúc nghỉ.\n\n**Exercise economy (tính kinh tế vận động)**. Chi phí năng lượng hoặc oxy để thực hiện một nhiệm vụ dưới tối đa đã chuẩn hóa. Chi phí thấp hơn cho cùng tốc độ có thể góp phần cải thiện sức bền. Hai người chạy cùng tốc độ có thể cần lượng oxy mỗi phút khác nhau.\n\n**Substrate utilization (sử dụng cơ chất)**. Cách cơ thể phối hợp carbohydrate và chất béo để cung cấp năng lượng. Tỷ lệ phụ thuộc cường độ, dinh dưỡng và tình trạng luyện tập. Ở cùng tải vừa, người đã tập có thể dùng tỷ lệ chất béo cao hơn nhưng vẫn cần carbohydrate.\n\nNếu khách thấy cùng một đoạn đạp dễ hơn nhưng chưa tăng được tốc độ chạy, hãy xem lại tính đặc hiệu. Tập trên xe và chạy dùng nhiều nhóm cơ chung nhưng khác nhịp chịu lực và kỹ năng. Một phần tiến bộ về cung cấp oxy có thể chuyển sang chạy trong khi kỹ năng chạy vẫn cần luyện riêng."
     },
+    {
+      heading: "Theo dõi ba dấu hiệu thích ứng trên cùng một đoạn đường",
+      body: "Chọn một đoạn đi bộ đều có mốc đầu và cuối rõ. Lần thứ nhất, yêu cầu người tập giữ tốc độ quen và ghi nhịp ở đoạn giữa cùng cảm giác khi kết thúc. Lần khác, trong điều kiện tương đương, xem cùng tốc độ còn đòi hỏi mức gắng như cũ hay không. Câu hỏi ở đây là chi phí của cùng công việc đã thay đổi thế nào.\n\nỞ một buổi riêng, đảo chiều phép so: giữ mức gắng có thể trò chuyện tương tự và xem khách đi được xa hơn bao nhiêu trong cùng thời gian. Nếu họ đi xa hơn, đó là tiến bộ theo tiêu chí thực hành. Không nên vừa yêu cầu đi thật nhanh vừa yêu cầu giữ nhịp đúng từng con số vì hai mục tiêu có thể xung đột khi gặp dốc hoặc gió.\n\nDấu hiệu thứ ba là khả năng lặp lại nhiệm vụ. Lúc mới tập, khách hoàn thành được một lần nhưng hôm sau phải bỏ nhiều sinh hoạt thường lệ. Sau khi làm quen, họ vẫn có thể đi làm và lên cầu thang thoải mái. Khả năng dung nạp này quan trọng với người muốn duy trì vận động đều đặn. Cả ba quan sát đều có giá trị nhưng không quan sát nào trực tiếp đo kích thước buồng tim, số mao mạch hay lượng protein trong ty thể."
+    },
+    {
+      heading: "Nhiên liệu thay đổi có đồng nghĩa với giảm mỡ cơ thể?",
+      body: "Hình dung khách trước đây phải gắng khá nhiều để đi nhanh trên dốc. Sau thời gian tập đều, tốc độ ấy trở thành một nhiệm vụ dưới tối đa dễ chịu hơn. Trong một số điều kiện, cơ có thể lấy tỷ lệ năng lượng lớn hơn từ chất béo và sử dụng ít carbohydrate hơn khi so ở cùng công suất tuyệt đối. Điều này có thể giúp bảo tồn một phần nguyên liệu cho những đoạn khó hơn.\n\nNếu thay vì giữ công suất cũ, khách tăng tốc để buổi tập vẫn khó như trước, bạn đã đổi câu hỏi. Cơ thể cần cung cấp năng lượng nhanh hơn và sự đóng góp của carbohydrate có thể lại tăng. Bữa ăn gần nhất, dự trữ trong cơ, độ dài buổi tập và cường độ đều ảnh hưởng kết quả. Nhìn nhịp tim không thể biết chính xác số gam mỗi chất đang được sử dụng.\n\nDùng nhiều chất béo hơn trong một đoạn vận động cũng không cho biết lượng mỡ dự trữ của cơ thể thay đổi bao nhiêu sau nhiều ngày. Người tập còn ăn uống, nghỉ ngơi và vận động ngoài buổi đó. Khi tư vấn về sức bền, hãy quay về câu hỏi cụ thể: họ giữ được tốc độ mong muốn bao lâu, còn đủ khả năng xử lý đoạn dốc cuối không và có thể tập lại đúng lịch không?"
+    }
   ],
-  applyBox: `**Gian tập thực hành — "đếm hạt" thích ứng aerobe trong 8 tuần:**
-1. Tuần 0: đo HR nghỉ 5 sáng + 1 buổi chạy tuyến quen ghi tốc độ & HR trung bình Zone 2.
-2. Tuần 1–8: giữ nguyên 2 buổi Zone 2 tuyến quen + 1 buổi tempo/4×4.
-3. Tuần 8: đo lại y hệt điều kiện — so 3 con số: HR nghỉ (MA7), tốc độ cùng HR, HR hồi phục.
-4. Báo cáo khách bằng 1 câu hình ảnh: "trái tim bơm mỗi nhát sâu hơn, mỗi sợi cơ có thêm lò đốt".`,
+  applyBox: "**Đọc dấu hiệu thích ứng sức bền**\n\n1. **Lấy mốc so sánh.** Dùng cùng xe, ghi chiều cao yên, mức công suất và nhịp đạp ở đoạn giữa. Hỏi cảm giác ở chân và khả năng nói. Lần đối chiếu nên có quạt gió và nhiệt độ gần giống, tránh so buổi phòng mát với buổi ngoài trời nóng.\n2. **Đọc nhật ký.** Đối chiếu cùng đoạn đạp trong điều kiện nhiệt và mức cản tương tự. Câu hỏi cần trả lời là: nhịp tim giảm có đi kèm cảm giác dễ hơn không? Ghi lại phần khác với lịch quen thuộc, kể cả thay đổi ngoài giờ tập. Nếu thiếu dữ liệu, để trống thay vì lấy một ngày thuận lợi nhất làm đại diện cho cả tuần.\n3. **Trao đổi với khách.** “Em chọn nhịp chân quen để mình so cùng một công việc.” Hẹn lần xem lại trong điều kiện gần với mốc ban đầu. Nếu kết quả thay đổi, kiểm tra xem lịch thực hiện có khớp dự định hay không rồi mới quyết định giữ hay sửa chương trình.",
   terms: [
     {
-      en: 'Stroke volume adaptation',
-      vi: 'Thích ứng lượng mỗi nhát',
-      def: 'Tập aerobe làm SV tăng — HR nghỉ hạ và Q tối đa lên; phần lớn đỉnh VO2max người mới nằm ở đây.',
+      en: "Stroke volume",
+      vi: "Thể tích nhát bóp",
+      def: "Lượng máu một tâm thất tống ra mỗi nhịp. Thay đổi về đổ đầy và khả năng bơm sau tập sức bền có thể làm tăng lượng này.",
+      example: "Với cùng cung lượng, thể tích nhát bóp cao hơn cho phép số nhịp mỗi phút thấp hơn.",
+      aliases: [
+        "thể tích nhát bóp"
+      ]
     },
     {
-      en: 'Mitochondrial biogenesis',
-      vi: 'Sinh tạo mitochondria',
-      def: 'Số lượng và kích thước "lò đốt oxy" trong sợi cơ tăng sau các tuần tích lũy Zone 2.',
+      en: "Venous return",
+      vi: "Hồi lưu tĩnh mạch",
+      def: "Dòng máu từ hệ tĩnh mạch trở về tim, góp phần quyết định lượng máu làm đầy thất. Co cơ chân và thay đổi áp suất khi thở hỗ trợ dòng về.",
+      example: "Trong lúc đạp xe, cơ chân co nhịp nhàng góp phần đẩy máu tĩnh mạch trở về.",
+      aliases: [
+        "hồi lưu tĩnh mạch"
+      ]
     },
     {
-      en: 'Capillarization',
-      vi: 'Mao mạch hoá',
-      def: 'Mật độ mao mạch quanh sợi tăng — đường oxy vào cơ rộng hơn.',
+      en: "Capillarization",
+      vi: "Phát triển mạng mao mạch",
+      def: "Thay đổi số lượng và phân bố các mạch nhỏ quanh sợi cơ. Có thể đánh giá bằng số mao mạch trên mỗi sợi hoặc trên diện tích mô, hai cách không hoàn toàn tương đương.",
+      example: "Khi sợi cơ lớn lên, mật độ theo diện tích có thể thay đổi dù số mạch quanh mỗi sợi giữ nguyên.",
+      aliases: [
+        "phát triển mạng mao mạch"
+      ]
     },
     {
-      en: 'Resting bradycardia',
-      vi: 'Nhịp tim nghỉ thấp',
-      def: 'HR nghỉ 40–60 bpm ở người tập aerobe lâu năm — dấu hiệu SV sâu, không phải bệnh khi khỏe mạnh.',
+      en: "Oxygen extraction",
+      vi: "Khai thác oxy",
+      def: "Quá trình mô lấy oxy từ máu đi qua để phục vụ chuyển hóa. Lượng oxy còn lại trong máu tĩnh mạch phụ thuộc cả mức sử dụng lẫn lưu lượng.",
+      example: "Hai nhóm cơ nhận cùng lưu lượng vẫn có thể lấy lượng oxy khác nhau.",
+      aliases: [
+        "khai thác oxy"
+      ]
     },
     {
-      en: 'Fuel shift (fat oxidation)',
-      vi: 'Dịch chuyển nhiên liệu',
-      def: 'Ở cùng cường độ, người tập dùng mỡ nhiều hơn và giữ glycogen — "tiết kiệm nhiên liệu" thật.',
+      en: "Mitochondrial biogenesis",
+      vi: "Sinh tổng hợp ty thể",
+      def: "Quá trình tạo thêm các thành phần của hệ ty thể và mở rộng khả năng chuyển hóa. Chỉ đếm số cấu trúc tách rời có thể bỏ sót thay đổi trong mạng liên kết.",
+      example: "Tập đạp xe đều có thể làm tăng lượng protein ty thể ở cơ chân.",
+      aliases: [
+        "sinh tổng hợp ty thể"
+      ]
     },
+    {
+      en: "Oxidative capacity",
+      vi: "Năng lực oxy hóa",
+      def: "Khả năng tạo năng lượng nhờ các phản ứng chuyển hóa phụ thuộc oxy. Nó liên quan đến lượng ty thể, hoạt tính enzym và khả năng cung cấp nguyên liệu.",
+      example: "Khi làm lại đoạn dốc quen, cơ có thể đáp ứng nhu cầu năng lượng với mức xáo trộn nhỏ hơn.",
+      aliases: [
+        "năng lực oxy hóa"
+      ]
+    },
+    {
+      en: "Exercise economy",
+      vi: "Tính kinh tế vận động",
+      def: "Chi phí năng lượng hoặc oxy để thực hiện một nhiệm vụ dưới tối đa đã chuẩn hóa. Chi phí thấp hơn cho cùng tốc độ có thể góp phần cải thiện sức bền.",
+      example: "Hai người chạy cùng tốc độ có thể cần lượng oxy mỗi phút khác nhau.",
+      aliases: [
+        "tính kinh tế vận động"
+      ]
+    },
+    {
+      en: "Substrate utilization",
+      vi: "Sử dụng cơ chất",
+      def: "Cách cơ thể phối hợp carbohydrate và chất béo để cung cấp năng lượng. Tỷ lệ phụ thuộc cường độ, dinh dưỡng và tình trạng luyện tập.",
+      example: "Ở cùng tải vừa, người đã tập có thể dùng tỷ lệ chất béo cao hơn nhưng vẫn cần carbohydrate.",
+      aliases: [
+        "sử dụng cơ chất"
+      ]
+    }
   ],
   images: [
     {
-      file: 'phys-4-3-mitochondrion.svg',
-      caption: 'Sơ đồ một mitochondrion — "lò đốt oxy" mà tập aerobe nhân lên trong sợi cơ.',
-      source: 'Mariana Ruiz Villarreal (LadyofHats) / Wikimedia Commons',
-      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Animal_mitochondrion_diagram_en.svg',
-      license: 'Public domain',
-    },
+      file: "phys-4-3-mitochondrion.svg",
+      caption: "Cấu trúc ty thể: màng trong gấp nếp tạo diện tích cho các phức hợp tham gia tổng hợp ATP.",
+      source: "Mariana Ruiz Villarreal (LadyofHats) / Wikimedia Commons",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Animal_mitochondrion_diagram_en.svg",
+      license: "Public domain"
+    }
   ],
   quiz: [
     {
-      q: 'Vì sao HR nghỉ của người tập aerobe lâu năm thấp (40–60 bpm)?',
+      q: "Bơm 120 mL mỗi nhịp ở 100 nhịp/phút cho cung lượng bao nhiêu?",
       choices: [
-        'Tim yếu nên đập ít',
-        'SV mỗi nhát sâu hơn — cùng công việc cần ít nhịp hơn',
-        'Họ ngừng tim lúc ngủ',
-        'Do thuốc hạ nhịp',
+        "1,2 lít/phút",
+        "120 lít/phút",
+        "22 lít/phút",
+        "12 lít/phút"
       ],
-      answer: 1,
-      explain:
-        'Đây là thích ứng lành mạnh: bơm ít lần, sâu hơn — cùng một cung lượng, tim tiết kiệm nhịp.',
+      answer: 3,
+      explain: "Nhân 120 với 100 được 12.000 mL mỗi phút. Cần chia 1.000 để đổi mL sang lít."
     },
     {
-      q: 'Mitochondrial biogenesis nghĩa là gì và đến từ đâu?',
+      q: "“Quá trình mô lấy oxy từ máu đi qua để phục vụ chuyển hóa.” Mô tả này ứng với thuật ngữ nào?",
       choices: [
-        'Mitochondria biến mất khi tập',
-        'Số lượng/kích thước lò đốt oxy trong sợi tăng nhờ số buổi Zone 2 tích lũy',
-        'Chỉ có ở cơ tim',
-        'Xảy ra sau một buổi duy nhất',
+        "Sinh tổng hợp ty thể",
+        "Năng lực oxy hóa",
+        "Khai thác oxy",
+        "Thể tích nhát bóp"
       ],
-      answer: 1,
-      explain:
-        'Thích ứng ngoại vi cần số buổi dồn tích — như phì đại cần số bữa ăn tích lũy; không "ăn xong ngay".',
+      answer: 2,
+      explain: "Lượng oxy còn lại trong máu tĩnh mạch phụ thuộc cả mức sử dụng lẫn lưu lượng. Hai nhóm cơ nhận cùng lưu lượng vẫn có thể lấy lượng oxy khác nhau."
     },
     {
-      q: '"Cùng HR, tốc độ chạy nhích lên sau 6–8 tuần" phản ánh điều gì?',
+      q: "Khách đạp cùng công suất với nhịp tim thấp hơn sau một thời gian tập đều. Để đọc dấu hiệu thích ứng sức bền, bạn nên thử cách nào trước?",
+      answer: 2,
       choices: [
-        'Máy đo HR hỏng',
-        'Toàn hệ thống hiệu quả hơn: cùng gắng cũ cho công nhanh hơn — tiến bộ thật',
-        'Khách chạy sai tuyến',
-        'Thời tiết đổi',
+        "Mặc định rằng nhịp thấp hơn chứng minh tim đã to hơn",
+        "Đổi đồng thời nhiều yếu tố rồi quy kết cho thể tích nhát bóp",
+        "Đối chiếu cùng đoạn đạp trong điều kiện nhiệt và mức cản tương tự",
+        "Chỉ giữ kết quả tốt nhất, bỏ qua chênh lệch giữa các lượt"
       ],
-      answer: 1,
-      explain:
-        'Đây là cách đo tiến bộ cardio tốt nhất không cần lab: giữ điều kiện, so tốc độ tại cùng vùng HR.',
+      explain: "Theo dõi xem nhịp tim giảm có đi kèm cảm giác dễ hơn không. Thay đổi có thể đến từ cả tim, cơ, điều kiện đo và cách đạp."
     },
     {
-      q: 'Vì sao nói người tập "tiết kiệm glycogen" ở cùng tốc độ?',
+      q: "Trong sổ tay, mục nào nên có lời giải thích “Quá trình tạo thêm các thành phần của hệ ty thể và mở rộng khả năng chuyển hóa”?",
       choices: [
-        'Họ không còn glycogen',
-        'Mao mạch + mitochondria + enzyme tốt hơn khiến cơ dùng mỡ nhiều hơn ở cùng cường độ',
-        'Vì ăn nhiều carb hơn',
-        'Vì chạy chậm lại',
+        "Năng lực oxy hóa",
+        "Tính kinh tế vận động",
+        "Hồi lưu tĩnh mạch",
+        "Sinh tổng hợp ty thể"
       ],
-      answer: 1,
-      explain:
-        'Dịch chuyển nhiên liệu: lò đốt oxy giỏi hơn lựa chọn mỡ nhiều hơn, để dành glycogen cho lúc cần gắng cao.',
+      answer: 3,
+      explain: "Chỉ đếm số cấu trúc tách rời có thể bỏ sót thay đổi trong mạng liên kết. Tập đạp xe đều có thể làm tăng lượng protein ty thể ở cơ chân."
     },
     {
-      q: 'Xếp cardio cường độ lớn như thế nào cho khách cũng tập tạ nặng?',
+      q: "Số mao mạch quanh sợi giữ nguyên nhưng tiết diện sợi tăng. Chỉ số nào có thể giảm?",
       choices: [
-        'Cạnh ngay buổi tạ nặng nhất tuần',
-        'Xếp Zone 2 xa buổi chân nặng, và buổi gắt (tempo/4×4) không sát buổi tạ nặng nhất',
-        'Mỗi ngày 2 buổi gắt liên tục',
-        'Không bao giờ cardio',
+        "Số mạch quanh sợi đã cho",
+        "Mật độ mạch theo diện tích",
+        "Chắc chắn thể tích nhát bóp",
+        "Chắc chắn nhịp tối đa"
       ],
       answer: 1,
-      explain:
-        'Hai loại gắng tranh cùng "ngân sách" phục hồi — tách lịch là cách giữ cả hai phía tiến đều.',
-    },
+      explain: "Cùng số mạch chia cho diện tích lớn hơn cho mật độ nhỏ hơn. Số mạch trên sợi và mật độ theo diện tích là hai cách đo khác nhau."
+    }
   ],
   related: {
-    muscles: ['soleus', 'quadriceps'],
+    muscles: [
+      "soleus",
+      "quadriceps"
+    ],
     exercises: [],
-    calculators: ['hr-zones'],
-    conditions: ['hypertension'],
-    evidence: [],
+    calculators: [
+      "hr-zones"
+    ],
+    conditions: [
+      "hypertension"
+    ],
+    evidence: []
   },
   sources: [
     {
-      label: 'Animal mitochondrion diagram — Mariana Ruiz Villarreal (đã kiểm tra license: Public domain)',
-      url: 'https://commons.wikimedia.org/wiki/File:Animal_mitochondrion_diagram_en.svg',
-      license: 'Public domain',
+      label: "NHS · Shortness of breath",
+      url: "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: "ACSM's Guidelines — Adaptations to aerobic training",
-      url: 'https://www.acsm.org/education-resources/books-and-multimedia-resources',
-      license: 'cite-only',
+      label: "OpenStax · Anatomy and Physiology 2e — 19.4 · cardiac physiology",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'OpenStax Anatomy & Physiology — Muscle performance & fiber adaptation',
-      url: 'https://openstax.org/books/anatomy-and-physiology/pages/10-6-exercise-and-muscle-performance',
-      license: 'CC BY-NC-SA 4.0 (cite-only)',
+      label: "OpenStax · Anatomy and Physiology 2e — 10.6 · exercise and muscle performance",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-6-exercise-and-muscle-performance",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
+    {
+      label: "Bassett và Howley · Limiting factors for maximum oxygen uptake and determinants of endurance performance",
+      url: "https://doi.org/10.1097/00005768-200001000-00012",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 24.2 · carbohydrate metabolism",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/24-2-carbohydrate-metabolism",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "CDC · How to measure physical activity intensity",
+      url: "https://www.cdc.gov/physical-activity-basics/measuring/index.html",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "Consensus recommendations on training and competing in the heat",
+      url: "https://doi.org/10.1136/bjsports-2015-094915",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "Effects of exercise training on mitochondrial and capillary growth in human skeletal muscle",
+      url: "https://doi.org/10.1007/s40279-024-02120-2",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    }
   ],
+  safetyBox: "Nếu khách khó thở dữ dội đến mức không nói được, ngực nặng tức, da hoặc môi tái xanh hay đột ngột lú lẫn, dừng tập và gọi cấp cứu. Đừng chờ đồng hồ báo bất thường. Với khó thở mới xuất hiện khi làm việc quen thuộc, hoãn tăng tải và khuyên khách đi khám."
 };

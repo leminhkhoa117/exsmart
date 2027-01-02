@@ -1,4 +1,4 @@
-# PT Brain — Audit độ sâu giáo trình & kế hoạch đào sâu
+# Exsmart — Audit độ sâu giáo trình & kế hoạch đào sâu
 
 > Ngày: 25/11/2026  
 > Phạm vi: `shared/curriculum/lessons` (71 bài), `client/src/pages/learn`, `shared/learning`, `server/src/services/learning`  

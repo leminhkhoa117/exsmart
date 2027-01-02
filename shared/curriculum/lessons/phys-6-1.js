@@ -1,198 +1,251 @@
-/**
- * Tổng hợp bằng chứng tập luyện: volume, tần suất, RIR, nghỉ, deload.
- *
- * Nguồn: evidence base E1–E8 của Exsmart (đã kiểm chứng metadata qua
- * Europe PMC) — Schoenfeld 2017/2016, Refalo 2023, Grgic 2018, McLeod 2024,
- * Pancar 2026.
- */
 export default {
-  slug: 'phys-6-1',
-  module: 'phys',
+  slug: "phys-6-1",
+  module: "phys",
   chapter: 6,
-  chapterTitle: 'Bằng chứng tập luyện',
+  chapterTitle: "Bằng chứng tập luyện",
   order: 1,
-  title: 'Ghép toàn bộ bằng chứng: bài học tổng kết của module Sinh lý',
-  subtitle:
-    'Volume, tần suất, mức tới thất bại, nghỉ giữa set và deload — bốn biến số + một phanh, mỗi thứ có bằng chứng riêng đã được app kiểm chứng DOI.',
-  minutes: 13,
+  title: "Tổng kết sinh lý vận động: từ bằng chứng tới một tuần tập thực tế",
+  subtitle: "Thực hành chuyển kết quả nghiên cứu thành một tuần tập sức mạnh và đi bộ, với cách kiểm tra tiến bộ và sửa lịch khi thời gian bị thu hẹp.",
+  minutes: 17,
   objectives: [
-    'Tóm tắt khoảng thực hành có bằng chứng của 4 biến số: volume (E1), tần suất (E2), RIR (E4), nghỉ (E5).',
-    'Giải thích vì sao cá nhân hoá (E6) đứng trên mọi công thức, và deload (E8) là phanh của cả hệ thống.',
-    'Đọc đúng thanh volume và gợi ý progression của app (10–20 set/nhóm cơ/tuần, tăng tạ theo RIR).',
-    'Dựng một chu kỳ 8 tuần hoàn chỉnh cho khách trung cấp bằng các biến số này.',
+    "Giải thích vai trò của tính đặc hiệu của tập luyện và chỉ số kết quả trong tình huống của bài.",
+    "Dùng đúng hai thuật ngữ: quan hệ liều–đáp ứng và cá nhân hóa.",
+    "Liên hệ tần suất tập với khối lượng tập qua một ví dụ cụ thể.",
+    "Nêu ý nghĩa thực hành của tiến triển tải tập và phân kỳ tập luyện.",
+    "Thiết kế phép so sánh để phân bổ hai mục tiêu trong lịch có giới hạn."
   ],
   sections: [
     {
-      heading: 'Bảng tổng kết: biến số → khoảng thực hành → nguồn',
-      body: `| Biến số | Khoang thực hành | Bằng chứng |
-| --- | --- | --- |
-| **Volume** (set/nhóm cơ/tuần) | 10–20 với người có nền tảng; mới tập 8–12 tăng dần | E1 — Schoenfeld 2017 (liều–đáp) |
-| **Tần suất** (lần/nhóm cơ/tuần) | 2 lần là nền vững; 3 khi volume cao & hồi phục tốt | E2 — Schoenfeld 2016 |
-| **Mức tới thất bại (RIR)** | Phần lớn set RIR 1–3; chỉ set cuối bài chạm 0–1 | E4 — Refalo 2023 |
-| **Nghỉ giữa set** | Compound 2–3 phút; isolation 60–90 giây | E5 — Grgic 2018 |
-| **Phanh deload** | Giảm 40–50% volume 1 tuần sau chuỗi tăng hoặc khi có tín hiệu quá tải | E8 — Pancar 2026 |
-
-Ghi nhớ cách đọc bảng: mỗi khoảng là **mặt sàn tin cậy**, không phải trần duy nhất — và các biến số **nhân lên** chứ không cộng: volume đúng + tần suất sai vẫn mệt hoá; RIR đúng + nghỉ 45 giây vẫn làm chất lượng set rơi.`,
+      heading: "Từ mục tiêu đến phép đo",
+      body: "Khách muốn khỏe chân hơn và đi bộ đường dài nhưng chỉ có ba khoảng trống trong tuần. Hiệu quả còn tùy độ phù hợp giữa kích thích, mục tiêu và khả năng duy trì.\n\n“Khỏe chân” có thể là đứng lên khỏi ghế không cần tay vịn, nâng một vật nặng hơn hoặc bước đều lên dốc mà ít phải nghỉ. Cả ba dùng chân nhưng đòi hỏi phối hợp, sức mạnh và khả năng cung cấp năng lượng khác nhau. Hãy chọn một nhiệm vụ chính cùng một nhiệm vụ bổ trợ rồi mới mở danh sách bài.\n\n**Training specificity (tính đặc hiệu của tập luyện)**. Nguyên tắc lựa chọn kích thích gần với chức năng muốn cải thiện. Mức chuyển giao phụ thuộc yêu cầu tạo lực, nhịp thực hiện và kiểu vận động. Muốn bước lên dốc lâu hơn, khách cần cơ hội đi trên dốc phù hợp bên cạnh tập tạ.\n\n**Outcome measure (chỉ số kết quả)**. Đại lượng dùng đánh giá mức đạt mục tiêu trong điều kiện xác định. Chọn chỉ số có thể lặp lại và đủ sát với hoạt động mà khách quan tâm. Số lần đứng khỏi cùng ghế với cùng quy tắc dùng tay giúp theo dõi một nhiệm vụ sinh hoạt."
     },
     {
-      heading: 'Cá nhân hoá là biến số thứ sáu (E6)',
-      body: `Umbrella review của McLeod 2024 (E6) tổng hợp toàn bộ meta-analysis và kết luận thẳng: **không có một giáo án tối ưu cho tất cả**. Cùng một công thức, hai khách khác giấc ngủ, khác nghề, khác ROM cho kết quả khác nhau.
-
-Ba câu cá nhân hoá nhanh khi dựng giáo án:
-
-1. *Khách có bao nhiêu giờ mỗi tuần?* — volume phải vừa cái balô đó, không phải vừa công thức.
-2. *Hồi phục của khách ra sao?* (ngủ, nghề, stress — bài DOMS & Hormone) — đây là trần volume thật.
-3. *Thế mạnh nào của khách muốn ưu tiên?* (bùng nổ rep thấp hay lì đòn rep cao — bài Motor unit) — chọn rep range ưu tiên.
-
-App đã nhúng logic này: wizard phân volume theo mục tiêu/trình độ, cảnh báo thiếu/quá set theo nhóm, và **chấm điểm giáo án 0–100 với 7 subscore** (volume, tần suất, cân bằng, RIR, hồi phục, đặc hiệu, tiến bộ) — subscore thấp chính là biến số bạn cần chỉnh tiếp theo.`,
+      heading: "Đọc kết quả trung bình mà không biến thành mệnh lệnh",
+      body: "Một tổng quan có thể cho thấy nhóm tập nhiều hiệp hơn tăng cơ tốt hơn trung bình. Bạn vẫn cần biết nhóm đối chứng tập bao nhiêu, người tham gia đã có kinh nghiệm chưa và kết quả đo là kích thước hay lực tối đa. Hiệu quả trung bình không cho biết thêm một hiệp hôm nay có đáng đổi lấy việc ngủ muộn hơn hay không.\n\n**Dose-response relationship (quan hệ liều–đáp ứng)**. Mối liên hệ giữa lượng kích thích và mức thay đổi của kết quả. Lợi ích mỗi phần tăng thêm có thể thay đổi theo mức ban đầu. Thêm một buổi ở người hầu như không tập và ở người đã tập dày có thể cho kết quả khác.\n\n**Individualization (cá nhân hóa)**. Điều chỉnh kế hoạch theo khả năng, điều kiện sống, sở thích và phản hồi của người tập. Cần giữ mục tiêu đo được để phân biệt thích nghi với đổi bài tùy hứng. Khách làm ca tối có thể tập sức mạnh sau khi thức dậy thay vì ngay sau tan ca."
     },
     {
-      heading: 'Bốn giai đoạn của một chu kỳ 8 tuần',
-      body: `Mẫu ghép cho khách trung cấp (đủ ngủ, 4 buổi/tuần):
-
-- **Tuần 1–2 (nền)**: volume ở cận dưới (10–12 set/nhóm), đa số set RIR 2–3, tạ giữ nguyên — làm quen tải sau chu kỳ cũ.
-- **Tuần 3–5 (xây)**: tăng volume +1–2 set/nhóm mỗi tuần tới 16–18; tạ tăng theo quy tắc "đạt cận trên + RIR ≥ 2"; giữ nghỉ compound 2–3 phút thật sự.
-- **Tuần 6–7 (đỉnh)**: volume giữ, cho phép set cuối 1–2 bài chạm RIR 0–1; theo dõi 5 tín hiệu quá tải (bài Hormone).
-- **Tuần 8 (deload)**: volume −40–50%, tạ giữ mức trung — rồi quay lại tuần 1 với nền cao hơn chút.
-
-Đây chính là nhịp "tải tăng dần → phanh → tải lại" mà hệ thống progression của app theo dõi giúp bạn: log buổi tập là dữ liệu, gợi ý tăng tạ là quy tắc, deload là mục trong giáo án.`,
+      heading: "Sắp xếp các buổi để giữ chất lượng",
+      body: "Cùng sáu hiệp chân có thể dồn một lần hoặc chia thành hai lần ba hiệp. Chia nhỏ tăng cơ hội luyện động tác khi còn tỉnh táo và giảm độ dài từng buổi nhưng cũng đòi hỏi có mặt thêm một ngày. Dồn lại có thể hợp người di chuyển xa song cần tính mức mệt ở cuối buổi.\n\n**Training frequency (tần suất tập)**. Số lần thực hiện một loại nhiệm vụ hoặc tập một nhóm cơ trong khoảng thời gian xác định. Cần ghi rõ đang đếm buổi đến phòng hay số lần tập từng nhóm. Ba lần đến phòng nhưng chỉ tập chân vào thứ hai tương ứng một lần tập chân mỗi tuần.\n\n**Training volume (khối lượng tập)**. Tổng lượng công việc được mô tả bằng đơn vị phù hợp với nhiệm vụ. Hiệp kháng lực, phút đi và độ cao leo được cung cấp những thông tin khác nhau. Trong sổ tuần, tách sáu hiệp chân khỏi thời gian đi bộ thay vì cộng thành một con số."
     },
     {
-      heading: 'Nối các bài của module thành một bức tranh',
-      body: `- **Cơ học là tín hiệu gốc** (Sarcomere, Tăng cơ): tải + biên độ + kiểm soát mới ra mồ hôi thật.
-- **Năng lượng quyết định thời gian còn lại** (Hệ năng lượng): chọn rep range và nghỉ theo hệ nào gánh.
-- **Tim mạch + ngưỡng lactate** là điều kiện phục hồi và thành tích cardio (Tim mạch, Ngưỡng, VO2max).
-- **Thần kinh tăng trước, cơ theo sau** (Motor unit, Thích ứng thần kinh): đọc tiến bộ đúng giai đoạn, khách không bỏ cuộc ở tuần 6.
-- **Mệt mỏi là chi phí** (DOMS, Hormone): volume phải vừa ngân sách phục hồi của chính khách đó.
-
-Mọi "mẹo viral" trên mạng đều sụp hoặc đứng tùy việc nó vi phạm hay đúng bảng biến số này — giờ bạn có khung để tự phán xét, không cần tin ai cả.`,
+      heading: "Điều gì nên thay đổi ở tuần kế tiếp?",
+      body: "Trước khi thêm việc, xem khách đã thực hiện được bao nhiêu so với dự định. Nếu lịch hay bị vỡ, cần sửa cách bố trí. Nếu tập đều, hoàn thành thoải mái và chất lượng tốt, có thể tăng một yêu cầu nhỏ. Nếu sức giảm trên nhiều buổi, rà lại giấc ngủ, bệnh gần đây và tổng tải trước khi chọn hướng tăng.\n\n**Progression (tiến triển tải tập)**. Quá trình thay đổi dần yêu cầu để tiếp tục phát triển năng lực mục tiêu. Tiến triển có thể là tăng lực, thời gian hoặc độ khó phối hợp tùy bài. Khách có thể kéo dài đoạn đi đều trong khi giữ nguyên độ dốc và lịch tạ.\n\n**Periodization (phân kỳ tập luyện)**. Cách tổ chức các giai đoạn có trọng tâm và mức tải khác nhau theo thời gian. Đây là công cụ lập kế hoạch chứ không bảo đảm vượt trội ở mọi mục tiêu. Trước chuyến đi bộ dài, khách chuyển trọng tâm từ học bài tạ sang luyện các đoạn đường gần thực tế.\n\nKhi chỉ có ba khoảng trống, đặt phần việc ưu tiên vào lúc khách ít có nguy cơ phải hủy nhất. Nếu cuối tuần thường phát sinh việc gia đình, để đến thứ bảy mới luyện kỹ năng chính sẽ làm chương trình dễ thiếu đúng phần cần nhất dù tổng thời gian dự kiến vẫn đủ."
     },
+    {
+      heading: "Một tuần minh họa cho người chuẩn bị chuyến đi bộ",
+      body: "Thứ hai, khách học bước lên bục thấp và kéo tay cầm có tựa ngực. Chọn hai hiệp làm việc cho mỗi bài để còn thời gian quan sát nhịp bước và đường kéo. Kết thúc khi khách vẫn còn có thể lặp lại vài lần với cùng chất lượng. Số hiệp này là lựa chọn cho ví dụ với thời gian giới hạn, không phải mức tối thiểu tạo thích ứng cho mọi người.\n\nThứ tư, khách đi đường bằng với tốc độ còn nói được thành câu. Ghi thời gian đi liên tục, số lần phải dừng và cảm giác cuối đoạn. Khi đã quen, thử chèn một đoạn dốc ngắn vào chính tuyến đó. Đừng đồng thời tăng cả tốc độ lẫn chiều dài tuyến nếu câu hỏi là khả năng ứng phó với độ dốc. Nếu phải nghỉ vì nắng nóng, ghi rõ lý do để không hiểu nhầm là thiếu sức chân.\n\nThứ bảy, lặp bài bước bục và thêm bài nâng hộp nhẹ từ điểm xuất phát thuận tiện. Nếu bước bục đã tốt hơn nhưng đi dốc vẫn phải dừng sớm, xem khách dừng vì hụt hơi, chân mỏi hay đường quá khó. Mỗi nguyên nhân gợi ý một thay đổi riêng. Nếu chỉ còn hai ngày trống, có thể ghép một đoạn đi dễ sau phần sức mạnh và giữ ngày còn lại cho nhiệm vụ ưu tiên. Sau đó kiểm lại xem việc ghép buổi có làm giảm khả năng thực hiện mục tiêu chính hay không.",
+      image: "phys-6-1-plan.svg"
+    },
+    {
+      heading: "Ghép các cơ chế để sửa một buổi tập không đạt mục tiêu",
+      body: "Xét một buổi khách muốn học nâng vật nặng hơn nhưng bắt đầu bằng nhiều lượt đạp xe gắng sức. Đến phần nâng, họ phải nghỉ giữa từng lần, khó giữ đường vật và không đạt số lần quen thuộc. Buổi tập vẫn đòi hỏi nhiều công sức, nhưng phần luyện kỹ năng quan trọng nhất lại diễn ra lúc khả năng tạo lực và chú ý đã giảm.\n\nTừ góc nhìn thần kinh, người mới cần cơ hội lặp lại đường đi có kiểm soát. Từ góc nhìn năng lượng, các lượt tăng tốc gần nhau có thể làm giảm khả năng lặp công suất cao. Từ góc nhìn tổ chức tuần, buổi đạp vừa rồi cũng là một lần chân chịu tải. Ba cách nhìn cùng gợi ý thử đưa phần nâng ưu tiên lên trước sau một đoạn chuẩn bị nhẹ phù hợp, hoặc chuyển phần đạp khó sang ngày khác.\n\nHãy xác định trước điều gì sẽ khiến bạn giữ thay đổi này. Chẳng hạn, khách thực hiện được nhiều lần hợp lệ hơn ở tải cũ mà vẫn hoàn thành đoạn đi bộ của tuần. Nếu phần nâng tốt hơn nhưng họ cứ bỏ phần sức bền vì hết giờ, điều chỉnh chưa giải quyết trọn mục tiêu. Hãy bớt bài phụ hoặc chia lại thời lượng, sau đó hỏi khách lịch mới có thể duy trì khi bận hay không."
+    }
   ],
-  applyBox: `**Gian tập thực hành — dựng chu kỳ 8 tuần trong app (20 phút):**
-1. Mở tab Giáo án → wizard: chọn mục tiêu, 4 buổi/tuần → app chia volume theo nhóm cơ.
-2. Rà từng ngày bằng thanh volume của app: mỗi nhóm nằm 10–20 set (trẻ/mới → cận dưới).
-3. Đặt RIR mục tiêu 1–3 trong mô tả ngày tập; đánh dấu tuần 8 là deload ngay từ đầu.
-4. Chấm điểm giáo án (nút đánh giá): subscore nào < 60 → đó là biến số chỉnh tiếp.
-5. Sau tuần 8: so 1RM ước lượng + số đo, rồi copy giáo án sang chu kỳ mới tăng 5–10% volume.`,
+  applyBox: "**Phân bổ hai mục tiêu trong lịch có giới hạn**\n\n1. **Chuẩn bị dữ liệu.** Kẻ ba ô thứ hai, thứ tư và thứ bảy. Điền nhiệm vụ chính trước, sau đó mới xếp phần phụ có thể bỏ khi bận. Chọn một mốc để so sức chân và một mốc để so khả năng đi bộ, không dùng riêng số buổi đã đến.\n2. **Đối chiếu.** Lập lịch thử gồm hai buổi sức mạnh và một buổi đi bộ riêng. Câu hỏi cần trả lời là: buổi nào thường bị bỏ hoặc bị ảnh hưởng bởi buổi trước? Đánh dấu buổi có nguy cơ bị hủy trước. Nếu khách thường bận cuối tuần, chuyển nhiệm vụ chính sang ngày dễ giữ lịch và ghi sẵn phiên bản rút gọn cho ngày còn lại.\n3. **Trao đổi với khách.** “Trong ba buổi này, buổi nào em chắc chắn giữ được khi công việc bận?” Mời khách giải thích lại cách họ hiểu kết quả bằng lời của mình. Nếu họ cho rằng lịch tốt nhất là lịch có nhiều bài nhất, hãy quay lại bước so sánh và chỉ rõ thông tin còn thiếu trước khi quyết định.",
   terms: [
     {
-      en: 'Dose-response (volume)',
-      vi: 'Quan hệ liều–đáp',
-      def: 'Nhiều set hơn cho kết quả hơn tới một điểm — E1; mặt sàn 10–20 set/nhóm/tuần cho người có nền tảng.',
+      en: "Training specificity",
+      vi: "Tính đặc hiệu của tập luyện",
+      def: "Nguyên tắc lựa chọn kích thích gần với chức năng muốn cải thiện. Mức chuyển giao phụ thuộc yêu cầu tạo lực, nhịp thực hiện và kiểu vận động.",
+      example: "Muốn bước lên dốc lâu hơn, khách cần cơ hội đi trên dốc phù hợp bên cạnh tập tạ.",
+      aliases: [
+        "tính đặc hiệu của tập luyện"
+      ]
     },
     {
-      en: 'Individualization (E6)',
-      vi: 'Cá nhân hoá',
-      def: 'Biến số thứ sáu đứng trên công thức: lịch phải vừa giờ ngủ, nghề và thế mạnh của từng khách.',
+      en: "Outcome measure",
+      vi: "Chỉ số kết quả",
+      def: "Đại lượng dùng đánh giá mức đạt mục tiêu trong điều kiện xác định. Chọn chỉ số có thể lặp lại và đủ sát với hoạt động mà khách quan tâm.",
+      example: "Số lần đứng khỏi cùng ghế với cùng quy tắc dùng tay giúp theo dõi một nhiệm vụ sinh hoạt.",
+      aliases: [
+        "chỉ số kết quả"
+      ]
     },
     {
-      en: 'Periodization (nhịp đơn giản)',
-      vi: 'Phân kỳ chu kỳ',
-      def: 'Tải tăng dần có chủ đích, chèn deload như phanh — nhịp nền → xây → đỉnh → giảm.',
+      en: "Dose-response relationship",
+      vi: "Quan hệ liều–đáp ứng",
+      def: "Mối liên hệ giữa lượng kích thích và mức thay đổi của kết quả. Lợi ích mỗi phần tăng thêm có thể thay đổi theo mức ban đầu.",
+      example: "Thêm một buổi ở người hầu như không tập và ở người đã tập dày có thể cho kết quả khác.",
+      aliases: [
+        "quan hệ liều–đáp ứng"
+      ]
     },
     {
-      en: 'Progressive overload (quy tắc)',
-      vi: 'Tăng tải dần',
-      def: '"Đạt cận trên + đúng RIR → tăng tạ nhỏ" — quy tắc app theo dõi giúp bạn thực thi đều đặn.',
+      en: "Individualization",
+      vi: "Cá nhân hóa",
+      def: "Điều chỉnh kế hoạch theo khả năng, điều kiện sống, sở thích và phản hồi của người tập. Cần giữ mục tiêu đo được để phân biệt thích nghi với đổi bài tùy hứng.",
+      example: "Khách làm ca tối có thể tập sức mạnh sau khi thức dậy thay vì ngay sau tan ca.",
+      aliases: [
+        "cá nhân hóa"
+      ]
     },
     {
-      en: 'Subscore giáo án',
-      vi: 'Điểm thành phần giáo án',
-      def: '7 thành phần 0–100 của app (volume, tần suất, RIR, hồi phục...) — điểm thấp chỉ đúng biến số cần chỉnh.',
+      en: "Training frequency",
+      vi: "Tần suất tập",
+      def: "Số lần thực hiện một loại nhiệm vụ hoặc tập một nhóm cơ trong khoảng thời gian xác định. Cần ghi rõ đang đếm buổi đến phòng hay số lần tập từng nhóm.",
+      example: "Ba lần đến phòng nhưng chỉ tập chân vào thứ hai tương ứng một lần tập chân mỗi tuần.",
+      aliases: [
+        "tần suất tập"
+      ]
     },
+    {
+      en: "Training volume",
+      vi: "Khối lượng tập",
+      def: "Tổng lượng công việc được mô tả bằng đơn vị phù hợp với nhiệm vụ. Hiệp kháng lực, phút đi và độ cao leo được cung cấp những thông tin khác nhau.",
+      example: "Trong sổ tuần, tách sáu hiệp chân khỏi thời gian đi bộ thay vì cộng thành một con số.",
+      aliases: [
+        "khối lượng tập"
+      ]
+    },
+    {
+      en: "Progression",
+      vi: "Tiến triển tải tập",
+      def: "Quá trình thay đổi dần yêu cầu để tiếp tục phát triển năng lực mục tiêu. Tiến triển có thể là tăng lực, thời gian hoặc độ khó phối hợp tùy bài.",
+      example: "Khách có thể kéo dài đoạn đi đều trong khi giữ nguyên độ dốc và lịch tạ.",
+      aliases: [
+        "tiến triển tải tập"
+      ]
+    },
+    {
+      en: "Periodization",
+      vi: "Phân kỳ tập luyện",
+      def: "Cách tổ chức các giai đoạn có trọng tâm và mức tải khác nhau theo thời gian. Đây là công cụ lập kế hoạch chứ không bảo đảm vượt trội ở mọi mục tiêu.",
+      example: "Trước chuyến đi bộ dài, khách chuyển trọng tâm từ học bài tạ sang luyện các đoạn đường gần thực tế.",
+      aliases: [
+        "phân kỳ tập luyện"
+      ]
+    }
   ],
-  images: [],
+  images: [
+    {
+      file: "phys-6-1-plan.svg",
+      caption: "Đọc theo ngày để thấy hai cơ hội luyện bước bục và một buổi đi riêng. Thứ tự này là ví dụ để điều chỉnh theo lịch khách.",
+      source: "Exsmart — hình minh hoạ tự biên soạn",
+      sourceUrl: "https://creativecommons.org/licenses/by/4.0/",
+      license: "CC BY 4.0"
+    }
+  ],
   quiz: [
     {
-      q: 'Khoảng volume có bằng chứng (E1) cho người đã có nền tảng là bao nhiêu?',
-      choices: ['2–5 set/nhóm cơ/tuần', '10–20 set/nhóm cơ/tuần', '30–40 set/nhóm cơ/tuần', 'Chỉ đếm số buổi'],
-      answer: 1,
-      explain:
-        'E1 cho thấy quan hệ liều–đáp: 10–20 set/nhóm/tuần là mặt sàn cân bằng lợi ích và hồi phục cho người có nền tảng; mới tập bắt đầu thấp hơn.',
+      q: "Khách muốn học nâng hộp nhưng luôn kiệt sức sau đạp xe đầu buổi. Thử gì trước?",
+      choices: [
+        "Thêm lượt đạp nhanh",
+        "Đổi mọi bài mỗi buổi",
+        "Chỉ đếm tổng phút",
+        "Đặt luyện nâng sau khởi động nhẹ"
+      ],
+      answer: 3,
+      explain: "Đưa nhiệm vụ ưu tiên lên sớm giúp luyện khi còn kiểm soát tốt. Thêm lượt đạp khó có thể làm giảm chất lượng luyện kỹ năng."
     },
     {
-      q: 'Vì sao nói các biến số NHÂN lên chứ không cộng?',
+      q: "“Điều chỉnh kế hoạch theo khả năng, điều kiện sống, sở thích và phản hồi của người tập.” Mô tả này ứng với thuật ngữ nào?",
       choices: [
-        'Vì chỉ volume quan trọng',
-        'Volume đúng + nghỉ 45 giây vẫn làm chất lượng set rơi; RIR đúng + tần suất dồn 1 buổi vẫn mệt hoá — mỗi biến sai kéo cả hệ',
-        'Vì công thức toán học của app',
-        'Không có ý nghĩa gì',
+        "Cá nhân hóa",
+        "Tần suất tập",
+        "Khối lượng tập",
+        "Tính đặc hiệu của tập luyện"
+      ],
+      answer: 0,
+      explain: "Cần giữ mục tiêu đo được để phân biệt thích nghi với đổi bài tùy hứng. Khách làm ca tối có thể tập sức mạnh sau khi thức dậy thay vì ngay sau tan ca."
+    },
+    {
+      q: "Khách muốn khỏe chân hơn và đi bộ đường dài nhưng chỉ có ba khoảng trống trong tuần. Để phân bổ hai mục tiêu trong lịch có giới hạn, bạn nên thử cách nào trước?",
+      answer: 0,
+      choices: [
+        "Lập lịch thử gồm hai buổi sức mạnh và một buổi đi bộ riêng",
+        "Mặc định rằng lịch tốt nhất là lịch có nhiều bài nhất",
+        "Đổi đồng thời nhiều yếu tố rồi quy kết cho tính đặc hiệu của tập luyện",
+        "Chỉ giữ kết quả tốt nhất, bỏ qua chênh lệch giữa các lượt"
+      ],
+      explain: "Theo dõi xem buổi nào thường bị bỏ hoặc bị ảnh hưởng bởi buổi trước. Hiệu quả còn tùy độ phù hợp giữa kích thích, mục tiêu và khả năng duy trì."
+    },
+    {
+      q: "Trong sổ tay, mục nào nên có lời giải thích “Số lần thực hiện một loại nhiệm vụ hoặc tập một nhóm cơ trong khoảng thời gian xác định”?",
+      choices: [
+        "Khối lượng tập",
+        "Tần suất tập",
+        "Tiến triển tải tập",
+        "Chỉ số kết quả"
       ],
       answer: 1,
-      explain:
-        'Kết quả = tích của các biến số, nên subscore thấp nhất của app là nơi đáng ưu tiên chỉnh trước.',
+      explain: "Cần ghi rõ đang đếm buổi đến phòng hay số lần tập từng nhóm. Ba lần đến phòng nhưng chỉ tập chân vào thứ hai tương ứng một lần tập chân mỗi tuần."
     },
     {
-      q: 'Theo E2, khi volume đã cân bằng, tần suất nền vững cho mỗi nhóm cơ là?',
-      choices: ['1 lần/tuần', '2 lần/tuần', '6 lần/tuần', 'Chỉ tính theo tháng'],
-      answer: 1,
-      explain:
-        'Tần suất 2 lần tận dụng hai cửa sổ MPS mỗi tuần và chia nhỏ volume; 3 lần chỉ khi volume cao và hồi phục tốt.',
-    },
-    {
-      q: 'Umbrella review E6 (McLeod 2024) nhấn mạnh điều gì khi so các giáo án "tối ưu"?',
+      q: "Hai lịch đều có sáu hiệp chân, một lịch chia hai ngày. Biến nào chắc chắn khác?",
       choices: [
-        'Có duy nhất một giáo án tối ưu cho mọi người',
-        'Không có giáo án vạn năng — cá nhân hoá theo thời gian, trình độ, hồi phục mới là biến quyết định',
-        'Chỉ tần suất là quan trọng',
-        'Nghỉ giữa set càng ngắn càng tốt',
+        "Tổng số hiệp chân",
+        "Tần suất tập chân",
+        "Khối lượng tạ từng hiệp",
+        "Mức tăng cơ cuối kỳ"
       ],
       answer: 1,
-      explain:
-        'E6 tổng hợp các meta-analysis: mọi biến số đều đóng góp, nhưng cách ghép phải vừa hoàn cảnh riêng của khách.',
-    },
-    {
-      q: 'Trong chu kỳ 8 tuần mẫu, tuần 8 làm gì?',
-      choices: [
-        'Tăng volume tối đa để kết thúc hoành tráng',
-        'Deload: giảm 40–50% volume, giữ cường độ trung — phanh để chu kỳ sau bắt đầu nền cao hơn',
-        'Nghỉ hoàn toàn không vận động',
-        'Đổi toàn bộ bài mới',
-      ],
-      answer: 1,
-      explain:
-        'Phanh có chủ đích (E8) giữ kỹ thuật và hồi mô mềm — sau đó tuần 1 của chu kỳ mới bắt đầu với nền tốt hơn.',
-    },
-    {
-      q: 'Subscore "RIR" của app chấm giáo án chỉ 55/100. Điều chỉnh nào đúng hướng?',
-      choices: [
-        'Thêm 5 set mỗi nhóm',
-        'Xem mô tả các ngày: phần lớn set nên ở RIR 1–3 và chỉ set cuối 1–2 bài chạm 0–1',
-        'Đổi cardio thành chủ đạo',
-        'Không cần điều chỉnh',
-      ],
-      answer: 1,
-      explain:
-        'Subscore trỏ đúng biến số: chỉnh mức nỗ của các set theo E4 thay vì tự phát thêm volume hay đổi kiểu giáo án.',
-    },
+      explain: "Chia cùng lượng hiệp vào số ngày khác làm thay đổi tần suất. Chưa có căn cứ suy ra lịch nào tăng cơ nhiều hơn ở cá nhân này."
+    }
   ],
   related: {
-    muscles: ['quadriceps', 'pectoralis-major', 'latissimus-dorsi', 'gluteus-maximus'],
-    exercises: ['barbell-back-squat', 'barbell-bench-press', 'pull-up', 'overhead-press'],
-    calculators: ['one-rm', 'volume', 'tonnage'],
+    muscles: [
+      "quadriceps",
+      "pectoralis-major",
+      "latissimus-dorsi",
+      "gluteus-maximus"
+    ],
+    exercises: [
+      "barbell-back-squat",
+      "barbell-bench-press",
+      "pull-up",
+      "overhead-press"
+    ],
+    calculators: [
+      "one-rm",
+      "volume",
+      "tonnage"
+    ],
     conditions: [],
-    evidence: ['E1', 'E2', 'E4', 'E5', 'E6', 'E8'],
+    evidence: [
+      "E1",
+      "E2",
+      "E4",
+      "E5",
+      "E6",
+      "E8"
+    ]
   },
   sources: [
     {
-      label: 'Schoenfeld et al. 2017 — Volume dose-response (E1, đã kiểm chứng)',
-      url: 'https://doi.org/10.1080/02640414.2016.1210197',
-      license: 'cite-only',
+      label: "NHS · Shortness of breath",
+      url: "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'Refalo et al. 2023 — Proximity to failure (E4, đã kiểm chứng)',
-      url: 'https://doi.org/10.1007/s40279-022-01784-y',
-      license: 'cite-only',
+      label: "ACSM · Resistance training prescription in healthy adults",
+      url: "https://doi.org/10.1249/MSS.0000000000003897",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'McLeod et al. 2024 — Umbrella review (E6, đã kiểm chứng)',
-      url: 'https://doi.org/10.1016/j.jshs.2023.06.005',
-      license: 'CC BY-NC-ND (cite-only)',
+      label: "McLeod và cộng sự · Resistance exercise training prescription variables",
+      url: "https://doi.org/10.1016/j.jshs.2023.06.005",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'Pancar et al. 2026 — Deload (E8, đã kiểm chứng)',
-      url: 'https://doi.org/10.1038/s41598-026-40612-5',
-      license: 'cite-only',
+      label: "Schoenfeld và cộng sự · Weekly training volume and increases in muscle mass",
+      url: "https://doi.org/10.1080/02640414.2016.1210197",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
+    {
+      label: "Refalo và cộng sự · Proximity to failure and skeletal muscle hypertrophy",
+      url: "https://doi.org/10.1007/s40279-022-01784-y",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "Zourdos và cộng sự · Resistance training–specific rating of perceived exertion",
+      url: "https://doi.org/10.1519/JSC.0000000000001049",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "CDC · How to measure physical activity intensity",
+      url: "https://www.cdc.gov/physical-activity-basics/measuring/index.html",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    }
   ],
+  safetyBox: "Nếu khách khó thở dữ dội đến mức không nói được, ngực nặng tức, da hoặc môi tái xanh hay đột ngột lú lẫn, dừng tập và gọi cấp cứu. Đừng chờ đồng hồ báo bất thường. Với khó thở mới xuất hiện khi làm việc quen thuộc, hoãn tăng tải và khuyên khách đi khám."
 };

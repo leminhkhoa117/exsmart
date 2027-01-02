@@ -1,7 +1,7 @@
 services:
   mongo:
     image: mongo:7
-    container_name: pt-brain-mongo
+    container_name: exsmart-mongo
     restart: unless-stopped
     # Replica set single-node (rs0): bat buoc de transaction nhieu collection chay duoc (S1).
     # Atlas production da la replica set san; local standalone thi khong co transaction.
@@ -23,7 +23,7 @@ services:
 
   mongo-init:
     image: mongo:7
-    container_name: pt-brain-mongo-init
+    container_name: exsmart-mongo-init
     depends_on:
       mongo:
         condition: service_healthy
@@ -38,8 +38,8 @@ services:
 
   mongo-test:
     image: mongo:7
-    container_name: pt-brain-mongo-test
-    # Mongo rieng cho test tich hop Rust (database pt-brain-test). Duoc phep drop DB nay giua cac suite.
+    container_name: exsmart-mongo-test
+    # Mongo rieng cho test tich hop Rust (database exsmart-test). Duoc phep drop DB nay giua cac suite.
     command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
     logging:
       driver: json-file
@@ -58,7 +58,7 @@ services:
 
   mongo-test-init:
     image: mongo:7
-    container_name: pt-brain-mongo-test-init
+    container_name: exsmart-mongo-test-init
     depends_on:
       mongo-test:
         condition: service_healthy
@@ -75,7 +75,7 @@ services:
   # khong ghi duoc. One-shot nay chown truoc khi server khoi dong.
   uploads-init:
     image: alpine:3.20
-    container_name: pt-brain-uploads-init
+    container_name: exsmart-uploads-init
     command: ["sh", "-c", "chown -R 10001:10001 /app/uploads"]
     volumes:
       - uploads_data:/app/uploads
@@ -85,7 +85,7 @@ services:
     build:
       context: .
       dockerfile: server/Dockerfile
-    container_name: pt-brain-server
+    container_name: exsmart-server
     extra_hosts:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped
@@ -99,7 +99,7 @@ services:
       PORT: ${PORT:-4000}
       TRUST_PROXY: "0"
       # Giu nguyen MongoDB va database hien tai (quyet dinh D1/D2). replicaSet=rs0 khop mongo o tren.
-      MONGO_URI: ${SERVER_MONGO_URI:-mongodb://mongo:27017/pt-brain?replicaSet=rs0}
+      MONGO_URI: ${SERVER_MONGO_URI:-mongodb://mongo:27017/exsmart?replicaSet=rs0}
       CLIENT_ORIGIN: http://localhost:5173
       APP_PUBLIC_URL: http://localhost:5173
       SERVE_CLIENT: ${SERVE_CLIENT:-true}
@@ -110,7 +110,7 @@ services:
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
-      MAIL_FROM: "${MAIL_FROM:-PT Brain <no-reply@ptbrain.local>}"
+      MAIL_FROM: "${MAIL_FROM:-Exsmart <no-reply@exsmart.local>}"
       PASSWORD_RESET_TTL_MINUTES: ${PASSWORD_RESET_TTL_MINUTES:-30}
       JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-dev-access-secret-change-me}
       JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-dev-refresh-secret-change-me}
@@ -145,7 +145,7 @@ services:
     build:
       context: .
       dockerfile: client/Dockerfile
-    container_name: pt-brain-client
+    container_name: exsmart-client
     restart: unless-stopped
     logging:
       driver: json-file
@@ -172,7 +172,7 @@ services:
   # Fake AI cho E2E (chi dung trong test, khong phai production).
   fake-ai:
     image: node:22-alpine
-    container_name: pt-brain-fake-ai
+    container_name: exsmart-fake-ai
     profiles: ["e2e"]
     working_dir: /app
     command: ["node", "e2e/fake-ai.mjs"]
@@ -180,6 +180,10 @@ services:
       - ./e2e:/app/e2e:ro
     ports:
       - "127.0.0.1:4111:4111"
+networks:
+  default:
+    name: exsmart_default
+
 volumes:
   mongo_data:
   mongo_test_data:

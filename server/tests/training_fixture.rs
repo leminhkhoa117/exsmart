@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use pt_brain_server::training::{
+use exsmart_server::training::{
     cardio::estimate_cardio_calories,
     doc::{ProgramDayDoc, ProgramExerciseDoc, RepRangeDoc},
     metrics::{compute_program_metrics, MetricsDay, MetricsExercise, MetricsProgram},

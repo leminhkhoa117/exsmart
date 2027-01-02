@@ -41,7 +41,7 @@ export default defineConfig({
         AI_BASE_URL: process.env.AI_BASE_URL || 'http://fake-ai:4111',
         AI_API_KEY: process.env.AI_API_KEY || 'test-key',
         PORT: String(E2E_API_PORT),
-        SERVER_MONGO_URI: process.env.SERVER_MONGO_URI || 'mongodb://mongo:27017/pt-brain-e2e?replicaSet=rs0',
+        SERVER_MONGO_URI: process.env.SERVER_MONGO_URI || 'mongodb://mongo:27017/exsmart-e2e?replicaSet=rs0',
         CLIENT_ORIGIN: baseURL,
         APP_PUBLIC_URL: baseURL,
         SERVE_CLIENT: 'false',

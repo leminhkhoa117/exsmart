@@ -1,0 +1,4489 @@
+{
+  "note": "Chuyển động từng phần cơ (44 mục) trích từ Anatomy for PT, đã map FMA/slug Exsmart. Tách riêng khỏi bài tập.",
+  "source": "Anatomy for PT (giữ ghi công nguồn gốc)",
+  "count": 44,
+  "exerciseNames": {
+    "day-nguc-ta-don": "Đẩy ngực ngang tạ đòn",
+    "day-nguc-doc-len": "Đẩy ngực dốc lên tạ đơn",
+    "hit-dat": "Hít đất",
+    "hit-dat-ke-cao": "Hít đất kê cao tay",
+    "hit-dat-chong-goi": "Hít đất chống gối",
+    "day-nguc-nam-san": "Đẩy ngực nằm sàn tạ đơn",
+    "hit-dat-bat-tay": "Hít đất bật tay",
+    "nem-bong-nguc": "Ném bóng tạ từ ngực",
+    "nam-nem-bong": "Nằm ném bóng lên",
+    "day-nguc-may": "Đẩy ngực máy",
+    "day-nguc-smith": "Đẩy ngực máy Smith",
+    "day-nguc-cap-dung": "Đẩy ngực cáp đứng",
+    "ep-nguc-cap": "Ép ngực cáp",
+    "ep-nguc-ta-don": "Ép ngực tạ đơn",
+    "an-cap-xuong": "Ấn cáp xuống",
+    "day-nguc-mot-tay": "Đẩy ngực tạ đơn một tay",
+    "day-nguc-cap-mot-tay": "Đẩy ngực cáp một tay",
+    "day-ta-am-nam-san": "Đẩy tạ ấm một tay nằm sàn",
+    "day-vai-dung-ta-don": "Đẩy vai đứng tạ đòn",
+    "day-vai-dung-hai-ta": "Đẩy vai đứng tạ đơn",
+    "day-vai-arnold": "Đẩy vai kiểu Arnold",
+    "day-vai-ngoi-ta-don": "Đẩy vai ngồi tựa lưng tạ đơn",
+    "day-vai-day-khang-luc": "Đẩy vai với dây kháng lực",
+    "day-vai-song-song": "Đẩy vai tạ đơn nắm song song",
+    "day-vai-nhun-goi": "Đẩy vai có nhún gối",
+    "day-vai-lun-nguoi": "Đẩy vai lún người đỡ tạ",
+    "day-ta-xoac-chan": "Đẩy tạ qua đầu xoạc chân",
+    "day-vai-may": "Đẩy vai máy",
+    "day-vai-smith": "Đẩy vai máy Smith",
+    "day-vai-cap": "Đẩy vai với cáp",
+    "dang-vai-ta-don": "Dang vai tạ đơn",
+    "nang-tay-truoc": "Nâng tay trước tạ đơn",
+    "duoi-tay-qua-dau-cap": "Duỗi tay qua đầu với cáp",
+    "day-vai-mot-tay": "Đẩy vai tạ đơn một tay",
+    "day-ta-am-mot-tay": "Đẩy vai tạ ấm một tay",
+    "day-ta-am-lat-nguoc": "Đẩy tạ ấm lật ngược",
+    "keo-ta-don-cui-nguoi": "Kéo tạ đòn cúi người",
+    "keo-hai-ta-cui-nguoi": "Kéo hai tạ đơn cúi người",
+    "keo-ta-chu-t": "Kéo tạ chữ T",
+    "keo-day-trx": "Kéo dây TRX",
+    "keo-ta-don-tua-nguc": "Kéo tạ đơn tựa ngực",
+    "keo-ngang-dung": "Kéo ngang đứng với dây hoặc cáp",
+    "keo-ta-don-pendlay": "Kéo tạ đòn Pendlay",
+    "keo-xe-truot-nhanh": "Kéo xe trượt nhanh",
+    "keo-nguoc-bat-nhanh": "Kéo ngược bật nhanh",
+    "keo-cap-ngoi": "Kéo cáp ngồi",
+    "keo-ngang-may": "Kéo ngang máy đòn bẩy",
+    "keo-smith-cui-nguoi": "Kéo ngang máy Smith cúi người",
+    "keo-cap-ve-mat": "Kéo cáp về mặt",
+    "dang-vai-sau": "Dang vai sau tạ đơn",
+    "ep-vai-sau-may": "Ép vai sau máy",
+    "keo-ta-don-mot-tay": "Kéo tạ đơn một tay",
+    "keo-cap-ngoi-mot-tay": "Kéo cáp ngồi một tay",
+    "keo-landmine": "Kéo landmine một tay",
+    "keo-xa-don": "Kéo xà đơn",
+    "keo-xa-ngua-tay": "Kéo xà ngửa tay",
+    "keo-xa-song-song": "Kéo xà tay song song",
+    "keo-xa-day-tro-luc": "Kéo xà có dây trợ lực",
+    "quy-keo-cap": "Quỳ kéo cáp trên xuống",
+    "keo-xa-ba-vai": "Kéo xà bằng bả vai",
+    "dap-bong": "Đập bóng từ trên đầu",
+    "keo-cao-ta-am": "Kéo cao tạ ấm",
+    "len-xa-vuot": "Lên xà vượt",
+    "keo-cap-tren-xuong": "Kéo cáp trên xuống",
+    "keo-cap-tay-v": "Kéo cáp tay nắm chữ V",
+    "keo-cap-nam-ngua": "Kéo cáp nắm ngửa",
+    "keo-cap-thang-tay": "Kéo cáp thẳng tay",
+    "cuon-tay-ta-don": "Cuốn tay tạ đòn",
+    "cuon-tay-kieu-bua": "Cuốn tay kiểu búa",
+    "keo-cap-mot-tay": "Kéo cáp trên xuống một tay",
+    "quy-keo-cap-mot-tay": "Quỳ kéo cáp cao một tay",
+    "keo-xa-don-ben": "Kéo xà dồn từng bên",
+    "deadlift": "Deadlift",
+    "deadlift-romania": "Deadlift kiểu Romania",
+    "day-hong-ta-don": "Đẩy hông tạ đòn",
+    "gap-hong-gay": "Tập gập hông với gậy",
+    "nam-nang-hong": "Nằm nâng hông",
+    "deadlift-ta-am": "Deadlift tạ ấm",
+    "vung-ta-am": "Vung tạ ấm",
+    "keo-ta-len-vai": "Kéo tạ từ sàn lên vai",
+    "bat-xa": "Bật xa tại chỗ",
+    "day-hong-may": "Đẩy hông máy",
+    "deadlift-smith": "Deadlift chân gần thẳng máy Smith",
+    "duoi-lung-ghe": "Duỗi lưng ghế nghiêng",
+    "cuon-chan-ngoi": "Cuốn chân ngồi",
+    "cuon-chan-nam": "Cuốn chân nằm",
+    "dang-hong-may": "Dạng hông máy",
+    "deadlift-mot-chan": "Deadlift Romania một chân",
+    "nam-nang-hong-mot-chan": "Nằm nâng hông một chân",
+    "deadlift-xach-ben": "Deadlift xách một bên",
+    "squat-ta-don": "Squat tạ đòn",
+    "squat-ta-truoc": "Squat tạ trước",
+    "squat-om-ta": "Squat ôm tạ",
+    "squat-tay-khong": "Squat tay không",
+    "squat-cham-ghe": "Squat chạm ghế",
+    "squat-bong-tuong": "Squat bóng tựa tường",
+    "bat-len-buc": "Bật nhảy lên bục",
+    "squat-bat-nhay": "Squat bật nhảy",
+    "bat-doi-chan": "Bật đổi chân",
+    "dap-dui-may": "Đạp đùi máy",
+    "hack-squat": "Hack squat máy",
+    "squat-smith": "Squat máy Smith",
+    "duoi-goi-may": "Duỗi gối máy",
+    "khep-hong-may": "Khép hông máy",
+    "nhon-got-dung": "Nhón gót đứng máy",
+    "squat-bulgaria": "Squat kiểu Bulgaria",
+    "lunge-lui": "Lunge lùi",
+    "buoc-len-buc": "Bước lên bục",
+    "chat-go-cap": "Chặt gỗ với cáp, cao xuống thấp",
+    "xoay-than-kieu-nga": "Xoay thân kiểu Nga",
+    "day-chong-xoay": "Đẩy chống xoay",
+    "xoay-than-bong": "Đứng xoay thân với bóng",
+    "ngoi-xoay-bong": "Ngồi xoay thân với bóng",
+    "quy-keo-bong-cheo": "Quỳ một gối kéo bóng chéo lên",
+    "nem-bong-xoay": "Ném bóng xoay vào tường",
+    "dap-bong-xoay": "Đập bóng xoay",
+    "bat-ngang-day-bong": "Bật ngang rồi đẩy bóng xoay",
+    "may-xoay-than": "Máy xoay thân",
+    "xoay-than-cap": "Đứng xoay thân với cáp",
+    "day-chong-xoay-xoay-than": "Đẩy chống xoay có xoay thân",
+    "gap-bung-dap-xe": "Gập bụng đạp xe",
+    "gap-bung-cheo": "Gập bụng chéo",
+    "xoay-ngoai-vai-cap": "Xoay ngoài vai với cáp",
+    "day-cap-mot-tay-xoay": "Đẩy cáp một tay có xoay",
+    "coi-xay-gio": "Cối xay gió tạ ấm",
+    "xoay-cap-mot-chan": "Đứng một chân xoay cáp",
+    "plank": "Plank",
+    "treo-xa-nang-chan": "Treo xà nâng chân",
+    "lan-banh-xe": "Lăn bánh xe bụng",
+    "dead-bug": "Dead bug",
+    "bird-dog": "Bird dog",
+    "gap-bung": "Gập bụng",
+    "nem-bong-tren-dau": "Ném bóng từ trên đầu",
+    "ngoi-day-nem-bong": "Nằm ngồi dậy ném bóng",
+    "song-day-thung": "Sóng dây thừng hai tay",
+    "gap-bung-may": "Gập bụng máy",
+    "quy-gap-bung-cap": "Quỳ gập bụng với cáp",
+    "nang-goi-ghe": "Nâng gối trên ghế tì tay",
+    "gap-bung-nguoc": "Gập bụng ngược",
+    "gap-bung-chu-v": "Gập bụng chữ V",
+    "nam-nang-chan": "Nằm nâng chân",
+    "plank-nghieng": "Plank nghiêng",
+    "xach-ta-di-bo": "Đi bộ xách tạ một bên",
+    "plank-mot-tay": "Plank một tay"
+  },
+  "movements": [
+    {
+      "id": "cd-nguc-tren",
+      "ten": "Ngực trên",
+      "en": "Clavicular head of pectoralis major",
+      "nhom": "Ngực",
+      "khop": "Vai: khép ngang kèm gập",
+      "dai": "Tay mở ra ngoài, hơi thấp hơn vai và ở sau thân",
+      "ngan": "Tay đưa chếch lên và vắt qua trước ngực",
+      "nguon": [
+        {
+          "label": "N1, hướng kéo của ngực và đường đi của tay",
+          "url": "https://n1.training/abducted-arm-path-illustration-for-chest-presses/"
+        },
+        {
+          "label": "Onnit dẫn lời Kassem Hanson (N1) về ngực trên",
+          "url": "https://www.onnit.com/academy/the-best-upper-chest-workout"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Clavicular head of pectoralis major muscle",
+          "vi": "Cơ ngực to, phần đòn (ngực trên)",
+          "slug": "pectoralis-major",
+          "exsmartVi": "Cơ ngực lớn",
+          "fma": "FMA34687",
+          "concept": "clavicular part of pectoralis major",
+          "match": "alias"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA34687"
+      ],
+      "slugs": [
+        "pectoralis-major"
+      ],
+      "atlasElements": [
+        "FJ1447",
+        "FJ1447M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "day-nguc-doc-len"
+        ],
+        "baiPhu": [
+          "day-nguc-ta-don",
+          "nang-tay-truoc"
+        ],
+        "baiDoiOn": [],
+        "tongBaiLienQuan": 3
+      },
+      "audio": {
+        "dai": 35.37,
+        "duyet": true,
+        "soCau": 9
+      }
+    },
+    {
+      "id": "cd-nguc-giua",
+      "ten": "Ngực giữa",
+      "en": "Sternocostal head of pectoralis major",
+      "nhom": "Ngực",
+      "khop": "Vai: khép ngang",
+      "dai": "Tay mở ngang vai, ở sau thân",
+      "ngan": "Tay vắt ngang qua trước ngực",
+      "nguon": [
+        {
+          "label": "N1, hướng kéo của ngực và đường đi của tay",
+          "url": "https://n1.training/abducted-arm-path-illustration-for-chest-presses/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Sternocostal head of pectoralis major muscle",
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "exsmartVi": "Cơ ngực lớn",
+          "fma": "FMA34696",
+          "concept": "sternocostal part of pectoralis major",
+          "match": "alias"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA34696"
+      ],
+      "slugs": [
+        "pectoralis-major"
+      ],
+      "atlasElements": [
+        "FJ1464",
+        "FJ1464M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "day-nguc-ta-don",
+          "hit-dat",
+          "hit-dat-ke-cao",
+          "hit-dat-chong-goi",
+          "day-nguc-nam-san",
+          "hit-dat-bat-tay",
+          "nem-bong-nguc",
+          "nam-nem-bong",
+          "day-nguc-may",
+          "day-nguc-smith",
+          "day-nguc-cap-dung",
+          "ep-nguc-cap",
+          "ep-nguc-ta-don",
+          "day-nguc-mot-tay",
+          "day-nguc-cap-mot-tay",
+          "day-ta-am-nam-san",
+          "len-xa-vuot",
+          "day-cap-mot-tay-xoay"
+        ],
+        "baiPhu": [
+          "nem-bong-xoay",
+          "bat-ngang-day-bong",
+          "xoay-than-cap"
+        ],
+        "baiDoiOn": [
+          "dang-vai-ta-don",
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ta-don-tua-nguc",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-ngang-may",
+          "keo-smith-cui-nguoi",
+          "keo-cap-ve-mat",
+          "dang-vai-sau",
+          "ep-vai-sau-may",
+          "keo-ta-don-mot-tay",
+          "keo-cap-ngoi-mot-tay",
+          "keo-landmine",
+          "day-chong-xoay",
+          "day-chong-xoay-xoay-than",
+          "xoay-ngoai-vai-cap"
+        ],
+        "tongBaiLienQuan": 43
+      },
+      "audio": {
+        "dai": 32.96,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-nguc-duoi",
+      "ten": "Ngực dưới",
+      "en": "Abdominal part of pectoralis major",
+      "nhom": "Ngực",
+      "khop": "Vai: khép từ trên xuống",
+      "dai": "Tay giơ chếch lên cao, mở ra ngoài",
+      "ngan": "Tay kéo xuống thấp và vắt qua trước bụng",
+      "nguon": [
+        {
+          "label": "N1, hướng kéo của ngực và đường đi của tay",
+          "url": "https://n1.training/abducted-arm-path-illustration-for-chest-presses/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Abdominal part of pectoralis major muscle",
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "exsmartVi": "Cơ ngực lớn",
+          "fma": "FMA34699",
+          "concept": "abdominal part of pectoralis major",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA34699"
+      ],
+      "slugs": [
+        "pectoralis-major"
+      ],
+      "atlasElements": [
+        "FJ1446",
+        "FJ1446M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "day-nguc-ta-don",
+          "hit-dat",
+          "hit-dat-ke-cao",
+          "hit-dat-chong-goi",
+          "day-nguc-nam-san",
+          "hit-dat-bat-tay",
+          "nem-bong-nguc",
+          "nam-nem-bong",
+          "day-nguc-may",
+          "day-nguc-smith",
+          "day-nguc-cap-dung",
+          "ep-nguc-cap",
+          "ep-nguc-ta-don",
+          "day-nguc-mot-tay",
+          "day-nguc-cap-mot-tay",
+          "day-ta-am-nam-san",
+          "len-xa-vuot",
+          "day-cap-mot-tay-xoay"
+        ],
+        "baiPhu": [
+          "nem-bong-xoay",
+          "bat-ngang-day-bong",
+          "xoay-than-cap"
+        ],
+        "baiDoiOn": [
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ta-don-tua-nguc",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-ngang-may",
+          "keo-smith-cui-nguoi",
+          "keo-cap-ve-mat",
+          "dang-vai-sau",
+          "ep-vai-sau-may",
+          "keo-ta-don-mot-tay",
+          "keo-cap-ngoi-mot-tay",
+          "keo-landmine",
+          "day-chong-xoay",
+          "day-chong-xoay-xoay-than",
+          "xoay-ngoai-vai-cap"
+        ],
+        "tongBaiLienQuan": 42
+      },
+      "audio": {
+        "dai": 35.83,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-vai-truoc",
+      "ten": "Vai trước",
+      "en": "Anterior deltoid",
+      "nhom": "Vai",
+      "khop": "Vai: gập",
+      "dai": "Tay đưa hết ra sau thân",
+      "ngan": "Tay nâng ra trước, gần ngang vai",
+      "nguon": [
+        {
+          "label": "N1, nâng cáp cho vai trước (co hết cỡ thì bả vai hơi đưa ra trước)",
+          "url": "https://n1.training/anterior-delt-cable-raise/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Clavicular part of deltoid muscle",
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "exsmartVi": "Cơ delta",
+          "fma": "FMA34677",
+          "concept": "clavicular part of deltoid",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA34677"
+      ],
+      "slugs": [
+        "deltoid"
+      ],
+      "atlasElements": [
+        "FJ1468",
+        "FJ1468M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "day-vai-may",
+          "day-vai-smith",
+          "day-vai-cap",
+          "nang-tay-truoc",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc",
+          "song-day-thung"
+        ],
+        "baiPhu": [
+          "day-nguc-ta-don",
+          "day-nguc-doc-len",
+          "hit-dat",
+          "hit-dat-ke-cao",
+          "hit-dat-chong-goi",
+          "day-nguc-nam-san",
+          "hit-dat-bat-tay",
+          "nem-bong-nguc",
+          "nam-nem-bong",
+          "day-nguc-may",
+          "day-nguc-smith",
+          "day-nguc-cap-dung",
+          "ep-nguc-cap",
+          "ep-nguc-ta-don",
+          "day-nguc-mot-tay",
+          "day-nguc-cap-mot-tay",
+          "day-ta-am-nam-san",
+          "dang-vai-ta-don",
+          "len-xa-vuot",
+          "quy-keo-bong-cheo",
+          "day-cap-mot-tay-xoay",
+          "bird-dog"
+        ],
+        "baiDoiOn": [
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ta-don-tua-nguc",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-ngang-may",
+          "keo-smith-cui-nguoi",
+          "keo-cap-ve-mat",
+          "dang-vai-sau",
+          "ep-vai-sau-may",
+          "keo-ta-don-mot-tay",
+          "keo-cap-ngoi-mot-tay",
+          "keo-landmine",
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "dap-bong",
+          "keo-cap-tren-xuong",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "keo-cap-thang-tay",
+          "cuon-tay-ta-don",
+          "cuon-tay-kieu-bua",
+          "keo-cap-mot-tay",
+          "quy-keo-cap-mot-tay",
+          "keo-xa-don-ben",
+          "squat-om-ta",
+          "dap-bong-xoay",
+          "coi-xay-gio",
+          "nem-bong-tren-dau"
+        ],
+        "tongBaiLienQuan": 76
+      },
+      "audio": {
+        "dai": 32.91,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-vai-giua",
+      "ten": "Vai giữa",
+      "en": "Lateral deltoid",
+      "nhom": "Vai",
+      "khop": "Vai: dạng",
+      "dai": "Tay buông sát thân",
+      "ngan": "Tay dang sang ngang, cao hơn vai một chút",
+      "nguon": [
+        {
+          "label": "Giáo án N1 (Triple 9): nâng vai giữa bằng cáp thấp và cáp ngang cổ tay. Tư thế dài và ngắn dựng theo điểm bám trên model",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Acromial part of deltoid muscle",
+          "vi": "Cơ đen-ta, bó cùng vai (bó giữa)",
+          "slug": "deltoid",
+          "exsmartVi": "Cơ delta",
+          "fma": "FMA34678",
+          "concept": "acromial part of deltoid",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA34678"
+      ],
+      "slugs": [
+        "deltoid"
+      ],
+      "atlasElements": [
+        "FJ1467",
+        "FJ1467M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-nhun-goi",
+          "day-vai-may",
+          "day-vai-smith",
+          "day-vai-cap",
+          "dang-vai-ta-don",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc"
+        ],
+        "baiPhu": [
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "nang-tay-truoc",
+          "keo-cao-ta-am",
+          "song-day-thung"
+        ],
+        "baiDoiOn": [
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "keo-cap-tren-xuong",
+          "keo-cap-mot-tay",
+          "quy-keo-cap-mot-tay",
+          "keo-xa-don-ben",
+          "coi-xay-gio"
+        ],
+        "tongBaiLienQuan": 29
+      },
+      "audio": {
+        "dai": 32.8,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-vai-sau",
+      "ten": "Vai sau",
+      "en": "Posterior deltoid",
+      "nhom": "Vai",
+      "khop": "Vai: dạng ngang",
+      "dai": "Tay vắt ngang qua trước ngực",
+      "ngan": "Tay mở ngang ra sau thân",
+      "nguon": [
+        {
+          "label": "N1, cáp vai sau",
+          "url": "https://n1.training/rear-delt-cable-fly/"
+        },
+        {
+          "label": "Nghiên cứu tư thế dãn vai sau, 2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35245666/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Scapular spinal part of deltoid muscle",
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "exsmartVi": "Cơ delta",
+          "fma": "FMA34679",
+          "concept": "spinal part of deltoid",
+          "match": "alias"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA34679"
+      ],
+      "slugs": [
+        "deltoid"
+      ],
+      "atlasElements": [
+        "FJ1513",
+        "FJ1513M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "keo-cap-ve-mat",
+          "dang-vai-sau",
+          "ep-vai-sau-may"
+        ],
+        "baiPhu": [
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ta-don-tua-nguc",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-ngang-may",
+          "keo-smith-cui-nguoi",
+          "keo-ta-don-mot-tay",
+          "keo-cap-ngoi-mot-tay",
+          "keo-landmine",
+          "keo-xa-don",
+          "keo-cap-tren-xuong",
+          "keo-cap-thang-tay",
+          "xoay-ngoai-vai-cap",
+          "nem-bong-tren-dau"
+        ],
+        "baiDoiOn": [
+          "day-nguc-ta-don",
+          "day-nguc-doc-len",
+          "day-nguc-may",
+          "day-nguc-smith",
+          "day-nguc-cap-dung",
+          "ep-nguc-cap",
+          "ep-nguc-ta-don",
+          "nang-tay-truoc",
+          "len-xa-vuot"
+        ],
+        "tongBaiLienQuan": 32
+      },
+      "audio": {
+        "dai": 37.31,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-xo",
+      "ten": "Lưng xô",
+      "en": "Latissimus dorsi",
+      "nhom": "Lưng",
+      "khop": "Vai: duỗi và khép",
+      "dai": "Tay giơ chếch lên cao sang bên đối diện, bả vai trượt lên và ra trước, thân nghiêng ra xa",
+      "ngan": "Khuỷu kéo xuống sát hông, hơi ra sau thân, bả vai khép",
+      "nguon": [
+        {
+          "label": "N1, so sánh các kiểu kéo xô",
+          "url": "https://n1.training/n1-lab-lat-pull-variations/"
+        },
+        {
+          "label": "N1, tầm dãn của xô",
+          "url": "https://n1.training/active-range-assessment-for-lats/"
+        },
+        {
+          "label": "Nghiên cứu chiều dài cơ xô theo vai và cột sống, 2013",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23758053/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Latissimus dorsi muscle",
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "exsmartVi": "Cơ lưng rộng",
+          "fma": null,
+          "concept": null,
+          "match": "manual-no-atlas"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [],
+      "slugs": [
+        "latissimus-dorsi"
+      ],
+      "atlasElements": [],
+      "lienKet": {
+        "baiChinh": [
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ta-don-tua-nguc",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-ngang-may",
+          "keo-smith-cui-nguoi",
+          "keo-ta-don-mot-tay",
+          "keo-cap-ngoi-mot-tay",
+          "keo-landmine",
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "keo-xa-ba-vai",
+          "dap-bong",
+          "len-xa-vuot",
+          "keo-cap-tren-xuong",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "keo-cap-thang-tay",
+          "keo-cap-mot-tay",
+          "quy-keo-cap-mot-tay",
+          "keo-xa-don-ben",
+          "dap-bong-xoay",
+          "nem-bong-tren-dau",
+          "ngoi-day-nem-bong"
+        ],
+        "baiPhu": [
+          "chat-go-cap",
+          "lan-banh-xe",
+          "song-day-thung"
+        ],
+        "baiDoiOn": [
+          "day-nguc-ta-don",
+          "day-nguc-doc-len",
+          "hit-dat",
+          "hit-dat-ke-cao",
+          "hit-dat-chong-goi",
+          "day-nguc-nam-san",
+          "hit-dat-bat-tay",
+          "nem-bong-nguc",
+          "nam-nem-bong",
+          "day-nguc-may",
+          "day-nguc-smith",
+          "day-nguc-cap-dung",
+          "an-cap-xuong",
+          "day-nguc-mot-tay",
+          "day-nguc-cap-mot-tay",
+          "day-ta-am-nam-san",
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "day-vai-may",
+          "day-vai-smith",
+          "day-vai-cap",
+          "dang-vai-ta-don",
+          "nang-tay-truoc",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc",
+          "keo-cao-ta-am",
+          "deadlift",
+          "deadlift-romania",
+          "deadlift-ta-am",
+          "vung-ta-am",
+          "keo-ta-len-vai",
+          "deadlift-smith",
+          "day-chong-xoay",
+          "day-chong-xoay-xoay-than",
+          "xoay-ngoai-vai-cap",
+          "day-cap-mot-tay-xoay",
+          "treo-xa-nang-chan",
+          "quy-gap-bung-cap",
+          "nang-goi-ghe"
+        ],
+        "tongBaiLienQuan": 83
+      },
+      "audio": {
+        "dai": 38.81,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-tram-thang-giua",
+      "ten": "Trám và thang giữa",
+      "en": "Rhomboids and middle trapezius",
+      "nhom": "Lưng",
+      "khop": "Bả vai: khép lại",
+      "dai": "Tay với ra trước, hai bả vai tách xa nhau",
+      "ngan": "Bả vai kéo sát về cột sống",
+      "nguon": [
+        {
+          "label": "Sách BioMechanics Method for Corrective Exercise, chương 11: trám và thang dài ra khi bả vai đưa lên và ra trước",
+          "url": null
+        },
+        {
+          "label": "Chưa tìm được nguồn N1 về tư thế dài và ngắn",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Rhomboid major muscle",
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "exsmartVi": "Cơ trám lớn",
+          "fma": "FMA13379",
+          "concept": "rhomboid major",
+          "match": "exact"
+        },
+        {
+          "key": "Rhomboid minor muscle",
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "exsmartVi": "Cơ trám lớn",
+          "fma": "FMA13380",
+          "concept": "rhomboid minor",
+          "match": "exact"
+        },
+        {
+          "key": "Transverse part of trapezius muscle",
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "exsmartVi": "Cơ thang",
+          "fma": "FMA32556",
+          "concept": "transverse part of trapezius",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA13379",
+        "FMA13380",
+        "FMA32556"
+      ],
+      "slugs": [
+        "rhomboid-major",
+        "trapezius"
+      ],
+      "atlasElements": [
+        "FJ1536",
+        "FJ1536M",
+        "FJ1537",
+        "FJ1537M",
+        "FJ1554",
+        "FJ1554M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ta-don-tua-nguc",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-ngang-may",
+          "keo-smith-cui-nguoi",
+          "keo-cap-ve-mat",
+          "keo-ta-don-mot-tay",
+          "keo-cap-ngoi-mot-tay",
+          "keo-landmine"
+        ],
+        "baiPhu": [
+          "dang-vai-sau",
+          "ep-vai-sau-may",
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "quy-keo-cap",
+          "keo-xa-ba-vai",
+          "keo-cap-tren-xuong",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "keo-cap-mot-tay",
+          "quy-keo-cap-mot-tay",
+          "keo-xa-don-ben"
+        ],
+        "baiDoiOn": [
+          "day-nguc-ta-don",
+          "day-nguc-doc-len",
+          "day-nguc-may",
+          "day-nguc-smith",
+          "ep-nguc-cap",
+          "ep-nguc-ta-don",
+          "dang-vai-ta-don",
+          "deadlift",
+          "squat-ta-truoc",
+          "xoay-ngoai-vai-cap"
+        ],
+        "tongBaiLienQuan": 39
+      },
+      "audio": {
+        "dai": 35.77,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-thang-tren",
+      "ten": "Thang trên",
+      "en": "Upper trapezius",
+      "nhom": "Lưng",
+      "khop": "Bả vai: nâng",
+      "dai": "Vai hạ thấp",
+      "ngan": "Vai nhún lên phía tai",
+      "nguon": [
+        {
+          "label": "N1, dữ liệu về cơ thang",
+          "url": "https://n1.training/data-on-traps-part-1-muscle-fiber-type-function/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Descending part of trapezius muscle",
+          "vi": "Cơ thang trên",
+          "slug": "trapezius",
+          "exsmartVi": "Cơ thang",
+          "fma": "FMA32557",
+          "concept": "descending part of trapezius",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA32557"
+      ],
+      "slugs": [
+        "trapezius"
+      ],
+      "atlasElements": [
+        "FJ1521",
+        "FJ1521M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "keo-cao-ta-am"
+        ],
+        "baiPhu": [
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-may",
+          "day-vai-smith",
+          "day-vai-cap",
+          "dang-vai-ta-don",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc",
+          "keo-ta-len-vai"
+        ],
+        "baiDoiOn": [
+          "nang-tay-truoc",
+          "keo-xa-ba-vai",
+          "xach-ta-di-bo"
+        ],
+        "tongBaiLienQuan": 18
+      },
+      "audio": {
+        "dai": 31.67,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-thang-duoi",
+      "ten": "Thang dưới",
+      "en": "Lower trapezius",
+      "nhom": "Lưng",
+      "khop": "Bả vai: hạ, khép và xoay lên",
+      "dai": "Tay ở trước mặt, bả vai trượt lên và ra ngoài",
+      "ngan": "Tay giơ chếch hình chữ Y, bả vai hạ và khép lại",
+      "nguon": [
+        {
+          "label": "Nghiên cứu điện cơ: tay giơ thẳng hướng sợi thang dưới, 2003",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12774999/"
+        },
+        {
+          "label": "Chưa tìm được nguồn N1 cho thang dưới",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Ascending part of trapezius muscle",
+          "vi": "Cơ thang dưới",
+          "slug": "trapezius",
+          "exsmartVi": "Cơ thang",
+          "fma": "FMA32555",
+          "concept": "ascending part of trapezius",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA32555"
+      ],
+      "slugs": [
+        "trapezius"
+      ],
+      "atlasElements": [
+        "FJ1520",
+        "FJ1520M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "keo-xa-ba-vai"
+        ],
+        "baiPhu": [
+          "dang-vai-ta-don",
+          "keo-cap-ve-mat",
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "keo-cap-tren-xuong"
+        ],
+        "baiDoiOn": [
+          "keo-cap-thang-tay",
+          "nang-goi-ghe"
+        ],
+        "tongBaiLienQuan": 10
+      },
+      "audio": {
+        "dai": 34.84,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-nhi-dau",
+      "ten": "Nhị đầu, đầu dài",
+      "en": "Long head of biceps brachii",
+      "nhom": "Tay",
+      "khop": "Khuỷu: gập. Vai: gập. Cẳng tay: ngửa",
+      "dai": "Tay đưa ra sau thân, khuỷu thẳng, lòng bàn tay úp",
+      "ngan": "Khuỷu gập hết, tay hơi đưa ra trước, lòng bàn tay ngửa",
+      "nguon": [
+        {
+          "label": "N1, cuốn tay cáp và tạ trên ghế nghiêng",
+          "url": "https://n1.training/incline-db-vs-cable-curl/"
+        },
+        {
+          "label": "Nghiên cứu tư thế dãn hai đầu nhị đầu, 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37385091/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Long head of biceps brachii",
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "exsmartVi": "Cơ nhị đầu cánh tay",
+          "fma": "FMA37683",
+          "concept": "long head of biceps brachii",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA37683"
+      ],
+      "slugs": [
+        "biceps-brachii"
+      ],
+      "atlasElements": [
+        "FJ1478",
+        "FJ1478M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "keo-xa-ngua-tay",
+          "keo-cap-nam-ngua",
+          "cuon-tay-ta-don"
+        ],
+        "baiPhu": [
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ta-don-tua-nguc",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-ngang-may",
+          "keo-smith-cui-nguoi",
+          "keo-cap-ve-mat",
+          "keo-ta-don-mot-tay",
+          "keo-cap-ngoi-mot-tay",
+          "keo-landmine",
+          "keo-xa-don",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "keo-cao-ta-am",
+          "len-xa-vuot",
+          "keo-cap-tren-xuong",
+          "keo-cap-tay-v",
+          "cuon-tay-kieu-bua",
+          "keo-cap-mot-tay",
+          "quy-keo-cap-mot-tay",
+          "keo-xa-don-ben"
+        ],
+        "baiDoiOn": [
+          "day-nguc-ta-don",
+          "hit-dat",
+          "hit-dat-ke-cao",
+          "hit-dat-chong-goi",
+          "day-nguc-nam-san",
+          "hit-dat-bat-tay",
+          "nem-bong-nguc",
+          "nam-nem-bong",
+          "ep-nguc-cap",
+          "ep-nguc-ta-don",
+          "an-cap-xuong",
+          "day-nguc-mot-tay",
+          "day-nguc-cap-mot-tay",
+          "day-ta-am-nam-san",
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "day-vai-may",
+          "day-vai-smith",
+          "day-vai-cap",
+          "duoi-tay-qua-dau-cap",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc",
+          "squat-om-ta"
+        ],
+        "tongBaiLienQuan": 62
+      },
+      "audio": {
+        "dai": 33.24,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-nhi-dau-ngan",
+      "ten": "Nhị đầu, đầu ngắn",
+      "en": "Short head of biceps brachii",
+      "nhom": "Tay",
+      "khop": "Khuỷu: gập. Vai: khép ngang. Cẳng tay: ngửa",
+      "dai": "Tay dang ngang ra sau thân, khuỷu thẳng, lòng bàn tay úp",
+      "ngan": "Tay ở trước mặt, khuỷu gập hết, lòng bàn tay ngửa",
+      "nguon": [
+        {
+          "label": "Nghiên cứu tư thế dãn hai đầu nhị đầu, 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37385091/"
+        },
+        {
+          "label": "N1, so sánh hai đầu nhị đầu",
+          "url": "https://n1.training/biceps-training-comparison/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Short head of biceps brachii",
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "exsmartVi": "Cơ nhị đầu cánh tay",
+          "fma": "FMA37682",
+          "concept": "short head of biceps brachii",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA37682"
+      ],
+      "slugs": [
+        "biceps-brachii"
+      ],
+      "atlasElements": [
+        "FJ1512",
+        "FJ1512M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "keo-xa-ngua-tay",
+          "keo-cap-nam-ngua",
+          "cuon-tay-ta-don"
+        ],
+        "baiPhu": [
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ta-don-tua-nguc",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-ngang-may",
+          "keo-smith-cui-nguoi",
+          "keo-cap-ve-mat",
+          "keo-ta-don-mot-tay",
+          "keo-cap-ngoi-mot-tay",
+          "keo-landmine",
+          "keo-xa-don",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "keo-cao-ta-am",
+          "len-xa-vuot",
+          "keo-cap-tren-xuong",
+          "keo-cap-tay-v",
+          "cuon-tay-kieu-bua",
+          "keo-cap-mot-tay",
+          "quy-keo-cap-mot-tay",
+          "keo-xa-don-ben"
+        ],
+        "baiDoiOn": [
+          "day-nguc-ta-don",
+          "hit-dat",
+          "hit-dat-ke-cao",
+          "hit-dat-chong-goi",
+          "day-nguc-nam-san",
+          "hit-dat-bat-tay",
+          "nem-bong-nguc",
+          "nam-nem-bong",
+          "ep-nguc-cap",
+          "ep-nguc-ta-don",
+          "an-cap-xuong",
+          "day-nguc-mot-tay",
+          "day-nguc-cap-mot-tay",
+          "day-ta-am-nam-san",
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "day-vai-may",
+          "day-vai-smith",
+          "day-vai-cap",
+          "duoi-tay-qua-dau-cap",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc",
+          "squat-om-ta"
+        ],
+        "tongBaiLienQuan": 62
+      },
+      "audio": {
+        "dai": 32.93,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-canh-tay",
+      "ten": "Cơ cánh tay",
+      "en": "Brachialis",
+      "nhom": "Tay",
+      "khop": "Khuỷu: gập",
+      "dai": "Khuỷu duỗi thẳng",
+      "ngan": "Khuỷu gập hết",
+      "nguon": [
+        {
+          "label": "Giáo án N1 (Triple 9): cuốn tay kiểu nắm trung tính cho cơ cánh tay",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Brachialis muscle",
+          "vi": "Cơ cánh tay",
+          "slug": null,
+          "exsmartVi": null,
+          "fma": "FMA37667",
+          "concept": "brachialis",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA37667"
+      ],
+      "slugs": [],
+      "atlasElements": [
+        "FJ1486",
+        "FJ1486M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "cuon-tay-kieu-bua"
+        ],
+        "baiPhu": [
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ta-don-tua-nguc",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-ngang-may",
+          "keo-smith-cui-nguoi",
+          "keo-ta-don-mot-tay",
+          "keo-cap-ngoi-mot-tay",
+          "keo-landmine",
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "keo-cap-tren-xuong",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "cuon-tay-ta-don",
+          "keo-cap-mot-tay",
+          "quy-keo-cap-mot-tay",
+          "keo-xa-don-ben"
+        ],
+        "baiDoiOn": [
+          "day-nguc-ta-don",
+          "an-cap-xuong",
+          "duoi-tay-qua-dau-cap"
+        ],
+        "tongBaiLienQuan": 31
+      },
+      "audio": {
+        "dai": 32.57,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-tam-dau-dai",
+      "ten": "Tam đầu, đầu dài",
+      "en": "Long head of triceps",
+      "nhom": "Tay",
+      "khop": "Khuỷu: duỗi. Vai: duỗi",
+      "dai": "Tay giơ qua đầu, khuỷu gập hết",
+      "ngan": "Tay ở sau thân, khuỷu thẳng",
+      "nguon": [
+        {
+          "label": "N1, tập lệch về đầu dài",
+          "url": "https://n1.training/n1-lab-triceps-long-head-bias/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Long head of triceps brachii",
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "exsmartVi": "Cơ tam đầu cánh tay",
+          "fma": "FMA37692",
+          "concept": "long head of triceps brachii",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA37692"
+      ],
+      "slugs": [
+        "triceps-brachii"
+      ],
+      "atlasElements": [
+        "FJ1479",
+        "FJ1479M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "day-nguc-nam-san",
+          "nam-nem-bong",
+          "an-cap-xuong",
+          "day-ta-am-nam-san",
+          "duoi-tay-qua-dau-cap"
+        ],
+        "baiPhu": [
+          "day-nguc-ta-don",
+          "day-nguc-doc-len",
+          "hit-dat",
+          "hit-dat-ke-cao",
+          "hit-dat-chong-goi",
+          "hit-dat-bat-tay",
+          "nem-bong-nguc",
+          "day-nguc-may",
+          "day-nguc-smith",
+          "day-nguc-cap-dung",
+          "day-nguc-mot-tay",
+          "day-nguc-cap-mot-tay",
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "day-vai-may",
+          "day-vai-smith",
+          "day-vai-cap",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc",
+          "dap-bong",
+          "len-xa-vuot",
+          "keo-cap-thang-tay",
+          "nem-bong-xoay",
+          "dap-bong-xoay",
+          "bat-ngang-day-bong",
+          "day-cap-mot-tay-xoay",
+          "nem-bong-tren-dau",
+          "ngoi-day-nem-bong",
+          "song-day-thung"
+        ],
+        "baiDoiOn": [
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "cuon-tay-ta-don",
+          "cuon-tay-kieu-bua",
+          "keo-cap-mot-tay",
+          "quy-keo-cap-mot-tay",
+          "keo-xa-don-ben",
+          "coi-xay-gio",
+          "lan-banh-xe",
+          "plank-mot-tay"
+        ],
+        "tongBaiLienQuan": 57
+      },
+      "audio": {
+        "dai": 36.79,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-tam-dau-ngoai",
+      "ten": "Tam đầu, đầu ngoài và đầu trong",
+      "en": "Lateral and medial heads of triceps",
+      "nhom": "Tay",
+      "khop": "Khuỷu: duỗi",
+      "dai": "Khuỷu gập hết",
+      "ngan": "Khuỷu duỗi thẳng",
+      "nguon": [
+        {
+          "label": "N1, đầu ngoài (N1 còn cho tay vắt qua người khi dài, dang ra khi ngắn)",
+          "url": "https://n1.training/n1-lab-triceps-lateral-head-bias/"
+        },
+        {
+          "label": "N1, đầu trong",
+          "url": "https://n1.training/n1-lab-triceps-medial-head-bias/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Lateral head of triceps brachii",
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "exsmartVi": "Cơ tam đầu cánh tay",
+          "fma": "FMA37694",
+          "concept": "lateral head of triceps brachii",
+          "match": "exact"
+        },
+        {
+          "key": "Medial head of triceps brachii",
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "exsmartVi": "Cơ tam đầu cánh tay",
+          "fma": "FMA37693",
+          "concept": "medial head of triceps brachii",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA37694",
+        "FMA37693"
+      ],
+      "slugs": [
+        "triceps-brachii"
+      ],
+      "atlasElements": [
+        "FJ1477",
+        "FJ1477M",
+        "FJ1480",
+        "FJ1480M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "day-nguc-nam-san",
+          "nam-nem-bong",
+          "an-cap-xuong",
+          "day-ta-am-nam-san"
+        ],
+        "baiPhu": [
+          "day-nguc-ta-don",
+          "day-nguc-doc-len",
+          "hit-dat",
+          "hit-dat-ke-cao",
+          "hit-dat-chong-goi",
+          "hit-dat-bat-tay",
+          "nem-bong-nguc",
+          "day-nguc-may",
+          "day-nguc-smith",
+          "day-nguc-cap-dung",
+          "day-nguc-mot-tay",
+          "day-nguc-cap-mot-tay",
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "day-vai-may",
+          "day-vai-smith",
+          "day-vai-cap",
+          "duoi-tay-qua-dau-cap",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc",
+          "dap-bong",
+          "len-xa-vuot",
+          "nem-bong-xoay",
+          "dap-bong-xoay",
+          "bat-ngang-day-bong",
+          "day-cap-mot-tay-xoay",
+          "nem-bong-tren-dau",
+          "ngoi-day-nem-bong",
+          "song-day-thung"
+        ],
+        "baiDoiOn": [
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "keo-cap-tren-xuong",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "cuon-tay-ta-don",
+          "cuon-tay-kieu-bua",
+          "keo-cap-mot-tay",
+          "quy-keo-cap-mot-tay",
+          "keo-xa-don-ben",
+          "coi-xay-gio",
+          "plank-mot-tay"
+        ],
+        "tongBaiLienQuan": 56
+      },
+      "audio": {
+        "dai": 34.2,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-xoay-ngoai",
+      "ten": "Dưới gai và tròn bé",
+      "en": "Infraspinatus and teres minor",
+      "nhom": "Chóp xoay",
+      "khop": "Vai: xoay ngoài",
+      "dai": "Cẳng tay xoay vào trước bụng",
+      "ngan": "Cẳng tay xoay ra ngoài",
+      "nguon": [
+        {
+          "label": "Sách BioMechanics Method for Corrective Exercise, chương 11: dưới gai dài ra khi tay xoay vào trong",
+          "url": null
+        },
+        {
+          "label": "Chưa tìm được nguồn N1 về tư thế dài và ngắn",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Infraspinatus muscle",
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "exsmartVi": "Cơ dưới gai",
+          "fma": "FMA32546",
+          "concept": "infraspinatus",
+          "match": "exact"
+        },
+        {
+          "key": "Teres minor muscle",
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "exsmartVi": "Cơ tròn bé",
+          "fma": "FMA32550",
+          "concept": "teres minor",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA32546",
+        "FMA32550"
+      ],
+      "slugs": [
+        "infraspinatus",
+        "teres-minor"
+      ],
+      "atlasElements": [
+        "FJ1500",
+        "FJ1500M",
+        "FJ1508",
+        "FJ1508M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "xoay-ngoai-vai-cap"
+        ],
+        "baiPhu": [
+          "keo-cap-ve-mat",
+          "dang-vai-sau"
+        ],
+        "baiDoiOn": [
+          "day-nguc-ta-don",
+          "day-nguc-doc-len",
+          "day-nguc-nam-san",
+          "hit-dat-bat-tay",
+          "nam-nem-bong",
+          "day-nguc-may",
+          "day-nguc-cap-dung",
+          "ep-nguc-cap",
+          "ep-nguc-ta-don",
+          "day-nguc-mot-tay",
+          "day-ta-am-nam-san",
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "day-vai-may",
+          "day-vai-smith",
+          "day-vai-cap",
+          "dang-vai-ta-don",
+          "nang-tay-truoc",
+          "duoi-tay-qua-dau-cap",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc",
+          "keo-ta-don-tua-nguc",
+          "keo-ngang-may",
+          "ep-vai-sau-may",
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "keo-xa-ba-vai",
+          "dap-bong",
+          "len-xa-vuot",
+          "keo-cap-tren-xuong",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "keo-cap-thang-tay",
+          "keo-cap-mot-tay",
+          "keo-xa-don-ben",
+          "day-chong-xoay",
+          "nem-bong-xoay",
+          "dap-bong-xoay",
+          "bat-ngang-day-bong",
+          "xoay-than-cap",
+          "day-chong-xoay-xoay-than",
+          "day-cap-mot-tay-xoay",
+          "coi-xay-gio",
+          "treo-xa-nang-chan",
+          "dead-bug",
+          "nem-bong-tren-dau",
+          "ngoi-day-nem-bong",
+          "plank-nghieng",
+          "plank-mot-tay"
+        ],
+        "tongBaiLienQuan": 63
+      },
+      "audio": {
+        "dai": 33.76,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-xoay-trong",
+      "ten": "Dưới vai",
+      "en": "Subscapularis",
+      "nhom": "Chóp xoay",
+      "khop": "Vai: xoay trong",
+      "dai": "Cẳng tay xoay ra ngoài",
+      "ngan": "Cẳng tay xoay vào trước bụng",
+      "nguon": [
+        {
+          "label": "Sách BioMechanics Method for Corrective Exercise, chương 11: dưới vai dài ra khi tay đi ra ngoài và rời khỏi thân",
+          "url": null
+        },
+        {
+          "label": "Chưa tìm được nguồn N1 về tư thế dài và ngắn",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Subscapularis muscle",
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "exsmartVi": "Cơ dưới vai",
+          "fma": "FMA13413",
+          "concept": "subscapularis",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA13413"
+      ],
+      "slugs": [
+        "subscapularis"
+      ],
+      "atlasElements": [
+        "FJ1504",
+        "FJ1504M"
+      ],
+      "lienKet": {
+        "baiChinh": [],
+        "baiPhu": [],
+        "baiDoiOn": [
+          "day-nguc-ta-don",
+          "day-nguc-doc-len",
+          "day-nguc-nam-san",
+          "hit-dat-bat-tay",
+          "nam-nem-bong",
+          "day-nguc-may",
+          "day-nguc-cap-dung",
+          "ep-nguc-cap",
+          "ep-nguc-ta-don",
+          "day-nguc-mot-tay",
+          "day-ta-am-nam-san",
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "day-vai-may",
+          "day-vai-smith",
+          "day-vai-cap",
+          "dang-vai-ta-don",
+          "nang-tay-truoc",
+          "duoi-tay-qua-dau-cap",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc",
+          "keo-ta-don-tua-nguc",
+          "keo-ngang-may",
+          "keo-cap-ve-mat",
+          "dang-vai-sau",
+          "ep-vai-sau-may",
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "keo-xa-ba-vai",
+          "dap-bong",
+          "len-xa-vuot",
+          "keo-cap-tren-xuong",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "keo-cap-thang-tay",
+          "keo-cap-mot-tay",
+          "keo-xa-don-ben",
+          "day-chong-xoay",
+          "nem-bong-xoay",
+          "dap-bong-xoay",
+          "bat-ngang-day-bong",
+          "xoay-than-cap",
+          "day-chong-xoay-xoay-than",
+          "xoay-ngoai-vai-cap",
+          "day-cap-mot-tay-xoay",
+          "coi-xay-gio",
+          "treo-xa-nang-chan",
+          "dead-bug",
+          "nem-bong-tren-dau",
+          "ngoi-day-nem-bong",
+          "plank-nghieng",
+          "plank-mot-tay"
+        ],
+        "tongBaiLienQuan": 63
+      },
+      "audio": {
+        "dai": 32.88,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-thang-bung",
+      "ten": "Thẳng bụng",
+      "en": "Rectus abdominis",
+      "nhom": "Thân",
+      "khop": "Cột sống: gập",
+      "dai": "Thân ưỡn ra sau",
+      "ngan": "Lồng ngực cuộn về phía xương chậu",
+      "nguon": [
+        {
+          "label": "Sách BioMechanics Method for Corrective Exercise, chương 10: thẳng bụng dài ra khi cột sống ưỡn",
+          "url": null
+        },
+        {
+          "label": "Chưa tìm được nguồn N1 về tư thế dài và ngắn",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Rectus abdominis muscle",
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "exsmartVi": "Cơ thẳng bụng",
+          "fma": null,
+          "concept": null,
+          "match": "manual-no-atlas"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [],
+      "slugs": [
+        "rectus-abdominis"
+      ],
+      "atlasElements": [],
+      "lienKet": {
+        "baiChinh": [
+          "dap-bong",
+          "gap-bung-dap-xe",
+          "plank",
+          "treo-xa-nang-chan",
+          "lan-banh-xe",
+          "dead-bug",
+          "gap-bung",
+          "nem-bong-tren-dau",
+          "ngoi-day-nem-bong",
+          "gap-bung-may",
+          "quy-gap-bung-cap",
+          "nang-goi-ghe",
+          "gap-bung-nguoc",
+          "gap-bung-chu-v",
+          "nam-nang-chan",
+          "plank-mot-tay"
+        ],
+        "baiPhu": [
+          "chat-go-cap",
+          "xoay-than-kieu-nga",
+          "day-chong-xoay",
+          "quy-keo-bong-cheo",
+          "dap-bong-xoay",
+          "day-chong-xoay-xoay-than",
+          "gap-bung-cheo",
+          "plank-nghieng"
+        ],
+        "baiDoiOn": [
+          "hit-dat",
+          "hit-dat-ke-cao",
+          "hit-dat-chong-goi",
+          "hit-dat-bat-tay",
+          "nem-bong-nguc",
+          "nam-nem-bong",
+          "day-nguc-cap-dung",
+          "ep-nguc-cap",
+          "an-cap-xuong",
+          "day-nguc-mot-tay",
+          "day-nguc-cap-mot-tay",
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "day-vai-cap",
+          "nang-tay-truoc",
+          "duoi-tay-qua-dau-cap",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc",
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-smith-cui-nguoi",
+          "keo-cap-ve-mat",
+          "keo-cap-ngoi-mot-tay",
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "keo-xa-ba-vai",
+          "keo-cao-ta-am",
+          "len-xa-vuot",
+          "keo-cap-tren-xuong",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "keo-cap-thang-tay",
+          "cuon-tay-ta-don",
+          "cuon-tay-kieu-bua",
+          "quy-keo-cap-mot-tay",
+          "keo-xa-don-ben",
+          "deadlift",
+          "deadlift-romania",
+          "day-hong-ta-don",
+          "gap-hong-gay",
+          "nam-nang-hong",
+          "deadlift-ta-am",
+          "vung-ta-am",
+          "keo-ta-len-vai",
+          "bat-xa",
+          "day-hong-may",
+          "deadlift-smith",
+          "duoi-lung-ghe",
+          "cuon-chan-ngoi",
+          "cuon-chan-nam",
+          "dang-hong-may",
+          "deadlift-mot-chan",
+          "nam-nang-hong-mot-chan",
+          "deadlift-xach-ben",
+          "squat-ta-don",
+          "squat-ta-truoc",
+          "squat-om-ta",
+          "squat-tay-khong",
+          "squat-cham-ghe",
+          "squat-bong-tuong",
+          "bat-len-buc",
+          "squat-bat-nhay",
+          "bat-doi-chan",
+          "dap-dui-may",
+          "hack-squat",
+          "squat-smith",
+          "duoi-goi-may",
+          "khep-hong-may",
+          "nhon-got-dung",
+          "squat-bulgaria",
+          "lunge-lui",
+          "buoc-len-buc",
+          "bird-dog",
+          "song-day-thung"
+        ],
+        "tongBaiLienQuan": 116
+      },
+      "audio": {
+        "dai": 34.21,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-cheo-ngoai",
+      "ten": "Chéo ngoài",
+      "en": "External oblique",
+      "nhom": "Thân",
+      "khop": "Cột sống: xoay sang bên đối diện, kèm gập và nghiêng cùng bên",
+      "dai": "Thân ưỡn, xoay sang phải, nghiêng sang trái",
+      "ngan": "Thân gập, xoay sang trái, nghiêng sang phải (cơ bên phải đang co)",
+      "nguon": [
+        {
+          "label": "Sách BioMechanics Method for Corrective Exercise, chương 10: cơ chéo dài ra khi thân ưỡn, xoay và nghiêng",
+          "url": null
+        },
+        {
+          "label": "Chưa tìm được nguồn N1 về tư thế dài và ngắn",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "External abdominal oblique muscle",
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "exsmartVi": "Cơ chéo bụng ngoài",
+          "fma": "FMA13335",
+          "concept": "external oblique",
+          "match": "alias"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA13335"
+      ],
+      "slugs": [
+        "external-oblique"
+      ],
+      "atlasElements": [
+        "FJ1452",
+        "FJ1452M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "chat-go-cap",
+          "xoay-than-kieu-nga",
+          "day-chong-xoay",
+          "xoay-than-bong",
+          "ngoi-xoay-bong",
+          "quy-keo-bong-cheo",
+          "nem-bong-xoay",
+          "dap-bong-xoay",
+          "bat-ngang-day-bong",
+          "may-xoay-than",
+          "xoay-than-cap",
+          "day-chong-xoay-xoay-than",
+          "gap-bung-dap-xe",
+          "gap-bung-cheo",
+          "day-cap-mot-tay-xoay",
+          "coi-xay-gio",
+          "xoay-cap-mot-chan",
+          "plank-nghieng",
+          "xach-ta-di-bo",
+          "plank-mot-tay"
+        ],
+        "baiPhu": [
+          "plank",
+          "treo-xa-nang-chan",
+          "lan-banh-xe",
+          "dead-bug",
+          "gap-bung",
+          "gap-bung-may",
+          "quy-gap-bung-cap",
+          "nang-goi-ghe",
+          "gap-bung-nguoc",
+          "gap-bung-chu-v",
+          "nam-nang-chan"
+        ],
+        "baiDoiOn": [
+          "hit-dat",
+          "hit-dat-ke-cao",
+          "hit-dat-chong-goi",
+          "hit-dat-bat-tay",
+          "nem-bong-nguc",
+          "nam-nem-bong",
+          "day-nguc-cap-dung",
+          "ep-nguc-cap",
+          "an-cap-xuong",
+          "day-nguc-mot-tay",
+          "day-nguc-cap-mot-tay",
+          "day-ta-am-nam-san",
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "day-vai-cap",
+          "nang-tay-truoc",
+          "duoi-tay-qua-dau-cap",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc",
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-smith-cui-nguoi",
+          "keo-cap-ve-mat",
+          "keo-ta-don-mot-tay",
+          "keo-cap-ngoi-mot-tay",
+          "keo-landmine",
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "keo-xa-ba-vai",
+          "keo-cao-ta-am",
+          "len-xa-vuot",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "keo-cap-thang-tay",
+          "cuon-tay-ta-don",
+          "cuon-tay-kieu-bua",
+          "keo-cap-mot-tay",
+          "quy-keo-cap-mot-tay",
+          "keo-xa-don-ben",
+          "deadlift",
+          "deadlift-romania",
+          "day-hong-ta-don",
+          "gap-hong-gay",
+          "nam-nang-hong",
+          "deadlift-ta-am",
+          "vung-ta-am",
+          "keo-ta-len-vai",
+          "bat-xa",
+          "day-hong-may",
+          "deadlift-smith",
+          "duoi-lung-ghe",
+          "cuon-chan-ngoi",
+          "cuon-chan-nam",
+          "dang-hong-may",
+          "deadlift-mot-chan",
+          "nam-nang-hong-mot-chan",
+          "deadlift-xach-ben",
+          "squat-ta-don",
+          "squat-ta-truoc",
+          "squat-om-ta",
+          "squat-tay-khong",
+          "squat-cham-ghe",
+          "squat-bong-tuong",
+          "bat-len-buc",
+          "squat-bat-nhay",
+          "bat-doi-chan",
+          "dap-dui-may",
+          "hack-squat",
+          "squat-smith",
+          "duoi-goi-may",
+          "khep-hong-may",
+          "nhon-got-dung",
+          "squat-bulgaria",
+          "lunge-lui",
+          "buoc-len-buc",
+          "bird-dog"
+        ],
+        "tongBaiLienQuan": 125
+      },
+      "audio": {
+        "dai": 33.28,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-cheo-trong",
+      "ten": "Chéo trong",
+      "en": "Internal oblique",
+      "nhom": "Thân",
+      "khop": "Cột sống: xoay sang cùng bên, kèm gập và nghiêng cùng bên",
+      "dai": "Thân ưỡn, xoay sang trái, nghiêng sang trái",
+      "ngan": "Thân gập, xoay sang phải, nghiêng sang phải (cơ bên phải đang co)",
+      "nguon": [
+        {
+          "label": "Sách BioMechanics Method for Corrective Exercise, chương 10: cơ chéo dài ra khi thân ưỡn, xoay và nghiêng",
+          "url": null
+        },
+        {
+          "label": "Chưa tìm được nguồn N1 về tư thế dài và ngắn",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Internal abdominal oblique muscle",
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "exsmartVi": "Cơ chéo bụng trong",
+          "fma": null,
+          "concept": null,
+          "match": "manual-no-atlas"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [],
+      "slugs": [
+        "internal-oblique"
+      ],
+      "atlasElements": [],
+      "lienKet": {
+        "baiChinh": [
+          "chat-go-cap",
+          "xoay-than-kieu-nga",
+          "day-chong-xoay",
+          "xoay-than-bong",
+          "ngoi-xoay-bong",
+          "quy-keo-bong-cheo",
+          "nem-bong-xoay",
+          "dap-bong-xoay",
+          "bat-ngang-day-bong",
+          "may-xoay-than",
+          "xoay-than-cap",
+          "day-chong-xoay-xoay-than",
+          "gap-bung-dap-xe",
+          "gap-bung-cheo",
+          "day-cap-mot-tay-xoay",
+          "coi-xay-gio",
+          "xoay-cap-mot-chan",
+          "plank-nghieng",
+          "xach-ta-di-bo",
+          "plank-mot-tay"
+        ],
+        "baiPhu": [
+          "plank",
+          "treo-xa-nang-chan",
+          "lan-banh-xe",
+          "dead-bug",
+          "gap-bung",
+          "gap-bung-may",
+          "quy-gap-bung-cap",
+          "nang-goi-ghe",
+          "gap-bung-nguoc",
+          "gap-bung-chu-v",
+          "nam-nang-chan"
+        ],
+        "baiDoiOn": [
+          "hit-dat",
+          "hit-dat-ke-cao",
+          "hit-dat-chong-goi",
+          "hit-dat-bat-tay",
+          "nem-bong-nguc",
+          "nam-nem-bong",
+          "day-nguc-cap-dung",
+          "ep-nguc-cap",
+          "an-cap-xuong",
+          "day-nguc-mot-tay",
+          "day-nguc-cap-mot-tay",
+          "day-ta-am-nam-san",
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "day-vai-cap",
+          "nang-tay-truoc",
+          "duoi-tay-qua-dau-cap",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc",
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-smith-cui-nguoi",
+          "keo-cap-ve-mat",
+          "keo-ta-don-mot-tay",
+          "keo-cap-ngoi-mot-tay",
+          "keo-landmine",
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "keo-xa-ba-vai",
+          "keo-cao-ta-am",
+          "len-xa-vuot",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "keo-cap-thang-tay",
+          "cuon-tay-ta-don",
+          "cuon-tay-kieu-bua",
+          "keo-cap-mot-tay",
+          "quy-keo-cap-mot-tay",
+          "keo-xa-don-ben",
+          "deadlift",
+          "deadlift-romania",
+          "day-hong-ta-don",
+          "gap-hong-gay",
+          "nam-nang-hong",
+          "deadlift-ta-am",
+          "vung-ta-am",
+          "keo-ta-len-vai",
+          "bat-xa",
+          "day-hong-may",
+          "deadlift-smith",
+          "duoi-lung-ghe",
+          "cuon-chan-nam",
+          "dang-hong-may",
+          "deadlift-mot-chan",
+          "nam-nang-hong-mot-chan",
+          "deadlift-xach-ben",
+          "squat-ta-truoc",
+          "squat-om-ta",
+          "squat-tay-khong",
+          "squat-cham-ghe",
+          "squat-bong-tuong",
+          "bat-len-buc",
+          "squat-bat-nhay",
+          "bat-doi-chan",
+          "dap-dui-may",
+          "hack-squat",
+          "squat-smith",
+          "duoi-goi-may",
+          "khep-hong-may",
+          "nhon-got-dung",
+          "squat-bulgaria",
+          "lunge-lui",
+          "buoc-len-buc",
+          "bird-dog"
+        ],
+        "tongBaiLienQuan": 123
+      },
+      "audio": {
+        "dai": 37.76,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-dung-song",
+      "ten": "Dựng sống",
+      "en": "Erector spinae",
+      "nhom": "Thân",
+      "khop": "Cột sống: duỗi",
+      "dai": "Lưng cong tròn về trước",
+      "ngan": "Lưng ưỡn ra sau",
+      "nguon": [
+        {
+          "label": "Sách BioMechanics Method for Corrective Exercise, chương 10: dựng sống dài ra khi cột sống cúi về trước",
+          "url": null
+        },
+        {
+          "label": "Chưa tìm được nguồn N1 về tư thế dài và ngắn",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Longissimus thoracis muscle",
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "exsmartVi": "Nhóm cơ dựng gai",
+          "fma": "FMA22709",
+          "concept": "longissimus thoracis",
+          "match": "exact"
+        },
+        {
+          "key": "Iliocostalis lumborum muscle",
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "exsmartVi": "Nhóm cơ dựng gai",
+          "fma": "FMA22702",
+          "concept": "iliocostalis lumborum",
+          "match": "exact"
+        },
+        {
+          "key": "Spinalis thoracis muscle",
+          "vi": "Cơ gai sống lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "exsmartVi": "Nhóm cơ dựng gai",
+          "fma": "FMA22765",
+          "concept": "spinalis thoracis",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA22709",
+        "FMA22702",
+        "FMA22765"
+      ],
+      "slugs": [
+        "erector-spinae"
+      ],
+      "atlasElements": [
+        "FJ1535",
+        "FJ1535M",
+        "FJ1527",
+        "FJ1527M",
+        "FJ1544",
+        "FJ1544M"
+      ],
+      "lienKet": {
+        "baiChinh": [],
+        "baiPhu": [
+          "keo-cao-ta-am",
+          "deadlift",
+          "deadlift-romania",
+          "gap-hong-gay",
+          "deadlift-ta-am",
+          "vung-ta-am",
+          "keo-ta-len-vai",
+          "deadlift-smith",
+          "duoi-lung-ghe",
+          "deadlift-mot-chan",
+          "deadlift-xach-ben"
+        ],
+        "baiDoiOn": [
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-smith-cui-nguoi",
+          "dang-vai-sau",
+          "keo-ta-don-mot-tay",
+          "keo-cap-ngoi-mot-tay",
+          "keo-landmine",
+          "dap-bong",
+          "keo-cap-tren-xuong",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "cuon-tay-ta-don",
+          "day-hong-ta-don",
+          "nam-nang-hong",
+          "bat-xa",
+          "day-hong-may",
+          "nam-nang-hong-mot-chan",
+          "squat-ta-don",
+          "squat-ta-truoc",
+          "squat-om-ta",
+          "squat-tay-khong",
+          "squat-cham-ghe",
+          "bat-len-buc",
+          "squat-bat-nhay",
+          "bat-doi-chan",
+          "squat-smith",
+          "squat-bulgaria",
+          "lunge-lui",
+          "chat-go-cap",
+          "xoay-than-kieu-nga",
+          "xoay-than-bong",
+          "ngoi-xoay-bong",
+          "quy-keo-bong-cheo",
+          "nem-bong-xoay",
+          "dap-bong-xoay",
+          "bat-ngang-day-bong",
+          "may-xoay-than",
+          "xoay-than-cap",
+          "gap-bung-dap-xe",
+          "gap-bung-cheo",
+          "day-cap-mot-tay-xoay",
+          "coi-xay-gio",
+          "plank",
+          "treo-xa-nang-chan",
+          "lan-banh-xe",
+          "dead-bug",
+          "bird-dog",
+          "gap-bung",
+          "nem-bong-tren-dau",
+          "ngoi-day-nem-bong",
+          "song-day-thung",
+          "gap-bung-may",
+          "quy-gap-bung-cap",
+          "nang-goi-ghe",
+          "gap-bung-nguoc",
+          "gap-bung-chu-v",
+          "nam-nang-chan",
+          "xach-ta-di-bo"
+        ],
+        "tongBaiLienQuan": 78
+      },
+      "audio": {
+        "dai": 34.79,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-mong-lon",
+      "ten": "Cơ mông lớn",
+      "en": "Gluteus maximus",
+      "nhom": "Hông và đùi",
+      "khop": "Hông: duỗi, kèm dạng",
+      "dai": "Đùi gập sát về phía bụng",
+      "ngan": "Đùi duỗi ra sau thân, hơi dạng",
+      "nguon": [
+        {
+          "label": "N1, duỗi hông và phần mông dưới",
+          "url": "https://n1.training/n1-lab-glutes-hip-extension-comparison-with-bands/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Gluteus maximus muscle",
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "exsmartVi": "Cơ mông lớn",
+          "fma": "FMA22314",
+          "concept": "gluteus maximus",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA22314"
+      ],
+      "slugs": [
+        "gluteus-maximus"
+      ],
+      "atlasElements": [
+        "FJ1418",
+        "FJ1418M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "keo-cao-ta-am",
+          "deadlift",
+          "deadlift-romania",
+          "day-hong-ta-don",
+          "gap-hong-gay",
+          "nam-nang-hong",
+          "deadlift-ta-am",
+          "vung-ta-am",
+          "keo-ta-len-vai",
+          "bat-xa",
+          "day-hong-may",
+          "deadlift-smith",
+          "duoi-lung-ghe",
+          "deadlift-mot-chan",
+          "nam-nang-hong-mot-chan",
+          "deadlift-xach-ben",
+          "squat-ta-don",
+          "squat-om-ta",
+          "squat-tay-khong",
+          "squat-cham-ghe",
+          "bat-len-buc",
+          "squat-bat-nhay",
+          "bat-doi-chan",
+          "squat-smith",
+          "squat-bulgaria",
+          "lunge-lui",
+          "buoc-len-buc",
+          "nem-bong-xoay",
+          "bat-ngang-day-bong",
+          "coi-xay-gio",
+          "bird-dog"
+        ],
+        "baiPhu": [
+          "day-vai-nhun-goi",
+          "squat-ta-truoc",
+          "squat-bong-tuong",
+          "dap-dui-may",
+          "hack-squat",
+          "dap-bong-xoay",
+          "xoay-than-cap",
+          "day-cap-mot-tay-xoay"
+        ],
+        "baiDoiOn": [
+          "hit-dat",
+          "nem-bong-nguc",
+          "day-nguc-cap-dung",
+          "day-nguc-mot-tay",
+          "day-nguc-cap-mot-tay",
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-ta-am-mot-tay",
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-day-trx",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-xe-truot-nhanh",
+          "keo-nguoc-bat-nhanh",
+          "keo-smith-cui-nguoi",
+          "keo-landmine",
+          "quy-keo-cap",
+          "dap-bong",
+          "quy-keo-cap-mot-tay",
+          "cuon-chan-nam",
+          "nhon-got-dung",
+          "day-chong-xoay",
+          "xoay-than-bong",
+          "quy-keo-bong-cheo",
+          "day-chong-xoay-xoay-than",
+          "plank",
+          "lan-banh-xe",
+          "nem-bong-tren-dau",
+          "song-day-thung",
+          "quy-gap-bung-cap",
+          "plank-nghieng",
+          "plank-mot-tay"
+        ],
+        "tongBaiLienQuan": 77
+      },
+      "audio": {
+        "dai": 37.56,
+        "duyet": true,
+        "soCau": 9
+      }
+    },
+    {
+      "id": "cd-mong-nho",
+      "ten": "Mông nhỡ và mông bé",
+      "en": "Gluteus medius and minimus",
+      "nhom": "Hông và đùi",
+      "khop": "Hông: dạng",
+      "dai": "Chân vắt chéo qua trước chân kia",
+      "ngan": "Chân dạng sang ngang",
+      "nguon": [
+        {
+          "label": "N1, khuyên tập dạng hông trực tiếp",
+          "url": "https://n1.training/n1-lab-glutes-hip-extension-comparison-with-bands/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Gluteus medius muscle",
+          "vi": "Cơ mông nhỡ",
+          "slug": "gluteus-medius",
+          "exsmartVi": "Cơ mông nhỡ",
+          "fma": "FMA22315",
+          "concept": "gluteus medius",
+          "match": "exact"
+        },
+        {
+          "key": "Gluteus minimus muscle",
+          "vi": "Cơ mông bé",
+          "slug": "gluteus-minimus",
+          "exsmartVi": "Cơ mông bé",
+          "fma": "FMA22317",
+          "concept": "gluteus minimus",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA22315",
+        "FMA22317"
+      ],
+      "slugs": [
+        "gluteus-medius",
+        "gluteus-minimus"
+      ],
+      "atlasElements": [
+        "FJ1419",
+        "FJ1419M",
+        "FJ1420",
+        "FJ1420M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "dang-hong-may"
+        ],
+        "baiPhu": [
+          "nem-bong-xoay",
+          "bat-ngang-day-bong"
+        ],
+        "baiDoiOn": [
+          "day-ta-xoac-chan",
+          "day-hong-ta-don",
+          "nam-nang-hong",
+          "bat-xa",
+          "day-hong-may",
+          "deadlift-mot-chan",
+          "nam-nang-hong-mot-chan",
+          "squat-ta-don",
+          "squat-ta-truoc",
+          "squat-om-ta",
+          "squat-tay-khong",
+          "squat-cham-ghe",
+          "squat-bong-tuong",
+          "bat-len-buc",
+          "squat-bat-nhay",
+          "bat-doi-chan",
+          "khep-hong-may",
+          "squat-bulgaria",
+          "lunge-lui",
+          "buoc-len-buc",
+          "chat-go-cap",
+          "day-chong-xoay",
+          "quy-keo-bong-cheo",
+          "dap-bong-xoay",
+          "xoay-than-cap",
+          "day-chong-xoay-xoay-than",
+          "day-cap-mot-tay-xoay",
+          "xoay-cap-mot-chan",
+          "bird-dog",
+          "plank-nghieng",
+          "xach-ta-di-bo"
+        ],
+        "tongBaiLienQuan": 34
+      },
+      "audio": {
+        "dai": 33.85,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-khep",
+      "ten": "Cơ khép",
+      "en": "Hip adductors",
+      "nhom": "Hông và đùi",
+      "khop": "Hông: khép",
+      "dai": "Chân dạng rộng sang ngang",
+      "ngan": "Chân khép vào, vắt qua trước chân kia",
+      "nguon": [
+        {
+          "label": "Nghiên cứu cơ khép dài theo góc hông, 2023",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10261119/"
+        },
+        {
+          "label": "Chưa tìm được nguồn N1 về tư thế dài và ngắn",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Adductor longus",
+          "vi": "Cơ khép dài",
+          "slug": "adductor-longus",
+          "exsmartVi": "Cơ khép dài",
+          "fma": "FMA22441",
+          "concept": "adductor longus",
+          "match": "exact"
+        },
+        {
+          "key": "Adductor brevis",
+          "vi": "Cơ khép ngắn",
+          "slug": "adductor-brevis",
+          "exsmartVi": "Cơ khép ngắn",
+          "fma": "FMA22442",
+          "concept": "adductor brevis",
+          "match": "exact"
+        },
+        {
+          "key": "Adductor magnus",
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "exsmartVi": "Cơ khép lớn",
+          "fma": "FMA22443",
+          "concept": "adductor magnus",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA22441",
+        "FMA22442",
+        "FMA22443"
+      ],
+      "slugs": [
+        "adductor-longus",
+        "adductor-brevis",
+        "adductor-magnus"
+      ],
+      "atlasElements": [
+        "FJ1402",
+        "FJ1402M",
+        "FJ1401",
+        "FJ1401M",
+        "FJ1403",
+        "FJ1403M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "khep-hong-may"
+        ],
+        "baiPhu": [
+          "keo-cao-ta-am",
+          "deadlift",
+          "deadlift-romania",
+          "day-hong-ta-don",
+          "gap-hong-gay",
+          "nam-nang-hong",
+          "deadlift-ta-am",
+          "vung-ta-am",
+          "keo-ta-len-vai",
+          "day-hong-may",
+          "deadlift-smith",
+          "duoi-lung-ghe",
+          "deadlift-mot-chan",
+          "nam-nang-hong-mot-chan",
+          "deadlift-xach-ben",
+          "squat-ta-don",
+          "squat-ta-truoc",
+          "squat-om-ta",
+          "squat-tay-khong",
+          "squat-cham-ghe",
+          "squat-bong-tuong",
+          "dap-dui-may",
+          "hack-squat",
+          "squat-smith",
+          "squat-bulgaria",
+          "lunge-lui",
+          "buoc-len-buc"
+        ],
+        "baiDoiOn": [
+          "dang-hong-may"
+        ],
+        "tongBaiLienQuan": 29
+      },
+      "audio": {
+        "dai": 37.37,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-gap-hong",
+      "ten": "Thắt lưng chậu",
+      "en": "Iliopsoas",
+      "nhom": "Hông và đùi",
+      "khop": "Hông: gập",
+      "dai": "Đùi duỗi ra sau thân",
+      "ngan": "Đùi nâng cao về phía bụng",
+      "nguon": [
+        {
+          "label": "Sách BioMechanics Method for Corrective Exercise, chương 10: thắt lưng chậu dài ra khi hông duỗi và xoay trong",
+          "url": null
+        },
+        {
+          "label": "Chưa tìm được nguồn N1 về tư thế dài và ngắn",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Psoas major",
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "exsmartVi": "Cơ thắt lưng lớn",
+          "fma": "FMA18060",
+          "concept": "psoas major",
+          "match": "exact"
+        },
+        {
+          "key": "Iliacus muscle",
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "exsmartVi": "Cơ chậu",
+          "fma": "FMA22310",
+          "concept": "iliacus",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA18060",
+        "FMA22310"
+      ],
+      "slugs": [
+        "psoas-major",
+        "iliacus"
+      ],
+      "atlasElements": [
+        "FJ1431",
+        "FJ1431M",
+        "FJ1422",
+        "FJ1422M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "treo-xa-nang-chan",
+          "nang-goi-ghe",
+          "gap-bung-chu-v",
+          "nam-nang-chan"
+        ],
+        "baiPhu": [
+          "dap-bong",
+          "xoay-than-kieu-nga",
+          "gap-bung-dap-xe",
+          "lan-banh-xe",
+          "ngoi-day-nem-bong",
+          "gap-bung-may",
+          "gap-bung-nguoc"
+        ],
+        "baiDoiOn": [
+          "keo-cao-ta-am",
+          "deadlift",
+          "deadlift-romania",
+          "day-hong-ta-don",
+          "gap-hong-gay",
+          "nam-nang-hong",
+          "deadlift-ta-am",
+          "vung-ta-am",
+          "keo-ta-len-vai",
+          "bat-xa",
+          "day-hong-may",
+          "deadlift-smith",
+          "duoi-lung-ghe",
+          "deadlift-mot-chan",
+          "nam-nang-hong-mot-chan",
+          "deadlift-xach-ben",
+          "squat-ta-don",
+          "squat-ta-truoc",
+          "squat-om-ta",
+          "squat-tay-khong",
+          "squat-cham-ghe",
+          "bat-len-buc",
+          "squat-bat-nhay",
+          "bat-doi-chan",
+          "dap-dui-may",
+          "hack-squat",
+          "squat-smith",
+          "squat-bulgaria",
+          "lunge-lui",
+          "buoc-len-buc",
+          "coi-xay-gio",
+          "dead-bug",
+          "bird-dog"
+        ],
+        "tongBaiLienQuan": 44
+      },
+      "audio": {
+        "dai": 31.56,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-thang-dui",
+      "ten": "Thẳng đùi",
+      "en": "Rectus femoris",
+      "nhom": "Hông và đùi",
+      "khop": "Gối: duỗi. Hông: gập",
+      "dai": "Đùi ở sau thân, gối gập",
+      "ngan": "Đùi nâng ra trước, gối thẳng",
+      "nguon": [
+        {
+          "label": "N1, squat không kéo dài thẳng đùi như các cơ rộng",
+          "url": "https://n1.training/leg-extension-vs-barbell-squat/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Rectus femoris muscle",
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "exsmartVi": "Nhóm cơ tứ đầu đùi",
+          "fma": "FMA22430",
+          "concept": "rectus femoris",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA22430"
+      ],
+      "slugs": [
+        "quadriceps"
+      ],
+      "atlasElements": [
+        "FJ1433",
+        "FJ1433M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "keo-ta-len-vai",
+          "bat-xa",
+          "squat-ta-truoc",
+          "squat-om-ta",
+          "squat-tay-khong",
+          "squat-cham-ghe",
+          "squat-bong-tuong",
+          "bat-len-buc",
+          "squat-bat-nhay",
+          "bat-doi-chan",
+          "dap-dui-may",
+          "hack-squat",
+          "squat-smith",
+          "duoi-goi-may",
+          "squat-bulgaria",
+          "lunge-lui",
+          "buoc-len-buc",
+          "treo-xa-nang-chan",
+          "nang-goi-ghe",
+          "gap-bung-chu-v",
+          "nam-nang-chan"
+        ],
+        "baiPhu": [
+          "dap-bong",
+          "keo-cao-ta-am",
+          "deadlift",
+          "deadlift-ta-am",
+          "vung-ta-am",
+          "deadlift-xach-ben",
+          "squat-ta-don",
+          "xoay-than-kieu-nga",
+          "bat-ngang-day-bong",
+          "gap-bung-dap-xe",
+          "lan-banh-xe",
+          "ngoi-day-nem-bong",
+          "gap-bung-may",
+          "gap-bung-nguoc"
+        ],
+        "baiDoiOn": [
+          "keo-xe-truot-nhanh",
+          "deadlift-romania",
+          "day-hong-ta-don",
+          "gap-hong-gay",
+          "nam-nang-hong",
+          "day-hong-may",
+          "deadlift-smith",
+          "duoi-lung-ghe",
+          "cuon-chan-ngoi",
+          "cuon-chan-nam",
+          "deadlift-mot-chan",
+          "nam-nang-hong-mot-chan",
+          "nhon-got-dung",
+          "coi-xay-gio",
+          "plank",
+          "dead-bug",
+          "bird-dog",
+          "song-day-thung"
+        ],
+        "tongBaiLienQuan": 56
+      },
+      "audio": {
+        "dai": 37.23,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-rong-dui",
+      "ten": "Ba cơ rộng (đùi trước)",
+      "en": "Vasti",
+      "nhom": "Hông và đùi",
+      "khop": "Gối: duỗi",
+      "dai": "Gối gập hết",
+      "ngan": "Gối duỗi thẳng",
+      "nguon": [
+        {
+          "label": "N1, duỗi gối và squat",
+          "url": "https://n1.training/leg-extension-vs-barbell-squat/"
+        },
+        {
+          "label": "N1, duỗi gối tập đoạn cơ ngắn",
+          "url": "https://n1.training/leg-extension-vs-leg-press/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Vastus lateralis muscle",
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "exsmartVi": "Nhóm cơ tứ đầu đùi",
+          "fma": "FMA22431",
+          "concept": "vastus lateralis",
+          "match": "exact"
+        },
+        {
+          "key": "Vastus medialis muscle",
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "exsmartVi": "Nhóm cơ tứ đầu đùi",
+          "fma": "FMA22432",
+          "concept": "vastus medialis",
+          "match": "exact"
+        },
+        {
+          "key": "Vastus intermedius muscle",
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "exsmartVi": "Nhóm cơ tứ đầu đùi",
+          "fma": "FMA22433",
+          "concept": "vastus intermedius",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA22431",
+        "FMA22432",
+        "FMA22433"
+      ],
+      "slugs": [
+        "quadriceps"
+      ],
+      "atlasElements": [
+        "FJ1442",
+        "FJ1442M",
+        "FJ1443",
+        "FJ1443M",
+        "FJ1441",
+        "FJ1441M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "keo-ta-len-vai",
+          "bat-xa",
+          "squat-ta-don",
+          "squat-ta-truoc",
+          "squat-om-ta",
+          "squat-tay-khong",
+          "squat-cham-ghe",
+          "squat-bong-tuong",
+          "bat-len-buc",
+          "squat-bat-nhay",
+          "bat-doi-chan",
+          "dap-dui-may",
+          "hack-squat",
+          "squat-smith",
+          "duoi-goi-may",
+          "squat-bulgaria",
+          "lunge-lui",
+          "buoc-len-buc"
+        ],
+        "baiPhu": [
+          "keo-cao-ta-am",
+          "deadlift",
+          "deadlift-ta-am",
+          "vung-ta-am",
+          "deadlift-xach-ben",
+          "bat-ngang-day-bong"
+        ],
+        "baiDoiOn": [
+          "keo-xe-truot-nhanh",
+          "deadlift-romania",
+          "day-hong-ta-don",
+          "day-hong-may",
+          "deadlift-smith",
+          "cuon-chan-ngoi",
+          "cuon-chan-nam",
+          "deadlift-mot-chan",
+          "nhon-got-dung",
+          "plank",
+          "song-day-thung",
+          "gap-bung-chu-v",
+          "nam-nang-chan"
+        ],
+        "tongBaiLienQuan": 40
+      },
+      "audio": {
+        "dai": 32.81,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-dui-sau",
+      "ten": "Đùi sau, ba cơ qua hai khớp",
+      "en": "Biarticular hamstrings",
+      "nhom": "Hông và đùi",
+      "khop": "Gối: gập. Hông: duỗi",
+      "dai": "Đùi gập ra trước, gối thẳng",
+      "ngan": "Đùi ở sau thân, gối gập",
+      "nguon": [
+        {
+          "label": "N1, cuốn chân ngồi và RDL",
+          "url": "https://n1.training/seated-leg-curl-vs-rdl/"
+        },
+        {
+          "label": "N1, cuốn chân nằm, gập hay duỗi hông",
+          "url": "https://n1.training/lying-leg-curl-hips-flexed-vs-extended/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Long head of biceps femoris",
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "exsmartVi": "Cơ nhị đầu đùi",
+          "fma": "FMA45887",
+          "concept": "long head of biceps femoris",
+          "match": "exact"
+        },
+        {
+          "key": "Semitendinosus muscle",
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "exsmartVi": "Cơ bán gân",
+          "fma": "FMA22357",
+          "concept": "semitendinosus",
+          "match": "exact"
+        },
+        {
+          "key": "Semimembranosus muscle",
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "exsmartVi": "Cơ bán màng",
+          "fma": "FMA22438",
+          "concept": "semimembranosus",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA45887",
+        "FMA22357",
+        "FMA22438"
+      ],
+      "slugs": [
+        "biceps-femoris",
+        "semitendinosus",
+        "semimembranosus"
+      ],
+      "atlasElements": [
+        "FJ1395",
+        "FJ1395M",
+        "FJ1436",
+        "FJ1436M",
+        "FJ1435",
+        "FJ1435M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "deadlift",
+          "deadlift-romania",
+          "gap-hong-gay",
+          "deadlift-ta-am",
+          "vung-ta-am",
+          "keo-ta-len-vai",
+          "deadlift-smith",
+          "duoi-lung-ghe",
+          "cuon-chan-ngoi",
+          "cuon-chan-nam",
+          "deadlift-mot-chan",
+          "deadlift-xach-ben"
+        ],
+        "baiPhu": [
+          "keo-cao-ta-am",
+          "day-hong-ta-don",
+          "nam-nang-hong",
+          "bat-xa",
+          "day-hong-may",
+          "nam-nang-hong-mot-chan",
+          "squat-ta-don",
+          "bat-len-buc",
+          "squat-bat-nhay",
+          "bat-doi-chan",
+          "squat-bulgaria",
+          "lunge-lui",
+          "buoc-len-buc",
+          "coi-xay-gio",
+          "bird-dog"
+        ],
+        "baiDoiOn": [
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-ta-don-pendlay",
+          "keo-smith-cui-nguoi",
+          "keo-landmine",
+          "squat-ta-truoc",
+          "squat-om-ta",
+          "squat-tay-khong",
+          "squat-cham-ghe",
+          "squat-bong-tuong",
+          "dap-dui-may",
+          "hack-squat",
+          "squat-smith",
+          "duoi-goi-may"
+        ],
+        "tongBaiLienQuan": 42
+      },
+      "audio": {
+        "dai": 37.3,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-dui-sau-ngan",
+      "ten": "Đùi sau, nhị đầu đùi đầu ngắn",
+      "en": "Short head of biceps femoris",
+      "nhom": "Hông và đùi",
+      "khop": "Gối: gập",
+      "dai": "Gối duỗi thẳng",
+      "ngan": "Gối gập hết",
+      "nguon": [
+        {
+          "label": "Sách BioMechanics Method for Corrective Exercise, chương 9: nhị đầu đùi dài ra khi gối duỗi (sách không tách đầu ngắn)",
+          "url": null
+        },
+        {
+          "label": "Chưa tìm được nguồn N1 về tư thế dài và ngắn",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Short head of biceps femoris",
+          "vi": "Cơ nhị đầu đùi, đầu ngắn (đùi sau)",
+          "slug": "biceps-femoris",
+          "exsmartVi": "Cơ nhị đầu đùi",
+          "fma": "FMA45890",
+          "concept": "short head of biceps femoris",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA45890"
+      ],
+      "slugs": [
+        "biceps-femoris"
+      ],
+      "atlasElements": [
+        "FJ1444",
+        "FJ1444M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "cuon-chan-ngoi",
+          "cuon-chan-nam"
+        ],
+        "baiPhu": [],
+        "baiDoiOn": [],
+        "tongBaiLienQuan": 2
+      },
+      "audio": {
+        "dai": 31.25,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-bung-chan",
+      "ten": "Bụng chân",
+      "en": "Gastrocnemius",
+      "nhom": "Cẳng chân",
+      "khop": "Cổ chân: duỗi mũi chân. Gối: gập",
+      "dai": "Gối thẳng, mũi chân kéo lên",
+      "ngan": "Gối gập, mũi chân duỗi xuống",
+      "nguon": [
+        {
+          "label": "N1, so sánh bài bụng chân",
+          "url": "https://n1.training/calf-exercise-comparison/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Medial head of gastrocnemius",
+          "vi": "Cơ bụng chân, đầu trong",
+          "slug": "gastrocnemius",
+          "exsmartVi": "Cơ bụng chân",
+          "fma": "FMA45956",
+          "concept": "medial head of gastrocnemius",
+          "match": "exact"
+        },
+        {
+          "key": "Lateral head of gastrocnemius",
+          "vi": "Cơ bụng chân, đầu ngoài",
+          "slug": "gastrocnemius",
+          "exsmartVi": "Cơ bụng chân",
+          "fma": "FMA45959",
+          "concept": "lateral head of gastrocnemius",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA45956",
+        "FMA45959"
+      ],
+      "slugs": [
+        "gastrocnemius"
+      ],
+      "atlasElements": [
+        "FJ1397",
+        "FJ1397M",
+        "FJ1394",
+        "FJ1394M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "nhon-got-dung"
+        ],
+        "baiPhu": [
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "keo-ta-len-vai",
+          "bat-xa",
+          "cuon-chan-ngoi",
+          "cuon-chan-nam",
+          "squat-ta-don",
+          "bat-len-buc",
+          "squat-bat-nhay",
+          "bat-doi-chan"
+        ],
+        "baiDoiOn": [],
+        "tongBaiLienQuan": 12
+      },
+      "audio": {
+        "dai": 36.81,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-dep",
+      "ten": "Cơ dép",
+      "en": "Soleus",
+      "nhom": "Cẳng chân",
+      "khop": "Cổ chân: duỗi mũi chân",
+      "dai": "Mũi chân kéo lên, gối gập",
+      "ngan": "Mũi chân duỗi xuống, gối gập",
+      "nguon": [
+        {
+          "label": "N1, so sánh bài bụng chân",
+          "url": "https://n1.training/calf-exercise-comparison/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Soleus muscle",
+          "vi": "Cơ dép",
+          "slug": "soleus",
+          "exsmartVi": "Cơ dép",
+          "fma": "FMA22542",
+          "concept": "soleus",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA22542"
+      ],
+      "slugs": [
+        "soleus"
+      ],
+      "atlasElements": [
+        "FJ1437",
+        "FJ1437M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "nhon-got-dung"
+        ],
+        "baiPhu": [
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "keo-ta-len-vai",
+          "bat-xa",
+          "squat-ta-don",
+          "bat-len-buc",
+          "squat-bat-nhay",
+          "bat-doi-chan"
+        ],
+        "baiDoiOn": [
+          "deadlift-mot-chan",
+          "squat-ta-truoc",
+          "squat-om-ta",
+          "squat-tay-khong",
+          "squat-cham-ghe",
+          "squat-bong-tuong",
+          "hack-squat",
+          "squat-smith",
+          "squat-bulgaria",
+          "lunge-lui",
+          "buoc-len-buc",
+          "xoay-cap-mot-chan"
+        ],
+        "tongBaiLienQuan": 22
+      },
+      "audio": {
+        "dai": 31.1,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-chay-truoc",
+      "ten": "Chày trước",
+      "en": "Tibialis anterior",
+      "nhom": "Cẳng chân",
+      "khop": "Cổ chân: kéo mũi chân lên",
+      "dai": "Mũi chân duỗi xuống",
+      "ngan": "Mũi chân kéo lên",
+      "nguon": [
+        {
+          "label": "Chưa tìm được nguồn nói về tư thế dài và ngắn của cơ này. Dựng theo điểm bám trên model",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Tibialis anterior muscle",
+          "vi": "Cơ chày trước",
+          "slug": "tibialis-anterior",
+          "exsmartVi": "Cơ chày trước",
+          "fma": "FMA22532",
+          "concept": "tibialis anterior",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA22532"
+      ],
+      "slugs": [
+        "tibialis-anterior"
+      ],
+      "atlasElements": [
+        "FJ1439",
+        "FJ1439M"
+      ],
+      "lienKet": {
+        "baiChinh": [],
+        "baiPhu": [],
+        "baiDoiOn": [
+          "deadlift-mot-chan",
+          "squat-ta-truoc",
+          "squat-om-ta",
+          "squat-tay-khong",
+          "squat-cham-ghe",
+          "squat-bong-tuong",
+          "hack-squat",
+          "squat-smith",
+          "nhon-got-dung",
+          "squat-bulgaria",
+          "lunge-lui",
+          "buoc-len-buc",
+          "xoay-cap-mot-chan"
+        ],
+        "tongBaiLienQuan": 13
+      },
+      "audio": {
+        "dai": 34.59,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-rang-truoc",
+      "ten": "Răng trước",
+      "en": "Serratus anterior",
+      "nhom": "Lưng",
+      "khop": "Khớp bả vai: đẩy bả vai ra trước và xoay lên; tay đưa thẳng về trước",
+      "dai": "Bả vai kéo sát về cột sống, tay vẫn duỗi thẳng trước người",
+      "ngan": "Tay đẩy hết ra trước, bả vai trượt vòng quanh lồng ngực",
+      "nguon": [
+        {
+          "label": "BioMechanics Method for Corrective Exercise, chương 11: chức năng của cơ khi bị kéo dài",
+          "url": null
+        },
+        {
+          "label": "Ekstrom 2003, điện cơ răng trước khi đẩy chéo lên và ra trước",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12774999/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Serratus anterior muscle",
+          "vi": "Cơ răng trước",
+          "slug": "serratus-anterior",
+          "exsmartVi": "Cơ răng trước",
+          "fma": "FMA13397",
+          "concept": "serratus anterior",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA13397"
+      ],
+      "slugs": [
+        "serratus-anterior"
+      ],
+      "atlasElements": [
+        "FJ1459",
+        "FJ1459M"
+      ],
+      "lienKet": {
+        "baiChinh": [],
+        "baiPhu": [
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-cap",
+          "dang-vai-ta-don",
+          "nang-tay-truoc",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc"
+        ],
+        "baiDoiOn": [
+          "hit-dat",
+          "hit-dat-ke-cao",
+          "hit-dat-chong-goi",
+          "hit-dat-bat-tay",
+          "day-vai-may",
+          "day-vai-smith",
+          "plank",
+          "lan-banh-xe",
+          "bird-dog",
+          "plank-nghieng",
+          "plank-mot-tay"
+        ],
+        "tongBaiLienQuan": 23
+      },
+      "audio": {
+        "dai": 33.34,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-tren-gai",
+      "ten": "Trên gai",
+      "en": "Supraspinatus",
+      "nhom": "Chóp xoay",
+      "khop": "Khớp vai: dạng vai trong mặt phẳng bả vai",
+      "dai": "Tay khép sát ra sau thân, xoay vào trong",
+      "ngan": "Tay nâng ngang vai, hơi chếch ra trước",
+      "nguon": [
+        {
+          "label": "Nghiên cứu siêu âm đàn hồi: tư thế kéo dãn cơ trên gai",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30030031/"
+        },
+        {
+          "label": "BioMechanics Method for Corrective Exercise, chương 11: chức năng của cơ khi bị kéo dài",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Supraspinatus muscle",
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "exsmartVi": "Cơ trên gai",
+          "fma": "FMA9629",
+          "concept": "supraspinatus",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA9629"
+      ],
+      "slugs": [
+        "supraspinatus"
+      ],
+      "atlasElements": [
+        "FJ1506",
+        "FJ1506M"
+      ],
+      "lienKet": {
+        "baiChinh": [],
+        "baiPhu": [
+          "dang-vai-ta-don"
+        ],
+        "baiDoiOn": [
+          "day-nguc-ta-don",
+          "day-nguc-doc-len",
+          "day-nguc-nam-san",
+          "hit-dat-bat-tay",
+          "nam-nem-bong",
+          "day-nguc-may",
+          "day-nguc-cap-dung",
+          "ep-nguc-cap",
+          "ep-nguc-ta-don",
+          "day-nguc-mot-tay",
+          "day-ta-am-nam-san",
+          "day-vai-dung-ta-don",
+          "day-vai-dung-hai-ta",
+          "day-vai-arnold",
+          "day-vai-ngoi-ta-don",
+          "day-vai-day-khang-luc",
+          "day-vai-song-song",
+          "day-vai-nhun-goi",
+          "day-vai-lun-nguoi",
+          "day-ta-xoac-chan",
+          "day-vai-may",
+          "day-vai-smith",
+          "day-vai-cap",
+          "nang-tay-truoc",
+          "duoi-tay-qua-dau-cap",
+          "day-vai-mot-tay",
+          "day-ta-am-mot-tay",
+          "day-ta-am-lat-nguoc",
+          "keo-ta-don-tua-nguc",
+          "keo-ngang-may",
+          "keo-cap-ve-mat",
+          "dang-vai-sau",
+          "ep-vai-sau-may",
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "keo-xa-ba-vai",
+          "dap-bong",
+          "len-xa-vuot",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "keo-cap-thang-tay",
+          "keo-cap-mot-tay",
+          "keo-xa-don-ben",
+          "day-chong-xoay",
+          "nem-bong-xoay",
+          "dap-bong-xoay",
+          "bat-ngang-day-bong",
+          "xoay-than-cap",
+          "day-chong-xoay-xoay-than",
+          "day-cap-mot-tay-xoay",
+          "coi-xay-gio",
+          "treo-xa-nang-chan",
+          "dead-bug",
+          "nem-bong-tren-dau",
+          "ngoi-day-nem-bong",
+          "plank-nghieng",
+          "plank-mot-tay"
+        ],
+        "tongBaiLienQuan": 61
+      },
+      "audio": {
+        "dai": 33.83,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-tron-to",
+      "ten": "Tròn to",
+      "en": "Teres major",
+      "nhom": "Lưng",
+      "khop": "Khớp vai: duỗi và khép vai",
+      "dai": "Tay đưa hết lên cao, bả vai xoay lên",
+      "ngan": "Tay kéo xuống, ra sau thân, bả vai khép lại",
+      "nguon": [
+        {
+          "label": "Ackland 2008, cánh tay đòn các cơ quanh vai",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18691376/"
+        },
+        {
+          "label": "Tổng quan 2018, cánh tay đòn các cơ quanh khớp vai",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30411350/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Teres major muscle",
+          "vi": "Cơ tròn to",
+          "slug": "teres-major",
+          "exsmartVi": "Cơ tròn lớn",
+          "fma": "FMA32549",
+          "concept": "teres major",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA32549"
+      ],
+      "slugs": [
+        "teres-major"
+      ],
+      "atlasElements": [
+        "FJ1507",
+        "FJ1507M"
+      ],
+      "lienKet": {
+        "baiChinh": [],
+        "baiPhu": [
+          "keo-ta-don-cui-nguoi",
+          "keo-hai-ta-cui-nguoi",
+          "keo-ta-chu-t",
+          "keo-ta-don-tua-nguc",
+          "keo-ngang-dung",
+          "keo-ta-don-pendlay",
+          "keo-nguoc-bat-nhanh",
+          "keo-cap-ngoi",
+          "keo-ngang-may",
+          "keo-smith-cui-nguoi",
+          "keo-ta-don-mot-tay",
+          "keo-cap-ngoi-mot-tay",
+          "keo-landmine",
+          "keo-xa-don",
+          "keo-xa-ngua-tay",
+          "keo-xa-song-song",
+          "keo-xa-day-tro-luc",
+          "quy-keo-cap",
+          "dap-bong",
+          "len-xa-vuot",
+          "keo-cap-tren-xuong",
+          "keo-cap-tay-v",
+          "keo-cap-nam-ngua",
+          "keo-cap-thang-tay",
+          "keo-cap-mot-tay",
+          "quy-keo-cap-mot-tay",
+          "keo-xa-don-ben"
+        ],
+        "baiDoiOn": [
+          "dang-vai-ta-don"
+        ],
+        "tongBaiLienQuan": 28
+      },
+      "audio": {
+        "dai": 37.53,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-nguc-be",
+      "ten": "Ngực bé",
+      "en": "Pectoralis minor",
+      "nhom": "Ngực",
+      "khop": "Khớp bả vai: đưa bả vai ra trước và xuống",
+      "dai": "Tay đưa lên cao, bả vai kéo ra sau",
+      "ngan": "Tay đẩy xuống ra trước, bả vai hạ và đưa ra trước",
+      "nguon": [
+        {
+          "label": "Nghiên cứu trên xác: độ dài cơ ngực bé qua các tư thế vai",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19246556/"
+        },
+        {
+          "label": "BioMechanics Method for Corrective Exercise, chương 11: chức năng của cơ khi bị kéo dài",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Pectoralis minor muscle",
+          "vi": "Cơ ngực bé",
+          "slug": "pectoralis-minor",
+          "exsmartVi": "Cơ ngực bé",
+          "fma": "FMA13109",
+          "concept": "pectoralis minor",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA13109"
+      ],
+      "slugs": [
+        "pectoralis-minor"
+      ],
+      "atlasElements": [
+        "FJ1456",
+        "FJ1456M"
+      ],
+      "lienKet": {
+        "baiChinh": [],
+        "baiPhu": [],
+        "baiDoiOn": [],
+        "tongBaiLienQuan": 0
+      },
+      "audio": {
+        "dai": 33.89,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-nang-vai",
+      "ten": "Nâng vai",
+      "en": "Levator scapulae",
+      "nhom": "Lưng",
+      "khop": "Khớp bả vai: nâng bả vai; cổ duỗi và nghiêng về cùng bên",
+      "dai": "Cổ cúi, nghiêng và quay sang bên kia, bả vai hạ",
+      "ngan": "Bả vai nhún lên, cổ nghiêng nhẹ về cùng bên",
+      "nguon": [
+        {
+          "label": "Nghiên cứu siêu âm đàn hồi: tư thế kéo dãn các cơ sau cổ",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34298283/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Levator scapulae",
+          "vi": "Cơ nâng vai",
+          "slug": "levator-scapulae",
+          "exsmartVi": "Cơ nâng vai",
+          "fma": "FMA32519",
+          "concept": "levator scapulae",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA32519"
+      ],
+      "slugs": [
+        "levator-scapulae"
+      ],
+      "atlasElements": [
+        "FJ1532",
+        "FJ1532M"
+      ],
+      "lienKet": {
+        "baiChinh": [],
+        "baiPhu": [],
+        "baiDoiOn": [],
+        "tongBaiLienQuan": 0
+      },
+      "audio": {
+        "dai": 33.88,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-qua-canh-tay",
+      "ten": "Quạ cánh tay",
+      "en": "Coracobrachialis",
+      "nhom": "Tay",
+      "khop": "Khớp vai: gập và khép vai",
+      "dai": "Tay ở sau thân và chếch ra ngoài",
+      "ngan": "Tay đưa lên trước, khép qua trước ngực",
+      "nguon": [
+        {
+          "label": "Nghiên cứu siêu âm đàn hồi: tư thế kéo dãn cơ quạ cánh tay",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33794413/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Coracobrachialis muscle",
+          "vi": "Cơ quạ cánh tay",
+          "slug": null,
+          "exsmartVi": null,
+          "fma": "FMA37664",
+          "concept": "coracobrachialis",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA37664"
+      ],
+      "slugs": [],
+      "atlasElements": [
+        "FJ1488",
+        "FJ1488M"
+      ],
+      "lienKet": {
+        "baiChinh": [],
+        "baiPhu": [],
+        "baiDoiOn": [],
+        "tongBaiLienQuan": 0
+      },
+      "audio": {
+        "dai": 29.58,
+        "duyet": true,
+        "soCau": 7
+      }
+    },
+    {
+      "id": "cd-vuong-that-lung",
+      "ten": "Vuông thắt lưng",
+      "en": "Quadratus lumborum",
+      "nhom": "Thân",
+      "khop": "Cột sống thắt lưng: nghiêng thân sang bên và hơi ngửa",
+      "dai": "Thân nghiêng sang bên kia, hơi cúi",
+      "ngan": "Thân nghiêng về cùng bên, sườn sát mào chậu",
+      "nguon": [
+        {
+          "label": "BioMechanics Method for Corrective Exercise, chương 10: chức năng của cơ khi bị kéo dài",
+          "url": null
+        },
+        {
+          "label": "Phillips 2008, giải phẫu và cơ sinh học cơ vuông thắt lưng (lực nghiêng thân khá nhỏ)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18441751/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Quadratus lumborum muscle",
+          "vi": "Cơ vuông thắt lưng",
+          "slug": null,
+          "exsmartVi": null,
+          "fma": null,
+          "concept": null,
+          "match": "manual-no-atlas"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [],
+      "slugs": [],
+      "atlasElements": [],
+      "lienKet": {
+        "baiChinh": [
+          "plank-nghieng",
+          "xach-ta-di-bo"
+        ],
+        "baiPhu": [],
+        "baiDoiOn": [
+          "deadlift-xach-ben"
+        ],
+        "tongBaiLienQuan": 3
+      },
+      "audio": {
+        "dai": 32.73,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-cang-mac-dui",
+      "ten": "Căng mạc đùi",
+      "en": "Tensor fasciae latae",
+      "nhom": "Hông và đùi",
+      "khop": "Khớp hông: gập, dạng và xoay trong hông; gối giữ gập",
+      "dai": "Đùi ra sau và khép qua đường giữa, gối gập",
+      "ngan": "Đùi nâng lên trước, dạng ra và xoay vào trong",
+      "nguon": [
+        {
+          "label": "Nghiên cứu siêu âm đàn hồi: tư thế kéo dãn cơ căng mạc đùi",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26388173/"
+        },
+        {
+          "label": "Neumann 2010, tổng quan chức năng cơ quanh khớp hông",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20118525/"
+        },
+        {
+          "label": "BioMechanics Method for Corrective Exercise, chương 10: chức năng của cơ khi bị kéo dài",
+          "url": null
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Tensor fasciae latae",
+          "vi": "Cơ căng mạc đùi",
+          "slug": null,
+          "exsmartVi": null,
+          "fma": null,
+          "concept": null,
+          "match": "manual-no-atlas"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [],
+      "slugs": [],
+      "atlasElements": [],
+      "lienKet": {
+        "baiChinh": [],
+        "baiPhu": [
+          "dang-hong-may"
+        ],
+        "baiDoiOn": [],
+        "tongBaiLienQuan": 1
+      },
+      "audio": {
+        "dai": 37.9,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-co-may",
+      "ten": "Cơ may",
+      "en": "Sartorius",
+      "nhom": "Hông và đùi",
+      "khop": "Khớp hông: gập, dạng, xoay ngoài hông; khớp gối: gập gối",
+      "dai": "Đùi ra sau và khép vào, gối duỗi",
+      "ngan": "Đùi nâng lên, mở ra ngoài, gối gập",
+      "nguon": [
+        {
+          "label": "Neumann 2010, tổng quan chức năng cơ quanh khớp hông",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20118525/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Sartorius muscle",
+          "vi": "Cơ may",
+          "slug": "sartorius",
+          "exsmartVi": "Cơ may",
+          "fma": "FMA22353",
+          "concept": "sartorius",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA22353"
+      ],
+      "slugs": [
+        "sartorius"
+      ],
+      "atlasElements": [
+        "FJ1434",
+        "FJ1434M"
+      ],
+      "lienKet": {
+        "baiChinh": [],
+        "baiPhu": [
+          "cuon-chan-ngoi",
+          "cuon-chan-nam"
+        ],
+        "baiDoiOn": [],
+        "tongBaiLienQuan": 2
+      },
+      "audio": {
+        "dai": 34.23,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-co-thon",
+      "ten": "Cơ thon",
+      "en": "Gracilis",
+      "nhom": "Hông và đùi",
+      "khop": "Khớp hông: khép hông; khớp gối: gập gối",
+      "dai": "Đùi dạng rộng ra ngoài, gối duỗi",
+      "ngan": "Đùi khép qua đường giữa, gối gập",
+      "nguon": [
+        {
+          "label": "BioMechanics Method for Corrective Exercise, chương 9: chức năng của cơ khi bị kéo dài",
+          "url": null
+        },
+        {
+          "label": "Neumann 2010, tổng quan chức năng cơ quanh khớp hông",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20118525/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Gracilis muscle",
+          "vi": "Cơ thon",
+          "slug": "gracilis",
+          "exsmartVi": "Cơ thon",
+          "fma": "FMA43882",
+          "concept": "gracilis",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA43882"
+      ],
+      "slugs": [
+        "gracilis"
+      ],
+      "atlasElements": [
+        "FJ1421",
+        "FJ1421M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "khep-hong-may"
+        ],
+        "baiPhu": [
+          "cuon-chan-ngoi",
+          "cuon-chan-nam"
+        ],
+        "baiDoiOn": [
+          "dang-hong-may"
+        ],
+        "tongBaiLienQuan": 4
+      },
+      "audio": {
+        "dai": 32.59,
+        "duyet": true,
+        "soCau": 8
+      }
+    },
+    {
+      "id": "cd-co-luoc",
+      "ten": "Cơ lược",
+      "en": "Pectineus",
+      "nhom": "Hông và đùi",
+      "khop": "Khớp hông: gập và khép hông",
+      "dai": "Đùi ra sau và dạng ra ngoài",
+      "ngan": "Đùi nâng lên trước, khép vào giữa",
+      "nguon": [
+        {
+          "label": "BioMechanics Method for Corrective Exercise, chương 9: chức năng của cơ khi bị kéo dài",
+          "url": null
+        },
+        {
+          "label": "Neumann 2010, tổng quan chức năng cơ quanh khớp hông",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20118525/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Pectineus muscle",
+          "vi": "Cơ lược",
+          "slug": null,
+          "exsmartVi": null,
+          "fma": "FMA22440",
+          "concept": "pectineus",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA22440"
+      ],
+      "slugs": [],
+      "atlasElements": [
+        "FJ1427",
+        "FJ1427M"
+      ],
+      "lienKet": {
+        "baiChinh": [
+          "khep-hong-may"
+        ],
+        "baiPhu": [],
+        "baiDoiOn": [
+          "dang-hong-may"
+        ],
+        "tongBaiLienQuan": 2
+      },
+      "audio": {
+        "dai": 27.19,
+        "duyet": true,
+        "soCau": 7
+      }
+    },
+    {
+      "id": "cd-xoay-hong-sau",
+      "ten": "Nhóm xoay ngoài hông sâu",
+      "en": "Deep hip external rotators",
+      "nhom": "Hông và đùi",
+      "khop": "Khớp hông: xoay ngoài hông",
+      "dai": "Đùi xoay hết vào trong, khép nhẹ",
+      "ngan": "Đùi xoay hết ra ngoài, dạng nhẹ",
+      "nguon": [
+        {
+          "label": "Nghiên cứu trên xác: độ dài nhóm cơ xoay ngoài ngắn của hông",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29234558/"
+        },
+        {
+          "label": "Neumann 2010, tổng quan chức năng cơ quanh khớp hông",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20118525/"
+        }
+      ],
+      "chinh": [
+        {
+          "key": "Piriformis muscle",
+          "vi": "Cơ tháp của chậu hông (cơ hình lê)",
+          "slug": "piriformis",
+          "exsmartVi": "Cơ hình lê",
+          "fma": "FMA19082",
+          "concept": "piriformis",
+          "match": "exact"
+        },
+        {
+          "key": "Obturator internus",
+          "vi": "Cơ bịt trong",
+          "slug": "obturator-internus",
+          "exsmartVi": "Cơ bịt trong",
+          "fma": "FMA22298",
+          "concept": "obturator internus",
+          "match": "exact"
+        },
+        {
+          "key": "Obturator externus",
+          "vi": "Cơ bịt ngoài",
+          "slug": null,
+          "exsmartVi": null,
+          "fma": "FMA22299",
+          "concept": "obturator externus",
+          "match": "exact"
+        },
+        {
+          "key": "Superior gemellus muscle",
+          "vi": "Cơ sinh đôi trên",
+          "slug": null,
+          "exsmartVi": null,
+          "fma": null,
+          "concept": null,
+          "match": "manual-no-atlas"
+        },
+        {
+          "key": "Inferior gemellus muscle",
+          "vi": "Cơ sinh đôi dưới",
+          "slug": null,
+          "exsmartVi": null,
+          "fma": null,
+          "concept": null,
+          "match": "manual-no-atlas"
+        },
+        {
+          "key": "Quadratus femoris muscle",
+          "vi": "Cơ vuông đùi",
+          "slug": null,
+          "exsmartVi": null,
+          "fma": "FMA22321",
+          "concept": "quadratus femoris",
+          "match": "exact"
+        }
+      ],
+      "phu": [],
+      "doi": [],
+      "on": [],
+      "fma": [
+        "FMA19082",
+        "FMA22298",
+        "FMA22299",
+        "FMA22321"
+      ],
+      "slugs": [
+        "piriformis",
+        "obturator-internus"
+      ],
+      "atlasElements": [
+        "FJ1428",
+        "FJ1428M",
+        "FJ1426",
+        "FJ1426M",
+        "FJ1425",
+        "FJ1425M",
+        "FJ1432",
+        "FJ1432M"
+      ],
+      "lienKet": {
+        "baiChinh": [],
+        "baiPhu": [],
+        "baiDoiOn": [],
+        "tongBaiLienQuan": 0
+      },
+      "audio": {
+        "dai": 40.43,
+        "duyet": true,
+        "soCau": 8
+      }
+    }
+  ]
+}

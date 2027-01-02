@@ -5,7 +5,7 @@ Mục đích: so sánh trước/sau trên cùng hành trình thật (Strategy m�
 
 ## Môi trường đo
 
-- Máy dev Windows, Node v24.21.0, MongoDB 7 chạy Docker (cổng 127.0.0.1:27017), database test riêng pt-brain-baseline-test (không dùng DB dev pt-brain).
+- Máy dev Windows, Node v24.21.0, MongoDB 7 chạy Docker (cổng 127.0.0.1:27017), database test riêng exsmart-baseline-test (không dùng DB dev exsmart).
 - Server Node cũ ở cổng 4100, NODE_ENV=development, SERVE_CLIENT=false.
 - Script đo: scripts/baseline-measure.mjs (đăng ký user mới, seed 1 bản ghi BodyLog ngày 2026-12-01, warmup 3 lần, đo 30 lần mỗi endpoint, đo qua loopback localhost).
 

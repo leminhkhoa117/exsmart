@@ -1,6 +1,6 @@
-# PT Brain — Kế hoạch cải thiện
+# Exsmart — Kế hoạch cải thiện
 
-> Ngày audit: 2026-11-11 · Phạm vi: `pt-brain/` (React + Express + MongoDB)  
+> Ngày audit: 2026-11-11 · Phạm vi: `exsmart/` (React + Express + MongoDB)
 > Công cụ: graphify (`.opencode/skills/graphify`, `graphify-out/`), đọc source, `npm test`, `npm run lint`, `npm run build`, `npm audit`.
 
 ## 1. Tình trạng hiện tại

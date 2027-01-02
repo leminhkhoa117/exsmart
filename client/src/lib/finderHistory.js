@@ -1,7 +1,7 @@
-const LAST_PREFIX = 'ptbrain.finder.last.v1.';
-const HISTORY_PREFIX = 'ptbrain.finder.history.v1.';
-const PENDING_PREFIX = 'ptbrain.finder.pending.v1.';
-const DRAFT_PREFIX = 'ptbrain.finder.draft.v1.';
+const LAST_PREFIX = 'exsmart.finder.last.v1.';
+const HISTORY_PREFIX = 'exsmart.finder.history.v1.';
+const PENDING_PREFIX = 'exsmart.finder.pending.v1.';
+const DRAFT_PREFIX = 'exsmart.finder.draft.v1.';
 const HISTORY_LIMIT = 8;
 // Một lượt tìm thường 20-60 giây. Giữ payload 60 phút là đủ cho người dùng
 // reload/chuyển máy trong cùng buổi làm việc, nhưng không để banner "bị gián

@@ -1,6 +1,6 @@
 # UI QA — Research Reader (2026-11-12)
 
-Môi trường: Chrome qua browser MCP, server `localhost:4000`, client `127.0.0.1:5173`, Mongo `pt-brain`.
+Môi trường: Chrome qua browser MCP, server `localhost:4000`, client `127.0.0.1:5173`, Mongo `exsmart`.
 
 ## Dữ liệu seed
 

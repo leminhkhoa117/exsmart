@@ -6,13 +6,13 @@ use axum::{
     body::to_bytes,
     http::{Request, StatusCode},
 };
+use exsmart_server::{
+    app::{build_app, AppState},
+    config::Config,
+};
 use mongodb::{
     bson::{doc, Document},
     IndexModel,
-};
-use pt_brain_server::{
-    app::{build_app, AppState},
-    config::Config,
 };
 use tower::ServiceExt;
 
@@ -153,7 +153,7 @@ async fn ttl_index_khong_ttl_tu_db_cu_duoc_tao_lai() {
     .await
     .unwrap();
 
-    pt_brain_server::db::ensure_indexes(&database)
+    exsmart_server::db::ensure_indexes(&database)
         .await
         .expect("ensure_indexes phai sua duoc drift TTL");
 

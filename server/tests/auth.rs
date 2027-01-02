@@ -1,5 +1,5 @@
 //! Integration test cho lat S1 (Auth + Me) tren MongoDB test that.
-//! Can TEST_MONGO_URI (mac dinh mongodb://127.0.0.1:27018/pt-brain-test?replicaSet=rs0).
+//! Can TEST_MONGO_URI (mac dinh mongodb://127.0.0.1:27018/exsmart-test?replicaSet=rs0).
 //! Trong verify.ps1, test chay trong docker network voi TEST_MONGO_URI tro vao mongo-test.
 
 use std::{
@@ -14,12 +14,12 @@ use axum::{
     Router,
 };
 use bson::doc;
-use mongodb::Database;
-use pt_brain_server::{
+use exsmart_server::{
     app::{build_app, AppState},
     config::Config,
     db,
 };
+use mongodb::Database;
 use serde_json::{json, Value};
 use tower::ServiceExt;
 
@@ -33,7 +33,7 @@ fn unique_email(prefix: &str) -> String {
 
 async fn setup() -> (Router, Database) {
     let uri = std::env::var("TEST_MONGO_URI")
-        .unwrap_or_else(|_| "mongodb://127.0.0.1:27018/pt-brain-test?replicaSet=rs0".to_string());
+        .unwrap_or_else(|_| "mongodb://127.0.0.1:27018/exsmart-test?replicaSet=rs0".to_string());
     let database = db::connect(&uri)
         .await
         .unwrap_or_else(|e| panic!("khong ket noi duoc Mongo test ({uri}): {e}"));

@@ -1,181 +1,225 @@
-/**
- * Thời điểm dinh dưỡng quanh buổi tập.
- *
- * Nguồn: Aragon & Schoenfeld 2013 (cite-only), Kerksick et al. 2017
- * ISSN nutrient timing (CC BY), bài Protein của app.
- */
 export default {
-  slug: 'nutr-4-1',
-  module: 'nutr',
-  chapter: 4,
-  chapterTitle: 'Thời điểm dinh dưỡng',
-  order: 1,
-  title: 'Ăn quanh buổi tập: cửa sổ thật rộng, đừng bấm đồng hồ 30 phút',
-  subtitle:
-    'Tổng ngày vẫn là "vua", nhưng khách tập sáng chưa ăn hay tập 2 lần/ngày thì pre/post không còn là chi tiết nhỏ.',
-  minutes: 10,
-  objectives: [
-    'Đặt đúng trọng số: tổng năng lượng/protein ngày trước, timing là tối ưu phần còn lại.',
-    'Ghép bữa pre-workout theo khoảng cách thời gian tới buổi tập (2–3 giờ vs gần giờ).',
-    'Đặt bữa post-workout hợp lý và bỏ "cửa sổ 30 phút ma thuật".',
-    'Quyết định khi nào cần carb + electrolyte TRONG buổi (> 60–90 phút, nóng).',
+  "slug": "nutr-4-1",
+  "module": "nutr",
+  "chapter": 4,
+  "chapterTitle": "Thời điểm dinh dưỡng",
+  "order": 1,
+  "title": "Ăn quanh buổi tập: tính từ bữa trước đến lần vận động kế tiếp",
+  "subtitle": "Bình ăn trưa lúc 12 giờ, tập tạ lúc 18 giờ và thường về nhà lúc 20 giờ trong tình trạng đói lả. Anh cần uống đạm ngay sau hiệp cuối hay sửa khoảng trống trước tập?",
+  "minutes": 17,
+  "objectives": [
+    "Giải thích sự khác nhau giữa thời điểm ăn và cửa sổ đồng hoá.",
+    "Phân tích tình huống: Anh cần uống đạm ngay sau hiệp cuối hay sửa khoảng trống trước tập?",
+    "Áp dụng quy trình: xếp bữa cho buổi tập lúc 18 giờ.",
+    "Chọn cách theo dõi phù hợp: Ghi mức đói khi khởi động, cảm giác bụng trong bài chân và khả năng ăn tối bình thường sau tập."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Trọng số đúng: tổng trước, timing sau',
-      body: `Phân tích lớn (Aragon & Schoenfeld 2013) tóm gọn: với người tập 1 lần/ngày ăn đủ tổng protein và năng lượng, **khoảng vài tiếng quanh buổi tập** đều hỗ trợ tổng hợp protein cơ như nhau — không có "cửa sổ 30 phút đóng sầm" như truyền thuyết phòng gym.
-
-Timing trở nên QUAN TRỌNG thật sự trong 3 tình huống:
-
-1. **Tập sáng sớm khi bụng rỗng** — bữa post là bữa "mở cửa" đầu tiên của ngày.
-2. **Tập 2 lần/ngày hoặc cách nhau < 6 tiếng** — hồi glycogen và MPS kịp giữa các buổi.
-3. **Buổi dài > 90 phút** — nhiên liệu + dịch trong buổi quyết định chất lượng nửa sau.
-
-Nghĩ thế này cho nhanh: timing là **thu xếp lịch cho khách bận**, không phải phép màu tăng cơ.`,
+      "heading": "Bữa trước có còn đóng góp cho buổi tập?",
+      "body": "Bình ăn trưa lúc 12 giờ, tập tạ lúc 18 giờ và thường về nhà lúc 20 giờ trong tình trạng đói lả. Anh cần uống đạm ngay sau hiệp cuối hay sửa khoảng trống trước tập?\n\n**Thời điểm ăn**. Đây là cách sắp xếp chất dinh dưỡng theo lịch vận động và phục hồi. Giá trị của việc chỉnh giờ phụ thuộc tổng lượng trong ngày và khoảng cách giữa các lần tập.\n\nBình dời một phần bữa tối lên trước lúc rời văn phòng để đỡ đói. Khi tổng ngày đã đủ, dời món khác với thêm một bữa mới. Xác định trước mục tiêu là chỉnh cảm giác hay bổ sung phần thiếu.\n\n**Cửa sổ đồng hoá**. Cụm từ chỉ giai đoạn cơ đáp ứng với nguyên liệu dinh dưỡng sau kích thích tập. Đáp ứng không tắt đột ngột sau 30 phút và còn phụ thuộc bữa đạm trước đó.\n\nBình không mất hết lợi ích buổi tạ khi phải chờ về nhà mới ăn tối. Đừng vì vậy trì hoãn vô hạn. Khi vừa tập sau một đêm chưa ăn, việc chuẩn bị bữa sáng ngay sau buổi có thể giúp đạt tổng lượng cần thiết.\n\nHai người cùng kết thúc buổi lúc 19 giờ có thể cần xử lý khác nhau. Người ăn lúc 17 giờ còn đang tiêu hoá khi tập xong. Người chỉ ăn từ trưa lại sắp đi xe hai giờ nữa nên có lý do thực tế để mang theo đồ ăn ngay tại phòng tập.",
+      "image": "nutr-4-1-quy-trinh.svg"
     },
     {
-      heading: 'Trước buổi: theo đồng hồ tới giờ tập',
-      body: `**2–3 giờ trước** (bữa chính): carb + protein + ít fat, ví dụ cơm + ức gà + rau; đầy glycogen mà nhẹ bụng.
-
-**30–60 phút trước** (nếu chưa kịp bữa chính): carb nhẹ dễ tiêu + chút protein: chuối + trứng luộc, yến mạch nhỏ, bánh mì với thịt nguội; tránh bữa nhiều fat/chất xơ lớn lúc này — nằm nặng bụng trên ghế bench không ai muốn.
-
-**Caffeine** nếu khách quen dùng: 3–6 mg/kg trước 30–60 phút (bài Supplement hạng A) — nhớ ngưỡng ngủ: nửa đời 4–6 giờ.`,
+      "heading": "No vừa đủ mà không xóc bụng",
+      "body": "**Làm rỗng dạ dày**. Đây là quá trình thức ăn rời dạ dày xuống ruột non. Kích thước, độ đặc và thành phần bữa ăn ảnh hưởng tốc độ này, trong đó nhiều chất béo có thể làm chậm quá trình.\n\nBình thấy đầy sau suất cơm sườn mỡ ăn sát buổi tập chân. Gập thân và gắng sức khi dạ dày còn đầy có thể khiến cảm giác rõ hơn. Đổi sang phần nhỏ hơn trước khi bỏ hẳn bữa.\n\n**Khả năng dung nạp tiêu hoá**. Đây là mức khách có thể ăn uống mà vẫn vận động thoải mái. Cần đánh giá với đúng món, đúng lượng và loại chuyển động dự kiến vì rung xóc khi chạy khác ngồi đạp xe.\n\nMột ly sữa hợp trước tập tay có thể gây khó chịu trước chạy biến tốc. Ghi thời điểm triệu chứng bắt đầu và món đi kèm. Một lần khó chịu sau bữa hỗn hợp chưa đủ để kết luận dị ứng hoặc bất dung nạp đường sữa.\n\nBữa nhiều rau và đậu phù hợp ở nơi làm việc nhưng chưa chắc hợp ngay trước chạy. Thử đổi vị trí món giàu chất xơ sang bữa xa vận động, giữ lượng rau quả cả ngày. Cách này giúp phân biệt khó chịu do thời điểm với vấn đề dung nạp riêng một thực phẩm."
     },
     {
-      heading: 'Sau buổi: rộng, nhưng đừng để "lúc nào cũng được"',
-      body: `Mẫu số chung khuyến nghị: **0,4 g/kg protein chất lượng cao trong vài giờ sau tập** (khách 70 kg → ~25–30 g), kèm carb nếu buổi nặng hoặc đói. Ba kiểu khách ba cách xếp:
-
-- **Khách ăn bữa đầy đủ 1–2 giờ TRƯỚC tập**: bữa sau tập 1–2 tiếng sau là đủ — không cần shake ngay giữa phòng.
-- **Khách tập sáng bụng rỗng**: bữa sau tập là ưu tiên số 1 của ngày — protein + carb thật, không chỉ cà phê.
-- **Khách tập 2 buổi/ngày**: sau buổi 1 nên có carb + protein trong 1–2 tiếng để buổi 2 còn "xăng".
-
-Whey sau tập là **tiện lợi**, không phải bắt buộc — bữa cơm với trứng/cá ngay sau cũng làm tròn nhiệm vụ.`,
+      "heading": "Ăn trong buổi giải quyết việc gì?",
+      "body": "**Oxy hoá chất bột đường**. Cơ thể phân giải và sử dụng sản phẩm từ đường để tái tạo năng lượng cho co cơ. Khi vận động kéo dài, nguồn từ thức ăn trong buổi có thể bổ sung cho dự trữ sẵn có.\n\nNgười đạp xe đường dài dùng đồ uống có đường để tiếp tục nhận nhiên liệu khi đang đạp. Đường uống vào cần thời gian đi qua ruột và vào tuần hoàn. Đợi đến khi kiệt sức mới uống nhiều một lúc không bảo đảm phục hồi ngay.\n\n**Đồ uống thể thao**. Loại đồ uống này có thể cung cấp nước, chất bột đường và các chất điện giải như natri. Hàm lượng thay đổi theo công thức nên cần đọc nhãn theo dung tích thực uống.\n\nNếu nhãn ghi 6 g đường trên 100 ml, uống 500 ml sẽ nhận 30 g đường. Hai bình trong hai giờ cung cấp trung bình 30 g mỗi giờ trong ví dụ. Đây là phép tính nhãn chứ chưa phải chỉ định uống đúng một lít cho mọi người.\n\nTrong buổi tập tạ có nhiều thời gian nghỉ, nước và bữa trước thường đủ cho nhu cầu trước mắt. Đua xe đường dài lại cần tính cả khả năng nhai, mở bao bì và uống khi đang di chuyển. Đọc số gam đường trên cả bình thay vì chỉ trên một khẩu phần.\n\nKhi mang cả gel đường và nước thể thao, cộng lượng từ hai nguồn. Ví dụ, gel có 20 g chất bột đường và bình uống cung cấp 30 g thì tổng là 50 g nếu dùng hết cả hai. Nếu thực tế chỉ uống nửa bình, tổng còn 35 g. Ghi phần đã dùng thay vì phần đã chuẩn bị."
     },
     {
-      heading: 'Trong buổi: chỉ khi dài hoặc nóng',
-      body: `- **Dưới 60 phút**: nước theo khát (bài Hydration) — không cần calo trong buổi.
-- **60–90 phút trở lên / nóng / volume lớn**: **30–60 g carb/giờ** (nước trái cây pha, gel, chuối) + natri nếu mồ hôi nhiều.
-- **Hai buổi cách < 6 tiếng**: carb sau buổi 1 là "bình xăng" của buổi 2.
-
-Cá nhân hoá theo kinh nghiệm bụng: bắt đầu 20–30 g/giờ dạng lỏng dễ tiêu, chỉnh dần — không ai chạy HIIT tốt với cái bụng đầy gel.`,
+      "heading": "Phục hồi theo lịch ngày mai",
+      "body": "**Phục hồi glycogen**. Cơ và gan dùng glucose để tạo lại glycogen, dạng dự trữ chất bột đường. Khi hai lần vận động sử dụng nhiều cùng nhóm cơ nằm sát nhau, ăn sớm giúp tận dụng thêm thời gian nạp lại.\n\nCầu thủ có hai trận cùng ngày ăn cơm hoặc bánh mì sau trận đầu. Đạm hỗ trợ sửa chữa mô nhưng không thay hoàn toàn vai trò của nguồn bột đường. Chọn món khách có thể thực sự ăn khi còn nóng và mệt.\n\n**Đạm sau tập**. Đây là phần protein ăn sau buổi vận động nhằm cung cấp axit amin cho đổi mới mô. Giá trị cần xem trong tổng lượng đạm cả ngày và các bữa liền trước.\n\nBình dùng cá trong bữa tối để cung cấp đạm sau tập thay cho bình bột. Nếu khó ăn ngay, một món nhỏ dễ tiêu có thể nối khoảng trống tới bữa chính. Đừng tính món nhỏ rồi quên cả bữa còn lại.\n\nNếu buổi sau là tập chân sáng sớm, chuẩn bị cơm và món đạm trước khi đi tập tối có thể quan trọng hơn chọn nhãn bột. Nếu ngày mai nghỉ, có thể chia các món qua bữa tối và sáng theo sự ngon miệng. Kiểm tra điều kiện bảo quản khi mang đồ ăn theo."
     },
+    {
+      "heading": "Cùng một giờ kết thúc, ba cách chuẩn bị bữa tiếp theo",
+      "body": "Ba người cùng kết thúc lúc 8 giờ sáng. Người đầu tiên vừa đi bộ nhẹ sau bữa sáng và sẽ làm việc ở nhà. Người thứ hai tập chân từ lúc chưa ăn, sau đó phải ngồi xe đi công tác. Người thứ ba vừa hoàn thành trận đầu của giải bóng đá và đến trưa phải ra sân tiếp. Nếu chỉ nhìn giờ kết thúc, bạn dễ khuyên cả ba cùng uống một bình giống nhau.\n\nVới người đi bộ, hãy hỏi bữa sáng có đủ và khách còn đói không. Nếu họ thoải mái và sắp ăn trưa như thường lệ, không cần ép thêm bữa chỉ vì đã vận động. Nước sẵn có và lịch ăn trong ngày có thể giải quyết nhu cầu trước mắt. Sản phẩm ghi dùng sau tập vẫn phải được tính vào tổng lượng ăn nếu khách chọn dùng.\n\nVới người sắp đi công tác, khoảng trống thực tế nằm ở thời gian chờ bữa tiếp theo. Chuẩn bị từ hôm trước một phần bánh mì có nhân đạm và trái cây, hoặc chọn quán có món quen gần điểm lên xe. Nếu dễ say xe, dùng phần nhỏ trước khi lên và phần còn lại lúc dừng ở trạm, với điều kiện bảo quản phù hợp.\n\nVới cầu thủ, hỏi lúc nào bắt đầu khởi động trận sau chứ không chỉ hỏi giờ bóng lăn. Ưu tiên món có chất bột đường quen thuộc, lượng đạm dễ chịu và dịch theo kế hoạch. Nếu anh thường đầy bụng với món chiên, chuyển món đó sang sau trận cuối. Cả ba lựa chọn đều xuất phát từ lịch thật, lượng đã ăn và khả năng dung nạp. Không cần viện đến một mốc phút chung cho mọi buổi tập."
+    }
   ],
-  applyBox: `**Gian tập thực hành — ghép bữa cho 3 kiểu khách:**
-1. **Tập 18h, ăn trưa 12h**: ăn nhẹ 16h30 (chuối + trứng); sau tập bữa tối 19h45 đủ protein — không cần thêm shake nếu tối đủ đạm.
-2. **Tập 6h sáng**: bữa sau tập 7h15 là "hoàng đạo" — 30 g protein + carb thật + cà phê nếu quen; ghi nhớ mục tiêu protein cả ngày.
-3. **Bóng rổ 2 buổi/tuần cách 4 tiếng**: sau buổi 1 uống 40–50 g carb dạng lỏng + 20 g whey, buổi 2 chất lượng giữ được.`,
-  terms: [
+  "applyBox": "1. **Làm rõ tình huống.** Vẽ ba mốc bữa ăn gần nhất, giờ bắt đầu tập và bữa kế tiếp. Đánh dấu đoạn phải di chuyển vì đó là thời gian Bình khó mua hoặc ngồi ăn một bữa đầy đủ.\n2. **Thực hiện.** Thử bữa nhỏ lúc 16 giờ 30 gồm bánh mì và loại sữa Bình đã uống quen. Giữ bữa tối có đạm và cơm thay vì uống hai phần bột chỉ vì sợ trễ giờ.\n3. **Nếu điều kiện thay đổi.** Nếu phải họp muộn, để sẵn món khô dễ mang theo. Khi chỉ còn ít phút và không đói, có thể đợi bữa sau; không ép ăn cả suất ngay trước động tác gập người.\n4. **Theo dõi và điều chỉnh.** Ghi mức đói khi khởi động, cảm giác bụng trong bài chân và khả năng ăn tối bình thường sau tập. Nếu hết đói nhưng nặng bụng, thử giảm kích thước hoặc ăn sớm hơn. Nếu vẫn mệt, xem lại bữa trưa, giấc ngủ và tải cả tuần.",
+  "terms": [
     {
-      en: 'Peri-workout nutrition',
-      vi: 'Dinh dưỡng quanh buổi tập',
-      def: 'Bữa trước/trong/sau tập — tối ưu phần còn lại sau khi tổng ngày đã đúng, không thay thế tổng.',
+      "en": "Nutrient timing",
+      "vi": "Thời điểm ăn",
+      "def": "Đây là cách sắp xếp chất dinh dưỡng theo lịch vận động và phục hồi. Giá trị của việc chỉnh giờ phụ thuộc tổng lượng trong ngày và khoảng cách giữa các lần tập.",
+      "example": "Bình dời một phần bữa tối lên trước lúc rời văn phòng để đỡ đói.",
+      "aliases": [
+        "thời điểm ăn"
+      ]
     },
     {
-      en: 'Pre-workout meal',
-      vi: 'Bữa trước tập',
-      def: 'Bữa chính 2–3 giờ hoặc nhẹ 30–60 phút trước: carb dễ tiêu + protein, hạn chế fat/chất xơ lớn gần giờ.',
+      "en": "Anabolic window",
+      "vi": "Cửa sổ đồng hoá",
+      "def": "Cụm từ chỉ giai đoạn cơ đáp ứng với nguyên liệu dinh dưỡng sau kích thích tập. Đáp ứng không tắt đột ngột sau 30 phút và còn phụ thuộc bữa đạm trước đó.",
+      "example": "Bình không mất hết lợi ích buổi tạ khi phải chờ về nhà mới ăn tối.",
+      "aliases": [
+        "cửa sổ đồng hoá"
+      ]
     },
     {
-      en: '"Anabolic window"',
-      vi: '"Cửa sổ đồng hóa"',
-      def: 'Thực tế rộng vài tiếng quanh buổi tập; chỉ hẹp thật sự với khách bụng rỗng hoặc tập 2 lần/ngày.',
+      "en": "Gastric emptying",
+      "vi": "Làm rỗng dạ dày",
+      "def": "Đây là quá trình thức ăn rời dạ dày xuống ruột non. Kích thước, độ đặc và thành phần bữa ăn ảnh hưởng tốc độ này, trong đó nhiều chất béo có thể làm chậm quá trình.",
+      "example": "Bình thấy đầy sau suất cơm sườn mỡ ăn sát buổi tập chân.",
+      "aliases": [
+        "làm rỗng dạ dày"
+      ]
     },
     {
-      en: 'Intra-workout carbs',
-      vi: 'Carb trong buổi',
-      def: '30–60 g/giờ cho buổi > 60–90 phút hoặc nóng — giữ chất lượng nửa sau buổi và hồi glycogen.',
+      "en": "Gastrointestinal tolerance",
+      "vi": "Khả năng dung nạp tiêu hoá",
+      "def": "Đây là mức khách có thể ăn uống mà vẫn vận động thoải mái. Cần đánh giá với đúng món, đúng lượng và loại chuyển động dự kiến vì rung xóc khi chạy khác ngồi đạp xe.",
+      "example": "Một ly sữa hợp trước tập tay có thể gây khó chịu trước chạy biến tốc.",
+      "aliases": [
+        "khả năng dung nạp tiêu hoá"
+      ]
     },
     {
-      en: 'Post-workout protein',
-      vi: 'Protein sau tập',
-      def: '~0,4 g/kg chất lượng cao trong vài giờ sau buổi — bữa thật cũng trọn nhiệm vụ như whey.',
+      "en": "Carbohydrate oxidation",
+      "vi": "Oxy hoá chất bột đường",
+      "def": "Cơ thể phân giải và sử dụng sản phẩm từ đường để tái tạo năng lượng cho co cơ. Khi vận động kéo dài, nguồn từ thức ăn trong buổi có thể bổ sung cho dự trữ sẵn có.",
+      "example": "Người đạp xe đường dài dùng đồ uống có đường để tiếp tục nhận nhiên liệu khi đang đạp.",
+      "aliases": [
+        "oxy hoá chất bột đường"
+      ]
     },
+    {
+      "en": "Sports drink",
+      "vi": "Đồ uống thể thao",
+      "def": "Loại đồ uống này có thể cung cấp nước, chất bột đường và các chất điện giải như natri. Hàm lượng thay đổi theo công thức nên cần đọc nhãn theo dung tích thực uống.",
+      "example": "Nếu nhãn ghi 6 g đường trên 100 ml, uống 500 ml sẽ nhận 30 g đường.",
+      "aliases": [
+        "đồ uống thể thao"
+      ]
+    },
+    {
+      "en": "Glycogen restoration",
+      "vi": "Phục hồi glycogen",
+      "def": "Cơ và gan dùng glucose để tạo lại glycogen, dạng dự trữ chất bột đường. Khi hai lần vận động sử dụng nhiều cùng nhóm cơ nằm sát nhau, ăn sớm giúp tận dụng thêm thời gian nạp lại.",
+      "example": "Cầu thủ có hai trận cùng ngày ăn cơm hoặc bánh mì sau trận đầu.",
+      "aliases": [
+        "phục hồi glycogen"
+      ]
+    },
+    {
+      "en": "Post-exercise protein",
+      "vi": "Đạm sau tập",
+      "def": "Đây là phần protein ăn sau buổi vận động nhằm cung cấp axit amin cho đổi mới mô. Giá trị cần xem trong tổng lượng đạm cả ngày và các bữa liền trước.",
+      "example": "Bình dùng cá trong bữa tối để cung cấp đạm sau tập thay cho bình bột.",
+      "aliases": [
+        "đạm sau tập"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Phát biểu đúng về "cửa sổ 30 phút sau tập"?',
-      choices: [
-        'Sai lệch hoàn toàn — quá 30 phút là mất toàn bộ buổi tập',
-        'Cửa sổ thực tế rộng vài tiếng quanh buổi; chỉ hẹp thật sự khi khách tập bụng rỗng hoặc 2 buổi gần nhau',
-        'Chỉ đúng với whey',
-        'Chưa có nghiên cứu nào về chủ đề này',
-      ],
-      answer: 1,
-      explain:
-        'Tổng ngày là yếu tố chính; phân tích lớn cho thấy vài tiếng quanh buổi hỗ trợ MPS như nhau ở người tập 1 lần/ngày ăn đủ.',
-    },
-    {
-      q: 'Khách tập 6h sáng chưa ăn gì. Bữa nào trở thành ưu tiên số 1?',
-      choices: [
-        'Bữa tối hôm trước thôi là đủ',
-        'Bữa sau tập lúc ~7h15 — protein + carb thật, vì đây là lần nạp "mở cửa" đầu ngày',
-        'Chỉ cần cà phê đen',
-        'Bỏ ăn để đốt mỡ thêm',
-      ],
-      answer: 1,
-      explain:
-        'Tập bụng rỗng là tình huống timing quan trọng thật — bữa sau tập mang đủ protein/carb sẽ không bỏ lỡ cửa sổ đồng hóa đầu ngày.',
-    },
-    {
-      q: 'Bữa 30–60 phút trước buổi nên tránh gì?',
-      choices: [
-        'Tránh mọi calo',
-        'Tránh bữa nhiều fat/chất xơ lớn — nằm nặng bụng khi gắng',
-        'Tránh nước',
-        'Tránh protein hoàn toàn',
-      ],
-      answer: 1,
-      explain:
-        'Gần giờ tập cần thứ nhẹ dễ tiêu (chuối + trứng, yến mạch nhỏ); fat/chất xơ lớn làm việc tiêu hoá tranh máu với cơ.',
-    },
-    {
-      q: 'Buổi tập 2 tiếng dưới nắng. Nên bổ gì trong buổi?',
-      choices: [
-        'Chỉ nước lọc càng nhiều càng tốt',
-        'Carb 30–60 g/giờ + dịch có natri theo tốc độ mồ hôi',
-        'Không cần gì, uống sau buổi',
-        ' Whey protein mỗi 15 phút',
-      ],
-      answer: 1,
-      explain:
-        'Hai tiếng là mốc cần cả nhiên liệu (chất lượng nửa sau) lẫn dịch + muối (bài Hydration & Điều hòa nhiệt).',
-    },
-    {
-      q: 'Hai buổi tập cách 4 tiếng. Hàng loạt việc cần làm sau buổi 1 gồm gì?',
-      choices: [
-        'Nghỉ tuyệt đối tới buổi 2',
-        'Carb + protein trong 1–2 tiếng sau buổi 1 để glycogen và MPS kịp hồi cho buổi 2',
-        'Chỉ ngủ 20 phút',
-        'Chỉ tập lại bắp tay cho nhẹ',
-      ],
-      answer: 1,
-      explain:
-        'Khoảng cách ngắn là một trong 3 tình huống timing "quyết định thật" — bữa giữa hai buổi là xăng của buổi sau.',
-    },
+      "file": "nutr-4-1-quy-trinh.svg",
+      "caption": "Để ý khoảng từ bữa trưa đến buổi tập lúc 18 giờ. Bữa nhỏ lúc 16 giờ 30 là một lựa chọn nếu đói, không phải lịch bắt buộc.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: [],
-    exercises: [],
-    calculators: ['macro', 'calories'],
-    conditions: [],
-    evidence: ['E3'],
+  "quiz": [
+    {
+      "q": "Mô tả sau nói đến khái niệm nào? Cụm từ chỉ giai đoạn cơ đáp ứng với nguyên liệu dinh dưỡng sau kích thích tập.",
+      "choices": [
+        "Làm rỗng dạ dày",
+        "Cửa sổ đồng hoá",
+        "Oxy hoá chất bột đường",
+        "Đạm sau tập"
+      ],
+      "answer": 1,
+      "explain": "Bình không mất hết lợi ích buổi tạ khi phải chờ về nhà mới ăn tối. Đáp ứng không tắt đột ngột sau 30 phút và còn phụ thuộc bữa đạm trước đó."
+    },
+    {
+      "q": "Ai cần chủ động chuẩn bị nguồn bột đường sớm nhất sau buổi sáng?",
+      "choices": [
+        "Người vừa ăn sáng và đi bộ nhẹ",
+        "Người nghỉ cả ngày sau vài động tác giãn",
+        "Người vừa ngồi xem trận",
+        "Cầu thủ sắp thi đấu trận thứ hai"
+      ],
+      "answer": 3,
+      "explain": "Khoảng cách đến lần vận động tiếp theo ngắn làm thời gian nạp lại dự trữ trở nên quan trọng. Người đi nhẹ đã ăn thường có thể theo lịch bữa quen."
+    },
+    {
+      "q": "Bạn chọn thuật ngữ nào cho mô tả này? Đây là quá trình thức ăn rời dạ dày xuống ruột non.",
+      "choices": [
+        "Khả năng dung nạp tiêu hoá",
+        "Đồ uống thể thao",
+        "Làm rỗng dạ dày",
+        "Thời điểm ăn"
+      ],
+      "answer": 2,
+      "explain": "Bình thấy đầy sau suất cơm sườn mỡ ăn sát buổi tập chân. Kích thước, độ đặc và thành phần bữa ăn ảnh hưởng tốc độ này, trong đó nhiều chất béo có thể làm chậm quá trình."
+    },
+    {
+      "q": "Khách tập chiều, còn no từ bữa trưa và sắp ăn tối. Trễ 30 phút mới ăn đạm nghĩa là gì?",
+      "choices": [
+        "Vẫn có thể phục hồi với bữa tối phù hợp",
+        "Mất toàn bộ kích thích tập",
+        "Phải uống gấp đôi lượng đạm",
+        "Không được ăn tinh bột tối đó"
+      ],
+      "answer": 0,
+      "explain": "Đáp ứng của cơ không biến mất sau một mốc phút cố định. Bữa trước và tổng đạm ngày quan trọng hơn việc uống bù gấp đôi."
+    },
+    {
+      "q": "Khái niệm nào phù hợp nhất? Cơ và gan dùng glucose để tạo lại glycogen, dạng dự trữ chất bột đường.",
+      "choices": [
+        "Đạm sau tập",
+        "Phục hồi glycogen",
+        "Cửa sổ đồng hoá",
+        "Oxy hoá chất bột đường"
+      ],
+      "answer": 1,
+      "explain": "Cầu thủ có hai trận cùng ngày ăn cơm hoặc bánh mì sau trận đầu. Khi hai lần vận động sử dụng nhiều cùng nhóm cơ nằm sát nhau, ăn sớm giúp tận dụng thêm thời gian nạp lại."
+    }
+  ],
+  "related": {
+    "muscles": [],
+    "exercises": [],
+    "calculators": [
+      "macro",
+      "calories"
+    ],
+    "conditions": [],
+    "evidence": [
+      "E3"
+    ]
   },
-  sources: [
+  "sources": [
     {
-      label: 'Aragon & Schoenfeld 2013 — Nutrient timing revisited (JISSN)',
-      url: 'https://doi.org/10.1186/1550-2783-10-5',
-      license: 'CC BY 4.0',
+      "label": "ISSN — Nutrient timing",
+      "url": "https://doi.org/10.1186/s12970-017-0189-4",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'Kerksick et al. 2017 — ISSN position stand: nutrient timing',
-      url: 'https://doi.org/10.1186/s12970-017-0189-4',
-      license: 'CC BY 4.0',
+      "label": "ISSN — Protein and exercise",
+      "url": "https://doi.org/10.1186/s12970-017-0177-8",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'Morton et al. 2018 — Protein meta-analysis (E3, đã kiểm chứng)',
-      url: 'https://doi.org/10.1136/bjsports-2017-097608',
-      license: 'CC BY 4.0',
+      "label": "NATA — Fluid replacement for the physically active",
+      "url": "https://doi.org/10.4085/1062-6050-52.9.02",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
+    {
+      "label": "Aragon và Schoenfeld — Nutrient timing revisited",
+      "url": "https://doi.org/10.1186/1550-2783-10-5",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    },
+    {
+      "label": "WHO — Healthy diet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    },
+    {
+      "label": "NHS — Low blood sugar",
+      "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    }
   ],
+  "safetyBox": "Không khuyến khích tập khi đói ở người thường có cơn hạ đường huyết mà chưa có kế hoạch y tế. Dừng khi khách choáng, run, lú lẫn hoặc nôn liên tục. Đau bụng dữ dội hay đi ngoài ra máu sau vận động cần được đánh giá y tế khẩn cấp, không chỉ đổi loại đồ uống."
 };

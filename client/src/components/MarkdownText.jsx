@@ -2,11 +2,15 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import clsx from 'clsx';
 
+const DEFAULT_REMARK_PLUGINS = [remarkGfm];
+
 /**
  * Render Markdown an toàn (không bật HTML thô) cho phản hồi AI.
  * Hỗ trợ in đậm, in nghiêng, danh sách, code, bảng, link.
+ * `remarkPlugins` (tuỳ chọn) cho phép chèn thêm plugin AST, ví dụ bọc thuật ngữ
+ * có giải thích trong sách giáo trình.
  */
-export default function MarkdownText({ children, className, compact = false }) {
+export default function MarkdownText({ children, className, compact = false, remarkPlugins }) {
   if (!children) return null;
 
   return (
@@ -18,7 +22,7 @@ export default function MarkdownText({ children, className, compact = false }) {
       )}
     >
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={remarkPlugins || DEFAULT_REMARK_PLUGINS}
         components={{
           p: ({ children: content }) => (
             <p className="mb-2 leading-relaxed last:mb-0">{content}</p>

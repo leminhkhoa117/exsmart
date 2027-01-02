@@ -41,7 +41,7 @@ npm run dev:server           # API  -> http://localhost:4000
 npm run dev:client           # Web  -> http://localhost:5173
 ```
 
-Mặc định `MONGO_URI=mongodb://127.0.0.1:27017/pt-brain`.
+Mặc định `MONGO_URI=mongodb://127.0.0.1:27017/exsmart`.
 
 Mở http://localhost:5173 → **Đăng ký** → vào **Cài đặt** nhập giới tính, ngày sinh, chiều cao, cân nặng. Sau đó:
 
@@ -99,7 +99,7 @@ docker compose up -d --build
 # client :5173 | api :4000 | mongo :27017
 ```
 
-`docker compose` tự đọc `.env` để lấy `AI_API_KEY`, JWT secret...; file `.env` không được copy vào image. Trong Docker, server kết nối Mongo nội bộ qua `mongodb://mongo:27017/pt-brain`; `MONGO_URI` trong `.env` chỉ dùng khi chạy local.
+`docker compose` tự đọc `.env` để lấy `AI_API_KEY`, JWT secret...; file `.env` không được copy vào image. Trong Docker, server kết nối Mongo nội bộ qua `mongodb://mongo:27017/exsmart`; `MONGO_URI` trong `.env` chỉ dùng khi chạy local.
 
 Mặc định các port chỉ bind `127.0.0.1`. Muốn test điện thoại trong LAN, đổi mapping của client thành `"5173:5173"`; không mở Mongo/API ra LAN.
 
@@ -108,7 +108,7 @@ Kiểm tra stack:
 ```bash
 docker compose ps
 curl http://localhost:4000/api/health
-# {"data":{"ok":true,"service":"pt-brain-api","db":"up",...}}
+# {"data":{"ok":true,"service":"exsmart-api","db":"up",...}}
 ```
 
 Lệnh thường dùng:
@@ -140,7 +140,7 @@ docker compose stop mongo
 Start-Service MongoDB
 
 # 2) dump database local
-mongodump --uri "mongodb://127.0.0.1:27017" --db pt-brain --out .\mongo-dump --gzip
+mongodump --uri "mongodb://127.0.0.1:27017" --db exsmart --out .\mongo-dump --gzip
 
 # 3) tắt service local, bật lại container Mongo
 Stop-Service MongoDB
@@ -158,15 +158,15 @@ Script `scripts/backup-mongo.ps1` dump database từ container, tạo file `.sha
 
 ```powershell
 .\scripts\backup-mongo.ps1
-# tùy chọn: -OutDir "D:\Backups\pt-brain" -KeepDays 60
+# tùy chọn: -OutDir "D:\Backups\exsmart" -KeepDays 60
 ```
 
 Nên chạy hằng ngày bằng **Task Scheduler**. Định kỳ thử restore vào database tạm để chắc file backup dùng được:
 
 ```powershell
-docker cp "$env:USERPROFILE\PTBrainBackups\pt-brain-<stamp>.gz" pt-brain-mongo:/tmp/restore.gz
-docker exec pt-brain-mongo sh -lc 'mongorestore --archive=/tmp/restore.gz --gzip --nsFrom="pt-brain.*" --nsTo="pt-brain-restore.*"'
-docker exec pt-brain-mongo mongosh --quiet --eval "db.getSiblingDB('pt-brain-restore').dropDatabase()"
+docker cp "$env:USERPROFILE\ExsmartBackups\exsmart-<stamp>.gz" exsmart-mongo:/tmp/restore.gz
+docker exec exsmart-mongo sh -lc 'mongorestore --archive=/tmp/restore.gz --gzip --nsFrom="exsmart.*" --nsTo="exsmart-restore.*"'
+docker exec exsmart-mongo mongosh --quiet --eval "db.getSiblingDB('exsmart-restore').dropDatabase()"
 ```
 
 Triển khai production (Render + MongoDB Atlas, `SERVE_CLIENT=true`): xem [`docs/DEPLOY.md`](docs/DEPLOY.md).
@@ -177,7 +177,7 @@ Monitoring (Sentry tùy chọn, uptime, log, backup): xem [`docs/MONITORING.md`]
 
 ```bash
 npm run test        # Gate duy nhất: scripts/verify.ps1 (cargo fmt/clippy/test trong Docker + codegen freshness + client lint/glass/build)
-npm run test:e2e    # Playwright E2E: auth, validation, health (DB riêng pt-brain-e2e)
+npm run test:e2e    # Playwright E2E: auth, validation, health (DB riêng exsmart-e2e)
 npm run test:unit   # verify.ps1 -SkipClient: chỉ phần Rust (fmt/clippy/test)
 npm run test:glass  # 20 unit test optics/filters/mode/contrast (Node, không cần DB)
 npm run lint        # ESLint toàn repo
@@ -187,12 +187,12 @@ npm --prefix client run validate:atlas  # kiểm tra 2.234 mesh + mapping 59 cơ
 npm --prefix client run validate:atlas-anatomy  # kiểm tra 315 concept xương/mô liên kết
 ```
 
-`test:e2e` tự dựng API ở `:4100` và Vite ở `:4173`, dùng MongoDB database `pt-brain-e2e`; ở máy dev dùng Chrome cài sẵn, CI cài Chromium của Playwright. Test không đụng database Docker `pt-brain`.
+`test:e2e` tự dựng API ở `:4100` và Vite ở `:4173`, dùng MongoDB database `exsmart-e2e`; ở máy dev dùng Chrome cài sẵn, CI cài Chromium của Playwright. Test không đụng database Docker `exsmart`.
 
 ## Cấu trúc
 
 ```
-pt-brain/
+exsmart/
 ├─ shared/                       # Dùng chung server + client
 │  ├─ calculators/               # 1RM, BMR, TDEE, macro, Navy, LBM, FFMI, BMI, HR zones, volume, MA7
 │  ├─ analytics/warnings.js      # Cảnh báo theo quy tắc
@@ -205,14 +205,14 @@ pt-brain/
 │  │                             # (validate khi import, quiz, nguồn kiểm chứng)
 │  ├─ muscles/index.js           # 59 cơ: tên Việt – Anh, nhóm, chức năng, bài tập
 │  └─ config/nutrition.js        # Hệ số/ngưỡng chỉnh được
-├─ server/                       # Rust (Axum 0.8 + mongodb 3.11), binary pt-brain-server
+├─ server/                       # Rust (Axum 0.8 + mongodb 3.11), binary exsmart-server
 │  ├─ src/auth, me               # JWT cookie, OAuth Google PKCE, phiên, rate limit, xoá tài khoản
 │  ├─ src/body, calc             # metrics cơ thể + export; 14 máy tính chỉ số (golden fixture)
 │  ├─ src/training, learning     # giáo án/workout; giáo trình 73 bài, quiz, flashcard SM-2
 │  ├─ src/nutrition, muscles     # bữa ăn/kế hoạch ăn, mã vạch; cơ bắp 3D + chat AI
 │  ├─ src/research, ai           # pipeline tóm tắt 3 bước, finder, SSE hỏi đáp, quota AI nguyên tử
 │  ├─ src/app.rs, config.rs, db.rs  # router (gồm phục vụ SPA tĩnh khi SERVE_CLIENT), env, index/validator lúc khởi động
-│  ├─ tests/                     # integration test trên MongoDB thật (database pt-brain-test)
+│  ├─ tests/                     # integration test trên MongoDB thật (database exsmart-test)
 │  └─ xtask                      # sinh contract/schemas JSON + client/src/api/generated/*.ts
 ├─ client/src/
 │  ├─ pages/                     # Dashboard, BodyLog, Calculators, Research(+Reader/Finder),

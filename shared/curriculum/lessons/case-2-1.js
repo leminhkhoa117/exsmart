@@ -1,203 +1,258 @@
-/**
- * Ca 1: nam 32 văn phòng, mới tập, mục tiêu giảm 8 kg.
- * Ghép bài Năng lượng/Protein/Giảm mỡ/WHO/Capstone với số liệu cụ thể.
- *
- * Nguồn (đã kiểm chứng ở các module trước): Helms 2014 (E7), Morton 2018
- * (E3), Schoenfeld 2017 (E1), WHO 2020.
- */
 export default {
-  slug: 'case-2-1',
-  module: 'case',
-  chapter: 2,
-  chapterTitle: 'Ca cụ thể',
-  order: 1,
-  title: 'Ca 1 — Nam 32 tuổi văn phòng: giảm 8 kg mà không mất sức mạnh',
-  subtitle:
-    'Hồ sơ, phân tích con số, giáo án 3 buổi và thực đơn 2.100 kcal — bản demo đầy đủ của quy trình 6 bước cho archetype phổ biến nhất.',
-  minutes: 13,
-  objectives: [
-    'Chạy quy trình 6 bước trên một hồ sơ giảm mỡ điển hình với số liệu cụ thể.',
-    'Đặt deficit, protein và tốc độ giảm hợp lý theo E7 (0,5–1%/tuần).',
-    'Thiết kế giáo án full-body 3 buổi giữ sức mạnh + NEAT/cardio làm công cụ phụ.',
-    'Biết chính xác cái gì chỉnh ở tuần 4 và tuần 8 theo dữ liệu MA7/rep.',
+  "slug": "case-2-1",
+  "module": "case",
+  "chapter": 2,
+  "chapterTitle": "Ca cụ thể",
+  "order": 1,
+  "title": "Ca 1 — Minh, 32 tuổi: giảm 8 kg và theo dõi sức mạnh",
+  "subtitle": "Minh muốn giảm từ 82 xuống 74 kg. Cùng tính chênh lệch năng lượng dự kiến, chọn bài để theo dõi sức mạnh và xử lý những tuần ăn ngoài nhiều.",
+  "minutes": 18,
+  "objectives": [
+    "Giải thích thâm hụt năng lượng và tiêu hao do hoạt động ngoài buổi tập qua ví dụ cụ thể.",
+    "Phân biệt sức mạnh tương đối với khối nạc khi đọc tình huống.",
+    "Mô tả cách thực hiện bước “giữ hai buổi trọng tâm” và điều kiện cần kiểm tra trước đó.",
+    "Ghi nhận xu hướng cân, đường đi của tạ, bữa ngoài kế hoạch để đối chiếu giữa các lần gặp.",
+    "Nhận diện tình huống cần dừng và chuyển nhân viên y tế."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Hồ sơ khách',
-      body: `**Minh, 32 tuổi, kỹ sư phần mềm. 175 cm, 82 kg. Ngồi 9 tiếng/ngày, đi bộ < 3.000 bước. Chưa từng tập có hệ thống; từng chạy 2 tuần rồi bỏ. Không bệnh nền, không thuốc. Ngủ 6–6,5 tiếng (đang cố cải thiện). Ăn ngoài 5 bữa/tuần, uống 2 lon bia thứ Sáu.**
-
-**Battery buổi đầu:** push-up 6 (form vỡ ở rep 7), plank 32 giây, sit-and-reach −5 cm, đi 1 dặm 14:20 với HR đích 168, vòng bụng 96 cm.
-
-**Mục tiêu khách nói:** "Giảm 8 kg cho sang năm, không được 'ốm' đi."
-
-Phân tích archetype: **giảm mỡ + người mới** → ưu tiên số một là deficit bền (không gắt) + giữ sức mạnh; lợi thế lớn của Minh là *con số mới bắt đầu thấp — mọi thứ nhích nhanh* (bài Thích ứng thần kinh).`,
+      "heading": "Giảm cân thế nào để biết mình còn khỏe?",
+      "body": "Minh cao 175 cm, nặng 82 kg, làm phần mềm và ngồi khoảng chín giờ mỗi ngày. Anh thường đi dưới 3.000 bước, ngủ khoảng sáu giờ, ăn ngoài năm bữa mỗi tuần. Lần chạy bộ trước kéo dài hai tuần rồi bỏ. Anh muốn về 74 kg mà vẫn khỏe để đi leo núi. Hiện anh chống đẩy được sáu lần trước khi thân bắt đầu võng. Nếu sau này anh nhẹ hơn và chống đẩy được tám lần, đó là tiến bộ đáng ghi nhận, nhưng lực cần thắng trong mỗi lần cũng đã giảm. Hãy bổ sung một bài dùng tạ ngoài có thể lặp lại và một câu hỏi về sức khi đi bộ lên dốc.\n\nMinh nói cuối tuần đi leo núi cùng bạn quan trọng hơn ngày chạm mốc 74 kg. Hãy giữ thông tin đó trong lịch: nếu có chuyến đi dài sáng Chủ nhật, làm buổi chân nhẹ hơn hoặc chuyển sang ngày khác. Đừng biến mỗi chuyến đi chơi thành nghĩa vụ tiêu bù calo sau bữa tối."
     },
     {
-      heading: 'Phân tích số (bước 3)',
-      body: `- **TDEE điểm bắt đầu**: BMR Mifflin ~1.760 kcal; hệ số 1,4 (ngồi nhiều + sắp tập) → **TDEE ~2.450** (ghi rõ: giả thuyết ±10–20% — bài Năng lượng).
-- **Mục tiêu calo**: deficit 15% → **~2.050–2.100 kcal/ngày**.
-- **Protein**: 1,8 g/kg → **~148 g/ngày** (bài Protein — giữ cơ trong cut).
-- **Tốc độ E7**: 0,5–0,75%/tuần × 82 kg = **0,4–0,6 kg/tuần** → 8 kg là hành trình ~14–16 tuần; hẹn mốc 12 tuần −5–6 kg kèm diet break.
-- **Vùng HR**: max ≈ 186 (Tanaka) → Zone 2 ~112–130 (máy tính HR zones của app).
-
-Lịch sử "tập 2 tuần rồi bỏ" hai lần = tín hiệu adherence; thiết kế phải **đóng gói quanh cuộc sống thật** (bài Quy trình 6 bước): 3 buổi 45–55 phút sáng thứ 3/5/7 — giờ duy nhất Minh chắc chắn trống.`,
+      "heading": "Từ ước tính năng lượng tới bữa trưa thật",
+      "body": "Giả sử sau khi xem nhật ký, mức duy trì ban đầu được ước tính là 2.450 kcal mỗi ngày, trong đó kcal là kilocalo, đơn vị năng lượng thực phẩm. Thử phương án 2.100 kcal tạo chênh lệch dự kiến 350 kcal, khoảng 14% mức ước tính. Nếu mức tiêu hao thực thấp hơn hoặc dầu nấu chưa được ghi, chênh lệch có thể nhỏ hơn nhiều. Đây là phép tính để thảo luận với Minh, không phải chỉ định áp cho mọi nam giới cùng cân nặng. Hỏi anh có muốn theo dõi số hay thích thay một thói quen, chẳng hạn chọn nước lọc thay đồ uống có đường trong bữa trưa. Chọn cách anh duy trì được cả ngày ăn ngoài.\n\n**Thâm hụt năng lượng**. Năng lượng nạp trung bình thấp hơn tiêu hao trong một khoảng thời gian. Khối lượng cơ thể từng ngày còn bị ảnh hưởng bởi nước và thức ăn trong đường tiêu hóa. Minh dự kiến ăn thấp hơn mức duy trì ước tính 350 kcal mỗi ngày.\n\n**Tiêu hao do hoạt động ngoài buổi tập**. Năng lượng dành cho đi lại, đứng và các hoạt động đời thường ngoài tập có chủ đích. Mức này có thể thay đổi khi lịch làm việc hoặc mệt mỏi thay đổi. Minh đổi từ đi lấy cơm sang đặt giao tận bàn trong tuần chạy dự án.\n\n**Sức mạnh tương đối**. Khả năng tạo lực xét theo kích thước hoặc khối lượng cơ thể. Bài dùng chính trọng lượng cơ thể có thể dễ hơn sau khi giảm cân. Minh chống đẩy được nhiều hơn sau khi nhẹ đi vài kilôgam.\n\n**Khối nạc**. Phần khối lượng ngoài mỡ theo cách phân chia thường dùng, gồm nước và nhiều mô khác ngoài cơ. Thay đổi số đo này không tương đương thay đổi riêng mô cơ. Sau bữa mặn, máy ước tính khối nạc của Minh khác hôm trước."
     },
     {
-      heading: 'Giáo án tập (bước 5) — full body 3 buổi',
-      body: `Nguyên tắc: mới tập → volume cận dưới (E1), full body tần suất 2–3 lần/nhóm (E2), RIR 1–3 (E4), nghỉ compound 2–3 phút (E5).
-
-| Ngày | Nội dung (45–55 phút) |
-| --- | --- |
-| T3 | Leg press 3×8–10 · Bench press máy 3×8–10 · Seated cable row 3×10 · Plank 3×30s · Push-up tập nấc 2×max form |
-| T5 | Goblet squat 3×10 · Landmine press 3×8 mỗi bên · One-arm dumbbell row 3×10 mỗi bên · Dead bug 3×8 mỗi bên |
-| T7 | RDL tạ đơn nhẹ 3×10 · Dumbbell shoulder press 3×8–10 · Lat pulldown 3×10 · Side plank 2×20s mỗi bên |
-
-- **Cardio**: nền NEAT — mục tiêu **8.000 bước/ngày** (lên từ 3.000; đi bộ vòng công viên lúc nghỉ trưa); 1 buổi Zone 2 30 phút cuối tuần khi đã quen 4 tuần.
-- **Progression**: tạ +2,5 kg khi 2 lần liên tiếp đạt cận trên + RIR ≥ 2 (quy tắc app).
-- **Tuần 13 (nếu tiếp)**: deload volume −40% rồi đánh giá (E8).`,
+      "heading": "Ba buổi toàn thân nhưng có phương án hai buổi",
+      "body": "Thứ Hai tập đứng lên ghế ôm tạ, kéo dây và đẩy ngực máy. Thứ Tư tập nhấc tạ từ bục, chống đẩy nghiêng và bước lên bậc. Thứ Bảy lặp nhóm thứ Hai với mức vừa sức rồi đi bộ. Trong ca mẫu, bắt đầu một đến hai hiệp mỗi bài, khoảng tám lần còn kiểm soát được, nghỉ đủ để nói chuyện bình thường. Nếu bận, giữ hai buổi đầu và bỏ buổi lặp; đừng dồn ba buổi vào cuối tuần. Ghi mức tạ, nấc ghế và số lần đẩy ngực để so qua các tuần. Nếu cùng tạ mà phải rút ngắn đường đẩy và gắng hết sức, đừng ghi là duy trì lực tốt chỉ vì đủ số lần. Đi bộ sau giờ ăn là cách tăng vận động ngoài thời gian ngồi, không cần đạt ngay một mốc bước cố định.\n\n**Đọc nhật ký ăn như dữ liệu có sai số**\n\nChọn một ngày điển hình và một ngày lịch bị đảo lộn. Thay vì hỏi chung “ăn có đúng không”, đi từ lúc thức dậy tới lúc đi ngủ. Ghi cả đồ uống, món dùng chung, gia vị nhiều dầu, phần bỏ thừa và việc có ăn thêm sau khi về nhà hay không. Với **kích thước khẩu phần** khó nhớ, dùng mô tả bát, thìa hay phần của gói. Giữ khoảng ước lượng nếu không biết chính xác. Đừng dùng hai chữ số sau dấu phẩy để che đi việc chưa rõ chiếc bát lớn tới đâu.\n\nMột ví dụ đọc nhãn: sản phẩm giả định ghi 120 kcal cho 100 g. Nếu ăn 150 g thì năng lượng tương ứng là 120 nhân 1,5 bằng 180 kcal. Nếu dòng 120 đã tính cho cả hộp 150 g thì nhân lần nữa sẽ sai. Mục đích của **tự theo dõi hành vi** là tìm chi tiết có thể điều chỉnh. Khi đã biết vấn đề là bỏ bữa do lịch hay dễ quên đồ uống, có thể chuyển sang ghi riêng việc đó. Không yêu cầu khách cân từng món kéo dài nếu việc này làm họ căng thẳng hoặc ảnh hưởng bữa ăn chung."
     },
     {
-      heading: 'Kế hoạch ăn (bước 5) — 2.100 kcal mẫu',
-      body: `| Bữa | Món | ~kcal | Protein |
-| --- | --- | --- | --- |
-| Sáng | 3 trứng + 2 lát bánh mì đen + cà phê sữa ít đường | ~480 | ~26 g |
-| Trưa (văn phòng) | Cơm 1 chén + gà 180 g + rau xào ít dầu | ~620 | ~50 g |
-| Sau buổi tập | Whey 1 scoop + chuối | ~260 | ~26 g |
-| Tối | Cơm 1 chén + cá/thịt nạc 150 g + rau + canh | ~560 | ~35 g |
-| Thêm | Sữa chua không đường + hạt | ~180 | ~12 g |
-
-Tổng ≈ **2.100 kcal, ~150 g protein** — bám khung bữa Minh **đã có** (bài Quy trình: thay món, không thêm bữa mới). Hai lon bia thứ Sáu: không cấm — tính vào tuần như ~300 kcal và bỏ một món phụ hôm đó; "cấm đêm bia" từng làm Minh bỏ tập (adherence!).
-
-Ghi mọi thứ bằng **module Dinh dưỡng của app** (nhập tay hoặc chụp ảnh): tuần đầu cần số liệu, sau đó ước lượng đã hiệu chuẩn.`,
+      "heading": "Bữa ăn ngoài và ngày cân tăng",
+      "body": "Ở người khỏe mạnh tập kháng lực, phân tích của Morton cho thấy lợi ích tăng khối không mỡ trung bình ít tăng thêm khi tổng đạm đã quanh 1,6 g/kg/ngày. Với Minh, 82 nhân 1,6 xấp xỉ 131 g. Nghiên cứu không xác lập liều tối ưu riêng cho người đang giảm cân. Dùng con số để rà lại các bữa có trứng, cá, thịt nạc, đậu phụ hoặc sữa nếu hợp; không bắt buộc bột đạm. Hôm ăn cùng bạn, ghi cả đồ uống và món dùng chung. Cân tăng sáng sau bữa nhiều muối có thể liên quan giữ nước. Nếu xu hướng vòng eo giảm và đẩy ngực ổn, giữ kế hoạch để quan sát thêm. Tránh nhịn bữa hoặc tập phạt để bù một tối giao lưu.\n\n**Đưa chuyến leo núi vào kế hoạch**\n\nVới Minh, 74 kg là một **mục tiêu kết quả**. Anh cũng muốn tới trạm nghỉ thứ nhất mà vẫn đủ sức trò chuyện với bạn. Hai đích này có thể không tiến triển cùng tốc độ. Hãy hỏi chuyến đi gần nhất kéo dài bao lâu, anh thường mỏi đùi trên đường xuống hay hụt hơi lúc lên. Nếu cân giảm nhưng buổi nào anh cũng kiệt sức và phải bỏ đi bộ, cần xem lại mức ăn, giấc ngủ và phần tập trước khi tiếp tục giảm thêm. Một mốc cân không đáng đánh đổi khả năng sinh hoạt.\n\nKhi **lập kế hoạch hành động**, Minh chọn hai bữa trưa tại quán cơm quen và đặt trước món có nguồn đạm, cơm, rau. Thứ Sáu nếu ra ngoài cùng đồng nghiệp, anh ghi cả đồ uống mà không bỏ bữa trước đó. Một ngày trước chuyến đi dài, anh kiểm tra đã có thức ăn, nước và thời gian nghỉ hay chưa. Sau chuyến đi, ghi đoạn phải nghỉ và cảm giác xuống bậc vào hôm sau. Đừng so hai chuyến có địa hình khác nhau chỉ bằng số phút hoàn thành. Chọn một tuyến quen làm điểm đối chiếu."
     },
     {
-      heading: 'Theo dõi & quyết định (bước 6)',
-      body: `- **Mỗi sáng**: cân (MA7 tự tính trong app) — quyết định chỉ đọc MA7 Chủ nhật.
-- **Chủ nhật tuần 4**: MA7 giảm 1,6–2,4 kg? → đúng kịch bản, giữ nguyên. Phẳng **3 tuần**? → **chỉ MỘT thay đổi**: −200–300 kcal HOẶC +2.000–3.000 bước (bài Năng lượng).
-- **Tuần 4–5**: nếu mệt rõ (ngủ kém, RPE mọi bài tăng — bài Hormone) → 5 ngày ăn maintain (bài Refeed) rồi tiếp.
-- **Tuần 8**: re-test battery mini — push-up, plank, 1 dặm. Kỳ vọng hợp lý: push-up 6→12, plank 32→60s, dặm nhanh hơn 40–60 giây **và** rep tạ tăng — bộ ba bằng chứng "giảm mỡ không mất sức".
-- **Tuần 12**: vòng bụng −4–6 cm, ảnh tiến độ, quyết định hướng tiếp (maintain 3 tuần → chu kỳ 2 — bài Thoát cut).
-
-Ba tín hiệu cần khách báo ngay (không đợi Chủ nhật): đau lan chân, đau đêm, hoặc mệt bất thường — khung red flags của bài Khoa học về đau.`,
-    },
+      "heading": "Thử đổi một chi tiết trong tình huống",
+      "body": "Giả sử tuần đầu Minh đi bộ đều và cân giảm, tuần sau anh ngồi làm thêm, cân gần như không đổi. Nếu chỉ quan sát thực đơn, bạn có thể vội bỏ thêm cơm. Hãy so số ngày ra khỏi văn phòng để ăn trưa, thời gian ngủ và cảm giác đói lúc tan làm. Những yếu tố này có thể đổi cùng lúc khi dự án tới hạn.\n\nMột phương án là hẹn đồng nghiệp đi lấy cơm vào hai ngày ít họp. Nếu mục tiêu này làm được, ghi xem bữa tối có còn bị trễ và sức tập hôm sau thế nào. Không trừ năng lượng mà đồng hồ ước tính khỏi khẩu phần như một khoản chi chính xác.\n\n**Kiểm tra cách diễn giải.** Với ghi nhận “cân tăng sau một tối ăn mặn”, bạn có thể nói gì khi khách hỏi về ý nghĩa của kết quả? Một lần cân còn chịu ảnh hưởng của nước và thời điểm ăn. Nếu ghi thêm vào hồ sơ, hãy tách dữ kiện quan sát được khỏi lời giải thích còn cần kiểm tra.",
+      "image": "case-2-1-quyet-dinh.svg"
+    }
   ],
-  applyBox: `**Checklist chuyển thể cho ca "Minh" của chính bạn:**
-1. Đổi con số (TDEE/protein/bước chân) theo hồ sơ thật — KHÔNG giữ nguyên 2.100 kcal cho mọi khách 80 kg.
-2. Giữ nguyên khung: 3 buổi full body + NEAT trước, Zone 2 sau; deficit 15% + protein 1,8 g/kg.
-3. Copy quyết định tuần 4/8: một thay đổi mỗi lần; diet break chỉ theo tín hiệu mệt.
-4. Buổi giao giáo án: mở app cùng khách, đi từng ngày + bữa — adherence thắng nửa trận từ hôm đó.`,
-  terms: [
+  "applyBox": "**Bài thực hành.** Đặt cạnh nhau lịch đi làm, hai buổi toàn thân có thể giữ và ngày đi cùng bạn. Chọn một bài máy làm mốc, ghi nấc ghế trước khi Minh rời máy.\n\n**Trình tự của ca minh họa**\n1. Chọn cách ghi bữa trưa.\n2. Giữ hai buổi trọng tâm.\n3. So lực cùng mức tạ.\n4. Đọc cân cùng vòng eo.\n\n**Gợi ý trao đổi**\n> “Trong hai tuần tới anh cứ ghi cả bữa ăn ngoài và đồ uống. Mình sẽ so mức tạ ở cùng nấc ghế với xu hướng cân, chưa cần bỏ buổi ăn cùng bạn.”\n\n**Phiếu theo dõi.** Ghi ba mục: xu hướng cân; đường đi của tạ; bữa ngoài kế hoạch. Hẹn ngày xem xu hướng thay vì phản ứng với một lần cân. Nếu Minh kiệt sức hoặc phải bỏ chuyến đi yêu thích, xem lại nhu cầu hồi phục trước khi bàn giảm ăn thêm.",
+  "terms": [
     {
-      en: 'Deficit-first archetype',
-      vi: 'Archetype ưu tiên deficit',
-      def: 'Ca giảm mỡ phổ thông: deficit vừa + protein cao + tạ giữ sức — cardio là công cụ phụ đóng cửa calo.',
+      "en": "Energy deficit",
+      "vi": "Thâm hụt năng lượng",
+      "def": "Năng lượng nạp trung bình thấp hơn tiêu hao trong một khoảng thời gian. Khối lượng cơ thể từng ngày còn bị ảnh hưởng bởi nước và thức ăn trong đường tiêu hóa.",
+      "example": "Minh dự kiến ăn thấp hơn mức duy trì ước tính 350 kcal mỗi ngày.",
+      "aliases": [
+        "thâm hụt năng lượng"
+      ]
     },
     {
-      en: 'Newbie window',
-      vi: 'Cửa sổ người mới',
-      def: 'Số mới bắt đầu thấp → neural + mọi battery nhích nhanh — dùng làm động lực tuần đầu (bài Thích ứng thần kinh).',
+      "en": "Non-exercise activity thermogenesis",
+      "vi": "Tiêu hao do hoạt động ngoài buổi tập",
+      "def": "Năng lượng dành cho đi lại, đứng và các hoạt động đời thường ngoài tập có chủ đích. Mức này có thể thay đổi khi lịch làm việc hoặc mệt mỏi thay đổi.",
+      "example": "Minh đổi từ đi lấy cơm sang đặt giao tận bàn trong tuần chạy dự án.",
+      "aliases": [
+        "tiêu hao do hoạt động ngoài buổi tập"
+      ]
     },
     {
-      en: 'NEAT ramp',
-      vi: 'Tăng NEAT theo bậc',
-      def: 'Bước chân 3.000 → 8.000 trước khi thêm buổi Zone 2 — chi phí hồi phục gần zero, đóng cửa deficit bền.',
+      "en": "Relative strength",
+      "vi": "Sức mạnh tương đối",
+      "def": "Khả năng tạo lực xét theo kích thước hoặc khối lượng cơ thể. Bài dùng chính trọng lượng cơ thể có thể dễ hơn sau khi giảm cân.",
+      "example": "Minh chống đẩy được nhiều hơn sau khi nhẹ đi vài kilôgam.",
+      "aliases": [
+        "sức mạnh tương đối"
+      ]
     },
     {
-      en: 'Week-4 fork',
-      vi: 'Ngã rẽ tuần 4',
-      def: 'MA7 phẳng 3 tuần → đúng MỘT thay đổi (−200–300 kcal hoặc +2.000–3.000 bước) — không "phạt" bằng cắt đôi calo.',
+      "en": "Lean mass",
+      "vi": "Khối nạc",
+      "def": "Phần khối lượng ngoài mỡ theo cách phân chia thường dùng, gồm nước và nhiều mô khác ngoài cơ. Thay đổi số đo này không tương đương thay đổi riêng mô cơ.",
+      "example": "Sau bữa mặn, máy ước tính khối nạc của Minh khác hôm trước.",
+      "aliases": [
+        "khối nạc"
+      ]
     },
     {
-      en: 'Strength-retention test',
-      vi: 'Test giữ sức mạnh',
-      def: 'Re-test push-up/plank/1RM ước lượng giữa cut: rep giữ hoặc tăng = giảm mỡ không mất cơ — báo cáo mạnh nhất với khách.',
+      "en": "Portion size",
+      "vi": "Kích thước khẩu phần",
+      "def": "Lượng đồ ăn hoặc thức uống thực sự dùng trong một lần, có thể khác phần quy ước trên nhãn. Cần đối chiếu cùng đơn vị trước khi tính năng lượng.",
+      "example": "Một chai có hai phần ghi trên nhãn nhưng khách uống hết trong một lần.",
+      "aliases": [
+        "kích thước khẩu phần"
+      ]
     },
+    {
+      "en": "Self-monitoring",
+      "vi": "Tự theo dõi hành vi",
+      "def": "Người tập chủ động ghi lại hành động và bối cảnh để tìm điểm dễ thay đổi. Cần chọn mức chi tiết vừa đủ và tránh tạo áp lực quanh ăn uống.",
+      "example": "Khách chỉ đánh dấu có ăn bữa đã chuẩn bị vào ngày làm ca hay không.",
+      "aliases": [
+        "tự theo dõi hành vi"
+      ]
+    },
+    {
+      "en": "Outcome goal",
+      "vi": "Mục tiêu kết quả",
+      "def": "Thay đổi cuối cùng khách muốn đạt, thường phụ thuộc nhiều yếu tố ngoài hành động từng ngày. Nên ghép với một hành vi có thể thực hiện và ghi lại.",
+      "example": "Khách muốn đi hết tuyến đường cùng gia đình mà không phải dừng giữa chừng.",
+      "aliases": [
+        "mục tiêu kết quả"
+      ]
+    },
+    {
+      "en": "Action planning",
+      "vi": "Lập kế hoạch hành động",
+      "def": "Xác định trước khi nào, ở đâu và làm việc gì để biến ý định thành hoạt động quan sát được. Một phương án thay thế giúp xử lý trở ngại dự đoán được.",
+      "example": "Khách chuẩn bị giày ở văn phòng và đi ngay sau khi dọn bữa trưa.",
+      "aliases": [
+        "lập kế hoạch hành động"
+      ]
+    },
+    {
+      "en": "Maintenance calories",
+      "vi": "Năng lượng duy trì cân nặng",
+      "def": "Lượng năng lượng nạp trung bình tương ứng với mức tiêu hao trong một giai đoạn cân tương đối ổn định. Con số này thay đổi khi hoạt động và khối lượng cơ thể thay đổi.",
+      "example": "Mức 2.450 kcal của Minh chỉ là giả thuyết cần đối chiếu với nhật ký.",
+      "aliases": [
+        "mức duy trì"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Với Minh (82 kg, TDEE ước 2.450), đặt calo + protein hợp lý theo các bài đã học?',
-      choices: [
-        '1.200 kcal, protein 60 g cho giảm nhanh',
-        '~2.050–2.100 kcal (deficit 15%) + protein ~148 g (1,8 g/kg)',
-        '3.000 kcal, ăn thoải mái rồi tập nhiều bù',
-        'Chỉ whey mỗi ngày',
-      ],
-      answer: 1,
-      explain:
-        'Deficit vừa giữ adherence + sức mạnh; protein 1,6–2,2 g/kg (E3) là chốt giữ cơ — con số của ca này rơi vào 1,8 g/kg.',
-    },
-    {
-      q: 'Tại sao NEAT (bước chân) được xếp TRƯỚC buổi Zone 2 trong kế hoạch cardio?',
-      choices: [
-        'Vì đi bộ hay hơn chạy',
-        'Chi phí hồi phục gần zero, dễ bám theo lịch văn phòng — và NEAT rơi âm thầm là lý do deficit "tự biến mất" (bài Năng lượng)',
-        'Vì Zone 2 vô dụng',
-        'Vì máy chạy hư',
-      ],
-      answer: 1,
-      explain:
-        '8.000 bước xây nền đóng cửa calo mà không tranh ngân sách phục hồi với 3 buổi tạ; Zone 2 thêm sau khi thói quen ổn.',
-    },
-    {
-      q: 'Chủ nhật tuần 4: MA7 chỉ giảm 0,3 kg trong 3 tuần. Hành động đúng?',
-      choices: [
-        'Cắt còn 1.400 kcal ngay',
-        'Đúng MỘT thay đổi: −200–300 kcal HOẶC +2.000–3.000 bước, rồi chờ 2 tuần dữ liệu tiếp',
-        'Bỏ luôn giảm mỡ',
-        'Thêm 3 buổi HIIT mỗi ngày',
-      ],
-      answer: 1,
-      explain:
-        'Mỗi lần đổi một biến số thì tín hiệu sau đó đọc được nguyên nhân — cắt mạnh đột ngột thường làm NEAT rơi tiếp, phản tác dụng.',
-    },
-    {
-      q: '"Hai lon bia thứ Sáu" của Minh xử lý thế nào cho adherence?',
-      choices: [
-        'Cấm tuyệt đối vì bia có calo',
-        'Tính vào tuần (~300 kcal, bỏ món phụ hôm đó) — giữ đời sống xã hội của khách, thứ từng làm anh bỏ tập',
-        'Uống bù bằng chạy 10 km',
-        'Đổi sang 6 lon light',
-      ],
-      answer: 1,
-      explain:
-        'Kế hoạch thắng là kế hoạch khách sống được cùng: tính toán thay vì cấm đoán — chi tiết nhỏ này giữ được cả 12 tuần.',
-    },
-    {
-      q: 'Bằng chứng nào ở tuần 8 trả lời câu "giảm mỡ có mất sức không"?',
-      choices: [
-        'Cân giảm là đủ',
-        'Push-up 6→12 + plank 32→60s + rep tạ giữ/tăng cùng vòng bụng giảm',
-        'Ảnh mạng xã hội đẹp',
-        'Số buổi bỏ tập',
-      ],
-      answer: 1,
-      explain:
-        'Bộ ba rep-tạ/battery/vòng bụng là test giữ sức mạnh (E7: protein + tạ + tốc độ chậm) — mạnh hơn mọi lời hứa.',
-    },
+      "file": "case-2-1-quyet-dinh.svg",
+      "caption": "Đọc từ trên xuống: chọn cách ghi bữa trưa → giữ hai buổi trọng tâm → so lực cùng mức tạ → đọc cân cùng vòng eo. Cột phải là ba mục cần đối chiếu.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: ['quadriceps', 'pectoralis-major', 'latissimus-dorsi'],
-    exercises: ['leg-press', 'machine-chest-press', 'seated-cable-row', 'push-up', 'romanian-deadlift'],
-    calculators: ['bmr', 'tdee', 'calories', 'macro', 'hr-zones', 'one-rm'],
-    conditions: [],
-    evidence: ['E1', 'E2', 'E3', 'E4', 'E7'],
+  "quiz": [
+    {
+      "q": "Minh nhẹ hơn và chống đẩy thêm hai lần, đã chứng minh giữ nguyên sức mạnh tuyệt đối chưa?",
+      "choices": [
+        "Chắc chắn tăng sức gấp đôi",
+        "Chỉ cần cân nặng để kết luận",
+        "Cần thử tạ tối đa ngay hôm đó",
+        "Cần so thêm bài dùng cùng tải ngoài và cùng kỹ thuật"
+      ],
+      "answer": 3,
+      "explain": "Khối lượng phải đẩy khi chống đẩy đã đổi. So thêm bài máy giúp tách ảnh hưởng của giảm cân khỏi khả năng tạo lực."
+    },
+    {
+      "q": "“Sau bữa mặn, máy ước tính khối nạc của Minh khác hôm trước.” Khái niệm nào sát nhất với ví dụ này?",
+      "choices": [
+        "Tiêu hao do hoạt động ngoài buổi tập",
+        "Sức mạnh tương đối",
+        "Khối nạc",
+        "Thâm hụt năng lượng"
+      ],
+      "answer": 2,
+      "explain": "Phần khối lượng ngoài mỡ theo cách phân chia thường dùng, gồm nước và nhiều mô khác ngoài cơ. Thay đổi số đo này không tương đương thay đổi riêng mô cơ."
+    },
+    {
+      "q": "Từ dữ kiện “cân tăng sau một tối ăn mặn”, cách diễn giải nào phù hợp nhất?",
+      "choices": [
+        "Đã biết chính xác mức tiêu hao hôm qua",
+        "Một lần cân còn chịu ảnh hưởng của nước và thời điểm ăn",
+        "Toàn bộ phần tăng là mỡ",
+        "Bữa đó đã xóa mọi tiến bộ tháng trước"
+      ],
+      "answer": 1,
+      "explain": "Một lần cân còn chịu ảnh hưởng của nước và thời điểm ăn. Cân buổi sáng sau bữa nhiều muối không tách riêng lượng mỡ khỏi nước và thức ăn còn trong đường tiêu hóa."
+    },
+    {
+      "q": "Tình huống nào minh họa rõ nhất cho kích thước khẩu phần?",
+      "choices": [
+        "Một chai có hai phần ghi trên nhãn nhưng khách uống hết trong một lần.",
+        "Khách chỉ đánh dấu có ăn bữa đã chuẩn bị vào ngày làm ca hay không.",
+        "Khách muốn đi hết tuyến đường cùng gia đình mà không phải dừng giữa chừng.",
+        "Khách chuẩn bị giày ở văn phòng và đi ngay sau khi dọn bữa trưa."
+      ],
+      "answer": 0,
+      "explain": "Lượng đồ ăn hoặc thức uống thực sự dùng trong một lần, có thể khác phần quy ước trên nhãn. Cần đối chiếu cùng đơn vị trước khi tính năng lượng."
+    },
+    {
+      "q": "Một đồng nghiệp hỏi cách hiểu “Non-exercise activity thermogenesis” (tiêu hao do hoạt động ngoài buổi tập). Bạn chọn giải thích nào?",
+      "choices": [
+        "Năng lượng nạp trung bình thấp hơn tiêu hao trong một khoảng thời gian.",
+        "Khả năng tạo lực xét theo kích thước hoặc khối lượng cơ thể.",
+        "Phần khối lượng ngoài mỡ theo cách phân chia thường dùng, gồm nước và nhiều mô khác ngoài cơ.",
+        "Năng lượng dành cho đi lại, đứng và các hoạt động đời thường ngoài tập có chủ đích."
+      ],
+      "answer": 3,
+      "explain": "Năng lượng dành cho đi lại, đứng và các hoạt động đời thường ngoài tập có chủ đích. Mức này có thể thay đổi khi lịch làm việc hoặc mệt mỏi thay đổi. Minh đổi từ đi lấy cơm sang đặt giao tận bàn trong tuần chạy dự án."
+    }
+  ],
+  "related": {
+    "muscles": [
+      "quadriceps",
+      "pectoralis-major",
+      "latissimus-dorsi"
+    ],
+    "exercises": [
+      "leg-press",
+      "machine-chest-press",
+      "seated-cable-row",
+      "push-up",
+      "romanian-deadlift"
+    ],
+    "calculators": [
+      "bmr",
+      "tdee",
+      "calories",
+      "macro",
+      "hr-zones",
+      "one-rm"
+    ],
+    "conditions": [],
+    "evidence": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E7"
+    ]
   },
-  sources: [
+  "sources": [
     {
-      label: 'Helms et al. 2014 — Fat loss prescription (E7, đã kiểm chứng)',
-      url: 'https://doi.org/10.1186/1550-2783-11-20',
-      license: 'CC BY 4.0',
+      "label": "NHS — Thói quen hỗ trợ giảm cân",
+      "url": "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/tips-to-help-you-lose-weight/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'Morton et al. 2018 — Protein (E3, đã kiểm chứng)',
-      url: 'https://doi.org/10.1136/bjsports-2017-097608',
-      license: 'CC BY 4.0',
+      "label": "Morton và cộng sự — Tổng quan về đạm và thích nghi với tập kháng lực",
+      "url": "https://doi.org/10.1136/bjsports-2017-097608",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'WHO — Guidelines on physical activity (2020, URL đã kiểm chứng)',
-      url: 'https://www.who.int/publications/i/item/9789240015128',
-      license: 'cite-only',
+      "label": "Tổng quan các tổng quan — Biến số tập kháng lực ở người trưởng thành khỏe mạnh",
+      "url": "https://doi.org/10.1016/j.jshs.2023.06.005",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
+    {
+      "label": "NHS — Hướng dẫn vận động cho người trưởng thành",
+      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "NHS — Hướng dẫn phối hợp nhóm thực phẩm Eatwell",
+      "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "NHS — Nhận biết rối loạn ăn uống",
+      "url": "https://www.nhs.uk/conditions/eating-disorders/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "NHS — Đau ngực và cấp cứu",
+      "url": "https://www.nhs.uk/conditions/chest-pain/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    }
   ],
+  "safetyBox": "Ngừng buổi tập nếu choáng, đau ngực hoặc khó thở khác thường; triệu chứng nặng cần cấp cứu. Nếu Minh mệt dai dẳng, sụt cân nhanh ngoài dự kiến, ám ảnh cân hoặc thường xuyên nhịn ăn bù, dừng mục tiêu cắt giảm và giới thiệu bác sĩ hoặc chuyên gia dinh dưỡng. Bệnh thận cần tư vấn riêng về đạm."
 };

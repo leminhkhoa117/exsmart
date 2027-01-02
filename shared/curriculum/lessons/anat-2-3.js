@@ -1,195 +1,240 @@
-/**
- * Cơ vai và rotator cuff.
- *
- * Nguồn: Gray's Anatomy (public domain), OpenStax A&P (cite-only),
- * health conditions `shoulder_pain` của Exsmart.
- */
 export default {
-  slug: 'anat-2-3',
-  module: 'anat',
+  slug: "anat-2-3",
+  module: "anat",
   chapter: 2,
-  chapterTitle: 'Hệ cơ theo vùng',
+  chapterTitle: "Hệ cơ theo vùng",
   order: 3,
-  title: 'Cơ vai và rotator cuff',
-  subtitle:
-    'Deltoid ba bó, bốn cơ chỏm xoay giữ chỏm khớp — vì sao vai là khớp linh hoạt nhất và cũng dễ tổn thương nhất.',
-  minutes: 12,
+  title: "Cơ delta và chóp xoay khi nâng cánh tay",
+  subtitle: "Tìm hiểu cách cơ delta và bốn cơ chóp xoay phối hợp với bả vai, rồi thử thay hướng lực mà không suy diễn nguyên nhân đau từ một góc nâng.",
+  minutes: 17,
   objectives: [
-    'Gọi tên 3 bó của deltoid và hành động khớp tương ứng của mỗi bó.',
-    'Liệt kê 4 cơ rotator cuff (SITS) và vai trò "giữ chỏm xương cánh tay vào ổ khớp" của chúng.',
-    'Giải thích vì sao khớp vai đánh đổi độ ổn định để lấy tầm vận động — và hệ quả khi tập overhead.',
-    'Chọn và điều chỉnh bài tập an toàn cho khách có tiền sử đau vai.',
+    "Giải thích vai trò của khớp ổ chảo–cánh tay và cơ delta trong tình huống của bài.",
+    "Dùng đúng hai thuật ngữ: chóp xoay và cơ trên gai.",
+    "Liên hệ cơ dưới gai và cơ tròn bé với cơ dưới vai qua một ví dụ cụ thể.",
+    "Nêu ý nghĩa thực hành của nhịp bả vai–cánh tay và mặt phẳng bả vai.",
+    "Thiết kế phép so sánh để so sánh hai hướng nâng tay."
   ],
   sections: [
     {
-      heading: 'Deltoid: động cơ chính của vai',
-      body: `Cơ delta (deltoid) bao quanh khớp vai như một cái khiên, chia làm **3 bó** theo ba hướng sợi:
-
-- **Bó trước (anterior)**: gấp vai (đưa tay ra trước lên) và khép-vào theo phương ngang — làm việc nhiều trong bench press, đẩy ngực nghiêng.
-- **Bó giữa (middle)**: khép-ra (abduction) — "đặc sản" của lateral raise.
-- **Bó sau (posterior)**: duỗi vai và khép-ra theo phương ngang (đưa tay ra sau, kéo) — hoạt động trong face pull, rear delt fly, và các động tác rowing.
-
-Với PT, ba bó này giải thích vì sao "vai to" cần nhiều hơn một bài: đẩy overhead thiên bó trước, lateral raise thiên bó giữa, kéo/row thiên bó sau. Lịch tập lệch hẳn về đẩy (press-heavy) mà thiếu kéo thường tạo khách "bó trước căng, bó sau yếu" — một trong những mẫu tư thế phổ biến nhất phòng gym.`,
-      image: 'anat-2-3-deltoid.png',
+      heading: "Vai bắt đầu từ một ổ khớp nông",
+      body: "Khách nâng tay sang bên dễ hơn khi cánh tay hơi chếch ra trước. Hướng nâng thay đổi quan hệ giữa nhiều cấu trúc và cảm giác không định vị được mô.\n\nĐặt một quả bóng vào lòng bàn tay hơi khum. Bạn có thể đổi hướng bàn tay dưới bóng và cũng có thể xoay bóng trên lòng bàn tay. Tương tự, khi với tới kệ, cả xương cánh tay lẫn xương mang ổ khớp đều di chuyển. Chỉ đo độ cao bàn tay sẽ bỏ qua sự phân chia này.\n\n**Glenohumeral joint (khớp ổ chảo–cánh tay)**. Khớp cầu giữa chỏm xương cánh tay và ổ chảo thuộc bả vai. Ổ nông cho phép vận động nhiều hướng và cần sự hỗ trợ của bao khớp cùng cơ. Khi đưa khuỷu ra xa sườn, một phần chuyển động diễn ra ở khớp này.\n\n**Deltoid (cơ delta)**. Cơ bao ngoài vai với các bó trước, giữa và sau. Phần giữa góp lực dạng vai, phần trước hỗ trợ gấp và phần sau hỗ trợ duỗi vai. Đưa tạ từ cạnh đùi sang bên huy động phần giữa cơ delta.\n\nĐổi từ tay gần thẳng sang khuỷu gập giúp đưa tạ lại gần vai. Cách này có thể giảm mômen ngoài trong khi khách vẫn tập đưa khuỷu sang bên tới độ cao đã chọn.",
+      image: "anat-2-3-deltoid.png"
     },
     {
-      heading: 'Rotator cuff: bốn "người gác cổng"',
-      body: `Chỏm xương cánh tay (head of humerus) nằm trong một ổ khớp rất nông — người ta ví như quả bóng tenis đặt trên một cái đĩa lệch. Bốn cơ nhỏ giữ nó không rơi khỏi "đĩa" đó, gọi chung là **rotator cuff (chỏm xoay)**, nhớ theo bộ tứ **SITS**:
-
-- **S**upraspinatus (trên gai): giúp khép-ra tay ở góc đầu và **nén chỏm vào ổ khớp** trong mọi động tác nâng tay.
-- **I**nfraspinatus (dưới gai): xoay ngoài vai (external rotation).
-- **T**eres minor (cơ tròn bé): xoay ngoài và khép-vào nhẹ.
-- **S**ubscapularis (dưới bả vai): xoay trong vai (internal rotation).
-
-Điểm mấu chốt PT cần nhớ: rotator cuff **không sinh ra lực lớn** — nó ổn định. Khi khách đẩy tạ trên đầu, cả bốn cơ phải "siết" đúng nhịp để chỏm không cọ xát vào vòm vai. Đó là lý do tập overhead với tạ quá nặng + kỹ thuật xấu là kịch bản chấn thương vai kinh điển.`,
+      heading: "Bốn đường kéo cùng kiểm soát một chỏm xương",
+      body: "Lực của cơ lớn có thể vừa xoay vừa làm chỏm có xu hướng dịch trên mặt ổ. Các cơ nhỏ bám sát khớp góp thành phần ép chỏm về ổ và điều chỉnh hướng quay. Vì thế một cơ vẫn có thể rất quan trọng dù động tác quan sát được không trùng với hướng kéo riêng của nó.\n\n**Rotator cuff (chóp xoay)**. Nhóm bốn cơ cùng gân bao quanh một phần khớp vai. Chúng phối hợp giữ chỏm tương đối ổn định và góp phần xoay hoặc nâng cánh tay. Khi giữ tay trên cao, các cơ chóp xoay vẫn tham gia điều khiển khớp.\n\n**Supraspinatus (cơ trên gai)**. Cơ đi từ hố trên gai bả vai đến củ lớn xương cánh tay. Nó hỗ trợ dạng vai và góp lực hướng chỏm vào ổ trong khi nâng. Cơ trên gai có thể phối hợp với delta ngay khi bắt đầu nâng nhẹ sang bên.\n\nĐừng chia cứng đường nâng thành đoạn đầu chỉ do cơ trên gai và đoạn tiếp chỉ do delta. Nhiều cơ cùng tạo lực, còn tỷ lệ đóng góp thay đổi dọc đường đi."
     },
     {
-      heading: 'Vì sao vai dễ "impingement"',      body: `Khớp vai (glenohumeral) là khớp có **tầm vận động lớn nhất cơ thể**, đổi lại bằng một ổ khớp rất nông và hệ dây chằng khá lỏng. Giữa chỏm xương và vòm xương (mỏm cùng vai — acromion) có một khoảng hẹp mà gân supraspinatus và túi hoạt dịch phải chui qua.
-
-**Impingement (chèn ép)** xảy ra khi khoảng hẹp đó bị "đè bẹp" lặp lại: nâng tay quá đầu kèm xoay trong, đẩy overhead lệch trục, hoặc tư thế vai bị kéo trước (anterior tilt) làm gân cọ xát vào xương. Dấu hiệu thường gặp: đau khi nâng tay ngang 60–120 độ, khó mặc áo, đau khi nằm đè lên vai.
-
-PT không chẩn đoán — nhưng nhận ra mẫu chuyển động nguy cơ này giúp bạn chọn bài an toàn hơn: đổi thanh tạ đòn sang **tay cầm trung tính (neutral grip)**, đẩy **landmine press** thay overhead thẳng, thêm **face pull** để cân bằng kéo–đẩy.`,
+      heading: "Ba cơ còn lại: dùng khuỷu làm mốc",
+      body: "Gấp khuỷu và đặt một khăn mềm giữa cánh tay với sườn. Khi cẳng tay quét ra ngoài mà khăn không rơi, phần lớn chuyển động mong muốn là xoay ngoài ở vai. Nếu chỉ lật lòng bàn tay, bạn đã thay đổi cẳng tay mà xương cánh tay có thể hầu như đứng yên.\n\n**Infraspinatus and teres minor (cơ dưới gai và cơ tròn bé)**. Hai cơ ở mặt sau bả vai có gân bám vào củ lớn xương cánh tay. Cả hai tham gia xoay ngoài và kiểm soát chỏm. Khi kéo dây nhẹ để đưa bàn tay ra ngoài, hai cơ này góp lực.\n\n**Subscapularis (cơ dưới vai)**. Cơ ở mặt trước bả vai chạy tới củ bé xương cánh tay. Vị trí phía trước giúp nó tạo xoay trong và hỗ trợ ổn định khớp. Kéo tay cầm từ bên ngoài về gần bụng có thể tạo yêu cầu xoay trong.\n\nKhi thử dây, kiểm tra hướng kéo trước. Dây phải có xu hướng kéo bàn tay trở vào nếu muốn tạo sức cản cho xoay ngoài. Đứng nhầm phía có thể biến dây thành lực trợ giúp."
     },
     {
-      heading: 'Điều chỉnh cho khách đau vai',
-      body: `Quy tắc thực hành khi khách có tiền sử đau vai (kèm quy tắc an toàn đã có trong Exsmart khi lập giáo án):
-
-1. **Giữ cẳng tay trung tính hoặc hơi xoay trong** khi đẩy — giảm xoay ngoài tại vị trí vòm vai thấp.
-2. Ưu tiên bài đẩy có tựa (máy, ghế) trong giai đoạn còn đau; tạ tự do khi đã ổn định.
-3. Không bỏ qua bó sau: 2–3 bài kéo mỗi tuần (face pull, rear delt fly, row).
-4. Vẫn giữ tập kháng lực cho vùng khác — "đau vai" không có nghĩa "nghỉ toàn thân".
-5. Đau tăng khi tập hoặc đau về đêm kéo dài → dừng tăng tải và hướng khách đi bác sĩ/physio.`,
+      heading: "Bả vai có được phép đi lên không?",
+      body: "Khi đưa cánh tay qua đầu, bả vai phải đổi hướng để ổ chảo đi cùng cánh tay. Một phần nâng đai vai có thể hoàn toàn phù hợp. Điều đáng hỏi là khách có đang nhún cả thân để hoàn thành một lần quá nặng hay đang phối hợp các đoạn một cách có kiểm soát.\n\n**Scapulohumeral rhythm (nhịp bả vai–cánh tay)**. Sự phối hợp giữa vận động bả vai trên lồng ngực và cánh tay so với ổ chảo. Tỷ lệ đóng góp có thể thay đổi theo đoạn đường nâng và nhiệm vụ. Hai người cùng chạm kệ có thể bắt đầu xoay bả ở thời điểm khác nhau.\n\n**Scapular plane (mặt phẳng bả vai)**. Mặt phẳng định hướng theo vị trí bả vai trên thành ngực. Khi đứng tự nhiên, hướng này thường chếch trước so với đường dang ngang thuần túy. Bạn có thể thử cho khách nâng tay hơi chếch ra trước để so cảm giác.\n\nĐường nâng dễ chịu là thông tin để chọn biến thể. Dùng nó để chẩn đoán một gân cụ thể bị kẹt sẽ bỏ qua ảnh hưởng của tải, tốc độ, lịch sử vận động và khả năng kiểm soát.\n\nMột người có thể thích đưa tay chếch trước vì đường này dễ giữ thăng bằng hoặc dễ kiểm soát tạ hơn. Người khác lại thích đường gần ngang. Khi cả hai đều dễ chịu, quyết định nằm ở nhiệm vụ cần luyện, chẳng hạn với vật trên kệ hay đưa tay ngang để đón bóng."
     },
+    {
+      heading: "Đổi đường kéo của dây để học xoay ngoài",
+      body: "Kẹp nhẹ khăn ở sườn phải và gấp khuỷu phải để cẳng tay hướng ra trước. Khi điểm neo ở bên trái ngang tầm khuỷu, dây kéo bàn tay phải vào phía bụng. Để đưa tay ra ngoài, khách phải tạo mômen xoay ngoài ở vai. Đặt điểm neo ở phía phải có thể biến cùng đường tay đi ra ngoài thành pha được lực dây hỗ trợ.\n\nMột lỗi khó thấy là khuỷu trôi khỏi sườn rồi cả cánh tay di chuyển sang bên. Đầu tay vẫn mở ra nhưng bây giờ có thêm dạng vai. Chiếc khăn có thể rơi và cho khách phản hồi ngay. Nếu họ ép khăn quá mạnh, bỏ khăn và chỉ yêu cầu nhìn xem khoảng cách khuỷu tới thân có đổi nhiều không. Mục tiêu là làm rõ trục quay chứ không tập kẹp khăn.\n\nTiếp theo thử đưa tay trở lại chậm. Dây đang kéo theo hướng xoay trong, nên nhóm xoay ngoài vẫn có thể hoạt động để hãm. Ghi rõ pha nào dễ mất kiểm soát. Nếu chỉ đoạn cuối bị kéo giật, giảm lực dây hoặc rút ngắn cung tập trước khi thêm lần. Phép thử này giúp dạy cách chống lực từ một hướng cụ thể; nó không phân biệt được sức riêng của cơ dưới gai với cơ tròn bé."
+    },
+    {
+      heading: "Xử lý một lời kể “vai bị kẹt”",
+      body: "Khách dùng từ “kẹt” có thể đang nói về cảm giác căng, một tiếng lục cục, đau hoặc thực sự không thể tiếp tục nâng. Hỏi họ mô tả điều xảy ra ở lần gần nhất, có sự cố va đập hay không và sau khi hạ tay cảm giác còn kéo dài không. Không yêu cầu họ cố đi qua một điểm đau nhiều lần chỉ để bạn quay được hình rõ.\n\nNếu không có chấn thương mới hay dấu hiệu cần đánh giá khẩn và khách vẫn nâng tay thoải mái ở tầm thấp, có thể chọn nhiệm vụ khác trong tầm ấy. Ví dụ thay việc đặt vật lên kệ trên đầu bằng đưa tay tới mốc ngang ngực. So sánh cảm giác khi giữ vật gần thân với khi đưa xa. Nếu tư thế gần dễ chịu, bạn đã có một cách giảm yêu cầu trong sinh hoạt, chưa có chẩn đoán về cấu trúc dưới mỏm cùng vai.\n\nKhi ghi nhận, mô tả bên, hướng, độ cao tương đối và mức ảnh hưởng tới sinh hoạt như mặc áo hoặc lấy đồ. Đau tăng dần, yếu mới xuất hiện hoặc khó sử dụng tay là lý do hướng khách đi khám. Hình giải phẫu giải thích vì sao nhiều mô cùng tham gia lúc nâng tay; nó không thể chỉ ra mô nào đang gây triệu chứng của một người cụ thể."
+    }
   ],
-  applyBox: `**Gian tập thực hành — đánh giá nhanh động tác overhead của khách:**
-- Đứng nghiêng quan sát: khi khách đẩy overhead, xương sườn có bùng ra trước không (rib flare)? Nếu có → core chưa khóa, trước tiên fix brace + giảm tầm nâng xuống 80–90%.
-- Nghe tiếng "cọ xát" hoặc thấy khách né nâng tay ngang → thay bằng landmine press 2 tuần, thêm face pull 3 set × 15.
-- Chương trình cân bằng tối thiểu: số set kéo ≥ 2/3 số set đẩy mỗi tuần cho khách văn phòng ngồi nhiều.
-- Dùng nút "Xem trong 3D" bên dưới để chỉ cho khách vị trí deltoid/rotator cuff — khách hiểu nhanh hơn khi thấy hình.`,
-  safetyBox:
-    'Bài học nói về giải phẫu, không phải chẩn đoán. Đau vai kèm tê tay, yếu rõ rệt (không nâng được tay ngang), đau về đêm không giảm sau 2–4 tuần hoặc có chấn thương mạnh (té chống tay) cần được bác sĩ/physio thăm khám trước khi tiếp tục tải.',
+  applyBox: "**So sánh hai hướng nâng tay**\n\n1. **Chuẩn bị lượt thử.** Chọn hai hướng nâng trong tầm khách thấy bình thường, không thử gây lại đau. Giữ nguyên khuỷu và nhìn mốc cao nhất khách đạt khi thân còn thẳng. Nếu cả hai hướng đều khó chịu, bỏ lượt nâng và chọn nhiệm vụ khác.\n2. **Quan sát.** Thử nâng tay không tạ theo hướng hơi chếch về trước. Câu hỏi cần trả lời là: tay lên đến đâu trước khi thân nghiêng theo? Cho khách nghỉ giữa hai lượt. Nếu phải thay cả tải lẫn tư thế để thực hiện thoải mái, ghi rõ hai thay đổi để tránh quy kết kết quả cho riêng một yếu tố.\n3. **Trao đổi với khách.** “Em chọn đường nâng dễ chịu, không cần chạm đích bằng mọi giá.” Hỏi khách điều gì dễ hơn, điều gì khó hơn. Dùng một câu mô tả kết quả có kèm điều kiện để người hướng dẫn khác tái hiện được lượt thử ở buổi sau.",
+  safetyBox: "Sau một sự cố, hãy dừng bài nếu khách đau tăng, sưng nhiều hoặc khó sử dụng chi. Nếu khớp biến dạng, đầu chi lạnh, đổi màu hay mất cảm giác, cần chăm sóc cấp cứu. Đỡ chi ở tư thế dễ chịu, không tự nắn chỉnh hoặc cho khách nâng lại để tìm góc gây đau.",
   terms: [
     {
-      en: 'Deltoid',
-      vi: 'Cơ delta',
-      def: 'Cơ bao quanh vai chia 3 bó: trước (gấp vai), giữa (khép-ra), sau (duỗi và khép-ra ngang).',
+      en: "Glenohumeral joint",
+      vi: "Khớp ổ chảo–cánh tay",
+      def: "Khớp cầu giữa chỏm xương cánh tay và ổ chảo thuộc bả vai. Ổ nông cho phép vận động nhiều hướng và cần sự hỗ trợ của bao khớp cùng cơ.",
+      example: "Khi đưa khuỷu ra xa sườn, một phần chuyển động diễn ra ở khớp này.",
+      aliases: [
+        "khớp ổ chảo–cánh tay"
+      ]
     },
     {
-      en: 'Rotator cuff (SITS)',
-      vi: 'Chỏm xoay',
-      def: 'Bốn cơ supraspinatus, infraspinatus, teres minor, subscapularis giữ chỏm xương cánh tay ổn định trong ổ khớp.',
+      en: "Deltoid",
+      vi: "Cơ delta",
+      def: "Cơ bao ngoài vai với các bó trước, giữa và sau. Phần giữa góp lực dạng vai, phần trước hỗ trợ gấp và phần sau hỗ trợ duỗi vai.",
+      example: "Đưa tạ từ cạnh đùi sang bên huy động phần giữa cơ delta.",
+      aliases: [
+        "cơ delta"
+      ]
     },
     {
-      en: 'Impingement',
-      vi: 'Chèn ép vai',
-      def: 'Gân supraspinatus/túi hoạt dịch bị đè giữa chỏm xương và vòm vai khi nâng tay lặp lại; đau điển hình 60–120 độ.',
+      en: "Rotator cuff",
+      vi: "Chóp xoay",
+      def: "Nhóm bốn cơ cùng gân bao quanh một phần khớp vai. Chúng phối hợp giữ chỏm tương đối ổn định và góp phần xoay hoặc nâng cánh tay.",
+      example: "Khi giữ tay trên cao, các cơ chóp xoay vẫn tham gia điều khiển khớp.",
+      aliases: [
+        "chóp xoay"
+      ]
     },
     {
-      en: 'Glenohumeral joint',
-      vi: 'Khớp vai chính',
-      def: 'Khớp cầu giữa chỏm xương cánh tay và ổ vai rất nông — linh hoạt nhất nhưng kém ổn định nhất cơ thể.',
+      en: "Supraspinatus",
+      vi: "Cơ trên gai",
+      def: "Cơ đi từ hố trên gai bả vai đến củ lớn xương cánh tay. Nó hỗ trợ dạng vai và góp lực hướng chỏm vào ổ trong khi nâng.",
+      example: "Cơ trên gai có thể phối hợp với delta ngay khi bắt đầu nâng nhẹ sang bên.",
+      aliases: [
+        "cơ trên gai"
+      ]
     },
     {
-      en: 'Neutral grip',
-      vi: 'Tay cầm trung tính',
-      def: 'Bàn tay quay vào giữa (lòng bàn tay đối diện nhau) — giảm xoay ngoài vai và áp lực lên vòm khi đẩy.',
+      en: "Infraspinatus and teres minor",
+      vi: "Cơ dưới gai và cơ tròn bé",
+      def: "Hai cơ ở mặt sau bả vai có gân bám vào củ lớn xương cánh tay. Cả hai tham gia xoay ngoài và kiểm soát chỏm.",
+      example: "Khi kéo dây nhẹ để đưa bàn tay ra ngoài, hai cơ này góp lực.",
+      aliases: [
+        "cơ dưới gai và cơ tròn bé"
+      ]
     },
     {
-      en: 'Scapulohumeral rhythm',
-      vi: 'Nhịp bả vai–cánh tay',
-      def: 'Sự phối hợp giữa khớp vai và xương bả vai khi nâng tay; mất nhịp này là nguồn đau vai thường gặp.',
+      en: "Subscapularis",
+      vi: "Cơ dưới vai",
+      def: "Cơ ở mặt trước bả vai chạy tới củ bé xương cánh tay. Vị trí phía trước giúp nó tạo xoay trong và hỗ trợ ổn định khớp.",
+      example: "Kéo tay cầm từ bên ngoài về gần bụng có thể tạo yêu cầu xoay trong.",
+      aliases: [
+        "cơ dưới vai"
+      ]
     },
+    {
+      en: "Scapulohumeral rhythm",
+      vi: "Nhịp bả vai–cánh tay",
+      def: "Sự phối hợp giữa vận động bả vai trên lồng ngực và cánh tay so với ổ chảo. Tỷ lệ đóng góp có thể thay đổi theo đoạn đường nâng và nhiệm vụ.",
+      example: "Hai người cùng chạm kệ có thể bắt đầu xoay bả ở thời điểm khác nhau.",
+      aliases: [
+        "nhịp bả vai–cánh tay"
+      ]
+    },
+    {
+      en: "Scapular plane",
+      vi: "Mặt phẳng bả vai",
+      def: "Mặt phẳng định hướng theo vị trí bả vai trên thành ngực. Khi đứng tự nhiên, hướng này thường chếch trước so với đường dang ngang thuần túy.",
+      example: "Bạn có thể thử cho khách nâng tay hơi chếch ra trước để so cảm giác.",
+      aliases: [
+        "mặt phẳng bả vai"
+      ]
+    }
   ],
   images: [
     {
-      file: 'anat-2-3-deltoid.png',
-      caption: 'Cơ vùng mặt sau vai và cơ tam đầu cánh tay (bản khắc Gray\u2019s Anatomy, Plate 412).',
+      file: "anat-2-3-deltoid.png",
+      caption: "Cơ vùng mặt sau vai và cơ tam đầu cánh tay (bản khắc Gray’s Anatomy, Plate 412).",
       source: "Gray's Anatomy / Wikimedia Commons",
-      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gray412.png',
-      license: 'Public domain',
-    },
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Gray412.png",
+      license: "Public domain"
+    }
   ],
   quiz: [
     {
-      q: 'Bó giữa (middle deltoid) chịu trách nhiệm chính cho hành động khớp nào?',
-      choices: ['Gấp vai ra trước', 'Khép-ra (abduction) vai', 'Xoay trong vai', 'Duỗi khuỷu'],
+      q: "Khuỷu phải sát sườn, dây kéo bàn tay vào bụng. Cặp cơ nào giúp kéo ra ngoài?",
+      choices: [
+        "Dưới vai và ngực lớn",
+        "Dưới gai và tròn bé",
+        "Ngực bé và cơ trám",
+        "Nhị đầu và tam đầu"
+      ],
       answer: 1,
-      explain:
-        'Bó giữa delta là động lực chính khi khép-ra tay ngang — lý do lateral raise nhắm vào bó này.',
+      explain: "Hai cơ phía sau chóp xoay có thể tạo xoay ngoài. Cơ dưới vai góp phần xoay trong, cùng hướng lực dây trong tình huống này."
     },
     {
-      q: 'Cơ nào trong rotator cuff chủ yếu làm xoay TRONG vai (internal rotation)?',
-      choices: ['Supraspinatus', 'Infraspinatus', 'Subscapularis', 'Teres minor'],
+      q: "“Cơ đi từ hố trên gai bả vai đến củ lớn xương cánh tay.” Mô tả này ứng với thuật ngữ nào?",
+      choices: [
+        "Cơ dưới gai và cơ tròn bé",
+        "Cơ dưới vai",
+        "Cơ trên gai",
+        "Khớp ổ chảo–cánh tay"
+      ],
       answer: 2,
-      explain:
-        'Subscapularis nằm trước khớp vai và là cơ xoay trong duy nhất của chỏm xoay; ba cơ còn lại thiên xoay ngoài/trợ khép-ra.',
+      explain: "Nó hỗ trợ dạng vai và góp lực hướng chỏm vào ổ trong khi nâng. Cơ trên gai có thể phối hợp với delta ngay khi bắt đầu nâng nhẹ sang bên."
     },
     {
-      q: 'Vì sao vai dễ bị chấn thương hơn so với hông?',
-      choices: [
-        'Rotator cuff quá mạnh nên kéo lệch xương',
-        'Ổ khớp nông và dây chằng lỏng — đổi ổn định lấy tầm vận động',
-        'Không có sụn khớp',
-        'Deltoid yếu hơn mọi cơ chi dưới',
-      ],
-      answer: 1,
-      explain:
-        'Vai tối ưu cho tầm vận động: ổ glenoid rất nông, phần lớn ổn định dựa vào cơ chỏm xoay — nên khi cơ này mệt hoặc lệch nhịp, chỏm dễ cọ vào vòm.',
-    },
-    {
-      q: 'Khách đau vai kiểu impingement. Điều chỉnh nào hợp lý nhất trong giai đoạn còn đau?',
-      choices: [
-        'Tăng tạ overhead để "vượt qua" cơn đau',
-        'Chuyển sang landmine press với tay cầm trung tính, giữ volume kéo như face pull',
-        'Nghỉ hoàn toàn toàn thân 4 tuần',
-        'Chỉ tập bench press thẳng với tạ tối đa',
-      ],
-      answer: 1,
-      explain:
-        'Landmine press giữ hướng đẩy xiên, giảm vị trí chèn ép; face pull duyền bó sau và xoay ngoài giúp cân bằng. Nghỉ tuyệt đối làm mất thích ứng, còn đẩy đau thì tăng kích thích tổn thương.',
-    },
-    {
-      q: 'Supraspinatus làm gì khi bạn nâng tay ngang?',
-      choices: [
-        'Chỉ xoay ngoài',
-        'Nén chỏm xương cánh tay vào ổ khớp và trợ khép-ra ở góc đầu',
-        'Gấp khuỷu',
-        'Kéo bả vai ra trước',
-      ],
-      answer: 1,
-      explain:
-        'Ngoài vai trò trợ khép-ra 0–15 độ, supraspinatus siết để "hút" chỏm vào ổ khớp trong mọi lần nâng tay — gánh nặng này cũng là lý do gân nó dễ bị chèn ép.',
-    },
-    {
-      q: 'Chương trình nghiêng đẩy (press-heavy), thiếu kéo thường tạo hệ quả gì ở khách văn phòng?',
-      choices: [
-        'Bó sau delta và xoay ngoài yếu, vai bị kéo trước — mẫu tư thế phổ biến',
-        'Chân to hơn tay',
-        'Cơ tim phát triển bất thường',
-        'Không có hệ quả gì đáng kể',
-      ],
+      q: "Khách nâng tay sang bên dễ hơn khi cánh tay hơi chếch ra trước. Để so sánh hai hướng nâng tay, bạn nên thử cách nào trước?",
       answer: 0,
-      explain:
-        'Đẩy lặp lại co ngực/bó trước + ngồi nhiều làm bó sau và cơ lưng dưới vai yếu → bả vai tiến trước, tăng nguy cơ chèn ép khi nâng tay.',
+      choices: [
+        "Thử nâng tay không tạ theo hướng hơi chếch về trước",
+        "Mặc định rằng một góc khó chịu chứng minh gân bị chèn",
+        "Đổi đồng thời nhiều yếu tố rồi quy kết cho khớp ổ chảo–cánh tay",
+        "Chỉ giữ kết quả tốt nhất, bỏ qua chênh lệch giữa các lượt"
+      ],
+      explain: "Theo dõi xem tay lên đến đâu trước khi thân nghiêng theo. Hướng nâng thay đổi quan hệ giữa nhiều cấu trúc và cảm giác không định vị được mô."
     },
+    {
+      q: "Trong sổ tay, mục nào nên có lời giải thích “Hai cơ ở mặt sau bả vai có gân bám vào củ lớn xương cánh tay”?",
+      choices: [
+        "Cơ dưới vai",
+        "Nhịp bả vai–cánh tay",
+        "Cơ delta",
+        "Cơ dưới gai và cơ tròn bé"
+      ],
+      answer: 3,
+      explain: "Cả hai tham gia xoay ngoài và kiểm soát chỏm. Khi kéo dây nhẹ để đưa bàn tay ra ngoài, hai cơ này góp lực."
+    },
+    {
+      q: "Bả vai xoay lên khi khách với tay tới kệ. Bạn nên hiểu thế nào?",
+      choices: [
+        "Phải ghì bả xuống ngay",
+        "Chắc chắn rách gân",
+        "Chỉ cơ delta đang làm việc",
+        "Đó có thể là phối hợp bình thường"
+      ],
+      answer: 3,
+      explain: "Ổ chảo cần đổi hướng cùng cánh tay trong nhiều động tác với cao. Ghì bả xuống có thể hạn chế chuyển động cần thiết."
+    }
   ],
   related: {
-    muscles: ['deltoid', 'supraspinatus', 'infraspinatus', 'teres-minor', 'subscapularis', 'trapezius'],
-    exercises: ['overhead-press', 'dumbbell-shoulder-press', 'lateral-raise', 'rear-delt-fly', 'face-pull'],
+    muscles: [
+      "deltoid",
+      "supraspinatus",
+      "infraspinatus",
+      "teres-minor",
+      "subscapularis",
+      "trapezius"
+    ],
+    exercises: [
+      "overhead-press",
+      "dumbbell-shoulder-press",
+      "lateral-raise",
+      "rear-delt-fly",
+      "face-pull"
+    ],
     calculators: [],
-    conditions: ['shoulder_pain'],
-    evidence: [],
+    conditions: [
+      "shoulder_pain"
+    ],
+    evidence: []
   },
   sources: [
     {
-      label: "Gray's Anatomy of the Human Body (Plate 412 — dorsal muscles of the shoulder)",
-      url: 'https://commons.wikimedia.org/wiki/File:Gray412.png',
-      license: 'Public domain',
+      label: "NHS · Sprains and strains",
+      url: "https://www.nhs.uk/conditions/sprains-and-strains/",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'OpenStax Anatomy & Physiology — Axial muscles & shoulder complex',
-      url: 'https://openstax.org/books/anatomy-and-physiology/pages/11-3-axial-muscles-of-the-head-neck-and-back',
-      license: 'CC BY-NC-SA 4.0 (cite-only)',
+      label: "OpenStax · Anatomy and Physiology 2e — 11.5 · muscles of the pectoral girdle and upper limbs",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
-  ],
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 9.6 · anatomy of selected synovial joints",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 9.5 · types of body movements",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 11.1 · interactions of skeletal muscles their fascicle arrangement and their lever systems",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "NHS · Shoulder pain",
+      url: "https://www.nhs.uk/conditions/shoulder-pain/",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    }
+  ]
 };

@@ -70,7 +70,7 @@ struct PostError {
 
 fn user_agent(state: &AppState) -> String {
     format!(
-        "PTBrain/0.2 (research-reader; mailto:{})",
+        "Exsmart/0.2 (research-reader; mailto:{})",
         state.config.contact_email
     )
 }
@@ -132,7 +132,7 @@ async fn post_once(
         )
         .header("Content-Type", "application/json")
         .header("User-Agent", user_agent(state))
-        .header("x-opencode-session", session_id.unwrap_or("ptbrain-reader"))
+        .header("x-opencode-session", session_id.unwrap_or("exsmart-reader"))
         .timeout(timeout)
         .json(body)
         .send()
@@ -221,7 +221,7 @@ async fn post_with_retry(
             }
             let mut retry_body = body.clone();
             let current = body.get("max_tokens").and_then(|v| v.as_u64()).unwrap_or(0);
-            let bumped = (current * 2).clamp(9000, 16000);
+            let bumped = (current * 2).clamp(9000, 32000);
             retry_body["max_tokens"] = json!(bumped);
             // Lượt thử lại sinh output dài hơn nên cần thêm thời gian tương xứng.
             post_once(state, &retry_body, session_id, timeout.saturating_mul(2)).await
@@ -299,7 +299,7 @@ async fn fallback_for_length(
     tx: &mpsc::Sender<String>,
 ) -> Result<ChatResponse, AppError> {
     let mut fb_opts = opts.clone();
-    fb_opts.max_tokens = (opts.max_tokens * 2).clamp(9000, 16000);
+    fb_opts.max_tokens = (opts.max_tokens * 2).clamp(9000, 32000);
     fb_opts.json = false;
     let fallback = chat_completion(state, messages.clone(), &fb_opts).await?;
     let _ = tx.send(fallback.text.clone()).await;
@@ -340,7 +340,7 @@ pub async fn chat_completion_stream(
         .header("User-Agent", user_agent(state))
         .header(
             "x-opencode-session",
-            opts.session_id.as_deref().unwrap_or("ptbrain-chat-stream"),
+            opts.session_id.as_deref().unwrap_or("exsmart-chat-stream"),
         )
         .timeout(timeout)
         .json(&body)

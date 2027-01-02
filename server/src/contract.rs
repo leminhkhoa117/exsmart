@@ -440,7 +440,7 @@ mod tests {
     fn health_response_uses_camel_case() {
         let dto = HealthResponse {
             ok: true,
-            service: "pt-brain-api".into(),
+            service: "exsmart-api".into(),
             db: "up".into(),
             uptime_sec: 42,
             time: "2026-12-13T00:00:00.000Z".into(),

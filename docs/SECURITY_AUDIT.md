@@ -1,4 +1,4 @@
-# PT Brain — Audit bảo mật & nâng cấp xác thực
+# Exsmart — Audit bảo mật & nâng cấp xác thực
 
 > Ngày thực hiện: 21/11/2026 · cập nhật 28/11/2026
 > Phạm vi: `server/src` (Express + MongoDB), `client/src` (React), cấu hình cookie/JWT, luồng đăng nhập và dữ liệu người dùng.  
@@ -121,7 +121,7 @@ Lưu ý: callback phải đi qua **cùng origin với client** (Vite proxy `/api
 
 ```env
 RESEND_API_KEY=re_...
-MAIL_FROM="PT Brain <no-reply@your-domain>"
+MAIL_FROM="Exsmart <no-reply@your-domain>"
 APP_PUBLIC_URL=https://your-domain
 PASSWORD_RESET_TTL_MINUTES=30
 ```

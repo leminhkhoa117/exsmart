@@ -10,7 +10,8 @@
     "test:glass": "node --test src/glass/optics.test.js src/glass/filters.test.js src/glass/mode.test.js src/glass/contrast.test.js src/glass/presets.test.js src/glass/componentMap.test.js",
     "test:barcode": "node --test src/pages/nutrition/barcode.test.js",
     "validate:atlas": "node scripts/validate-atlas-integration.mjs",
-    "validate:atlas-anatomy": "node scripts/validate-atlas-anatomy.mjs"
+    "validate:atlas-anatomy": "node scripts/validate-atlas-anatomy.mjs",
+    "validate:movements": "node scripts/validate-movements.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

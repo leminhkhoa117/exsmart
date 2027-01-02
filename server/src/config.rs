@@ -134,7 +134,7 @@ impl Config {
             port: port_raw as u16,
             log_level: get(env, "LOG_LEVEL", "info"),
             trust_proxy: parse_num::<u32>(env, "TRUST_PROXY", 0, &mut errors),
-            mongo_uri: get(env, "MONGO_URI", "mongodb://127.0.0.1:27017/pt-brain"),
+            mongo_uri: get(env, "MONGO_URI", "mongodb://127.0.0.1:27017/exsmart"),
             jwt_access_secret,
             jwt_refresh_secret,
             access_token_ttl: get(env, "ACCESS_TOKEN_TTL", "15m"),
@@ -159,7 +159,7 @@ impl Config {
             google_client_secret: get(env, "GOOGLE_CLIENT_SECRET", ""),
             google_redirect_uri: get(env, "GOOGLE_REDIRECT_URI", ""),
             resend_api_key: get(env, "RESEND_API_KEY", ""),
-            mail_from: get(env, "MAIL_FROM", "Exsmart <no-reply@ptbrain.local>"),
+            mail_from: get(env, "MAIL_FROM", "Exsmart <no-reply@exsmart.local>"),
             password_reset_ttl_minutes: parse_num::<u64>(
                 env,
                 "PASSWORD_RESET_TTL_MINUTES",

@@ -34,7 +34,7 @@ const KIND_LABEL = {
   connective: 'mô liên kết',
 };
 
-const chatKey = (key) => `ptbrain:muscle-chat:${key}`;
+const chatKey = (key) => `exsmart:muscle-chat:${key}`;
 const MAX_SAVED = 40;
 
 export default function MuscleChat({ structure, muscle, onClose, onHeaderPointerDown, active = true }) {

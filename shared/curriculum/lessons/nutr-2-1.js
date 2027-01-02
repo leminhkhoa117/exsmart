@@ -1,214 +1,231 @@
-/**
- * Protein cho người tập — nhu cầu, chất lượng và phân bổ.
- *
- * Nguồn: Morton 2018 (BJSM, CC BY), ISSN position stand (Jäger 2017),
- * Schoenfeld & Aragon 2018 (JISSN), evidence base E3 của Exsmart.
- */
 export default {
-  slug: 'nutr-2-1',
-  module: 'nutr',
-  chapter: 2,
-  chapterTitle: 'Macronutrient',
-  order: 1,
-  title: 'Protein cho người tập: nhu cầu, chất lượng và phân bổ',
-  subtitle:
-    'Từ 0,8 g/kg của dân số chung tới 1,6–2,2 g/kg cho người tập — con số nào đến từ đâu và áp dụng thế nào.',
-  minutes: 12,
-  objectives: [
-    'Nêu nhu cầu protein khuyến nghị cho người tập kháng lực và nguồn gốc con số 1,6–2,2 g/kg/ngày.',
-    'Giải thích khái niệm tổng hợp protein cơ (MPS) và vì sao phân bổ theo bữa quan trọng hơn "ăn nhiều một bữa".',
-    'Đánh giá chất lượng một nguồn protein qua amino acid thiết yếu và hàm lượng leucine.',
-    'Tinh chỉnh protein khi khách đang giảm calo để giữ khối cơ.',
+  "slug": "nutr-2-1",
+  "module": "nutr",
+  "chapter": 2,
+  "chapterTitle": "Macronutrient",
+  "order": 1,
+  "title": "Protein cho người tập: tính lượng đạm và chia bữa",
+  "subtitle": "Hà nặng 60 kg, tập tạ đều, thường ăn bánh mì buổi sáng và dành gần hết thịt cá cho bữa tối. Có cần mua bột đạm để sửa cách ăn này?",
+  "minutes": 17,
+  "objectives": [
+    "Giải thích sự khác nhau giữa axit amin và tổng hợp protein cơ.",
+    "Phân tích tình huống: Có cần mua bột đạm để sửa cách ăn này?",
+    "Áp dụng quy trình: chia 96 g đạm theo lịch làm việc.",
+    "Chọn cách theo dõi phù hợp: Ghi tổng lượng đạm từ các món trong một ngày tập và một ngày nghỉ, kể cả phần từ ngũ cốc và đậu."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Protein làm gì trong cơ thể',
-      body: `Protein không chỉ là "vật liệu xây cơ". Cấu trúc của cơ, gân, da, enzyme, hormone vận chuyển và hệ miễn dịch đều là protein. Cơ thể liên tục **phân giải** protein cũ và **tổng hợp** protein mới — hai quá trình này tạo thành một cán cân liên tục.
-
-Với người tập, mục tiêu dinh dưỡng là để cán cân này nghiêng về phía **tổng hợp protein cơ (muscle protein synthesis — MPS)**. Ba công cụ chính để làm điều đó: (1) tập kháng lực tạo tín hiệu, (2) ăn đủ protein cung ứng nguyên liệu, (3) đủ năng lượng tổng để cơ thể không phải "đốt" protein làm năng lượng.`,
+      "heading": "Từ miếng đậu đến sợi cơ",
+      "body": "Hà nặng 60 kg, tập tạ đều, thường ăn bánh mì buổi sáng và dành gần hết thịt cá cho bữa tối. Có cần mua bột đạm để sửa cách ăn này?\n\n**Axit amin**. Đây là đơn vị cấu tạo của protein (chất đạm). Men tiêu hoá cắt chuỗi dài thành các đoạn ngắn và đơn vị nhỏ để ruột hấp thu, sau đó cơ thể dùng chúng cho nhiều mô.\n\nSau bữa đậu phụ, một phần nguyên liệu đi vào máu và có thể được cơ đang phục hồi sử dụng. Không có đường vận chuyển riêng từ miếng đậu đến đúng cơ vừa tập. Gan, ruột và các mô khác cũng tham gia sử dụng nguồn nguyên liệu này.\n\n**Tổng hợp protein cơ**. Tế bào cơ nối các axit amin thành chuỗi protein mới theo thông tin di truyền. Tập kháng lực làm cơ đáp ứng với bữa đạm, trong khi phân giải protein vẫn diễn ra song song.\n\nSau buổi tập chân, một bữa cơm cá cung cấp nguyên liệu cho việc đổi mới các protein co cơ. Tốc độ tổng hợp tăng trong vài giờ chưa cho biết cơ lớn thêm bao nhiêu sau vài tháng. Cần tính cả phần bị phân giải và chất lượng kích thích tập lặp lại.\n\nTrong hình, phần thay đổi giữa các axit amin là nhóm bên ký hiệu R. Sự khác nhau này ảnh hưởng cách chuỗi gấp lại và thực hiện chức năng. Vì thế cùng số gam đạm chưa chắc đem đến cùng lượng từng nguyên liệu mà cơ cần.",
+      "image": "nutr-2-1-aminoacid.svg"
     },
     {
-      heading: 'Bao nhiêu là đủ: từ RDA tới con số của người tập',
-      body: `Khuyến nghị RDA 0,8 g/kg/ngày dành cho **dân số chung** — mức đủ để không bị thiếu hụt, không phải mức tối ưu cho người tập. Hai tài liệu lớn đưa ra con số cho người tập:
-
-- **Morton và cộng sự (2018)** — meta-analysis 49 nghiên cứu trên BJSM: lợi ích của protein lên khối cơ và sức mạnh đạt điểm gãy quanh **1,6 g/kg/ngày**; khoảng tin cậy trên tới ~2,2 g/kg. Trên mức này, lợi ích thêm rất nhỏ ở người khỏe mạnh (đây là nguồn E3 trong thư viện bằng chứng của Exsmart).
-- **ISSN Position Stand (2017)**: khuyến nghị **1,4–2,0 g/kg/ngày** cho người tập xây cơ.
-
-Khoang thực hành cho PT: đa số khách dùng tốt trong **1,6–2,2 g/kg/ngày** (1,4–2,0 là mức tối thiểu theo ISSN; 1,6–2,2 là khoang thực hành rộng hơn cho người tập đều). Khi khách **đang giảm calo sâu**, nhu cầu tăng lên để giữ cơ — Helms 2014 gợi ý người tập gầy, có nền tảng, đang cắt calo dùng tới **2,3–3,1 g/kg khối cơ (FFM)**. Lưu ý đơn vị: 2,5 g/kg *cân nặng* của người 30% mỡ là khác với 2,5 g/kg *khối cơ* của vận động viên 10% mỡ.
-
-Ví dụ nhanh: khách 70 kg, cân nặng ổn định, tập 4 buổi/tuần → 112–154 g protein/ngày.`,
+      "heading": "Đủ nguyên liệu mới dùng được tín hiệu",
+      "body": "**Axit amin thiết yếu**. Cơ thể không tự tạo đủ các chất này để đáp ứng nhu cầu nên phải nhận từ chế độ ăn. Nếu một loại quá ít, việc lắp ráp chuỗi mới có thể bị giới hạn dù những loại còn lại dồi dào.\n\nHà ăn cơm cùng các món đậu để đa dạng nguồn axit amin. Ghi cả lượng đạm thực tế vì một thìa đậu rắc trên cơm có thể tạo cảm giác bữa ăn đa dạng nhưng đóng góp rất ít đạm.\n\n**Lơxin**. Đây là một axit amin thiết yếu tham gia truyền tín hiệu khởi động tổng hợp protein. Tín hiệu chỉ phát huy tác dụng khi tế bào có đủ các axit amin khác để xây chuỗi.\n\nChỉ thêm lơxin vào nước uống không thay thế được bữa có đủ đạm sau tập. Kết quả từ thí nghiệm dùng một chất riêng khó chuyển thành lời hứa tăng cơ cho người vốn đã ăn đủ. So chi phí với một bữa đầy đủ trước khi đề nghị mua.\n\nKhi khách ăn chay, hãy hỏi họ dùng đậu nành, đậu hạt và ngũ cốc vào những bữa nào. Việc phối hợp nguồn trong ngày thường thực tế hơn yêu cầu ghép đúng hai món ở mọi bữa. Khối lượng thức ăn cần ăn cũng ảnh hưởng khả năng thực hiện."
     },
     {
-      heading: 'Chất lượng protein: amino acid và leucine',
-      body: `20 amino acid tạo nên protein; 9 loại cơ thể **không tự tổng hợp được** (thiết yếu — essential). Nguồn protein **đầy đủ (complete)** chứa đủ 9 loại: thịt, cá, trứng, sữa, đậu nành. Ngũ cốc và đậu đỗ thường thiếu lysine hoặc methionine — ăn kết hợp (cơm + đậu) vẫn bù được.
-
-**Leucine** là amino acid then chốt: khoảng **2,5–3 g leucine mỗi bữa** là tín hiệu "bật" MPS. Whey giàu leucine (~10–12%), nên 25–30 g whey đã đủ ngưỡng; cơ gà 150 g cũng đạt tương đương. Đây là lý do bữa sau tập ~25–40 g protein chất lượng cao là mẫu số chung của mọi hướng dẫn.
-
-| Nguồn | Protein / 100 g | Điểm đáng chú ý |
-| --- | --- | --- |
-| Ức gà nấu | ~31 g | Đầy đủ, dễ ăn hằng ngày |
-| Trứng | ~13 g | Lysine + leucine cao, kèm micronutrient |
-| Whey (bột) | ~70–80 g | Hấp thu nhanh, leucine cao |
-| Cá hồi | ~25 g | Kèm omega-3 |
-| Đậu hũ | ~8–15 g | Đầy đủ, kèm chất xơ |
-| Gạo + đậu | ~7 g (kết hợp) | Kết hợp tạo profile đầy đủ |`,
-      image: 'nutr-2-1-aminoacid.svg',
+      "heading": "Chọn đúng mẫu số trước khi nhân",
+      "body": "**Lượng đạm theo cân nặng**. Đây là số gam protein ăn mỗi ngày chia cho cân nặng tính bằng kilôgam. Hội Dinh dưỡng Thể thao Quốc tế gợi ý khoảng 1,4–2,0 g/kg/ngày cho đa số người tập khoẻ mạnh.\n\nVới Hà, khoảng tham khảo tính ra 84–120 g đạm mỗi ngày. Gam thịt và gam đạm không thể hoán đổi vì thực phẩm còn chứa nước, mỡ và những thành phần khác. Dùng bảng thành phần đúng trạng thái sống hay chín.\n\n**Khối không mỡ**. Đó là phần khối lượng còn lại sau khi trừ mỡ, gồm cơ, nước, xương và các cơ quan. Một số nghiên cứu trên người tập đã rất ít mỡ đang siết cân dùng đại lượng này làm mẫu số.\n\nNếu Hà có 45 kg khối không mỡ thì phép nhân theo mẫu số này phải dùng 45 thay vì 60. Không lấy một mức gam trên mỗi kg khối không mỡ trong tài liệu thể hình rồi nhân thẳng với tổng cân nặng của khách phổ thông.\n\nTổng quan của Morton cho thấy lợi ích tăng thêm trung bình với khối không mỡ khi bổ sung đạm trong tập kháng lực có xu hướng chững quanh 1,6 g/kg/ngày. Ước lượng có khoảng bất định và không xác định một mức trần sinh học cho từng người.\n\nMột lỗi hay gặp là cộng tất cả nguồn đạm rồi cộng thêm lần nữa số đạm của món đã có trong ứng dụng. Ví dụ, nếu mục bánh mì trứng đã bao gồm một quả trứng, chỉ thêm phần trứng ngoài công thức. Khi không biết món mẫu gồm gì, tách các nguyên liệu dễ nhận dạng và ghi rõ phần nào chỉ ước tính."
     },
     {
-      heading: 'Phân bổ trong ngày và "cửa sổ giao thoa"',
-      body: `Tổng lượng trong ngày vẫn là yếu tố số một; phân bổ chỉ tối ưu phần còn lại. Nguyên tắc phân bổ từ Schoenfeld & Aragon (2018):
-
-- Chia thành **3–5 bữa**, mỗi bữa khoảng **0,4 g/kg** (4 bữa) hoặc **0,55 g/kg** (3 bữa).
-- Khách 70 kg → mỗi bữa ~28 g (4 bữa) hoặc ~38 g (3 bữa).
-
-Về "cửa sổ 30 phút sau tập": nghiên cứu cho thấy cửa sổ thực tế rộng hơn nhiều — một bữa protein **trước hoặc sau tập trong vài tiếng** đều hỗ trợ MPS như nhau, miễn là tổng ngày đủ. Khách tập sáng chưa ăn gì thì bữa sau tập mới quan trọng thật; khách đã ăn bữa đầy đủ 1–2 tiếng trước tập thì không cần vội vàng.
-
-Buổi tối: casein (phô mai tươi, sữa) hấp thu chậm, hay được dùng trước khi ngủ; bằng chứng lợi ích thêm ở người tập vừa phải còn khiêm tốn — giữ nguyên tắc "đủ tổng lượng, chia đều" là đủ.`,
+      "heading": "Chia bữa để phù hợp với sinh hoạt",
+      "body": "**Phân bổ đạm**. Đây là cách trải tổng lượng đạm qua các lần ăn trong ngày. Chia bớt một bữa quá lớn giúp một số người ăn đủ mà không thấy nặng bụng sát giờ ngủ.\n\nHà chuyển một phần gà từ bữa tối sang bữa trưa trước khi đi làm ca chiều. Cách chia tốt phải chịu được thay đổi giờ nghỉ và có chỗ bảo quản thực phẩm. Nếu lịch chỉ cho phép ba bữa, bắt đầu từ ba bữa đó.\n\n**Đạm whey**. Đây là nhóm protein trong phần dịch sữa tách ra khi làm phô mai. Dạng bột tiện định lượng và cung cấp các axit amin thiết yếu nhưng không có lợi thế bắt buộc khi bữa ăn đã đáp ứng nhu cầu.\n\nHà đọc nhãn thấy một muỗng bột nặng 30 g chỉ cung cấp 23 g protein. Nếu đã có sữa chua, trứng hoặc đậu phụ phù hợp, hãy tính cả các món này trước khi quyết định liệu sự tiện lợi của bột có đáng tiền.\n\nVí dụ bốn lần 24 g hoặc ba lần 32 g đều cho 96 g. Khoảng 20–40 g đạm chất lượng tốt mỗi lần thường được nghiên cứu, không phải giới hạn hấp thu. Bữa lớn còn cung cấp nguyên liệu cho nhiều quá trình ngoài tổng hợp protein cơ."
     },
     {
-      heading: 'Protein khi giảm mỡ',
-      body: `Giảm calo là trạng thái **phân giải tăng**: cơ thể ưu tiên giữ năng lượng hơn là giữ cơ bắp. Protein cao trong deficit làm ba việc:
-
-1. **Giữ khối cơ** khi kết hợp với tập kháng lực — lý do protein chiếm tỷ trọng cao hơn trong mọi giao thức cắt calo nghiêm túc.
-2. **No lâu hơn** — protein là macronutrient no nhất, giúp khách bám diet.
-3. **Tốn năng lượng tiêu hoá cao hơn** (TEF ~20–30% calo của protein, so với 5–10% carb và 0–3% fat).
-
-Với khách giảm mỡ thông thường: giữ protein ở **nửa trên của khoảng 1,6–2,2 g/kg**. Với khách đã gầy muốn "cắt nét": suy nghĩ theo g/kg FFM (Helms 2014) và theo dõi sức mạnh + vòng cơ thay vì chỉ cân.`,
-    },
+      "heading": "Tính phần thiếu mà không nhầm khối lượng món với lượng đạm",
+      "body": "Giả sử Hà đã cộng theo nhãn và bảng thành phần: bữa sáng 12 g đạm, trưa 28 g, tối 40 g. Tổng là 80 g. So với mốc minh hoạ 96 g, phần chênh là 16 g. Nếu chỉ chuyển 10 g từ tối sang sáng, tổng vẫn là 80 g. Việc chia lại giải quyết bữa sáng ít đạm nhưng chưa thay đổi lượng cả ngày.\n\nHãy đưa cho Hà hai nhãn giả định. Sữa thứ nhất ghi 4 g đạm mỗi 100 ml, hộp chứa 250 ml. Sữa thứ hai ghi 8 g mỗi hộp 180 ml. Nhìn riêng số 8 dễ chọn hộp thứ hai. Khi quy về cả hộp, sản phẩm thứ nhất có 10 g, sản phẩm thứ hai có 8 g. Nếu Hà thường chỉ uống nửa hộp lớn thì phần cô thực nhận lại chỉ còn 5 g.\n\nBây giờ đặt cạnh nhau ba cách xử lý. Hà có thể thêm một món ở bữa phụ, đổi món có lượng đạm thấp sang một món khác hoặc tăng phần đậu trong bữa trưa. Thêm món phù hợp nếu cô còn đói và cần thêm năng lượng. Đổi món hữu ích nếu đang thấy quá no. Nếu món mới thay cho món cũ vốn có đạm, phần tăng ròng là hiệu giữa hai lượng, không phải toàn bộ đạm trong món mới.\n\nCuối tuần, hỏi xem Hà có chuẩn bị được món trong ngày làm sớm, có khó chịu tiêu hoá và chi phí có vừa ngân sách không. Mốc 96 g giúp minh hoạ cách tính chứ không phải vạch phân cách thành công và thất bại. Khi khẩu phần thay đổi theo ngày, kết quả quan sát qua nhiều bữa và chất lượng tập quan trọng hơn việc bù chính xác vài gam lúc gần ngủ."
+    }
   ],
-  applyBox: `**Áp dụng với khách — checklist buổi tư vấn dinh dưỡng:**
-1. Tính target: 1,6–2,2 g/kg cân nặng (nếu béo, cân nhắc theo FFM).
-2. Chia bữa: 3–5 bữa × ~0,4 g/kg; gắn vào bữa khách ăn sẵn thay vì thêm bữa mới.
-3. Kiểm tra ít nhất 2 nguồn complete/ngày; khách ăn chay thì ghép ngũ cốc + đậu và cân nhắc whey thực vật/đậu nành.
-4. Trong deficit: protein nửa trên khoảng + giữ volume tập; theo dõi 1RM/số rep để phát hiện mất cơ.
-5. Dùng máy tính **Calo & macro** của Exsmart để set con số cụ thể cho từng khách.`,
-  terms: [
+  "applyBox": "1. **Làm rõ tình huống.** Dùng mức minh hoạ 1,6 g đạm trên mỗi kg mỗi ngày cho người lớn khoẻ mạnh tập tạ: 60 nhân 1,6 bằng 96 g. Đọc cùng Hà một nhãn sữa và hỏi cô thực sự uống bao nhiêu.\n2. **Thực hiện.** Thử chuyển một phần thịt ở bữa tối vào bánh mì sáng, thêm sữa hoặc đậu phụ ở bữa trưa nếu tổng ngày còn thiếu. So với cách cũ về chi phí và độ no.\n3. **Nếu điều kiện thay đổi.** Khi phải rời nhà sớm, chuẩn bị một món tiện mang theo có nhãn ghi lượng đạm. Nếu bữa sáng đã đủ, giữ nguyên món quen và xử lý khoảng trống vào buổi chiều.\n4. **Theo dõi và điều chỉnh.** Ghi tổng lượng đạm từ các món trong một ngày tập và một ngày nghỉ, kể cả phần từ ngũ cốc và đậu. Nếu tổng ngày đã gần mục tiêu và khách ăn thoải mái, không ép chia đều đến từng gam hay mua thêm sản phẩm.",
+  "terms": [
     {
-      en: 'Muscle protein synthesis (MPS)',
-      vi: 'Tổng hợp protein cơ',
-      def: 'Quá trình tạo protein cơ mới; được kích thích bởi tập kháng lực và bữa ăn giàu protein.',
+      "en": "Amino acid",
+      "vi": "Axit amin",
+      "def": "Đây là đơn vị cấu tạo của protein (chất đạm). Men tiêu hoá cắt chuỗi dài thành các đoạn ngắn và đơn vị nhỏ để ruột hấp thu, sau đó cơ thể dùng chúng cho nhiều mô.",
+      "example": "Sau bữa đậu phụ, một phần nguyên liệu đi vào máu và có thể được cơ đang phục hồi sử dụng.",
+      "aliases": [
+        "axit amin"
+      ]
     },
     {
-      en: 'Leucine',
-      vi: 'Leucine',
-      def: 'Amino acid thiết yếu đóng vai trò tín hiệu chính để bật MPS; ngưỡng thường nhắc ~2,5–3 g mỗi bữa.',
+      "en": "Muscle protein synthesis",
+      "vi": "Tổng hợp protein cơ",
+      "def": "Tế bào cơ nối các axit amin thành chuỗi protein mới theo thông tin di truyền. Tập kháng lực làm cơ đáp ứng với bữa đạm, trong khi phân giải protein vẫn diễn ra song song.",
+      "example": "Sau buổi tập chân, một bữa cơm cá cung cấp nguyên liệu cho việc đổi mới các protein co cơ.",
+      "aliases": [
+        "tổng hợp protein cơ"
+      ]
     },
     {
-      en: 'Complete protein',
-      vi: 'Protein đầy đủ',
-      def: 'Nguồn protein chứa đủ 9 amino acid thiết yếu với tỷ lệ hợp lý: thịt, cá, trứng, sữa, đậu nành.',
+      "en": "Essential amino acids",
+      "vi": "Axit amin thiết yếu",
+      "def": "Cơ thể không tự tạo đủ các chất này để đáp ứng nhu cầu nên phải nhận từ chế độ ăn. Nếu một loại quá ít, việc lắp ráp chuỗi mới có thể bị giới hạn dù những loại còn lại dồi dào.",
+      "example": "Hà ăn cơm cùng các món đậu để đa dạng nguồn axit amin.",
+      "aliases": [
+        "axit amin thiết yếu"
+      ]
     },
     {
-      en: 'RDA',
-      vi: 'Khuyến nghị dinh dưỡng dân số chung',
-      def: 'Mức 0,8 g/kg/ngày đủ để phòng thiếu hụt ở người ít vận động, không phải mức tối ưu cho người tập.',
+      "en": "Leucine",
+      "vi": "Lơxin",
+      "def": "Đây là một axit amin thiết yếu tham gia truyền tín hiệu khởi động tổng hợp protein. Tín hiệu chỉ phát huy tác dụng khi tế bào có đủ các axit amin khác để xây chuỗi.",
+      "example": "Chỉ thêm lơxin vào nước uống không thay thế được bữa có đủ đạm sau tập.",
+      "aliases": [
+        "lơxin"
+      ]
     },
     {
-      en: 'Whey / Casein',
-      vi: 'Whey / Casein',
-      def: 'Hai protein chính của sữa: whey hấp thu nhanh giàu leucine; casein hấp thu chậm, no lâu.',
+      "en": "Relative protein intake",
+      "vi": "Lượng đạm theo cân nặng",
+      "def": "Đây là số gam protein ăn mỗi ngày chia cho cân nặng tính bằng kilôgam. Hội Dinh dưỡng Thể thao Quốc tế gợi ý khoảng 1,4–2,0 g/kg/ngày cho đa số người tập khoẻ mạnh.",
+      "example": "Với Hà, khoảng tham khảo tính ra 84–120 g đạm mỗi ngày.",
+      "aliases": [
+        "lượng đạm theo cân nặng"
+      ]
     },
     {
-      en: 'TEF (thermic effect of food)',
-      vi: 'Hiệu ứng sinh nhiệt của thức ăn',
-      def: 'Năng lượng tiêu tốn để tiêu hoá chất dinh dưỡng; protein cao nhất (~20–30% calo của nó).',
+      "en": "Fat-free mass",
+      "vi": "Khối không mỡ",
+      "def": "Đó là phần khối lượng còn lại sau khi trừ mỡ, gồm cơ, nước, xương và các cơ quan. Một số nghiên cứu trên người tập đã rất ít mỡ đang siết cân dùng đại lượng này làm mẫu số.",
+      "example": "Nếu Hà có 45 kg khối không mỡ thì phép nhân theo mẫu số này phải dùng 45 thay vì 60.",
+      "aliases": [
+        "khối không mỡ"
+      ]
     },
+    {
+      "en": "Protein distribution",
+      "vi": "Phân bổ đạm",
+      "def": "Đây là cách trải tổng lượng đạm qua các lần ăn trong ngày. Chia bớt một bữa quá lớn giúp một số người ăn đủ mà không thấy nặng bụng sát giờ ngủ.",
+      "example": "Hà chuyển một phần gà từ bữa tối sang bữa trưa trước khi đi làm ca chiều.",
+      "aliases": [
+        "phân bổ đạm"
+      ]
+    },
+    {
+      "en": "Whey protein",
+      "vi": "Đạm whey",
+      "def": "Đây là nhóm protein trong phần dịch sữa tách ra khi làm phô mai. Dạng bột tiện định lượng và cung cấp các axit amin thiết yếu nhưng không có lợi thế bắt buộc khi bữa ăn đã đáp ứng nhu cầu.",
+      "example": "Hà đọc nhãn thấy một muỗng bột nặng 30 g chỉ cung cấp 23 g protein.",
+      "aliases": [
+        "đạm whey"
+      ]
+    }
   ],
-  images: [
+  "images": [
     {
-      file: 'nutr-2-1-aminoacid.svg',
-      caption: 'Cấu trúc chung của một amino acid: nhóm amine (−NH₂), nhóm carboxyl (−COOH) và nhóm R quyết định loại amino acid.',
-      source: 'YassineMrabet / Wikimedia Commons',
-      sourceUrl: 'https://commons.wikimedia.org/wiki/File:AminoAcidball.svg',
-      license: 'Public domain',
-    },
+      "file": "nutr-2-1-aminoacid.svg",
+      "caption": "Quan sát nhóm amin, nhóm cacboxyl và nhóm bên R. Chính phần R thay đổi giữa các loại axit amin.",
+      "source": "YassineMrabet / Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:AminoAcidball.svg",
+      "license": "Public domain"
+    }
   ],
-  quiz: [
+  "quiz": [
     {
-      q: 'Meta-analysis của Morton 2018 tìm thấy lợi ích của protein lên khối cơ đạt điểm gãy khoảng bao nhiêu?',
-      choices: ['0,8 g/kg/ngày', '1,2 g/kg/ngày', '1,6 g/kg/ngày', '3,0 g/kg/ngày'],
-      answer: 2,
-      explain:
-        'Điểm gãy ~1,6 g/kg/ngày, khoảng tin cậy trên tới ~2,2 g/kg. Trên mức này lợi ích thêm ở người khỏe mạnh rất nhỏ.',
-    },
-    {
-      q: 'RDA 0,8 g/kg/ngày dùng để làm gì?',
-      choices: [
-        'Mức tối ưu cho vận động viên tập kháng lực',
-        'Mức đủ để người ít vận động không bị thiếu hụt',
-        'Mốc bắt đầu tăng cơ cho người mới tập',
-        'Giới hạn an toàn trên cho thận khỏe',
+      "q": "Mô tả sau nói đến khái niệm nào? Tế bào cơ nối các axit amin thành chuỗi protein mới theo thông tin di truyền.",
+      "choices": [
+        "Axit amin thiết yếu",
+        "Tổng hợp protein cơ",
+        "Lượng đạm theo cân nặng",
+        "Đạm whey"
       ],
-      answer: 1,
-      explain:
-        'RDA là mức phòng thiếu hụt cho dân số chung, không thiết kế cho người tập — nên không dùng nó làm target cho khách phòng gym.',
+      "answer": 1,
+      "explain": "Sau buổi tập chân, một bữa cơm cá cung cấp nguyên liệu cho việc đổi mới các protein co cơ. Tập kháng lực làm cơ đáp ứng với bữa đạm, trong khi phân giải protein vẫn diễn ra song song."
     },
     {
-      q: 'Khách 70 kg ăn 3 bữa chính. Theo Schoenfeld & Aragon 2018, mỗi bữa nên khoảng bao nhiêu protein?',
-      choices: ['~10 g', '~38 g (0,55 g/kg)', '~70 g', 'Không quan trọng'],
-      answer: 1,
-      explain:
-        'Với 3 bữa, ~0,55 g/kg/bữa ≈ 38 g cho người 70 kg. Nếu ăn 4 bữa thì ~0,4 g/kg ≈ 28 g/bữa.',
-    },
-    {
-      q: 'Amino acid đóng vai trò "tín hiệu bật" tổng hợp protein cơ là gì?',
-      choices: ['Glycine', 'Leucine', 'Alanine', 'Cysteine'],
-      answer: 1,
-      explain:
-        'Leucine (~2,5–3 g mỗi bữa) kích hoạt con đường mTOR, tín hiệu chính để bắt đầu MPS.',
-    },
-    {
-      q: 'Khách gầy có nền tảng đang cắt calo sâu. Điều chỉnh protein thế nào?',
-      choices: [
-        'Giữ 0,8 g/kg vì đang ăn ít',
-        'Hạ protein xuống để nhường calo cho carb',
-        'Nâng lên theo g/kg khối cơ (FFM), có thể tới 2,3–3,1 g/kg FFM',
-        'Chỉ đắp whey sau buổi tập',
+      "q": "Hà đang ăn 80 g đạm. Chuyển 10 g từ tối sang sáng làm tổng ngày thành bao nhiêu?",
+      "choices": [
+        "90 g",
+        "70 g",
+        "96 g",
+        "80 g"
       ],
-      answer: 2,
-      explain:
-        'Trong deficit sâu, người có nền tảng cần protein cao hơn (Helms 2014 gợi ý 2,3–3,1 g/kg FFM) kèm tập kháng lực để giữ cơ.',
+      "answer": 3,
+      "explain": "Phân bổ lại giữ nguyên tổng lượng. Muốn tăng tổng cần thêm đạm ròng từ thức ăn hoặc đồ uống."
     },
     {
-      q: '"Cửa sổ giao thoa 30 phút" sau tập — bằng chứng hiện nay nói gì?',
-      choices: [
-        'Bắt buộc ăn trong đúng 30 phút, không thì mất cơ',
-        'Cửa sổ thực tế rộng nhiều: bữa protein trước/sau tập trong vài tiếng đều hỗ trợ MPS nếu tổng ngày đủ',
-        'Chỉ đúng với whey, không đúng với thức ăn',
-        'Chưa có nghiên cứu nào về chủ đề này',
+      "q": "Bạn chọn thuật ngữ nào cho mô tả này? Đây là một axit amin thiết yếu tham gia truyền tín hiệu khởi động tổng hợp protein.",
+      "choices": [
+        "Lượng đạm theo cân nặng",
+        "Phân bổ đạm",
+        "Lơxin",
+        "Tổng hợp protein cơ"
       ],
-      answer: 1,
-      explain:
-        'Tổng protein trong ngày là yếu tố chính; khoảng vài tiếng quanh buổi tập là đủ, không cần bấm đồng hồ 30 phút.',
+      "answer": 2,
+      "explain": "Chỉ thêm lơxin vào nước uống không thay thế được bữa có đủ đạm sau tập. Tín hiệu chỉ phát huy tác dụng khi tế bào có đủ các axit amin khác để xây chuỗi."
     },
+    {
+      "q": "Hộp 250 ml ghi 4 g protein mỗi 100 ml. Uống nửa hộp nhận bao nhiêu?",
+      "choices": [
+        "5 g",
+        "4 g",
+        "8 g",
+        "10 g"
+      ],
+      "answer": 0,
+      "explain": "Nửa hộp là 125 ml, tương ứng 1,25 lần phần 100 ml. Mười gam là lượng của cả hộp."
+    },
+    {
+      "q": "Khái niệm nào phù hợp nhất? Đó là phần khối lượng còn lại sau khi trừ mỡ, gồm cơ, nước, xương và các cơ quan.",
+      "choices": [
+        "Phân bổ đạm",
+        "Khối không mỡ",
+        "Axit amin",
+        "Lơxin"
+      ],
+      "answer": 1,
+      "explain": "Nếu Hà có 45 kg khối không mỡ thì phép nhân theo mẫu số này phải dùng 45 thay vì 60. Một số nghiên cứu trên người tập đã rất ít mỡ đang siết cân dùng đại lượng này làm mẫu số."
+    }
   ],
-  related: {
-    muscles: [],
-    exercises: [],
-    calculators: ['macro', 'tdee', 'calories'],
-    conditions: [],
-    evidence: ['E3'],
+  "related": {
+    "muscles": [],
+    "exercises": [],
+    "calculators": [
+      "macro",
+      "tdee",
+      "calories"
+    ],
+    "conditions": [],
+    "evidence": [
+      "E3"
+    ]
   },
-  sources: [
+  "sources": [
     {
-      label: 'Morton et al. 2018, BJSM — meta-analysis protein & tập kháng lực (E3)',
-      url: 'https://doi.org/10.1136/bjsports-2017-097608',
-      license: 'CC BY 4.0',
+      "label": "ISSN — Protein and exercise",
+      "url": "https://doi.org/10.1186/s12970-017-0177-8",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'Jäger et al. 2017, ISSN Position Stand: protein & exercise',
-      url: 'https://doi.org/10.1186/s12970-017-0177-8',
-      license: 'CC BY 4.0',
+      "label": "Morton và cộng sự — Bổ sung đạm khi tập kháng lực",
+      "url": "https://doi.org/10.1136/bjsports-2017-097608",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'Schoenfeld & Aragon 2018, JISSN — phân bổ protein trong ngày',
-      url: 'https://doi.org/10.1186/s12970-018-0215-1',
-      license: 'CC BY 4.0',
+      "label": "Helms và cộng sự — Chuẩn bị thi thể hình tự nhiên",
+      "url": "https://doi.org/10.1186/1550-2783-11-20",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'Helms et al. 2014, JISSN — dinh dưỡng giảm mỡ cho người tập',
-      url: 'https://doi.org/10.1186/1550-2783-11-20',
-      license: 'CC BY 4.0',
+      "label": "WHO — Healthy diet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
+    {
+      "label": "ISSN — Nutrient timing",
+      "url": "https://doi.org/10.1186/s12970-017-0189-4",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    },
+    {
+      "label": "NHS — food allergy",
+      "url": "https://www.nhs.uk/conditions/food-allergy/",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    },
+    {
+      "label": "NHS — kidney disease · living with",
+      "url": "https://www.nhs.uk/conditions/kidney-disease/living-with/",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    }
   ],
+  "safetyBox": "Người mắc bệnh thận hoặc đang theo chế độ hạn chế đạm cần hỏi đội điều trị trước khi đổi lượng ăn. Dị ứng đạm sữa khác với khó tiêu đường sữa: bột lọc bớt đường sữa vẫn có protein sữa và có thể gây phản ứng dị ứng."
 };

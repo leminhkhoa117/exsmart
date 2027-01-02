@@ -1,0 +1,113 @@
+.hero-intro {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.hero-intro__note {
+  font: 700 clamp(20px, 4.6cqw, 26px)/1.2 "Dancing Script", cursive;
+  color: #bf4436;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+}
+
+.hero-intro__title {
+  margin: clamp(12px, 3cqw, 18px) 0 0;
+  font-size: min(15.8cqw, 88px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-intro__cue,
+.hero-intro__marked {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.hero-intro__cue svg {
+  position: absolute;
+  left: calc(100% + 0.12em);
+  top: 0.08em;
+  width: 0.56em;
+  color: #ff6b5a;
+}
+
+.hero-intro__marked svg {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: -2%;
+  width: 105%;
+  height: 46%;
+  pointer-events: none;
+}
+
+.hero-intro__body {
+  max-width: 52ch;
+  margin-top: clamp(14px, 3.4cqw, 20px);
+  font-size: clamp(15px, 3cqw, 16px);
+  line-height: 1.55;
+  opacity: 0.8;
+}
+
+.hero-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 2.6cqw, 16px);
+  margin-top: clamp(16px, 4cqw, 24px);
+}
+
+.hero-intro__actions > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1.4cqw, 8px);
+  min-height: clamp(46px, 10cqw, 54px);
+  padding: 8px clamp(10px, 4cqw, 26px);
+  border: 2px solid;
+  border-radius: 999px;
+  background: #fffdf6;
+  color: #1e1d1b;
+  box-shadow: 3px 3px 0 currentColor, inset 0 -3px #1e1d1b1a;
+  font-size: clamp(11px, 3.1cqw, 14px);
+  font-weight: 900;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hero-intro__actions button { background: #ffd84d; }
+.hero-intro__actions button:disabled { opacity: 0.62; cursor: wait; }
+.hero-intro :focus-visible { outline: 3px solid; outline-offset: 4px; }
+
+.hero-intro__actions > :active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro__marked svg {
+    animation: hero-intro-stroke 650ms cubic-bezier(.22, .75, .25, 1) 180ms backwards;
+  }
+
+  .hero-intro__actions > * {
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+  }
+
+  .hero-intro__actions > :hover:not(:disabled, :active) {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px currentColor, inset 0 -3px #1e1d1b1a;
+  }
+}
+
+@keyframes hero-intro-stroke {
+  from { clip-path: polygon(0 0, 3% 0, 0 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 103% 0, 100% 100%, 0 100%); }
+}
+
+.dark .hero-intro__note { color: #ff8879; }
+.dark .hero-intro__marked svg { opacity: 0.32; }
+.dark .hero-intro :focus-visible { outline-color: #ffd84d; }

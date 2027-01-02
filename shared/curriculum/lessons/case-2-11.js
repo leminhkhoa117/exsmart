@@ -1,262 +1,256 @@
-/**
- * Ca 11: không tiến bộ 2–4 tuần — cây quyết định chỉnh giáo án.
- *
- * Tổng hợp các rule đã có ở nutr-1-1, nutr-6-1, nutr-6-2, phys-5-2, phys-6-1,
- * phys-6-2, rehab-1-2; bằng chứng E1/E4/E6/E7/E8 của Exsmart.
- */
 export default {
-  slug: 'case-2-11',
-  module: 'case',
-  chapter: 2,
-  chapterTitle: 'Ca cụ thể',
-  order: 11,
-  title: 'Ca 11 — Không tiến bộ 2–4 tuần: kiểm tra gì, đổi gì trước?',
-  subtitle:
-    'Ba khách cùng "kẹt" nhưng ba nguyên nhân khác nhau. Bài này dạy quy trình chẩn đoán trước khi đổi giáo án, kèm ví dụ số và if-then rule.',
-  minutes: 15,
-  objectives: [
-    'Phân biệt plateau thật với nhiễu đo lường, adherence kém và quá tải.',
-    'Chạy cây quyết định 4 bước cho giảm mỡ, tăng cơ và sức mạnh.',
-    'Chọn đúng MỘT biến để đổi và biết chờ bao lâu trước khi kết luận.',
-    'Nhận diện khi nào cần deload, đổi chương trình hoặc chuyển hướng chuyên gia.',
+  "slug": "case-2-11",
+  "module": "case",
+  "chapter": 2,
+  "chapterTitle": "Ca cụ thể",
+  "order": 11,
+  "title": "Ca 11 — Khi tiến bộ chững lại 2–4 tuần: kiểm tra gì trước?",
+  "subtitle": "So sánh ba ca chững cân hoặc chững sức mạnh để phát hiện dữ liệu thiếu, xem lại mức thực hiện và chọn thay đổi có thể đánh giá được.",
+  "minutes": 18,
+  "objectives": [
+    "Giải thích trung bình trượt và sai số đo qua ví dụ cụ thể.",
+    "Phân biệt sức nâng tối đa ước tính với giai đoạn giảm tải khi đọc tình huống.",
+    "Mô tả cách thực hiện bước “kiểm tra phần đã làm” và điều kiện cần kiểm tra trước đó.",
+    "Ghi nhận dữ liệu còn thiếu, điều đã thay đổi, ngày rà soát để đối chiếu giữa các lần gặp.",
+    "Nhận diện tình huống cần dừng và chuyển nhân viên y tế."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Ba ca cùng kẹt, ba nguyên nhân khác nhau',
-      body: `**Ca A — Minh, 80 kg, cut 6 tuần:** giảm 3 kg rồi MA7 phẳng 3 tuần. Khách nói "em ăn đúng lắm". Log cuối tuần cho thấy +600–900 kcal thứ Bảy/Chủ nhật; số bước trung bình 6.000, trước đó 9.000.
-
-**Ca B — Tú, 60 kg, beginner, gaining 3 tuần:** cân phẳng, nhưng log chỉ ~2.300 kcal so mục tiêu 2.600; NEAT tăng vì đổi ca làm. Rep tạ vẫn tăng nhẹ.
-
-**Ca C — Hùng, 100 kg, squat 100 kg × 5:** 3 tuần không thêm rep, RPE 9–10, ngủ 5,5 giờ, đau gối 3/10 sau buổi. Khách đòi "đổi giáo án".
-
-Ba ca này **không cùng một plateau**. Nếu xử lý giống nhau — cắt calo/đổi bài/tăng volume — cả ba đều dễ xấu hơn. Việc đầu tiên luôn là **chẩn đoán dữ liệu**, không phải đổi plan.`,
+      "heading": "Ba đường biểu diễn nằm ngang có cùng ý nghĩa không?",
+      "body": "Minh đã giảm 3 kg rồi cân trung bình đứng yên ba tuần, số bước giảm từ khoảng 9.000 xuống 6.000 mỗi ngày. Tú muốn tăng cân nhưng thường bỏ bữa phụ vào ca giao hàng. Người thứ ba là An, đẩy ngực cùng mức tạ suốt bốn tuần, gần đây ngủ ít và thấy các lượt cuối nặng hơn. Nếu ra cùng một quyết định tăng khối lượng tập, bạn có thể làm An mệt hơn, khiến Tú khó ăn đủ hơn và vẫn không biết cuối tuần của Minh diễn ra thế nào. Hai đến bốn tuần ở đây là lý do mở sổ xem lại, chưa phải định nghĩa sinh lý của ngừng thích nghi.\n\nMời từng người mô tả điều họ chờ đợi thay đổi và phần nào của lịch đã làm được. Nếu Minh muốn giảm vòng eo nhưng bạn chỉ theo dõi cân, hai bên có thể đang gọi những kết quả rất khác nhau là chững tiến bộ. Thống nhất chỉ số chính trước khi mở bảng tính."
     },
     {
-      heading: 'Bước 1 — kiểm tra dữ liệu trước khi đổi bất cứ thứ gì',
-      body: `Trước khi gọi là "không tiến bộ", kiểm tra 6 ô:
-
-| Ô | Câu hỏi | Ngưỡng làm việc |
-| --- | --- | --- |
-| **Thời gian** | Đã đủ 3 tuần (giảm cân) hoặc 3–4 tuần (tăng cơ/sức mạnh) chưa? | Chưa đủ → chờ, đừng đổi |
-| **Log** | Có 7 ngày ăn uống/buổi tập đầy đủ, kể cả cuối tuần? | Thiếu → bổ sung trước |
-| **Đo** | MA7, vòng bụng, e1RM có cùng điều kiện? | Lệch điều kiện → đo lại |
-| **Adherence** | Bao nhiêu % buổi tập, % ngày log, % bước chân mục tiêu? | < 80% → sửa adherence trước |
-| **Hồi phục** | Ngủ, đau khớp, RPE, HR nghỉ? | 2–3 tín hiệu xấu → ưu tiên hồi phục |
-| **Kỳ vọng** | Tốc độ mục tiêu có thực tế với training age/nền mỡ? | Sai kỳ vọng → đặt lại mốc |
-
-Nếu 2 ô đầu chưa đạt, "plateau" chỉ là **dữ liệu chưa đủ**. Đây là lý do nhiều khách bị đổi plan quá sớm: tuần đầu giảm nước, tuần sau giữ nước, tuần thứ ba mới là trend.`,
+      "heading": "Kiểm tra xem mình đang so những gì",
+      "body": "Chọn phép đo phù hợp mục tiêu và liệt kê điều kiện làm nó thay đổi. Minh cân sáng trước ăn trong tuần nhưng tối Chủ nhật sau tiệc. Tú cân ở hai nhà dùng hai cân khác nhau. An đổi máy đẩy ngực và quên ghi nấc ghế. Ba lỗi này có thể tạo đường biểu diễn sai ngay cả khi dữ liệu được nhập đầy đủ. Khi thiếu ngày cuối tuần, đừng điền số 0 hay tự chọn ngày nhẹ nhất. Ghi khoảng trống và lý do. Với khách dễ lo lắng khi cân thường xuyên, ưu tiên cách theo dõi khác như vòng eo đo chuẩn nếu họ đồng ý, quần áo hoặc nhiệm vụ vận động.\n\n**Trung bình trượt**. Giá trị trung bình được tính trên một cửa sổ liên tiếp dịch theo thời gian. Cách này làm dịu dao động nhưng phản ứng chậm với thay đổi mới. Minh tính trung bình bảy ngày gần nhất khi có đủ dữ liệu cân.\n\n**Sai số đo**. Chênh lệch giữa kết quả quan sát và giá trị cần biết có thể do thiết bị, người đo hoặc quy trình. Lặp cùng cách đo giúp giảm một số nguồn sai lệch. Tú nhận ra hai cân trong nhà cho kết quả khác nhau khi cân nối tiếp.\n\n**Sức nâng tối đa ước tính**. Công thức dự đoán tải một lần từ mức tạ và số lần thực hiện, thường viết e1RM. Độ chính xác thay đổi theo bài, số lần và mức gần kiệt sức. An không so kết quả dự đoán của hai máy có hệ ròng rọc khác nhau.\n\n**Giai đoạn giảm tải**. Khoảng thời gian chủ động giảm yêu cầu tập để hạn chế mệt tích lũy. Có thể bớt hiệp hoặc giảm mức gắng sức mà vẫn luyện kỹ năng. An tạm bỏ lượt cuối của bài đẩy rồi theo dõi độ khó khi quay lại."
     },
     {
-      heading: 'Bước 2 — cây quyết định theo mục tiêu',
-      body: `**Giảm mỡ (3 tuần MA7 phẳng, log đủ):**
-
-1. Adherence < 80% hoặc cuối tuần vượt nhiều → sửa log/bữa cuối tuần, giữ calo.
-2. Adherence tốt, ngủ ổn → +2.000–3.000 bước/ngày hoặc 1 buổi Zone 2 20–30 phút.
-3. Vẫn phẳng sau 10–14 ngày → −200–300 kcal; giữ protein 1,6–2,2 g/kg.
-4. Mệt/ngủ kém/RPE tăng → diet break 5–7 ngày, không cắt sâu.
-
-**Tăng cơ (3–4 tuần cân phẳng):**
-
-1. Log thiếu hoặc NEAT tăng → +200–300 kcal hoặc giảm 1 buổi cardio.
-2. Rep/e1RM tăng, eo ổn → có thể đang recomp; **không thêm calo**, tiếp tục 2 tuần.
-3. Rep phẳng, eo tăng nhanh hơn lực → dừng surplus, maintain 2–3 tuần rồi đánh giá.
-4. Ngủ < 6,5 giờ hoặc volume quá cao → sửa hồi phục trước khi thêm calo.
-
-**Sức mạnh (3 tuần không thêm rep):**
-
-1. Ngủ/ăn/calo kém → sửa nền trước; không đổi bài.
-2. RPE 9–10, đau khớp, HR nghỉ tăng → deload 1 tuần (volume −40–50%, tạ trung bình).
-3. RPE bình thường, kỹ thuật ổn → +1 set/nhóm hoặc đổi bài cùng pattern.
-4. Đau > 3/10 hoặc đau > 24 giờ → giảm tải/đổi bài theo module rehab.
-
-**Đau/rehab (4–6 tuần không tiến):**
-
-- Đau flare > 24 giờ → giảm 20–30% tải hoặc lùi 1 bước.
-- Đúng bài, đúng liều 4–6 tuần vẫn không tiến → chuyển hướng chuyên gia.`,
+      "heading": "Tính thử một tuần rồi chọn nhánh",
+      "body": "Giả sử Minh ghi năm ngày làm việc mỗi ngày 2.100 kcal (kilocalo), hai ngày nghỉ mỗi ngày 2.800 kcal. Tổng là 16.100 kcal, chia bảy thành 2.300 kcal mỗi ngày. Nếu chỉ đọc từ thứ Hai đến thứ Sáu, ước lượng thấp hơn trung bình thực ghi 200 kcal mỗi ngày. Phép tính chưa cho biết mức duy trì, càng không chứng minh anh thiếu kỷ luật. Hỏi về bữa chung gia đình và quãng đi bộ đã mất khi đổi chỗ làm. Minh có thể chọn khôi phục vòng đi bộ trưa trước, chưa cần cắt bữa. Với Tú, thử chuẩn bị bữa phụ mang theo và đánh dấu đã ăn, thay vì nâng con số trên ứng dụng từ 2.600 lên 3.000 trong lúc mức cũ chưa thực hiện được.\n\n**Kiểm tra đường đi của con số từ bếp tới ứng dụng**\n\nHỏi Minh món cơm đã nhập theo khối lượng gạo khô hay cơm chín. Nước hấp thu trong lúc nấu làm trọng lượng thay đổi, nên chọn sai dòng thực phẩm có thể tạo chênh lệch lớn. Với món chia chung, **kích thước khẩu phần** cần phản ánh phần Minh thực sự ăn. Với Tú, hỏi một ổ bánh có được nhập hai lần khi dùng lại thực đơn mẫu không. Cùng một lỗi ghi chép có thể khiến một người tưởng ăn đủ và người khác tưởng ăn quá ít. Không cần khẳng định sai số chính xác nếu không có dữ liệu.\n\nMột cách **tự theo dõi hành vi** cho An là ghi ngay sau mỗi lượt đẩy: mức tạ, số lần, khoảng nghỉ và cảm giác còn làm thêm được bao nhiêu lần đúng kỹ thuật. Nếu hôm nay dừng vì phải đi đón con, đánh dấu lý do đó thay vì coi là sức cơ giảm. Với Minh và Tú, giới hạn theo dõi vào những ngày còn thiếu thông tin. Việc kiểm tra vài chi tiết có thể giải thích đường biểu diễn tốt hơn yêu cầu cả ba người tải thêm ứng dụng và nhập lại mọi thứ."
     },
     {
-      heading: 'Bước 3 — chọn một biến, chờ 10–14 ngày, đánh giá',
-      body: `**Ca A — Minh:** không cắt calo. Tuần 1: sửa bữa cuối tuần + đặt mục tiêu 8.000 bước/ngày; tuần 2–3: đọc MA7. Nếu vẫn phẳng mới −100 kcal. Kỳ vọng: 0,4–0,6 kg/tuần.
-
-**Ca B — Tú:** tăng +150 kcal (ưu tiên carb) và giữ volume; kiểm tra lại sau 2–3 tuần. Nếu rep vẫn tăng, cân phẳng, eo ổn → recomp, không cần surplus lớn.
-
-**Ca C — Hùng:** deload 1 tuần (3 set/bài thay vì 5, tạ −10–20%), ngủ 7–8 giờ; tuần sau quay lại 80–90% volume. Nếu đau gối vẫn > 3/10 → đổi bài/đánh giá rehab, không thêm volume.
-
-**Quy tắc chung:** mỗi lần **một biến**, chờ **10–14 ngày** (giảm cân) hoặc **2–3 tuần** (tăng cơ/sức mạnh), rồi mới kết luận. Đổi 3 thứ cùng lúc = không biết thứ nào có công, và nếu xấu đi cũng không biết lùi cái nào.`,
+      "heading": "An cần thêm kích thích hay bớt mệt?",
+      "body": "Xem các lần lặp cùng kỹ thuật, thời gian nghỉ và số lần còn có thể thực hiện. Nếu An vẫn đẩy cùng tạ nhưng kiểm soát tốt hơn và còn dư sức hơn, có thể đã tiến bộ. Nếu đường đi ngắn dần, ngủ kém và nhiều bài cùng giảm, cân nhắc một tuần nhẹ theo lịch cá nhân, sau đó đánh giá lại bài quen. Nếu chỉ một bài đứng yên còn mọi việc khác ổn, xem nấc tạ máy có quá lớn để tăng ngay không; thử thêm một lần đúng kỹ thuật trước. Hẹn xem lại sau khoảng hai tuần là lựa chọn quản lý ca, không phải cam kết sẽ có thay đổi mô trong mười bốn ngày. Với dữ liệu dao động mạnh, cần thêm thời gian và điều kiện đo ổn định.\n\n**Khi cần mở một chuỗi dữ liệu mới**\n\nAn đổi từ máy đẩy có tay cầm nối chung sang máy hai tay rời. Số ghi trên chồng tạ bằng nhau nhưng hệ đòn bẩy, đường kéo dây và yêu cầu phối hợp có thể khác. Chọn **mốc ban đầu** mới sau khi An đã quen cách chỉnh ghế. Nếu vẫn dùng được máy cũ một cách an toàn, thỉnh thoảng đánh giá lại ở đó để giữ liên hệ với mục tiêu trước. Không cần thử sức tối đa để làm việc này. Dùng một mức dưới tối đa quen thuộc và ghi cả vị trí bắt đầu, kết thúc.\n\nVới vòng eo của Minh, **chuẩn hóa phép đo** bằng cùng vị trí, cùng cách đặt thước ngang, không siết vào da và cùng thời điểm tương đối với bữa ăn. Nếu số cũ do người khác đo ở điểm hẹp nhất, số mới ở ngang rốn, tách hai chuỗi thay vì trừ trực tiếp. Nếu khách không muốn đo eo, chọn chỉ số khác đã thống nhất. Kết quả hữu ích nhất là kết quả có thể lặp lại mà khách chấp nhận duy trì, có liên quan mục tiêu và không làm phát sinh lo âu không cần thiết."
     },
     {
-      heading: 'Khi nào deload, đổi chương trình hay chuyển hướng?',
-      body: `**Deload khi:** hiệu suất giảm 2 tuần + RPE tăng + đau khớp/ngủ xấu; hoặc sau 4–8 tuần tăng tải liên tục. Cách làm: volume −40–50%, giữ tạ trung bình, 1 tuần.
-
-**Đổi chương trình khi:** đã deload và quay lại 2–3 tuần vẫn phẳng; hoặc bài hiện tại không còn phù hợp mục tiêu/thiết bị/đau. Đổi **pattern/bài**, không đổi toàn bộ cùng lúc.
-
-**Chuyển hướng chuyên gia khi:**
-
-- Đau > 3/10 kéo dài, đau đêm, tê/yếu chi, sưng nóng đỏ.
-- Sụt cân không chủ ý, rối loạn kinh nguyệt, rụng tóc, ớn lạnh kéo dài.
-- Huyết áp ≥ 160/100, đau ngực, ngất khi gắng.
-- Rối loạn ăn/hành vi ăn lệch.
-
-PT giỏi không phải người "chỉnh mãi không thôi" — mà là người biết **khi nào không chỉnh**, khi nào deload, và khi nào chuyển.`,
-    },
+      "heading": "Thử đổi một chi tiết trong tình huống",
+      "body": "Một ví dụ về trung bình trượt: khi thêm cân sáng thứ Hai mới vào chuỗi bảy ngày, bỏ số của thứ Hai trước. Hai trung bình liền kề dùng chung sáu ngày nên thường gần nhau. Việc hai điểm sát nhau trên đồ thị hầu như bằng nhau không phải hai lần xác nhận độc lập rằng tiến bộ đã dừng.\n\nĐể thảo luận với Minh, chọn hai khoảng tuần đủ dữ liệu và có cấu trúc ngày làm, ngày nghỉ tương tự. So thêm số bước và việc ăn chung cuối tuần. Với An, ghi máy và vị trí ghế bằng chữ; không cần thu ảnh nếu mô tả đã đủ để tái lập điều kiện.\n\n**Kiểm tra cách diễn giải.** Với ghi nhận “đồ thị phẳng trong hai tuần”, bạn có thể nói gì khi khách hỏi về ý nghĩa của kết quả? Phải kiểm tra mục tiêu, chất lượng dữ liệu và việc đã thực hiện. Nếu ghi thêm vào hồ sơ, hãy tách dữ kiện quan sát được khỏi lời giải thích còn cần kiểm tra.",
+      "image": "case-2-11-quyet-dinh.svg"
+    }
   ],
-  applyBox: `**Gian tập thực hành — audit 4 tuần cho một khách đang kẹt:**
-1. Tuần 0: thu 7 ngày log ăn/tập, MA7, vòng bụng, e1RM, số bước, giấc ngủ; tính % adherence.
-2. Tuần 0: chọn mục tiêu chính (giảm mỡ/tăng cơ/sức mạnh/rehab) và viết "nếu–thì" theo cây quyết định.
-3. Tuần 1: chỉ đổi MỘT biến (adherence, bước chân, calo, volume hoặc deload).
-4. Tuần 2–3: giữ nguyên, đọc lại 4 dữ kiện; không đổi thêm vì một buổi xấu.
-5. Tuần 4: kết luận bằng dữ liệu — giữ, đổi biến tiếp theo, deload hay chuyển hướng.`,
-  safetyBox:
-    'Bài này là quy trình huấn luyện, không phải chẩn đoán y tế. Đau tăng, tê/yếu chi, đau ngực/ngất, huyết áp rất cao, sụt cân không chủ ý hoặc dấu hiệu rối loạn ăn là red flag — dừng và chuyển hướng chuyên gia thay vì tự chỉnh tiếp.',
-  terms: [
+  "applyBox": "**Bài thực hành.** Vẽ ba hàng cho Minh, Tú và An. Điền chỉ số chính, điều kiện đo và một yếu tố khiến kết quả khó diễn giải. Chọn một thay đổi riêng cho từng người.\n\n**Trình tự của ca minh họa**\n1. So điều kiện ghi chép.\n2. Kiểm tra phần đã làm.\n3. Chọn một thay đổi nhỏ.\n4. Hẹn ngày xem lại.\n\n**Gợi ý trao đổi**\n> “Minh thử khôi phục quãng đi trưa. Tú chọn giờ ăn trước khi nhận đơn. An kiểm tra lại nấc máy và mức mệt. Sau hai tuần mình sẽ xem việc nào đã làm được và cần thêm dữ liệu gì.”\n\n**Phiếu theo dõi.** Ghi ba mục: dữ liệu còn thiếu; điều đã thay đổi; ngày rà soát. Hẹn thời điểm xem dữ liệu mới và ghi lý do chọn thay đổi đó. Nếu phát hiện tình trạng sức khỏe cần chuyển khám thì ưu tiên xử trí, không chờ hết hai tuần.",
+  "safetyBox": "Không dùng giảm tải để trì hoãn khám khi đau tăng, tê yếu, sụt cân không chủ ý, mất kinh hoặc kiệt sức kéo dài. Đau ngực, ngất hay khó thở nặng cần cấp cứu. Nếu ghi năng lượng làm khách nhịn ăn bù, ăn mất kiểm soát hoặc hoảng sợ khi lên cân, dừng cách theo dõi đó và chuyển chuyên gia.",
+  "terms": [
     {
-      en: 'Plateau (training)',
-      vi: 'Điểm phẳng',
-      def: 'Không tiến bộ trong 3 tuần (giảm cân) hoặc 3–4 tuần (tăng cơ/sức mạnh) sau khi đã kiểm tra dữ liệu và adherence.',
+      "en": "Moving average",
+      "vi": "Trung bình trượt",
+      "def": "Giá trị trung bình được tính trên một cửa sổ liên tiếp dịch theo thời gian. Cách này làm dịu dao động nhưng phản ứng chậm với thay đổi mới.",
+      "example": "Minh tính trung bình bảy ngày gần nhất khi có đủ dữ liệu cân.",
+      "aliases": [
+        "trung bình trượt"
+      ]
     },
     {
-      en: 'Adherence audit',
-      vi: 'Kiểm tra tuân thủ',
-      def: 'Đo % buổi tập, % ngày log, % bước chân/protein đạt mục tiêu — bước 0 trước khi đổi giáo án.',
+      "en": "Measurement error",
+      "vi": "Sai số đo",
+      "def": "Chênh lệch giữa kết quả quan sát và giá trị cần biết có thể do thiết bị, người đo hoặc quy trình. Lặp cùng cách đo giúp giảm một số nguồn sai lệch.",
+      "example": "Tú nhận ra hai cân trong nhà cho kết quả khác nhau khi cân nối tiếp.",
+      "aliases": [
+        "sai số đo"
+      ]
     },
     {
-      en: 'e1RM',
-      vi: '1RM ước lượng',
-      def: 'Sức mạnh ước tính từ set 3–8 rep; dùng cùng bài/kỹ thuật, dao động 2–3% là nhiễu.',
+      "en": "Estimated one-repetition maximum",
+      "vi": "Sức nâng tối đa ước tính",
+      "def": "Công thức dự đoán tải một lần từ mức tạ và số lần thực hiện, thường viết e1RM. Độ chính xác thay đổi theo bài, số lần và mức gần kiệt sức.",
+      "example": "An không so kết quả dự đoán của hai máy có hệ ròng rọc khác nhau.",
+      "aliases": [
+        "sức nâng tối đa ước tính",
+        "e1RM"
+      ]
     },
     {
-      en: 'Deload',
-      vi: 'Tuần giảm tải',
-      def: 'Giảm 40–50% volume, giữ tạ trung bình 1 tuần khi có tín hiệu quá tải — phanh có chủ đích.',
+      "en": "Deload",
+      "vi": "Giai đoạn giảm tải",
+      "def": "Khoảng thời gian chủ động giảm yêu cầu tập để hạn chế mệt tích lũy. Có thể bớt hiệp hoặc giảm mức gắng sức mà vẫn luyện kỹ năng.",
+      "example": "An tạm bỏ lượt cuối của bài đẩy rồi theo dõi độ khó khi quay lại.",
+      "aliases": [
+        "giai đoạn giảm tải"
+      ]
     },
     {
-      en: 'Minimum detectable change',
-      vi: 'Ngưỡng thay đổi đáng kể',
-      def: 'Mức thay đổi vượt nhiễu đo lường mới đáng kết luận; với cân là trend 2–4 tuần, với e1RM ~2–3%.',
+      "en": "Portion size",
+      "vi": "Kích thước khẩu phần",
+      "def": "Lượng đồ ăn hoặc thức uống thực sự dùng trong một lần, có thể khác phần quy ước trên nhãn. Cần đối chiếu cùng đơn vị trước khi tính năng lượng.",
+      "example": "Một chai có hai phần ghi trên nhãn nhưng khách uống hết trong một lần.",
+      "aliases": [
+        "kích thước khẩu phần"
+      ]
     },
     {
-      en: 'Recomp',
-      vi: 'Tái bố cục cơ thể',
-      def: 'Tăng cơ/giảm mỡ cùng lúc ở beginner hoặc nền mỡ cao; cân có thể phẳng nhưng lực/eo vẫn cải thiện.',
+      "en": "Self-monitoring",
+      "vi": "Tự theo dõi hành vi",
+      "def": "Người tập chủ động ghi lại hành động và bối cảnh để tìm điểm dễ thay đổi. Cần chọn mức chi tiết vừa đủ và tránh tạo áp lực quanh ăn uống.",
+      "example": "Khách chỉ đánh dấu có ăn bữa đã chuẩn bị vào ngày làm ca hay không.",
+      "aliases": [
+        "tự theo dõi hành vi"
+      ]
     },
+    {
+      "en": "Baseline",
+      "vi": "Mốc ban đầu",
+      "def": "Thông tin thu trước một thay đổi trong điều kiện được mô tả rõ. Mốc này làm điểm đối chiếu cho chính người được theo dõi.",
+      "example": "Khách ghi số lần đứng lên từ cùng một chiếc ghế trước khi đổi chương trình.",
+      "aliases": [
+        "mốc ban đầu"
+      ]
+    },
+    {
+      "en": "Standardisation",
+      "vi": "Chuẩn hóa phép đo",
+      "def": "Giữ nhất quán dụng cụ, tư thế, lời hướng dẫn và cách xác định kết thúc. Mục đích là giảm biến thiên do cách đo thay đổi.",
+      "example": "Cả hai buổi đều ghi lượt cuối còn giữ được kỹ thuật đã thỏa thuận.",
+      "aliases": [
+        "chuẩn hóa phép đo"
+      ]
+    },
+    {
+      "en": "Training plateau",
+      "vi": "Chững tiến bộ",
+      "def": "Kết quả mục tiêu không cải thiện rõ qua nhiều lần đo có thể so sánh. Cần xem sai số và mức thực hiện trước khi coi đó là ngừng thích nghi.",
+      "example": "An kiểm tra lại thiết bị trước khi cho rằng bài đẩy ngực đã chững.",
+      "aliases": [
+        "chững tiến bộ"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Khách cut 3 tuần MA7 phẳng, log ăn thiếu cuối tuần, bước chân giảm. Việc đầu tiên?',
-      choices: [
-        'Cắt 500 kcal',
-        'Sửa log/bữa cuối tuần và tăng bước chân, chưa cắt calo',
-        'Đổi sang bulk',
-        'Bỏ theo dõi',
-      ],
-      answer: 1,
-      explain:
-        'Adherence là tầng đầu của plateau; cắt calo khi log thiếu chỉ làm khách mệt hơn mà không biết nguyên nhân.',
-    },
-    {
-      q: 'Khách gaining 3–4 tuần cân phẳng, rep tăng đều, eo ổn. Nên làm gì?',
-      choices: [
-        'Tăng ngay 500 kcal',
-        'Có thể đang recomp — giữ calo, tiếp tục 2 tuần và theo dõi e1RM/eo',
-        'Cắt 300 kcal',
-        'Đổi toàn bộ bài',
-      ],
-      answer: 1,
-      explain:
-        'Cân phẳng nhưng lực tăng/eo ổn là tín hiệu recomp; thêm calo lúc này chỉ tăng mỡ.',
-    },
-    {
-      q: 'Squat 3 tuần không thêm rep, RPE 9–10, ngủ 5,5 giờ, đau gối 3/10. Ưu tiên nào đúng?',
-      choices: [
-        'Thêm 4 set squat',
-        'Deload 1 tuần, sửa ngủ, rồi quay lại 80–90% volume; đau kéo dài thì đánh giá rehab',
-        'Đổi sang tập failure mọi set',
-        'Tăng 10 kg để "phá kỷ lục"',
-      ],
-      answer: 1,
-      explain:
-        'Hiệu suất giảm + RPE/đau tăng là tín hiệu vượt trần hồi phục; thêm volume lúc này chỉ sâu hơn.',
-    },
-    {
-      q: 'Sau khi deload và quay lại 2–3 tuần vẫn phẳng, bước tiếp theo hợp lý?',
-      choices: [
-        'Deload tiếp 4 tuần',
-        'Đổi một biến chương trình (bài/pattern/volume) và đánh giá lại, không đổi tất cả cùng lúc',
-        'Bỏ tập',
-        'Cắt calo 50%',
-      ],
-      answer: 1,
-      explain:
-        'Deload không chữa được chương trình sai; sau khi hồi phục, đổi một biến có mục tiêu rồi đo lại.',
-    },
-    {
-      q: 'Dấu hiệu nào buộc chuyển hướng chuyên gia thay vì tự chỉnh?',
-      choices: [
-        'Cân phẳng 2 tuần',
-        'Đau tăng > 24 giờ, tê/yếu chi, đau ngực/ngất, huyết áp ≥ 160/100',
-        'Khách chưa thích bài mới',
-        'Rep không tăng tuần này',
-      ],
-      answer: 1,
-      explain:
-        'Đây là red flags cần y tế; PT không chẩn đoán và không nên "thử thêm một block" khi có dấu hiệu này.',
-    },
-    {
-      q: 'Vì sao chỉ nên đổi một biến mỗi 10–14 ngày?',
-      choices: [
-        'Để khách khỏi phàn nàn',
-        'Để biết biến nào có công và có thể lùi đúng cái gây hại; đổi nhiều thứ cùng lúc làm mất dữ liệu',
-        'Vì app không cho đổi nhiều',
-        'Vì volume không quan trọng',
-      ],
-      answer: 1,
-      explain:
-        'Đây là nguyên tắc chẩn đoán: một biến, một khoảng chờ, một kết luận. Đổi cả plan là cách che mất nguyên nhân.',
-    },
+      "file": "case-2-11-quyet-dinh.svg",
+      "caption": "Đọc từ trên xuống: so điều kiện ghi chép → kiểm tra phần đã làm → chọn một thay đổi nhỏ → hẹn ngày xem lại. Cột phải là ba mục cần đối chiếu.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: ['quadriceps', 'gluteus-maximus', 'pectoralis-major', 'latissimus-dorsi'],
-    exercises: ['barbell-back-squat', 'barbell-bench-press', 'romanian-deadlift'],
-    calculators: ['tdee', 'calories', 'one-rm', 'volume'],
-    conditions: [],
-    evidence: ['E1', 'E4', 'E6', 'E7', 'E8'],
+  "quiz": [
+    {
+      "q": "Năm ngày 2.100 kcal và hai ngày 2.800 kcal cho trung bình bao nhiêu?",
+      "choices": [
+        "2.800 kcal mỗi ngày",
+        "2.300 kcal mỗi ngày",
+        "2.100 kcal mỗi ngày",
+        "2.450 kcal mỗi ngày"
+      ],
+      "answer": 1,
+      "explain": "Tổng tuần là 16.100 kcal, chia bảy bằng 2.300. Dùng riêng ngày làm việc sẽ bỏ qua phần có ảnh hưởng đến trung bình tuần."
+    },
+    {
+      "q": "“Tú nhận ra hai cân trong nhà cho kết quả khác nhau khi cân nối tiếp.” Khái niệm nào sát nhất với ví dụ này?",
+      "choices": [
+        "Sai số đo",
+        "Trung bình trượt",
+        "Sức nâng tối đa ước tính",
+        "Giai đoạn giảm tải"
+      ],
+      "answer": 0,
+      "explain": "Chênh lệch giữa kết quả quan sát và giá trị cần biết có thể do thiết bị, người đo hoặc quy trình. Lặp cùng cách đo giúp giảm một số nguồn sai lệch."
+    },
+    {
+      "q": "Từ dữ kiện “đồ thị phẳng trong hai tuần”, cách diễn giải nào phù hợp nhất?",
+      "choices": [
+        "Cả ba người đều cần tăng số hiệp",
+        "Phải giảm lượng ăn ở cả ba ca",
+        "Mọi người đều cần nghỉ tập hoàn toàn",
+        "Phải kiểm tra mục tiêu, chất lượng dữ liệu và việc đã thực hiện"
+      ],
+      "answer": 3,
+      "explain": "Phải kiểm tra mục tiêu, chất lượng dữ liệu và việc đã thực hiện. Cùng một đường phẳng có thể do ghi thiếu bữa, thay máy hoặc tích lũy mệt; mỗi nguyên nhân đòi hỏi cách kiểm tra khác."
+    },
+    {
+      "q": "Tình huống nào minh họa rõ nhất cho mốc ban đầu?",
+      "choices": [
+        "Khách chỉ đánh dấu có ăn bữa đã chuẩn bị vào ngày làm ca hay không.",
+        "Cả hai buổi đều ghi lượt cuối còn giữ được kỹ thuật đã thỏa thuận.",
+        "Khách ghi số lần đứng lên từ cùng một chiếc ghế trước khi đổi chương trình.",
+        "Một chai có hai phần ghi trên nhãn nhưng khách uống hết trong một lần."
+      ],
+      "answer": 2,
+      "explain": "Thông tin thu trước một thay đổi trong điều kiện được mô tả rõ. Mốc này làm điểm đối chiếu cho chính người được theo dõi."
+    },
+    {
+      "q": "Một đồng nghiệp hỏi cách hiểu “Deload” (giai đoạn giảm tải). Bạn chọn giải thích nào?",
+      "choices": [
+        "Công thức dự đoán tải một lần từ mức tạ và số lần thực hiện, thường viết e1RM.",
+        "Khoảng thời gian chủ động giảm yêu cầu tập để hạn chế mệt tích lũy.",
+        "Giá trị trung bình được tính trên một cửa sổ liên tiếp dịch theo thời gian.",
+        "Chênh lệch giữa kết quả quan sát và giá trị cần biết có thể do thiết bị, người đo hoặc quy trình."
+      ],
+      "answer": 1,
+      "explain": "Khoảng thời gian chủ động giảm yêu cầu tập để hạn chế mệt tích lũy. Có thể bớt hiệp hoặc giảm mức gắng sức mà vẫn luyện kỹ năng. An tạm bỏ lượt cuối của bài đẩy rồi theo dõi độ khó khi quay lại."
+    }
+  ],
+  "related": {
+    "muscles": [
+      "quadriceps",
+      "gluteus-maximus",
+      "pectoralis-major",
+      "latissimus-dorsi"
+    ],
+    "exercises": [
+      "barbell-back-squat",
+      "barbell-bench-press",
+      "romanian-deadlift"
+    ],
+    "calculators": [
+      "tdee",
+      "calories",
+      "one-rm",
+      "volume"
+    ],
+    "conditions": [],
+    "evidence": [
+      "E1",
+      "E4",
+      "E6",
+      "E7",
+      "E8"
+    ]
   },
-  sources: [
+  "sources": [
     {
-      label: 'Helms et al. 2014 — Contest preparation (E7, đã kiểm chứng)',
-      url: 'https://doi.org/10.1186/1550-2783-11-20',
-      license: 'CC BY 4.0',
+      "label": "NHS — Thói quen hỗ trợ giảm cân",
+      "url": "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/tips-to-help-you-lose-weight/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'Schoenfeld et al. 2017 — Volume dose-response (E1, đã kiểm chứng)',
-      url: 'https://doi.org/10.1080/02640414.2016.1210197',
-      license: 'cite-only',
+      "label": "NHS — Tăng cân lành mạnh",
+      "url": "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/healthy-ways-to-gain-weight/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'Refalo et al. 2023 — Proximity to failure (E4, đã kiểm chứng)',
-      url: 'https://doi.org/10.1007/s40279-022-01784-y',
-      license: 'cite-only',
+      "label": "Tổng quan các tổng quan — Biến số tập kháng lực ở người trưởng thành khỏe mạnh",
+      "url": "https://doi.org/10.1016/j.jshs.2023.06.005",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'McLeod et al. 2024 — Umbrella review (E6, đã kiểm chứng)',
-      url: 'https://doi.org/10.1016/j.jshs.2023.06.005',
-      license: 'CC BY-NC-ND (cite-only)',
+      "label": "Morton và cộng sự — Tổng quan về đạm và thích nghi với tập kháng lực",
+      "url": "https://doi.org/10.1136/bjsports-2017-097608",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'Pancar et al. 2026 — Deload (E8, đã kiểm chứng)',
-      url: 'https://doi.org/10.1038/s41598-026-40612-5',
-      license: 'cite-only',
+      "label": "NHS — Hướng dẫn vận động cho người trưởng thành",
+      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'Burke et al. 2011 — Self-monitoring in weight loss (systematic review)',
-      url: 'https://doi.org/10.1016/j.jada.2010.10.008',
-      license: 'cite-only',
+      "label": "NHS — Nhận biết rối loạn ăn uống",
+      "url": "https://www.nhs.uk/conditions/eating-disorders/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'Coleman et al. 2024 — One-week deload during supervised resistance training (RCT)',
-      url: 'https://doi.org/10.7717/peerj.16777',
-      license: 'CC BY 4.0',
-    },
-  ],
+      "label": "NHS — Đau ngực và cấp cứu",
+      "url": "https://www.nhs.uk/conditions/chest-pain/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    }
+  ]
 };

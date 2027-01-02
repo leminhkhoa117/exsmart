@@ -7,6 +7,7 @@ import { useAuth } from './hooks/useAuth.jsx';
 import * as stylex from '@stylexjs/stylex';
 import { sketch, sketchDark } from './styles/tokens.stylex.js';
 import { useTheme } from './hooks/useTheme.jsx';
+import { legacyStudioUrl } from './pages/muscles/studioRoute.js';
 
 // Tách route theo trang: dashboard không phải tải Three.js/Recharts của
 // trang Cơ bắp 3D hay các trang nặng khác ngay từ lần đầu.
@@ -27,6 +28,11 @@ const Settings = lazy(() => import('./pages/Settings.jsx'));
 const Welcome = lazy(() => import('./pages/Welcome.jsx'));
 const Studio = lazy(() => import('./pages/Studio.jsx'));
 const GlassLab = lazy(() => import('./pages/GlassLab.jsx'));
+
+function LegacyMovementRedirect() {
+  const { search } = useLocation();
+  return <Navigate replace to={legacyStudioUrl(search)} />;
+}
 
 function PageFallback() {
   return (
@@ -150,6 +156,7 @@ export default function App() {
         <Route path="/body-log" element={<BodyLog />} />
         <Route path="/body-assessment" element={<BodyAssessmentPage />} />
         <Route path="/muscles" element={<MusclePage />} />
+        <Route path="/movements" element={<LegacyMovementRedirect />} />
         <Route path="/nutrition" element={<NutritionPage />} />
         <Route path="/research" element={<Research />} />
         <Route path="/training" element={<Training />} />

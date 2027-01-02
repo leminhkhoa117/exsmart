@@ -35,7 +35,7 @@ pub async fn connect(uri: &str) -> Result<Database, String> {
         .map_err(|e: MongoError| format!("Khong tao duoc Mongo client: {e}"))?;
     let database = client
         .default_database()
-        .unwrap_or_else(|| client.database("pt-brain"));
+        .unwrap_or_else(|| client.database("exsmart"));
     let ping = timeout(
         Duration::from_secs(30),
         database.run_command(doc! { "ping": 1 }),

@@ -1,200 +1,248 @@
-/**
- * Ca 9: nam 52 tuổi tiểu đường type 2 + thừa cân, dùng metformin.
- *
- * Nguồn: WHO 2020, ACSM Guidelines (cite-only),
- * bài Special populations + Năng lượng của app.
- */
 export default {
-  slug: 'case-2-9',
-  module: 'case',
-  chapter: 2,
-  chapterTitle: 'Ca cụ thể',
-  order: 9,
-  title: 'Ca 9 — Nam 52 tuổi tiểu đường type 2: vận động là "tiêm insulin tự nhiên"',
-  subtitle:
-    'Metformin + HB1AC 7,8% + 92 kg — kế hoạch 12 tuần ghép kháng lực + Zone 2 để đường huyết và cân cùng giảm, theo dõi bằng số liệu khách tự đo.',
-  minutes: 13,
-  objectives: [
-    'Thiết kế giáo án cho khách T2D: 2 buổi kháng lực + Zone 2, tăng dần theo tín hiệu đường huyết.',
-    'Điều chỉnh ăn: carb phân bổ đều, không cắt sâu đột ngột khi đang dùng thuốc.',
-    'Nắm 3 tín hiệu cần báo bác sĩ: hạ đường huyết khi tập, HB1AC không nhích, vết thương không lành.',
-    'Giải thích cơ chế: cơ mạnh = "hút" glucose không cần insulin — kháng lực là thuốc thật.',
+  "slug": "case-2-9",
+  "module": "case",
+  "chapter": 2,
+  "chapterTitle": "Ca cụ thể",
+  "order": 9,
+  "title": "Ca 9 — Tâm, 52 tuổi: vận động an toàn với đái tháo đường típ 2",
+  "subtitle": "Cùng Tâm chuẩn bị thuốc theo đơn, bữa ăn và phương án xử trí hạ đường huyết, chăm sóc bàn chân và từng bước tăng thời gian đi bộ.",
+  "minutes": 18,
+  "objectives": [
+    "Giải thích hemoglobin gắn đường và độ nhạy insulin qua ví dụ cụ thể.",
+    "Phân biệt hạ đường huyết với bệnh lý thần kinh ngoại biên khi đọc tình huống.",
+    "Mô tả cách thực hiện bước “kiểm tra chân và giày” và điều kiện cần kiểm tra trước đó.",
+    "Ghi nhận giờ ăn và thuốc, mức đường đo được, đáp ứng sau xử trí để đối chiếu giữa các lần gặp.",
+    "Nhận diện tình huống cần dừng và chuyển nhân viên y tế."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Hồ sơ khách',
-      body: `**Tâm, 52 tuổi, kinh doanh nhỏ. 170 cm, 92 kg (BMI 31,8). Tiểu đường type 2 chẩn đoán 2 năm, dùng Metformin 1000mg × 2/ngày. HB1AC 7,8% (mục tiêu bác sĩ: < 7%). Huyết áp ổn định 135/85. Chưa từng tập; đi bộ 10 phút/tuần. Ngủ 6 tiếng. Đo đường huyết sáng: 8,5–9,5 mmol/L.**
-
-**Battery điều chỉnh:** push-up 4 (bậc nghiêng), plank 20 giây, dặm đi 16:20/HR 162, vòng bụng 108 cm. Không test tạ tối đa (huyết áp + chưa có nền).
-
-**Mục tiêu khách nói:** "Bác sĩ nói phải vận động, HbA1c không giảm được bằng thuốc một mình. Em muốn xuống dưới 85 kg và ngừng tăng thuốc."
-
-**Sự thật cần nói trước:**
-1. **Cơ là "bể chứa glucose" lớn nhất cơ thể** — cơ mạnh hút đường máu không cần insulin thêm.
-2. **Tập xong 24–48h**, nhạy insulin tăng — buổi thứ 3/tuần tốt hơn 1 buổi dài.
-3. **Metformin + tập** có thể gây hạ đường huyết nếu chưa ăn — cần quy tắc an toàn.`,
+      "heading": "Trước khi đi bộ sau ăn cần biết gì về thuốc?",
+      "body": "Tâm cao 170 cm, nặng 92 kg, làm kinh doanh nhỏ và mới đi bộ khoảng mười phút mỗi tuần. Anh đang dùng metformin theo đơn, kết quả HbA1c (chỉ số hemoglobin gắn đường) gần đây là 7,8% và bác sĩ đặt mục tiêu riêng dưới 7%. Anh muốn tự bỏ thuốc vào ngày tập vì nghe nói cơ co sẽ hút hết đường. Hãy kiểm tra lại danh sách thuốc, thời gian ăn, tiền sử hạ đường huyết, kế hoạch theo dõi do bác sĩ giao, bệnh mắt, thận và cảm giác bàn chân. Nếu mới thêm insulin, cùng một buổi đi bộ có thể cần phương án theo dõi khác trước. Mục tiêu xét nghiệm của Tâm không dùng làm điều kiện cho mọi khách vào phòng tập.\n\nHãy để anh chỉ chỗ để máy đo và nguồn đường nhanh. Nếu chúng nằm trong tủ khóa ở cửa hàng còn anh đi bộ sang khu khác, kế hoạch chưa dùng được khi cần. Hỏi ai ở quầy biết anh đi tuyến nào và hỗ trợ thế nào nếu anh không tự xử trí được."
     },
     {
-      heading: 'Quy tắc an toàn trước khi vào gym',
-      body: `Ba quy tắc "không thương lượng":
-
-1. **Đo đường huyết trước buổi tập**: nếu < 5 mmol/L → ăn snack carb (chuối, bánh quy) trước khi tập; nếu > 15 mmol/L → hoãn buổi, đo ketone nếu có máy.
-2. **Mang theo nguồn đường nhanh** trong túi khi tập (kẹo, glucose tablets) — hạ đường huyết giữa buổi là tin nhắn muốn gặp ngay.
-3. **Giày kiểm tra chân mỗi tuần** — tiểu đường làm giảm cảm giác bàn chân; vết xước nhỏ có thể không thấy, cần soi và chăm sớm.
-
-**Tránh**: Valsalva (nín thở) và set 1RM — huyết áp nhân với tiểu đường là cặp cần tôn trọng (bài Special populations). RIR 2–3 mọi set.`,
+      "heading": "Cơ đang hoạt động sử dụng đường như thế nào?",
+      "body": "Khi co cơ, những tín hiệu bên trong tế bào giúp đưa chất vận chuyển glucose ra màng, tạo thuận lợi cho glucose từ máu đi vào cơ theo con đường có phần độc lập với tín hiệu insulin. Sau vận động, cơ cũng có thể đáp ứng tốt hơn với insulin. Mặt khác, gan có thể giải phóng glucose, nhất là khi gắng sức mạnh, nên đường đo ngay sau tập không phải lúc nào cũng giảm. Metformin đơn độc ít gây hạ đường huyết hơn insulin hoặc thuốc kích thích tiết insulin như nhóm sulfonylurea. Điều đó không cho phép bỏ qua triệu chứng, cũng không có nghĩa ai dùng metformin cũng cần ăn thêm đường trước khi đi bộ.\n\n**Hemoglobin gắn đường**. Xét nghiệm HbA1c phản ánh mức tiếp xúc với glucose trong khoảng hai đến ba tháng gần đây. Kết quả không thay thế số đo đường huyết hiện tại khi có triệu chứng. Bác sĩ dùng HbA1c theo dõi dài hạn còn Tâm kiểm tra đường lúc tay run.\n\n**Độ nhạy insulin**. Mức đáp ứng của mô với tác dụng của insulin, trong đó có thu nhận glucose. Vận động đều có thể cải thiện đáp ứng nhưng không tự quyết định liều thuốc. Tâm mang nhật ký hoạt động tới buổi hẹn điều trị thay vì tự giảm thuốc.\n\n**Hạ đường huyết**. Đường trong máu giảm thấp có thể gây run, vã mồ hôi, đói hoặc lú lẫn. Dịch vụ Y tế Quốc gia Anh (NHS) dùng mức dưới 4 mmol/L (milimol mỗi lít) làm mốc xử trí thực hành. Tâm dừng đi bộ khi thấy run và đo được 3,6 mmol/L.\n\n**Bệnh lý thần kinh ngoại biên**. Dây thần kinh ngoài não và tủy bị ảnh hưởng có thể làm giảm cảm giác bảo vệ ở bàn chân. Vết phồng rộp vì thế có thể không đau rõ. Tâm kiểm tra cả lòng bàn chân và bên trong giày trước khi đi."
     },
     {
-      heading: 'Giáo án 12 tuần — 3 lớp việc',
-      body: `**Kháng lực (2 buổi × 40 phút, T3 + T7):**
-
-| Ngày | Bài | Ghi chú |
-| --- | --- | --- |
-| T3 | Leg press 3×12 · Chest press máy 3×12 · Seated row 3×12 · Plank 3×20s · Đạp xe 10' | RIR 2–3, thở ra khi đẩy |
-| T7 | Goblet squat nhẹ 3×10 · Lat pulldown 3×12 · Hip thrust 3×10 · Dead bug 3×8 · Đi bộ 10' | Tăng dần theo quy tắc app |
-
-**Zone 2 cardio (tích luỹ dần):**
-- Tuần 1–4: 3 × 15 phút đi nhanh (nói trọn câu) sau bữa tối — giúp đường sau ăn.
-- Tuần 5–12: tăng lên 3 × 25–30 phút; thêm 1 buổi đạp xe nhẹ nếu thích.
-
-**Ăn (không "kiêng" — điều chỉnh):**
-- Carb **phân bổ đều** các bữa (không dồn 1 bữa lớn) — đường máu phẳng hơn (bài Special populations).
-- Protein ~1,5 g/kg = ~140 g — hiện Tâm ăn ~80 g; thêm bữa sáng đạm là việc dễ nhất.
-- Deficit nhẹ ~10% (~2.200 kcal): tốc độ −0,4–0,5 kg/tuần, không gắt.
-
-**Đo:** đường huyết sáng mỗi ngày (khách có máy) + HB1AC 3 tháng sau ở bác sĩ.`,
+      "heading": "Một tuần quanh giờ mở cửa hàng",
+      "body": "Tâm chọn đi trên lối bằng gần cửa hàng sau bữa trưa khi có người trông quầy. Buổi đầu thử quãng ngắn ở nhịp còn nói được, mang điện thoại, nguồn đường hấp thu nhanh và phương tiện đo nếu đã được hướng dẫn. Kiểm tra giày vừa chân, tất khô và da chân nguyên vẹn. Khi quen, thêm ngày đi trước khi tăng tốc. Hai ngày trong tuần có thể thử đứng lên ghế, đẩy tường, kéo dây nhẹ và nghỉ đủ. Hỏi bác sĩ về hạn chế nếu có biến chứng võng mạc hoặc giảm cảm giác chân. Mỗi lần ngồi xử lý đơn lâu, tận dụng lúc in hóa đơn để đứng lên đi lại nếu an toàn. Bữa trưa có phần cơm vừa với kế hoạch điều trị, cá hoặc đậu và rau; tránh tự cắt hết tinh bột.\n\n**Tập dượt một lần trước khi ra khỏi cửa hàng**\n\nKhi **theo dõi triệu chứng**, phân biệt lúc Tâm đổ mồ hôi vì trời nóng với lúc xuất hiện run, đói cồn cào hoặc khó tập trung khác thường. Các dấu hiệu có thể chồng lấn, nên dừng an toàn và dùng phương tiện đo theo hướng dẫn thay vì tranh luận dựa trên vẻ ngoài. Hỏi lần cuối anh ăn, đang dùng thuốc gì, có vừa tăng vận động hay uống rượu không. Nếu anh trở nên lơ mơ, không mất thời gian tìm đủ tất cả các yếu tố này trước khi gọi trợ giúp.\n\nTrong **kế hoạch ứng phó khẩn cấp**, thống nhất người nào đi cùng, điện thoại ở đâu và ai biết gọi cấp cứu nếu Tâm không đáp ứng. Kiểm tra nguồn đường nhanh còn dùng được và thực sự ở trong tầm tay. Nhờ anh chỉ ra sự khác biệt giữa đồ uống có đường và loại không đường có bao bì gần giống. Chọn tuyến ngắn có tên đường rõ, tránh đoạn vắng khi mới làm quen. Trước khi bắt đầu đi, Tâm cần biết mình có quyền dừng kể cả khi chưa đi đủ thời gian đã hẹn."
     },
     {
-      heading: 'Đường 12 tuần và kýêu kỳ vọng',
-      body: `| Tuần | Kỳ vọng đường huyết | Kỳ vọng cân | Ghi chú |
-| --- | --- | --- | --- |
-| 4 | Nhạy hơn: sau tập giảm rõ so với trước | −1–1,5 kg | Nếu có hạ đường huyết → báo bác sĩ chỉnh thuốc |
-| 8 | Sáng giảm dần về 7,5–8,5 mmol/L | −2,5–3 kg | Thêm buổi 3 nếu ổn 4 tuần liền |
-| 12 | HB1AC gần 7% (đo bác sĩ) | −4–5 kg (≈ 87 kg) | Bác sĩ có thể giảm liều metformin |
-
-**Tín hiệu cần báo bác sĩ NGAY:**
-- Đường huyết < 4 mmol/L khi tập (thuốc đang thừa so với mức vận động mới)
-- Vết thương bàn chân không lành > 3 ngày
-- Đau ngực hoặc chóng mặt khi tập
-
-**Câu chuyện kết 12 tuần:** "Tâm xuống 87 kg, HB1AC 6,9%, bác sĩ giảm Metformin xuống 500mg × 2 — cơ bắp là 'thuốc' thứ hai."`,
+      "heading": "Nếu giữa đường anh run và vã mồ hôi",
+      "body": "Dừng ở nơi an toàn, hỗ trợ ngồi và kiểm tra đường nếu có thể. Với người tỉnh, nuốt an toàn và đo dưới 4 mmol/L, tức milimol mỗi lít, theo kế hoạch xử trí đã học: dùng đường hấp thu nhanh như viên glucose đúng lượng hướng dẫn hoặc một cốc nhỏ nước quả. NHS khuyên đo lại sau 10–15 phút; nếu vẫn dưới 4, xử trí lại và kiểm tra tiếp. Khi triệu chứng hết và đường trên 4, dùng bữa hoặc thức ăn giúp duy trì đường theo kế hoạch. Không quay lại buổi vừa gián đoạn chỉ vì đã qua mốc. Ghi giờ, thuốc, lần ăn và vận động để bác sĩ xem xét, đặc biệt nếu tình trạng lặp lại hoặc xảy ra muộn sau tập.\n\n**Theo dõi tiến bộ giữa hai lần xét nghiệm**\n\nChỉ số HbA1c dưới 7% là **mục tiêu kết quả** riêng Tâm đã bàn với bác sĩ. Trong khoảng chờ xét nghiệm, có nhiều thay đổi có thể quan sát được: anh đi đều hơn bao nhiêu ngày, đã chuẩn bị giày và biết nhận ra lúc cần dừng chưa, có vết cọ xát nào mới không. Không cần dự báo chính xác HbA1c sẽ giảm bao nhiêu từ số phút đi bộ. Thuốc, bữa ăn, bệnh xen kẽ và thay đổi lối sống cùng ảnh hưởng kết quả. Tránh lấy một số đo tốt làm lý do tự ngưng thuốc.\n\nKhi **lập kế hoạch hành động**, Tâm dự kiến đi sau bữa trưa những ngày người nhà trông quầy. Nếu bữa bị trễ, thay vì cố đi đúng giờ cũ, anh đối chiếu hướng dẫn của bác sĩ về ăn, thuốc và vận động. Nếu trời mưa, có thể đi tuyến bằng phẳng trong nhà khi an toàn. Một hôm phát hiện phồng rộp mới, anh ngừng phần chịu tải, liên hệ đội chăm sóc để được hướng dẫn và ghi tình trạng bàn chân. Phương án dự phòng luôn phải xét tình trạng sức khỏe ngày đó."
     },
+    {
+      "heading": "Thử đổi một chi tiết trong tình huống",
+      "body": "Một hôm Tâm cầm kết quả xét nghiệm ba tháng trước và hỏi có phải hôm nay đường cũng cao nên không thể bị hạ. Dùng hai dòng thời gian: kết quả dài hạn phản ánh nhiều ngày, trong khi bữa trưa muộn, thay đổi thuốc và vận động hôm nay có thể ảnh hưởng số đo tức thời. Không lấy trung bình dài hạn để bác bỏ triệu chứng hiện tại.\n\nBuổi hẹn tới, Tâm mang nhật ký giờ ăn, thuốc theo đơn, đoạn đi và các lần khó chịu. Nhờ bác sĩ ghi rõ khi nào cần đo thêm, giới hạn hoãn vận động và cách xử trí nếu số đo cao bất thường. Tránh dùng tập nặng để cố kéo đường xuống thật nhanh.\n\n**Kiểm tra cách diễn giải.** Với ghi nhận “HbA1c cao hơn mục tiêu”, bạn có thể nói gì khi khách hỏi về ý nghĩa của kết quả? Xét nghiệm dài hạn không cho biết đường ngay lúc này. Nếu ghi thêm vào hồ sơ, hãy tách dữ kiện quan sát được khỏi lời giải thích còn cần kiểm tra.",
+      "image": "case-2-9-quyet-dinh.svg"
+    }
   ],
-  applyBox: `**Checklist chuyển thể cho ca "Tâm" của bạn:**
-1. Ba quy tắc an toàn đều: đo trước buổi, mang đường nhanh, giày kiểm tra chân hàng tuần.
-2. 2 buổi kháng lực máy (RIR 2–3, không Valsalva) + Zone 2 tích luỹ sau bữa tối.
-3. Carb phân bổ đều + protein lên +150 g; deficit nhẹ 10%.
-4. Đo bằng đường huyết sáng (hàng ngày) + HB1AC (bác sĩ, 3 tháng).
-5. Mọi thay đổi thuốc là việc của bác sĩ — PT cung cấp dữ liệu và tuân thủ phiếu.`,
-  safetyBox:
-    'Tiểu đường đang dùng thuốc: mọi thay đổi vận động/ăn cần bác sĩ biết và duyệt. Hạ đường huyết khi tập là tín hiệu báo ngay. Vết thương chân không lành → khám. Bài học minh hoạ quy trình, không thay thế y tế.',
-  terms: [
+  "applyBox": "**Bài thực hành.** Diễn tập bằng lời trước khi ra khỏi cửa hàng. Nhờ Tâm chỉ vị trí nguồn đường nhanh, phương tiện đo và số liên hệ khẩn. Hỏi anh dùng thuốc nào hôm nay.\n\n**Trình tự của ca minh họa**\n1. Xem thuốc và lần ăn.\n2. Kiểm tra chân và giày.\n3. Đi gần nơi hỗ trợ.\n4. Dừng nếu run hoặc lú lẫn.\n\n**Gợi ý trao đổi**\n> “Nếu đo được 3,6 mmol/L mà anh còn tỉnh và nuốt tốt, mình làm theo kế hoạch xử trí hạ đường rồi đo lại sau 10–15 phút. Nếu anh mất khả năng nuốt, người hỗ trợ sẽ gọi cấp cứu ngay.”\n\n**Phiếu theo dõi.** Ghi ba mục: giờ ăn và thuốc; mức đường đo được; đáp ứng sau xử trí. Sau khi an toàn, ghi giờ kiểm tra lại và người đã hỗ trợ. Nếu có hạ đường huyết tái diễn, đề nghị anh liên hệ bác sĩ để xem lại kế hoạch trước buổi tiếp.",
+  "safetyBox": "Lú lẫn nặng, co giật, bất tỉnh hoặc không nuốt an toàn: gọi cấp cứu, không cho bất cứ thứ gì qua miệng; thực hiện sơ cứu theo đào tạo và hướng dẫn cấp cứu. Vết loét, chân sưng nóng hoặc đổi màu cần đánh giá y tế ngay, không tiếp tục chịu tải. Không đổi liều insulin hay thuốc uống.",
+  "terms": [
     {
-      en: 'Insulin sensitivity (exercise)',
-      vi: 'Nhạy insulin qua vận động',
-      def: 'Cơ co hut glucose không cần insulin thêm — hiệu ứng kéo dài 24–48h sau buổi, lý do 3 buổi/tuần tốt hơn 1 buổi dài.',
+      "en": "Glycated haemoglobin",
+      "vi": "Hemoglobin gắn đường",
+      "def": "Xét nghiệm HbA1c phản ánh mức tiếp xúc với glucose trong khoảng hai đến ba tháng gần đây. Kết quả không thay thế số đo đường huyết hiện tại khi có triệu chứng.",
+      "example": "Bác sĩ dùng HbA1c theo dõi dài hạn còn Tâm kiểm tra đường lúc tay run.",
+      "aliases": [
+        "hemoglobin gắn đường",
+        "HbA1c"
+      ]
     },
     {
-      en: 'HbA1c',
-      vi: 'HbA1c',
-      def: 'Đường huyết trung bình 3 tháng — con số bác sĩ dùng để điều chỉnh thuốc; vận động + giảm cân kéo nó xuống.',
+      "en": "Insulin sensitivity",
+      "vi": "Độ nhạy insulin",
+      "def": "Mức đáp ứng của mô với tác dụng của insulin, trong đó có thu nhận glucose. Vận động đều có thể cải thiện đáp ứng nhưng không tự quyết định liều thuốc.",
+      "example": "Tâm mang nhật ký hoạt động tới buổi hẹn điều trị thay vì tự giảm thuốc.",
+      "aliases": [
+        "độ nhạy insulin"
+      ]
     },
     {
-      en: 'Exercise hypoglycemia risk',
-      vi: 'Rủi ro hạ đường huyết khi tập',
-      def: 'Metformin + vận động mới có thể gây hạ — đo trước buổi, mang đường nhanh, báo bác sĩ nếu xảy ra.',
+      "en": "Hypoglycaemia",
+      "vi": "Hạ đường huyết",
+      "def": "Đường trong máu giảm thấp có thể gây run, vã mồ hôi, đói hoặc lú lẫn. NHS dùng mức dưới 4 mmol/L làm mốc xử trí thực hành.",
+      "example": "Tâm dừng đi bộ khi thấy run và đo được 3,6 mmol/L.",
+      "aliases": [
+        "hạ đường huyết"
+      ]
     },
     {
-      en: 'Carb distribution (T2D)',
-      vi: 'Phân bổ carb (T2D)',
-      def: 'Trải carb đều các bữa thay vì dồn 1 bữa — đường máu phẳng hơn cùng tổng lượng.',
+      "en": "Peripheral neuropathy",
+      "vi": "Bệnh lý thần kinh ngoại biên",
+      "def": "Dây thần kinh ngoài não và tủy bị ảnh hưởng có thể làm giảm cảm giác bảo vệ ở bàn chân. Vết phồng rộp vì thế có thể không đau rõ.",
+      "example": "Tâm kiểm tra cả lòng bàn chân và bên trong giày trước khi đi.",
+      "aliases": [
+        "bệnh lý thần kinh ngoại biên"
+      ]
     },
     {
-      en: 'Diabetic foot care',
-      vi: 'Chăm chân tiểu đường',
-      def: 'Giảm cảm giác bàn chân → soi chân hàng tuần, vết xước chăm sớm, giày vừa — không chờ tới khi đau.',
+      "en": "Symptom monitoring",
+      "vi": "Theo dõi triệu chứng",
+      "def": "Ghi thời điểm, bối cảnh, biểu hiện và diễn biến sau khi dừng hoạt động. Những thông tin này giúp đội chăm sóc điều chỉnh kế hoạch cá nhân.",
+      "example": "Khách ghi mình choáng lúc đứng dậy chứ không phải trong lúc ngồi tập.",
+      "aliases": [
+        "theo dõi triệu chứng"
+      ]
     },
+    {
+      "en": "Emergency action plan",
+      "vi": "Kế hoạch ứng phó khẩn cấp",
+      "def": "Phân công trước người gọi trợ giúp, địa điểm tiếp cận và cách sơ cứu theo đào tạo. Mỗi địa điểm tập cần có phương án khả thi riêng.",
+      "example": "Nhân viên trực cửa đón xe cấp cứu trong khi đồng nghiệp ở cạnh khách.",
+      "aliases": [
+        "kế hoạch ứng phó khẩn cấp"
+      ]
+    },
+    {
+      "en": "Outcome goal",
+      "vi": "Mục tiêu kết quả",
+      "def": "Thay đổi cuối cùng khách muốn đạt, thường phụ thuộc nhiều yếu tố ngoài hành động từng ngày. Nên ghép với một hành vi có thể thực hiện và ghi lại.",
+      "example": "Khách muốn đi hết tuyến đường cùng gia đình mà không phải dừng giữa chừng.",
+      "aliases": [
+        "mục tiêu kết quả"
+      ]
+    },
+    {
+      "en": "Action planning",
+      "vi": "Lập kế hoạch hành động",
+      "def": "Xác định trước khi nào, ở đâu và làm việc gì để biến ý định thành hoạt động quan sát được. Một phương án thay thế giúp xử lý trở ngại dự đoán được.",
+      "example": "Khách chuẩn bị giày ở văn phòng và đi ngay sau khi dọn bữa trưa.",
+      "aliases": [
+        "lập kế hoạch hành động"
+      ]
+    },
+    {
+      "en": "Metformin",
+      "vi": "Thuốc metformin",
+      "def": "Thuốc điều trị đái tháo đường típ 2 giúp giảm tạo glucose ở gan và cải thiện đáp ứng insulin. Khi dùng đơn độc, thuốc ít gây hạ đường huyết.",
+      "example": "Tâm tiếp tục dùng metformin theo đúng đơn vào ngày có vận động.",
+      "aliases": [
+        "metformin"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Vì sao kháng lực là "thuốc thật" cho tiểu đường type 2?',
-      choices: [
-        'Vì đốt nhiều calo',
-        'Cơ là bể chứa glucose lớn nhất — cơ mạnh hút đường máu KHÔNG cần insulin thêm, hiệu ứng 24–48h',
-        'Vì làm đẹp',
-        'Vì thay metformin được',
-      ],
-      answer: 1,
-      explain:
-        'Cơ mạnh = bể chứa lớn + nhạy insulin tăng sau mỗi buổi — 3 buổi/tuần đều đặn thắng 1 buổi dài quên hàng tháng.',
-    },
-    {
-      q: 'Tâm đo đường huyết 4,2 mmol/L trước buổi tập. Hành động đúng?',
-      choices: [
-        'Tập tiếp cho "vượt qua"',
-        'Ăn snack carb (chuối, bánh quy) trước khi tập — hoặc hoãn nếu quá thấp',
-        'Tăng gấp đôi metformin',
-        'Bỏ đo',
-      ],
-      answer: 1,
-      explain:
-        'Hạ đường huyết khi tập là tín hiệu an toàn thật: ăn trước, mang đường nhanh, và báo bác sĩ nếu lặp lại để chỉnh liều.',
-    },
-    {
-      q: 'Vì sao carb PHÂN BỔ ĐỀU tốt hơn dồn 1 bữa lớn cho khách T2D?',
-      choices: [
-        'Vì ngon hơn',
-        'Cùng tổng lượng nhưng đường máu phẳng hơn — không "đỉnh" spike sau bữa lớn',
-        'Vì tiết kiệm tiền',
-        'Không có khác biệt',
-      ],
-      answer: 1,
-      explain:
-        'Bài Special populations: phân bổ là cách "miễn phí" kiểm soát đường — không cần cắt carb hoàn toàn, chỉ trải đều.',
-    },
-    {
-      q: 'Ba tín hiệu cần báo bác sĩ NGAY trong kế hoạch của Tâm?',
-      choices: [
-        'Mệt bình thường, đói sau tập, muốn ăn kem',
-        'Đường huyết < 4 mmol/L khi tập, vết thương chân > 3 ngày không lành, đau ngực khi tập',
-        'Không giảm cân tuần 1, da khô, thích ăn ngọt',
-        'Không có tín hiệu nào',
-      ],
-      answer: 1,
-      explain:
-        'Hạ đường = thuốc thừa so với vận động mới; vết chân không lành = biến chứng thần kinh; đau ngực = tim mạch — cả ba đều cần y tế, không phải "gắng thêm".',
-    },
-    {
-      q: 'Kỳ vọng HỢP LÝ cho HB1AC sau 12 tuần (7,8% ban đầu)?',
-      choices: [
-        'Xuống 5% ngay lập tức',
-        'Gần 7% — giảm 0,5–1 điểm qua vận động + giảm cân là tiến bộ lớn và bền',
-        'Không thay đổi gì',
-        'Phải 5,5% mới tính',
-      ],
-      answer: 1,
-      explain:
-        'HB1AC là trung bình 3 tháng — 12 tuần giảm 0,5–1 điểm là chiến thắng có nghĩa về mặt y tế, và bác sĩ sẽ dựa vào đó để điều chỉnh thuốc.',
-    },
+      "file": "case-2-9-quyet-dinh.svg",
+      "caption": "Đọc từ trên xuống: xem thuốc và lần ăn → kiểm tra chân và giày → đi gần nơi hỗ trợ → dừng nếu run hoặc lú lẫn. Cột phải là ba mục cần đối chiếu.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: ['quadriceps', 'gluteus-maximus', 'pectoralis-major', 'latissimus-dorsi'],
-    exercises: ['leg-press', 'machine-chest-press', 'seated-cable-row', 'goblet-squat', 'hip-thrust'],
-    calculators: ['bmr', 'tdee', 'calories', 'macro', 'hr-zones'],
-    conditions: [],
-    evidence: [],
+  "quiz": [
+    {
+      "q": "Đang hạ đường huyết và không thể nuốt an toàn, có cho uống nước quả không?",
+      "choices": [
+        "Đổ nước quả vào miệng",
+        "Cho đi tiếp để tỉnh táo",
+        "Để khách nằm một mình đến khi tỉnh",
+        "Gọi cấp cứu và không đưa thức ăn nước uống qua miệng"
+      ],
+      "answer": 3,
+      "explain": "Khi mất khả năng nuốt, cho uống có thể gây sặc. Đường hấp thu nhanh qua miệng chỉ phù hợp khi còn tỉnh và nuốt an toàn."
+    },
+    {
+      "q": "“Tâm kiểm tra cả lòng bàn chân và bên trong giày trước khi đi.” Khái niệm nào sát nhất với ví dụ này?",
+      "choices": [
+        "Độ nhạy insulin",
+        "Hạ đường huyết",
+        "Bệnh lý thần kinh ngoại biên",
+        "Hemoglobin gắn đường"
+      ],
+      "answer": 2,
+      "explain": "Dây thần kinh ngoài não và tủy bị ảnh hưởng có thể làm giảm cảm giác bảo vệ ở bàn chân. Vết phồng rộp vì thế có thể không đau rõ."
+    },
+    {
+      "q": "Từ dữ kiện “HbA1c cao hơn mục tiêu”, cách diễn giải nào phù hợp nhất?",
+      "choices": [
+        "Hôm nay phải tập nặng tới khi đường giảm",
+        "Xét nghiệm dài hạn không cho biết đường ngay lúc này",
+        "Hôm nay không thể hạ đường huyết",
+        "Có thể dùng HbA1c thay máy đo khi run"
+      ],
+      "answer": 1,
+      "explain": "Xét nghiệm dài hạn không cho biết đường ngay lúc này. Giá trị trung bình có thể cao trong khi khách đang hạ đường huyết; phải xử trí theo tình trạng hiện tại."
+    },
+    {
+      "q": "Tình huống nào minh họa rõ nhất cho theo dõi triệu chứng?",
+      "choices": [
+        "Khách ghi mình choáng lúc đứng dậy chứ không phải trong lúc ngồi tập.",
+        "Nhân viên trực cửa đón xe cấp cứu trong khi đồng nghiệp ở cạnh khách.",
+        "Khách muốn đi hết tuyến đường cùng gia đình mà không phải dừng giữa chừng.",
+        "Khách chuẩn bị giày ở văn phòng và đi ngay sau khi dọn bữa trưa."
+      ],
+      "answer": 0,
+      "explain": "Ghi thời điểm, bối cảnh, biểu hiện và diễn biến sau khi dừng hoạt động. Những thông tin này giúp đội chăm sóc điều chỉnh kế hoạch cá nhân."
+    },
+    {
+      "q": "Một đồng nghiệp hỏi cách hiểu “Insulin sensitivity” (độ nhạy insulin). Bạn chọn giải thích nào?",
+      "choices": [
+        "Xét nghiệm HbA1c phản ánh mức tiếp xúc với glucose trong khoảng hai đến ba tháng gần đây.",
+        "Đường trong máu giảm thấp có thể gây run, vã mồ hôi, đói hoặc lú lẫn.",
+        "Dây thần kinh ngoài não và tủy bị ảnh hưởng có thể làm giảm cảm giác bảo vệ ở bàn chân.",
+        "Mức đáp ứng của mô với tác dụng của insulin, trong đó có thu nhận glucose."
+      ],
+      "answer": 3,
+      "explain": "Mức đáp ứng của mô với tác dụng của insulin, trong đó có thu nhận glucose. Vận động đều có thể cải thiện đáp ứng nhưng không tự quyết định liều thuốc. Tâm mang nhật ký hoạt động tới buổi hẹn điều trị thay vì tự giảm thuốc."
+    }
+  ],
+  "related": {
+    "muscles": [
+      "quadriceps",
+      "gluteus-maximus",
+      "pectoralis-major",
+      "latissimus-dorsi"
+    ],
+    "exercises": [
+      "leg-press",
+      "machine-chest-press",
+      "seated-cable-row",
+      "goblet-squat",
+      "hip-thrust"
+    ],
+    "calculators": [
+      "bmr",
+      "tdee",
+      "calories",
+      "macro",
+      "hr-zones"
+    ],
+    "conditions": [],
+    "evidence": []
   },
-  sources: [
+  "sources": [
     {
-      label: 'WHO — Guidelines on physical activity (2020, chronic conditions, URL đã kiểm chứng)',
-      url: 'https://www.who.int/publications/i/item/9789240015128',
-      license: 'cite-only',
+      "label": "Hiệp hội Đái tháo đường Hoa Kỳ — Vận động và đái tháo đường",
+      "url": "https://doi.org/10.2337/dc16-1728",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: "ACSM's Guidelines — Exercise & Type 2 Diabetes (cite-only)",
-      url: 'https://www.acsm.org/education-resources/books-and-multimedia-resources',
-      license: 'cite-only',
+      "label": "NHS — Điều trị và theo dõi đái tháo đường típ 2",
+      "url": "https://www.nhs.uk/conditions/type-2-diabetes/treatment/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
-  ],
+    {
+      "label": "NHS — Nhận biết và xử trí hạ đường huyết",
+      "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "NICE NG19 — Phòng ngừa và xử trí vấn đề bàn chân do đái tháo đường",
+      "url": "https://www.nice.org.uk/guidance/ng19/chapter/Recommendations",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "NHS — Hướng dẫn vận động cho người trưởng thành",
+      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "NHS — Metformin và tác dụng không mong muốn",
+      "url": "https://www.nhs.uk/medicines/metformin/side-effects-of-metformin/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    }
+  ]
 };

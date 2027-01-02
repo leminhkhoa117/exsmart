@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 30
 
     env:
-      TEST_MONGO_URI: mongodb://127.0.0.1:27017/pt-brain-test?replicaSet=rs0
+      TEST_MONGO_URI: mongodb://127.0.0.1:27017/exsmart-test?replicaSet=rs0
       JWT_ACCESS_SECRET: ci-access-secret-not-for-production
       JWT_REFRESH_SECRET: ci-refresh-secret-not-for-production
       CONTACT_EMAIL: ci@example.com
@@ -136,4 +136,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build server image (gom ca client SPA)
-        run: docker build -f server/Dockerfile -t pt-brain-server:ci .
+        run: docker build -f server/Dockerfile -t exsmart-server:ci .

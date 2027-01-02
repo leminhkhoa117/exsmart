@@ -1,6 +1,6 @@
 # Liquid Glass
 
-Vật liệu kính có khúc xạ thật cho PT Brain: bề mặt bẻ ánh sáng phía sau qua
+Vật liệu kính có khúc xạ thật cho Exsmart: bề mặt bẻ ánh sáng phía sau qua
 vành cong, có specular rim, fallback frosted và fallback đục.
 
 ## Kiến trúc

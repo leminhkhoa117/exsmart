@@ -8,13 +8,13 @@ import { getErrorMessage } from '../../../api/client.js';
 import { readStored, removeStored, writeStored } from '../../../lib/persist.js';
 import { bookAi, bookMeta } from './bookMeta.js';
 
-const POS_KEY = 'ptbrain:book-ai:pos';
+const POS_KEY = 'exsmart:book-ai:pos';
 const PANEL_W = 404;
 const PANEL_H = 572;
 const EDGE = 12;
 const MAX_SAVED = 40;
 
-const chatKey = (key) => `ptbrain:book-chat:${key}`;
+const chatKey = (key) => `exsmart:book-chat:${key}`;
 
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), Math.max(min, max));

@@ -1,83 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from '../components/ui.jsx';
 
 /** Ảnh minh hoạ bài học: bấm để mở lightbox — cuộn để zoom, kéo để pan, Esc để đóng. */
 export default function LessonImage({ image, eager = false }) {
   const [expanded, setExpanded] = useState(false);
-  const [scale, setScale] = useState(1);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const dragRef = useRef(null);
-
-  const resetZoom = () => {
-    setScale(1);
-    setOffset({ x: 0, y: 0 });
-  };
-
-  const close = () => {
-    setExpanded(false);
-    resetZoom();
-  };
-
-  useEffect(() => {
-    if (!expanded) return undefined;
-    const onKey = (event) => {
-      if (event.key === 'Escape') close();
-      if (event.key === '+' || event.key === '=') setScale((s) => Math.min(6, s * 1.25));
-      if (event.key === '-') setScale((s) => Math.max(0.3, s / 1.25));
-      if (event.key === '0') resetZoom();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [expanded]);
-
-  useEffect(() => {
-    if (!expanded) {
-      resetZoom();
-    }
-  }, [expanded]);
-
   if (!image?.url) return null;
-
-  const onWheel = (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    const factor = event.deltaY < 0 ? 1.15 : 1 / 1.15;
-    setScale((s) => Math.min(6, Math.max(0.3, s * factor)));
-  };
-
-  const onPointerDown = (event) => {
-    if (scale <= 1) return;
-    dragRef.current = {
-      startX: event.clientX,
-      startY: event.clientY,
-      startOffsetX: offset.x,
-      startOffsetY: offset.y,
-    };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const onPointerMove = (event) => {
-    if (!dragRef.current) return;
-    const dx = event.clientX - dragRef.current.startX;
-    const dy = event.clientY - dragRef.current.startY;
-    setOffset({
-      x: dragRef.current.startOffsetX + dx,
-      y: dragRef.current.startOffsetY + dy,
-    });
-  };
-
-  const onPointerUp = () => {
-    dragRef.current = null;
-  };
-
-  const zoomPercent = Math.round(scale * 100);
 
   return (
     <>
       <figure className="my-4">
         <button
           type="button"
+          aria-haspopup="dialog"
           onClick={() => setExpanded(true)}
           className="group block mx-auto w-full max-w-full sm:max-w-[480px] rounded-lg border border-line bg-paper-2/50 p-2 transition-colors hover:border-line-strong dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/20"
           title="Bấm để phóng to"
@@ -88,7 +23,7 @@ export default function LessonImage({ image, eager = false }) {
             loading={eager ? "eager" : "lazy"}
             className="mx-auto max-h-[300px] sm:max-h-[380px] lg:max-h-[420px] w-auto max-w-full rounded-md object-contain"
           />
-          <span className="mt-1.5 flex items-center justify-center gap-1 text-[11px] font-medium uppercase tracking-wide text-slate-500 opacity-0 transition-opacity group-hover:opacity-100 dark:text-slate-400">
+          <span className="mt-1.5 flex items-center justify-center gap-1 text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
             <Icon name="search" className="h-3 w-3" />
             Bấm để phóng to
           </span>
@@ -122,97 +57,116 @@ export default function LessonImage({ image, eager = false }) {
         </figcaption>
       </figure>
 
-      {/* Lightbox zoomable: cuộn để zoom, kéo để pan, Esc để đóng */}
-      {expanded && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90"
-          role="dialog"
-          aria-modal="true"
-          aria-label={image.caption || 'Ảnh minh hoạ phóng to'}
-          onClick={close}
-          onWheel={onWheel}
-        >
-          {/* Thanh công cụ zoom */}
-          <div
-            className="absolute top-4 right-4 z-10 flex items-center gap-1 rounded-lg border border-white/15 bg-black/60 px-2 py-1 backdrop-blur-sm"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="grid h-7 w-7 place-items-center rounded text-white/70 transition hover:bg-white/15 hover:text-white"
-              onClick={() => setScale((s) => Math.max(0.3, s / 1.25))}
-              title="Thu nhỏ (−)"
-            >
-              −
-            </button>
-            <span className="min-w-[48px] text-center font-mono text-xs font-semibold tabular-nums text-white/80">
-              {zoomPercent}%
-            </span>
-            <button
-              type="button"
-              className="grid h-7 w-7 place-items-center rounded text-white/70 transition hover:bg-white/15 hover:text-white"
-              onClick={() => setScale((s) => Math.min(6, s * 1.25))}
-              title="Phóng to (+)"
-            >
-              +
-            </button>
-            <span className="mx-1 h-4 w-px bg-white/15" />
-            <button
-              type="button"
-              className="grid h-7 w-7 place-items-center rounded text-[11px] font-bold text-white/70 transition hover:bg-white/15 hover:text-white"
-              onClick={resetZoom}
-              title="Vừa màn hình (0)"
-            >
-              FIT
-            </button>
-            <span className="mx-1 h-4 w-px bg-white/15" />
-            <button
-              type="button"
-              className="grid h-7 w-7 place-items-center rounded text-white/70 transition hover:bg-white/15 hover:text-white"
-              onClick={close}
-              title="Đóng (Esc)"
-            >
-              <Icon name="lock" className="h-3.5 w-3.5 rotate-45" />
-            </button>
-          </div>
-
-          {/* Vùng ảnh: kéo để pan khi zoom > 1 */}
-          <div
-            className="flex max-h-full max-w-full items-center justify-center overflow-hidden"
-            style={{ cursor: scale > 1 ? 'grab' : 'default' }}
-            onClick={(e) => e.stopPropagation()}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerLeave={onPointerUp}
-          >
-            <img
-              src={image.url}
-              alt={image.caption || 'Minh hoạ bài học'}
-              draggable={false}
-              className="max-h-[85vh] max-w-full select-none rounded-lg transition-transform duration-150 ease-out"
-              style={{
-                transform: `scale(${scale}) translate(${offset.x / scale}px, ${offset.y / scale}px)`,
-                cursor: scale > 1 ? (dragRef.current ? 'grabbing' : 'grab') : 'default',
-              }}
-            />
-          </div>
-
-          {/* Hint + caption */}
-          <div
-            className="pointer-events-none absolute bottom-4 left-1/2 w-full max-w-[480px] -translate-x-1/2 px-4 text-center"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <p className="text-[11px] leading-relaxed text-white/50">
-              {image.caption}
-              <br />
-              <span className="text-[11px] text-white/30">
-                Cuộn chuột để zoom · Kéo để di chuyển · Esc để đóng
-              </span>
-            </p>
-          </div>
-        </div>
+      {expanded && createPortal(
+        <ImageViewer image={image} close={() => setExpanded(false)} />,
+        document.body,
       )}
     </>
+  );
+}
+
+const fit = { scale: 1, x: 0, y: 0 };
+
+function zoom(view, factor) {
+  const scale = Math.max(1, Math.min(6, view.scale * factor));
+  if (scale === 1) return fit;
+  return { scale, x: view.x * scale / view.scale, y: view.y * scale / view.scale };
+}
+
+// Keep the modal outside the book's translated, clipped CSS columns.
+function ImageViewer({ image, close }) {
+  const dialog = useRef(null);
+  const pointers = useRef(new Map());
+  const [view, setView] = useState(fit);
+
+  useLayoutEffect(() => {
+    const el = dialog.current;
+    el.showModal();
+    function wheel(event) {
+      event.preventDefault();
+      if (event.deltaY) setView(v => zoom(v, event.deltaY < 0 ? 1.15 : 1 / 1.15));
+    }
+    el.addEventListener('wheel', wheel, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', wheel);
+      el.close();
+    };
+  }, []);
+
+  function handleKey(event) {
+    // Don't let the reader close the book or turn the page behind the image.
+    event.stopPropagation();
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === '+' || event.key === '=') setView(v => zoom(v, 1.25));
+    if (event.key === '-') setView(v => zoom(v, 1 / 1.25));
+    if (event.key === '0') setView(fit);
+  }
+
+  function move(event) {
+    const points = pointers.current;
+    const old = points.get(event.pointerId);
+    if (!old) return;
+    const x = event.clientX;
+    const y = event.clientY;
+    points.set(event.pointerId, { x, y });
+    if (points.size === 2) {
+      const other = points.get([...points.keys()].find(id => id !== event.pointerId));
+      const distance = Math.hypot(old.x - other.x, old.y - other.y);
+      if (distance) setView(v => zoom(v, Math.hypot(x - other.x, y - other.y) / distance));
+    } else if (points.size === 1 && view.scale > 1) {
+      const { width, height } = event.currentTarget.getBoundingClientRect();
+      const clamp = (n, limit) => Math.min(limit, Math.max(-limit, n));
+      setView(v => ({
+        scale: v.scale,
+        x: clamp(v.x + x - old.x, width / 2),
+        y: clamp(v.y + y - old.y, height / 2),
+      }));
+    }
+  }
+
+  const button = 'grid h-11 min-w-11 place-items-center rounded-full px-2 text-lg hover:bg-white/15 disabled:opacity-40';
+  return (
+    <dialog
+      ref={dialog}
+      className="fixed inset-0 m-0 h-[100dvh] max-h-none w-full max-w-none overflow-hidden bg-black/90 p-0 text-white backdrop:bg-transparent"
+      aria-label={image.caption || 'Ảnh minh hoạ phóng to'}
+      onKeyDown={handleKey}
+      onCancel={event => { event.preventDefault(); close(); }}
+      onClick={event => { if (event.target === event.currentTarget) close(); }}
+    >
+      <div className="absolute inset-x-0 bottom-16 top-20 flex items-center justify-center overflow-hidden" onClick={event => {
+        if (event.target === event.currentTarget) close();
+      }}>
+        <img
+          src={image.url}
+          alt={image.caption || 'Minh hoạ bài học'}
+          draggable={false}
+          className="max-h-full max-w-full touch-none select-none rounded-lg bg-white"
+          style={{
+            transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
+            cursor: view.scale > 1 ? 'grab' : 'zoom-in',
+          }}
+          onPointerDown={event => {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+          }}
+          onPointerMove={move}
+          onLostPointerCapture={event => pointers.current.delete(event.pointerId)}
+          onDoubleClick={() => setView(view.scale > 1 ? fit : zoom(fit, 2))}
+        />
+      </div>
+      <div className="absolute left-1/2 top-3 flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/20 bg-black/60 p-1">
+        <button type="button" className={button} disabled={view.scale === 1} onClick={() => setView(v => zoom(v, 1 / 1.25))} title="Thu nhỏ (−)" aria-label="Thu nhỏ">−</button>
+        <span className="min-w-12 text-center font-mono text-sm tabular-nums">{Math.round(view.scale * 100)}%</span>
+        <button type="button" className={button} disabled={view.scale === 6} onClick={() => setView(v => zoom(v, 1.25))} title="Phóng to (+)" aria-label="Phóng to">+</button>
+        <button type="button" className={button} onClick={() => setView(fit)} title="Vừa màn hình (0)">
+          <span className="whitespace-nowrap text-xs">Vừa màn hình</span>
+        </button>
+        <button type="button" className={button} onClick={close} title="Đóng (Esc)" aria-label="Đóng ảnh">
+          <Icon name="close" className="h-5 w-5" />
+        </button>
+      </div>
+      <p className="pointer-events-none absolute inset-x-4 bottom-3 line-clamp-2 text-center text-sm leading-5 text-white/90">{image.caption}</p>
+    </dialog>
   );
 }

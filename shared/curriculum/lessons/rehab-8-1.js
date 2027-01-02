@@ -1,193 +1,230 @@
-/**
- * Chấn thương cổ chân (ankle sprain): từ PEACE&LOVE tới return to sport.
- *
- * Nguồn: Dubois & Esculier 2020 (PEACE & LOVE, DOI đã kiểm chứng),
- * ACSM Guidelines (cite-only), OpenStax (cite-only).
- */
 export default {
-  slug: 'rehab-8-1',
-  module: 'rehab',
-  chapter: 8,
-  chapterTitle: 'Cổ chân & chấn thương cấp',
-  order: 1,
-  title: 'Chấn thương cổ chân (ankle sprain): từ "trẹo nhẹ" tới quay lại sân',
-  subtitle:
-    'Chấn thương phổ biến nhất thể thao — và cũng là chỗ mọi người tự chữa sai nhiều nhất: "nghỉ cho lành" phá cổ chân nhiều hơn là bảo vệ.',
-  minutes: 12,
-  objectives: [
-    'Phân loại sprain cổ chân 3 cấp độ theo mức đau/sưng/không bước được.',
-    'Áp PEACE & LOVE cụ thể cho cổ chân: 24h đầu bảo vệ, tuần đầu bắt đầu tải nhẹ.',
-    'Dựng chuỗi phục hồi 4 pha: bảo vệ → balance → strength → agility/return to sport.',
-    'Giải thích vì sao 30–40% sprain tái phát: balance training là "vắc-xin" có bằng chứng.',
+  "slug": "rehab-8-1",
+  "module": "rehab",
+  "chapter": 8,
+  "chapterTitle": "Cổ chân & chấn thương cấp",
+  "order": 1,
+  "title": "Bong gân cổ chân ngoài: từ rời sân đến đổi hướng",
+  "subtitle": "Biết cách xử trí khi trẹo chân tại sân, hướng dẫn tập theo mức chịu lực đã duyệt và dùng năm miền PAASS khi cân nhắc trở lại thể thao.",
+  "minutes": 17,
+  "objectives": [
+    "Giải thích dây chằng sên mác trước và cảm giác bản thể qua ví dụ cụ thể.",
+    "Phân biệt thăng bằng động với mất vững cổ chân mạn tính khi đọc tình huống.",
+    "Mô tả cách thực hiện bước “xác nhận mức chịu lực” và điều kiện cần kiểm tra trước đó.",
+    "Ghi nhận cơ chế tiếp đất, màu và cảm giác chân, hướng xử trí để đối chiếu giữa các lần gặp.",
+    "Nhận diện tình huống cần dừng và chuyển nhân viên y tế."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Ba cấp độ và câu hỏi đầu tiên',
-      body: `Cổ chân "trẹo" thường là dây chằng bên ngoài (ATFL — anterior talofibular ligament) bị căng hoặc đứt khi bàn chân lật vào trong. Phân loại nhanh:
-
-| Cấp | Dây chằng | Triệu chứng | PT có làm gì? |
-| --- | --- | --- | --- |
-| **I** | Căng, không đứt | Đau nhẹ, sưng ít, bước được | PEACE → bắt đầu tập sớm |
-| **II** | Đứt một phần | Đau vừa, sưng rõ, bầm, khập khiễng | PEACE 2–3 ngày → pha balance |
-| **III** | Đứt hoàn toàn | Đau nhiều, sưng to, không bước được, bất ổn | **Khám y tế** — có thể cần chụp |
-
-**Red flag**: không bước nổi sau 5 phút, cảm giác "pop" to, bàn chân tê lạnh, hoặc đau xương gót khi bấm trực tiếp (nghi gãy) — khám ngay.
-
-Phần lớn sprain I–II tự lành với PEACE & LOVE đúng cách. Việc PT là **giúp khách không phá nó** bằng nghỉ zero hoặc "chạy cho quen đau".`,
+      "heading": "Vẫn bước được thì có thể chơi tiếp không?",
+      "body": "Trong một pha tranh bóng, bàn chân khách tiếp đất lên chân bạn chơi rồi lật vào trong. Anh đi được vài bước nhưng đau mặt ngoài cổ chân và bắt đầu sưng. Anh đề nghị quấn băng thật chặt để xong trận. Việc đầu tiên là đưa anh ra khỏi tình huống va chạm, để chân ở tư thế được nâng đỡ và xem có cần cấp cứu. Một vài bước chịu lực không loại trừ gãy xương. Ngay cả khi lần trước anh từng bị tương tự, lần này vẫn cần đánh giá theo cơ chế, dấu hiệu mới và mức mất chức năng hiện tại.\n\nNhờ một người lấy túi sơ cứu và hỏi khách có tê hay lạnh bàn chân không. Tránh tháo giày bằng lực khi nghi biến dạng hoặc gãy; làm theo hướng dẫn cấp cứu. Ghi bên chân và giờ tiếp đất để hạn chế nhầm lẫn khi nhiều đồng đội cùng mô tả lại sự việc."
     },
     {
-      heading: 'PEACE & LOVE cho cổ chân cụ thể',
-      body: `**PEACE (ngày 0–3):**
-- **P — Protect**: hạn chế bước trong 24h đầu nếu đau; nẹp (brace) khi đi.
-- **E — Elevate**: kê chân cao hơn hông khi ngồi/nằm.
-- **A — Avoid anti-inflammatories quá mức**: đừng dập viêm ngày đầu bằng đá liên tục/NSAID liều cao — viêm là chương trình sửa chữa (bài PEACE & LOVE).
-- **C — Compression**: băng quấn từ ngón chân lên cổ chân.
-- **E — Educate**: giải thích tiến trình 2–6 tuần — không "nghỉ tới khi hết đau" mà "tập từ từ khi đau cho phép".
-
-**LOVE (từ ngày 3 trở đi):**
-- **L — Load**: bắt đầu bước tăng dần; chống gót xuống trước, đẩy qua mũi chân khi không đau quá 3/10.
-- **O — Optimism**: tiến trình rõ ràng giảm fear-avoidance.
-- **V — Vascularisation**: đạp xe tay 10–15 phút, đi bộ — máu nuôi mô.
-- **E — Exercise**: bảng dưới.`,
+      "heading": "Vì sao dễ trẹo lại dù không còn đau?",
+      "body": "Dây chằng ngoài hạn chế những chuyển động quá mức và chứa các đầu tận cảm giác tham gia điều khiển tư thế. Khi bàn chân lật vào, đặc biệt lúc mũi chân chúc xuống, dây chằng sên mác trước thường chịu lực. Sau chấn thương, đau, sưng, giảm lực và thay đổi kiểm soát tư thế có thể cùng làm chậm cách đáp ứng với mặt đất bất ngờ. Đi thẳng trên nền phẳng ít đòi hỏi chỉnh hướng nhanh như tiếp đất trong đám đông. Mức bầm không cho biết chính xác cấu trúc nào rách hoặc khách đã sẵn sàng quay lại sân chưa.\n\n**Dây chằng sên mác trước**. Dải mô nối mắt cá ngoài với xương sên góp phần hạn chế trượt và lật quá mức. Dây này thường bị ảnh hưởng trong bong gân ngoài. Bác sĩ kiểm tra vùng trước mắt cá ngoài sau khi khách lật chân.\n\n**Cảm giác bản thể**. Thông tin từ cơ, gân và khớp giúp hệ thần kinh nhận biết vị trí và chuyển động cơ thể. Thông tin đó được phối hợp với thị giác và hệ tiền đình. Khi đặt chân lên bục, khách nhận biết cổ chân đang nghiêng dù nhìn về trước.\n\n**Thăng bằng động**. Khả năng điều chỉnh trọng tâm khi cơ thể di chuyển hoặc thay đổi điểm tựa. Đứng yên tốt chưa cho biết khả năng dừng khi đang chạy. Khách bước chéo rồi giữ vững khi chuyển trọng lượng sang chân trụ.\n\n**Mất vững cổ chân mạn tính**. Sau bong gân, một số người tiếp tục có cảm giác hụt chân hoặc tái trẹo kéo dài. Cần đánh giá nhiều yếu tố để định hướng phục hồi. Khách thường xuyên hụt cổ chân khi đi nền gồ ghề dù lần trẹo cũ đã lâu."
     },
     {
-      heading: 'Bốn pha phục hồi cho sprain',
-      body: `| Pha | Thời gian | Nội dung | Cửa chuyển pha |
-| --- | --- | --- | --- |
-| **1. Bảo vệ + ROM** | Ngày 0–5 | Băng ép, bước tăng dần, vẽ chữ cái bằng bàn chân, DHF (dorsiflexion) chủ động | Bước không khập khiễng, đau ≤ 3 |
-| **2. Balance** | Tuần 1–3 | Đứng 1 chân × 30s, unstable pad khi vững, bước 4 hướng | Đứng 1 chân 30s mỗi bên không ngã |
-| **3. Strength** | Tuần 2–4 | Heel raise 2 chân → 1 chân, band kháng 4 hướng, step-up, calf eccentric hạ chậm | Heel raise 1 chân × 10 mỗi bên |
-| **4. Agility** | Tuần 3–6+ | Bước zích zắc, chạy thẳng → đổi hướng → tiếp đất, sprint | Làm được tất cả không khó chịu 24h |
-
-**Bài "vắc-xin tái sprain"**: standing calf raise 1 chân + balance trên 1 chân — 30–40% sprain tái phát vì balance chưa hồi; đây là lý do pha 2 KHÔNG được bỏ qua, kể cả khi "hết đau rồi".`,
+      "heading": "Sau khi đã loại trừ tổn thương cần xử trí khác",
+      "body": "Trong giai đoạn đầu, bảo vệ và kê cao theo hướng dẫn có thể hỗ trợ kiểm soát triệu chứng. Nhân viên y tế quyết định nẹp, dụng cụ hỗ trợ và mức chịu lực; ca nặng có thể cần bất động ngắn. Khi được phép, tập chuyển trọng lượng có vịn, đưa cổ chân qua tầm cho phép rồi nhón gót hai chân trên nền chắc. Chọn bài thân trên ngồi vững nếu đi lại lấy tạ còn bất tiện, nhờ người đặt dụng cụ trong tầm với. Khi khả năng đứng cải thiện, thêm bước với chân kia để rèn kiểm soát chân trụ. Đừng tăng độ chông chênh của mặt sàn chỉ vì khách đã hết đau nghỉ.\n\n**Xử trí lúc rời sân và khi về nhà**\n\nTrong lúc **phân loại mức khẩn**, hỏi có va chạm trực tiếp, nghe tiếng rắc hay cảm thấy bàn chân lệch hẳn không. Ghi nhận đau ở đâu theo lời khách. Khả năng chịu lực và vị trí đau xương là những phần nhân viên y tế có thể dùng để quyết định chụp hình. Người huấn luyện không tự bấm mạnh từng mốc xương hoặc yêu cầu đi đủ một số bước để tuyên bố không gãy. Nếu khách đau nhiều khi đứng, giữ chân được nâng đỡ và thu xếp trợ giúp phù hợp.\n\nKhi đã có kế hoạch chăm sóc tại nhà, phần **dặn dò dấu hiệu trở nặng** cần tính tới việc khách ở một mình hay phải leo nhiều tầng. Hỏi ai có thể giúp lấy đồ và đưa đi khám lại. Nếu đang dùng dụng cụ hỗ trợ theo chỉ định, cần hiểu cách dùng an toàn trước khi ra về. Đau hoặc sưng tăng nhanh, tê lạnh, đổi màu bàn chân hay mất khả năng chịu lực so với lúc khám cần được xử trí y tế, không chờ đến buổi tập phục hồi đã hẹn."
     },
     {
-      heading: 'Chọn bài gym khi cổ chân đang phục hồi',
-      body: `Ba nút điều chỉnh cho mọi bài chân:
-
-1. **Biên độ**: leg press/squat nông trước, sâu dần theo tiêu chí 24h — ROM gập gan (plantarflexion) hồi trước dorsiflexion.
-2. **Mặt đứng**: máy hai chân trước → dumbbell 1 chân → tự do; đế giày ổn.
-3. **Loại bỏ tạm**: nhảy, sprint, bước đổi hướng — chỉ quay khi pha 4 đạt.
-
-Với khách tập tạ đều đặn, giai đoạn 1–2 vẫn tập được **upper body + core đầy đủ** — "cổ chân xịn" không có nghĩa "nghỉ toàn thân" (bài PEACE & LOVE).`,
+      "heading": "Năm câu hỏi của khung PAASS",
+      "body": "PAASS (đau, khiếm khuyết cổ chân, cảm nhận của vận động viên, kiểm soát cảm giác vận động và năng lực chuyên môn) là đồng thuận chuyên gia. Hỏi đau trong hoạt động và 24 giờ qua. Đội điều trị kiểm tra tầm vận động, sức mạnh, sức bền và khả năng phát lực. Khách thấy vững và sẵn sàng tới đâu? Khi với, hãm hoặc tiếp đất, khách kiểm soát được tư thế không? Cuối cùng, họ có hoàn thành các bài nhảy, đổi hướng và cả buổi tập của môn đó không? Đây là các miền cần xem xét, không có tổng điểm chung tự động cho phép thi đấu. Còn cần cân nhắc vị trí thi đấu và khả năng giảm thời gian ra sân.\n\n**Quan sát chân trụ khi nhiệm vụ thay đổi**\n\nKhi đã được phép, thử **chuyển trọng lượng** sang chân từng chấn thương với hai tay trên thanh chắc. Lúc chân kia chỉ chạm mũi nhẹ, quan sát khách có dám giữ trọng tâm trên chân trụ hay ngay lập tức chuyển trở lại. Hỏi lý do: có đau, cảm giác chân sắp hụt hay đơn giản chưa hiểu yêu cầu? Mỗi câu trả lời dẫn tới cách hỗ trợ khác nhau. Chọn nền ổn định và giữ chỗ vịn trong tầm với. Không chủ động đẩy vai người tập để tạo yếu tố bất ngờ.\n\nNếu đã được duyệt nhón gót, ghi riêng tầm nâng và **kiểm soát pha hạ**. Cả hai gót có lên đều khi khách dùng hai chân không? Lúc hạ, chân bị thương có chạm đất sớm và dồn lực nhanh sang bên kia không? Khi chuyên viên cho phép chuyển sang bài tiếp đất, việc quan sát phải xét cả hông và gối, tốc độ, hướng cùng cảm giác vững của người tập. Kỹ thuật nhón gót tốt trên sàn chỉ là thông tin chuẩn bị. Nó chưa thay thế được việc kiểm tra nhiệm vụ có tốc độ của môn thể thao."
     },
+    {
+      "heading": "Thử đổi một chi tiết trong tình huống",
+      "body": "Một cầu thủ hoàn thành phần chạy thẳng và vài lượt bước ngang theo khẩu lệnh. Khi vào đội hình, anh lại né tiếp đất bên chân cũ vì đồng đội thường cắt ngang trước mặt. Điều kiện quyết định lúc này có thể là tính bất ngờ của tình huống. Báo với chuyên viên thay vì kết luận anh thiếu ý chí hoặc tăng thêm thời gian đứng một chân.\n\nNếu được duyệt, nhóm có thể cho tập với đường chạy định trước, rồi thay thời điểm ra hiệu trong không gian không có va chạm. Buổi tập trước trận cần đủ đại diện cho vị trí thi đấu; một lượt chạy khởi động cùng đội chưa đáp ứng yêu cầu này.\n\n**Kiểm tra cách diễn giải.** Với ghi nhận “đi được vài bước sau chấn thương”, bạn có thể nói gì khi khách hỏi về ý nghĩa của kết quả? Cần xét cơ chế, đau khu trú và dấu hiệu khác để chuyển khám. Nếu ghi thêm vào hồ sơ, hãy tách dữ kiện quan sát được khỏi lời giải thích còn cần kiểm tra.",
+      "image": "rehab-8-1-quyet-dinh.svg"
+    }
   ],
-  applyBox: `**Gian tập thực hành — 10 phút cho sprain cấp I–II (từ ngày 5 trở đi):**
-1. Vẽ chữ cái bàn chân (A-Z) — 2 vòng, mượt.
-2. Đứng 1 chân bên lành × 30 giây × 3 → bên injured khi bước ổn.
-3. Heel raise 2 chân × 12 × 3, hạ chậm 3 giây.
-4. Band kháng 4 hướng (khép/duỗi/kép vào/ra) × 12 × 2 mỗi hướng.
-5. Đi bộ 10 phút tăng dần mỗi ngày; đạp xe tay 15 phút cho máu.
-Pha 2–3: thêm balance pad, step-up, calf 1 chân — pha 4: zích zắc + sprint đoạn ngắn.`,
-  safetyBox:
-    'Không bước nổi sau 5 phút, "pop" rõ, tê lạnh bàn chân, hoặc đau xương gót khi bấm trực tiếp → khám ngay, nghi gãy/xương. Sprain III (đứt hoàn toàn) cần đánh giá y tế — có khi cần chụp hoặc nẹp dài hạn.',
-  terms: [
+  "applyBox": "**Bài thực hành.** Tổ chức diễn tập bên sân bằng lời, không tái tạo cú lật chân. Phân vai người dọn lối, người gọi hỗ trợ và người ở cạnh cầu thủ.\n\n**Trình tự của ca minh họa**\n1. Rời sân và đánh giá.\n2. Xác nhận mức chịu lực.\n3. Tập kiểm soát chân trụ.\n4. Đánh giá đủ buổi tập.\n\n**Gợi ý trao đổi**\n> “Mình dừng trận ở đây. Tôi cần biết anh có tê, lạnh bàn chân hoặc thấy chân đổi màu không. Anh không cần bước thử thêm để chứng minh mình vẫn đi được.”\n\n**Phiếu theo dõi.** Ghi ba mục: cơ chế tiếp đất; màu và cảm giác chân; hướng xử trí. Ghi ai sẽ hỗ trợ khách đến cơ sở y tế. Sau khi được phép tập lại, theo dõi riêng mức tự tin và khả năng hoàn thành buổi chuyên môn trước khi bàn chuyện thi đấu.",
+  "safetyBox": "Gọi cấp cứu khi cổ chân biến dạng, bàn chân lạnh, tê hoặc đổi màu, hay nghi gãy sau tiếng rắc. Đau xương rõ, không đi nổi vài bước hoặc sưng đau tăng nhanh cần khám khẩn. Không tự phân độ rách, nắn khớp, quấn ép chặt hoặc cho nhảy thử tại sân.",
+  "terms": [
     {
-      en: 'ATFL sprain',
-      vi: 'Căng dây chằng cổ chân trước',
-      def: 'Dây chằng trước ngoài bị căng/đứt khi bàn chân lật vào trong — dạng sprain phổ biến nhất (>80%).',
+      "en": "Anterior talofibular ligament",
+      "vi": "Dây chằng sên mác trước",
+      "def": "Dải mô nối mắt cá ngoài với xương sên góp phần hạn chế trượt và lật quá mức. Dây này thường bị ảnh hưởng trong bong gân ngoài.",
+      "example": "Bác sĩ kiểm tra vùng trước mắt cá ngoài sau khi khách lật chân.",
+      "aliases": [
+        "dây chằng sên mác trước"
+      ]
     },
     {
-      en: 'PEACE & LOVE (ankle)',
-      vi: 'PEACE & LOVE (cổ chân)',
-      def: 'Ngày đầu bảo vệ + nâng + ép; từ ngày 3 bắt đầu tải + balance + exercise — không nghỉ zero.',
+      "en": "Proprioception",
+      "vi": "Cảm giác bản thể",
+      "def": "Thông tin từ cơ, gân và khớp giúp hệ thần kinh nhận biết vị trí và chuyển động cơ thể. Thông tin đó được phối hợp với thị giác và hệ tiền đình.",
+      "example": "Khi đặt chân lên bục, khách nhận biết cổ chân đang nghiêng dù nhìn về trước.",
+      "aliases": [
+        "cảm giác bản thể"
+      ]
     },
     {
-      en: 'Balance deficit',
-      vi: 'Thiếu hụt thăng bằng',
-      def: 'Sau sprain, proprioception cổ chân yếu — 30–40% tái sprain vì pha balance bị bỏ qua.',
+      "en": "Dynamic balance",
+      "vi": "Thăng bằng động",
+      "def": "Khả năng điều chỉnh trọng tâm khi cơ thể di chuyển hoặc thay đổi điểm tựa. Đứng yên tốt chưa cho biết khả năng dừng khi đang chạy.",
+      "example": "Khách bước chéo rồi giữ vững khi chuyển trọng lượng sang chân trụ.",
+      "aliases": [
+        "thăng bằng động"
+      ]
     },
     {
-      en: 'Eccentric calf loading',
-      vi: 'Tải eccentric bắp chân',
-      def: 'Hạ gót chậm 3 giây — "việc nhà" nuôi gân Achilles và dây chằng quanh cổ chân.',
+      "en": "Chronic ankle instability",
+      "vi": "Mất vững cổ chân mạn tính",
+      "def": "Sau bong gân, một số người tiếp tục có cảm giác hụt chân hoặc tái trẹo kéo dài. Cần đánh giá nhiều yếu tố để định hướng phục hồi.",
+      "example": "Khách thường xuyên hụt cổ chân khi đi nền gồ ghề dù lần trẹo cũ đã lâu.",
+      "aliases": [
+        "mất vững cổ chân mạn tính"
+      ]
     },
     {
-      en: 'Return-to-sport criteria',
-      vi: 'Tiêu chí quay lại môn',
-      def: 'Pha 4 đạt: zích zắc + sprint + tiếp đất không khó chịu 24h — không phải "hết đau là vào sân".',
+      "en": "Triage",
+      "vi": "Phân loại mức khẩn",
+      "def": "Bước chọn nơi và thời điểm nhận trợ giúp dựa trên nguy cơ hiện có. Người hỗ trợ không cần biết tên bệnh mới có thể gọi cấp cứu.",
+      "example": "Nhân viên gọi cấp cứu khi thấy bàn chân lạnh và đổi màu sau ngã.",
+      "aliases": [
+        "phân loại mức khẩn"
+      ]
     },
+    {
+      "en": "Safety netting",
+      "vi": "Dặn dò dấu hiệu trở nặng",
+      "def": "Thỏa thuận rõ điều gì có thể thay đổi, cần liên hệ ai và khẩn đến mức nào. Dặn dò hữu ích cả khi người bệnh đã được khám lần đầu.",
+      "example": "Trước khi về, khách nhắc lại cần xử trí ngay nếu xuất hiện tê mới.",
+      "aliases": [
+        "dặn dò dấu hiệu trở nặng"
+      ]
+    },
+    {
+      "en": "Weight transfer",
+      "vi": "Chuyển trọng lượng",
+      "def": "Cơ thể phân bố lại lực giữa các điểm tiếp xúc để có thể nhấc một chân hoặc đổi hướng. Tay vịn tạo thêm điểm hỗ trợ khi cần.",
+      "example": "Khách đưa trọng lượng sang chân trụ trước khi nhấc chân kia lên bậc.",
+      "aliases": [
+        "chuyển trọng lượng"
+      ]
+    },
+    {
+      "en": "Eccentric control",
+      "vi": "Kiểm soát pha hạ",
+      "def": "Cơ đang chịu lực dài ra có kiểm soát để hãm chuyển động do trọng lực hoặc tải ngoài. Khả năng nâng lên không bảo đảm khả năng hạ xuống êm.",
+      "example": "Khách đứng lên dễ nhưng phải dùng tay để ngồi xuống chậm.",
+      "aliases": [
+        "kiểm soát pha hạ"
+      ]
+    },
+    {
+      "en": "PAASS",
+      "vi": "Khung đánh giá trở lại thể thao sau bong gân ngoài",
+      "def": "Đồng thuận chuyên gia xem xét đau, khiếm khuyết cổ chân, cảm nhận cá nhân, kiểm soát cảm giác vận động và năng lực thể thao. Khung không quy định một điểm đỗ chung.",
+      "example": "Cầu thủ cần đánh giá đổi hướng và khả năng hoàn thành buổi tập dù đã đi lại tốt.",
+      "aliases": [
+        "PAASS"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Dây chằng nào bị tổn thương trong >80% sprain cổ chân?',
-      choices: ['Dây chằng trong (medial)', 'ATFL — dây chằng trước ngoài (anterior talofibular)', 'Achilles', 'Dây chằng chèo'],
-      answer: 1,
-      explain:
-        'Bàn chân lật vào trong (inversion) kéo căng ATFL trước tiên — đây là chẩn đoán phân biệt nhanh nhất tại chỗ.',
-    },
-    {
-      q: 'Vì sao 30–40% sprain tái phát?',
-      choices: [
-        'Vì khách lười',
-        'Vì pha balance bị bỏ qua — proprioception cổ chân chưa hồi, "hết đau" không có nghĩa "cơ thể sẵn sàng"',
-        'Vì di truyền',
-        'Vì không dùng thuốc',
-      ],
-      answer: 1,
-      explain:
-        'Đứng 1 chân × 30 giây là bài "vắc-xin" tái sprain — nó dạy não đọc lại tín hiệu vị trí từ dây chằng vừa lành.',
-    },
-    {
-      q: 'Trong 24h đầu sau sprain cấp I, điều nào đúng theo PEACE?',
-      choices: [
-        'Chườm đá liên tục + uống NSAID liều cao',
-        'Bảo vệ (nẹp), nâng cao, ép — và KHÔNG dập tắt viêm quá mức',
-        'Chạy cho máu lưu thông',
-        'Nghỉ tuyệt đối 1 tuần',
-      ],
-      answer: 1,
-      explain:
-        'PEACE nhấn mạnh tránh kháng viêm quá mức ngày đầu — viêm là chương trình sửa chữa, không phải kẻ thù (bài PEACE & LOVE).',
-    },
-    {
-      q: 'Khách sprain cấp II, tuần 2, hết khập khiễng. Bài nào ưu tiên TIẾP THEO?',
-      choices: [
-        'Sprint toàn tốc',
-        'Balance: đứng 1 chân × 30 giây, step-up nhẹ — dạy não tin dây chằng đã đủ mạnh',
-        'Bỏ tập nghỉ thêm',
-        'Nhảy hộp cao',
-      ],
-      answer: 1,
-      explain:
-        'Pha 2 là balance — tiêu chí chuyển pha là đứng 1 chân 30 giây/bên không ngã; bỏ qua pha này là lý do tái sprain 30–40%.',
-    },
-    {
-      q: 'Red flag nào của "trẹo" cổ chân cần KHÁM NGAY?',
-      choices: [
-        'Đau nhẹ khi bước',
-        'Không bước nổi sau 5 phút + pop rõ + đau xương gót khi bấm trực tiếp — nghi gãy',
-        'Bầm tím nhẹ',
-        'Sưng ít',
-      ],
-      answer: 1,
-      explain:
-        'Ottawa Ankle Rules: không bước nổi + đau điểm xương = cần chụp phim loại gãy — không phải "chạy cho quen".',
-    },
+      "file": "rehab-8-1-quyet-dinh.svg",
+      "caption": "Đọc từ trên xuống: rời sân và đánh giá → xác nhận mức chịu lực → tập kiểm soát chân trụ → đánh giá đủ buổi tập. Cột phải là ba mục cần đối chiếu.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: ['gastrocnemius', 'soleus', 'tibialis-anterior', 'fibularis-longus'],
-    exercises: ['standing-calf-raise', 'seated-calf-raise', 'walking-lunge', 'leg-press'],
-    calculators: [],
-    conditions: [],
-    evidence: [],
+  "quiz": [
+    {
+      "q": "Đứng một chân được lâu có đủ để trở lại bóng đá?",
+      "choices": [
+        "Chỉ cần chạy thẳng không đau",
+        "Cần xem thêm đổi hướng, cảm nhận và buổi tập trọn vẹn",
+        "Chỉ cần đủ ba mươi giây",
+        "Quấn băng là có thể đá đủ trận"
+      ],
+      "answer": 1,
+      "explain": "Thăng bằng tĩnh chỉ phản ánh một yêu cầu. Đồng thuận PAASS còn xét triệu chứng, chức năng cổ chân và hoạt động chuyên môn."
+    },
+    {
+      "q": "“Khi đặt chân lên bục, khách nhận biết cổ chân đang nghiêng dù nhìn về trước.” Khái niệm nào sát nhất với ví dụ này?",
+      "choices": [
+        "Cảm giác bản thể",
+        "Dây chằng sên mác trước",
+        "Thăng bằng động",
+        "Mất vững cổ chân mạn tính"
+      ],
+      "answer": 0,
+      "explain": "Thông tin từ cơ, gân và khớp giúp hệ thần kinh nhận biết vị trí và chuyển động cơ thể. Thông tin đó được phối hợp với thị giác và hệ tiền đình."
+    },
+    {
+      "q": "Từ dữ kiện “đi được vài bước sau chấn thương”, cách diễn giải nào phù hợp nhất?",
+      "choices": [
+        "Đã loại trừ gãy xương",
+        "Chắc chắn chỉ bị bong gân độ nhẹ",
+        "Không còn cần hỏi về tê lạnh đầu chi",
+        "Cần xét cơ chế, đau khu trú và dấu hiệu khác để chuyển khám"
+      ],
+      "answer": 3,
+      "explain": "Cần xét cơ chế, đau khu trú và dấu hiệu khác để chuyển khám. Một vài bước đi không đủ loại trừ tổn thương xương, đặc biệt khi còn đau khu trú hoặc biến dạng."
+    },
+    {
+      "q": "Tình huống nào minh họa rõ nhất cho chuyển trọng lượng?",
+      "choices": [
+        "Trước khi về, khách nhắc lại cần xử trí ngay nếu xuất hiện tê mới.",
+        "Khách đứng lên dễ nhưng phải dùng tay để ngồi xuống chậm.",
+        "Khách đưa trọng lượng sang chân trụ trước khi nhấc chân kia lên bậc.",
+        "Nhân viên gọi cấp cứu khi thấy bàn chân lạnh và đổi màu sau ngã."
+      ],
+      "answer": 2,
+      "explain": "Cơ thể phân bố lại lực giữa các điểm tiếp xúc để có thể nhấc một chân hoặc đổi hướng. Tay vịn tạo thêm điểm hỗ trợ khi cần."
+    },
+    {
+      "q": "Một đồng nghiệp hỏi cách hiểu “Chronic ankle instability” (mất vững cổ chân mạn tính). Bạn chọn giải thích nào?",
+      "choices": [
+        "Khả năng điều chỉnh trọng tâm khi cơ thể di chuyển hoặc thay đổi điểm tựa.",
+        "Sau bong gân, một số người tiếp tục có cảm giác hụt chân hoặc tái trẹo kéo dài.",
+        "Dải mô nối mắt cá ngoài với xương sên góp phần hạn chế trượt và lật quá mức.",
+        "Thông tin từ cơ, gân và khớp giúp hệ thần kinh nhận biết vị trí và chuyển động cơ thể."
+      ],
+      "answer": 1,
+      "explain": "Sau bong gân, một số người tiếp tục có cảm giác hụt chân hoặc tái trẹo kéo dài. Cần đánh giá nhiều yếu tố để định hướng phục hồi. Khách thường xuyên hụt cổ chân khi đi nền gồ ghề dù lần trẹo cũ đã lâu."
+    }
+  ],
+  "related": {
+    "muscles": [
+      "gastrocnemius",
+      "soleus",
+      "tibialis-anterior",
+      "fibularis-longus"
+    ],
+    "exercises": [
+      "standing-calf-raise",
+      "seated-calf-raise",
+      "walking-lunge",
+      "leg-press"
+    ],
+    "calculators": [],
+    "conditions": [],
+    "evidence": []
   },
-  sources: [
+  "sources": [
     {
-      label: 'Dubois & Esculier 2020 — PEACE & LOVE (DOI đã kiểm chứng 10.1136/bjsports-2019-101253)',
-      url: 'https://doi.org/10.1136/bjsports-2019-101253',
-      license: 'cite-only',
+      "label": "NHS — Bong gân, căng cơ và khi nào cần khám",
+      "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: "ACSM's Guidelines — Ankle injury rehabilitation (cite-only)",
-      url: 'https://www.acsm.org/education-resources/books-and-multimedia-resources',
-      license: 'cite-only',
+      "label": "JOSPT 2021 — Hướng dẫn phục hồi bong gân ngoài cổ chân",
+      "url": "https://doi.org/10.2519/jospt.2021.0302",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'OpenStax Anatomy & Physiology — Ligaments of the ankle (cite-only)',
-      url: 'https://openstax.org/books/anatomy-and-physiology/pages/9-6-types-of-body-movements',
-      license: 'CC BY-NC-SA 4.0 (cite-only)',
+      "label": "Smith và cộng sự — Đồng thuận PAASS về trở lại thể thao",
+      "url": "https://doi.org/10.1136/bjsports-2021-104087",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
-  ],
+    {
+      "label": "Dubois & Esculier — PEACE & LOVE cho chấn thương mô mềm (bài bình luận)",
+      "url": "https://doi.org/10.1136/bjsports-2019-101253",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    }
+  ]
 };

@@ -1,4 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { animateBook, getCoverOrigin, releaseCover } from './bookMorph.js';
+import './readingRoom.css';
 import { createPortal } from 'react-dom';
 import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
@@ -8,14 +10,14 @@ import { getErrorMessage } from '../../../api/client.js';
 import { FlowPage, FlowProbe } from './BookFlowPage.jsx';
 import { EndPage, TocFlow, buildFlowElements } from './BookFlows.jsx';
 import BookAiCompanion from './BookAiCompanion.jsx';
+import BookGlossaryLayer from './BookGlossaryLayer.jsx';
 import { useBookQuizzes } from './BookQuiz.jsx';
 import { bookMeta, buildBookUnits, resolveTargetUnitId } from './bookMeta.js';
+import { buildBookGlossary } from './bookGlossary.js';
 
 const MuscleAtlasModal = lazy(() => import('../../../components/MuscleAtlasModal.jsx'));
 
-const COVER_MS = 880;
-const CLOSE_MS = 220;
-const FLIP_MS = 560;
+const FLIP_MS = 500;
 
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), Math.max(min, max));
@@ -30,16 +32,21 @@ function sampleShades(p) {
   const t = clamp(p, 0, 1);
   const front = t <= 0.5 ? Math.pow(t / 0.5, 1.5) * 0.46 : 0.46;
   const back = t <= 0.5 ? 0.42 : 0.42 * Math.max(0, 1 - (t - 0.5) / 0.5);
-  const cast = Math.sin(Math.PI * t) * 0.8;
-  return { front, back, cast };
+  const cast = Math.sin(Math.PI * t) * 0.65;
+  return { front, back, cast, width: Math.cos(Math.PI * t) * 1.65 };
+}
+
+function turnPose(sign, progress) {
+  const lift = Math.sin(Math.PI * progress);
+  return `rotateY(${sign * 180 * progress}deg) skewY(${sign * lift * 1.1}deg)`;
 }
 
 /** Spread hiển thị phía sau lá lật trong lúc lật (trang bị lộ ra dưới lá). */
-function duringFlipSpread(fromBase, dir, step) {
+function duringFlipSpread({ fromBaseIdx: fromBase, toBaseIdx: target, dir }, step) {
   if (step === 2) {
-    return dir === 'next' ? [fromBase, fromBase + 3] : [fromBase - 2, fromBase + 1];
+    return dir === 'next' ? [fromBase, target + 1] : [target, fromBase + 1];
   }
-  return [dir === 'next' ? fromBase + 1 : fromBase - 1, null];
+  return [target, null];
 }
 
 function normalSpread(leftIdx, step) {
@@ -200,6 +207,19 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
   const detailsReady = lessonSlugs.length > 0 && lessonSlugs.every((item) => Boolean(detailsBySlug[item]));
   const detailError = detailQueries.find((q) => q.error)?.error || null;
 
+  // Sổ thuật ngữ của cả cuốn: key "<slug>:<index>" → term (khớp data-glossary-term trong HTML bài học).
+  const glossaryByKey = useMemo(() => {
+    const map = new Map();
+    for (const item of lessonSlugs) {
+      const detail = detailsBySlug[item];
+      if (!detail?.lesson) continue;
+      for (const entry of buildBookGlossary(detail.lesson.slug, detail.lesson.terms)) {
+        map.set(entry.key, entry);
+      }
+    }
+    return map;
+  }, [detailsBySlug, lessonSlugs]);
+
   // ---------- Kích thước & bố cục ----------
   const [viewport, setViewport] = useState(() => ({
     w: typeof window === 'undefined' ? 1440 : window.innerWidth,
@@ -219,13 +239,13 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
   const step = isMobile ? 1 : 2;
   const panelW = isMobile
     ? viewport.w
-    : Math.max(640, Math.min(viewport.w - 104, 1340, Math.round((viewport.h - 24) * 1.56)));
-  const panelH = isMobile ? viewport.h : Math.min(viewport.h - 24, 930, Math.round(panelW / 1.52));
+    : Math.max(640, Math.min(viewport.w - 100, 1360, Math.round((viewport.h - 112) * 1.66)));
+  const panelH = isMobile ? viewport.h : Math.min(viewport.h - 16, 1020, Math.round(panelW / 1.38) + 124);
 
   const innerW = panelW - 4;
   const innerH = panelH - 4;
-  const toolbarH = 44;
-  const footerH = isMobile ? 48 : 44;
+  const toolbarH = isMobile ? 52 : 56;
+  const footerH = isMobile ? 52 : 56;
   const coverPadX = isMobile ? 0 : 10;
   const coverPadY = isMobile ? 0 : 8;
   const bookW = innerW - 2 * coverPadX;
@@ -237,7 +257,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
   const pageH = bookH - 4;
   const padX = isMobile ? 20 : clamp(Math.round(pageW * 0.085), 36, 56);
   const padTop = isMobile ? 42 : 50;
-  const padBottom = isMobile ? 38 : 42;
+  const padBottom = isMobile ? 48 : 42;
   const flowW = pageW - 2 * padX;
   const flowH = pageH - padTop - padBottom;
   const dims = useMemo(
@@ -311,11 +331,27 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
   // ---------- Trạng thái lật trang ----------
   const [baseKey, setBaseKey] = useState(null);
   const [flip, setFlip] = useState(null);
-  const [jump, setJump] = useState(null);
   const [closing, setClosing] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
   const [atlasMuscle, setAtlasMuscle] = useState('');
-  const [coverPhase, setCoverPhase] = useState(initialUnitId === 'toc' && !reducedMotion ? 'pending' : 'done');
+  const openCover = initialUnitId === 'toc' && !reducedMotion;
+  const [origin] = useState(() => openCover ? getCoverOrigin(mod.key) : null);
+  const [coverPhase, setCoverPhase] = useState(openCover ? 'showing' : 'done');
+  const progress = useRef(openCover ? 0 : 1);
+  const covering = coverPhase !== 'done' || (closing && !reducedMotion);
+  const navigationLocked = useRef(false);
+  const queuedNavigation = useRef(null);
+  navigationLocked.current = !probeDone || covering;
+
+  useLayoutEffect(() => {
+    if (!origin) return;
+    releaseCover(origin);
+    origin.source.style.visibility = 'hidden';
+    return () => {
+      origin.source.style.visibility = '';
+      origin.source.closest('button')?.focus({ preventScroll: true });
+    };
+  }, [origin]);
 
   const rawBaseIdx = baseKey != null && pagesByKey.has(baseKey) ? pagesByKey.get(baseKey).index : null;
   const fallbackIdx = useMemo(() => {
@@ -331,18 +367,14 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
   const unitFirstIndexRef = useRef(unitFirstIndex);
   const unitByIdRef = useRef(unitById);
   const flipRef = useRef(null);
-  const jumpRef = useRef(null);
   const animRef = useRef(null);
-  const jumpAnimRef = useRef(null);
   const dragRef = useRef(null);
   const flipIdRef = useRef(0);
-  const jumpIdRef = useRef(0);
   const suppressEdgeClickRef = useRef(false);
   const leafRef = useRef(null);
   const shadeFrontRef = useRef(null);
   const shadeBackRef = useRef(null);
   const castRef = useRef(null);
-  const jumpSheetRef = useRef(null);
   const panelRef = useRef(null);
   const closingRef = useRef(false);
   const aiOpenRef = useRef(false);
@@ -362,7 +394,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
 
   useLayoutEffect(() => {
     pagesRef.current = pages;
-    if (!flipRef.current && !jumpRef.current) baseIdxRef.current = baseIdx;
+    if (!flipRef.current) baseIdxRef.current = baseIdx;
   }, [pages, baseIdx]);
 
   // Đồng bộ URL với spread đang hiển thị (chỉ gọi sau khi đã chốt trang).
@@ -410,24 +442,9 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
     commitFlip(cur);
   }, [commitFlip]);
 
-  const finishJumpNow = useCallback(() => {
-    const cur = jumpRef.current;
-    if (!cur) return;
-    if (jumpAnimRef.current) {
-      const anim = jumpAnimRef.current;
-      jumpAnimRef.current = null;
-      anim.onfinish = null;
-      anim.cancel();
-    }
-    jumpRef.current = null;
-    setJump(null);
-    commitBaseIdx(cur.toBaseIdx);
-  }, [commitBaseIdx]);
-
   // ---------- Bắt đầu lật / nhảy ----------
   const startFlipAnim = useCallback(
     (dir, toBaseIdx) => {
-      if (jumpRef.current) finishJumpNow();
       if (flipRef.current) {
         if (flipRef.current.mode === 'drag') return;
         finishFlipNow();
@@ -438,29 +455,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
       flipRef.current = info;
       setFlip(info);
     },
-    [finishFlipNow, finishJumpNow],
-  );
-
-  const startJumpAnim = useCallback(
-    (dir, toBaseIdx) => {
-      if (flipRef.current) {
-        if (flipRef.current.mode === 'drag') return;
-        finishFlipNow();
-      }
-      if (jumpRef.current) finishJumpNow();
-      const fromBaseIdx = baseIdxRef.current;
-      if (toBaseIdx === fromBaseIdx) return;
-      const info = {
-        id: ++jumpIdRef.current,
-        dir,
-        fromBaseIdx,
-        toBaseIdx,
-        label: pagesRef.current[toBaseIdx]?.unit?.label || '',
-      };
-      jumpRef.current = info;
-      setJump(info);
-    },
-    [finishFlipNow, finishJumpNow],
+    [finishFlipNow],
   );
 
   /** Đi tới spread có trang trái là targetLeftIdx (đã canh theo step). */
@@ -471,11 +466,6 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
       const st = stepRef.current;
       const maxLeft = Math.floor((list.length - 1) / st) * st;
       const target = clamp(targetLeftIdx - (targetLeftIdx % st), 0, maxLeft);
-      if (jumpRef.current) {
-        const pending = jumpRef.current.toBaseIdx;
-        finishJumpNow();
-        if (target === pending) return;
-      }
       if (flipRef.current) {
         const pending = flipRef.current.toBaseIdx;
         finishFlipNow();
@@ -488,15 +478,18 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
         commitBaseIdx(target);
         return;
       }
-      if (Math.abs(target - cur) === st) startFlipAnim(dir, target);
-      else startJumpAnim(dir, target);
+      startFlipAnim(dir, target);
     },
-    [commitBaseIdx, finishFlipNow, finishJumpNow, startFlipAnim, startJumpAnim],
+    [commitBaseIdx, finishFlipNow, startFlipAnim],
   );
 
   const goAdjacent = useCallback(
     (dir) => {
       if (closingRef.current) return;
+      if (navigationLocked.current) {
+        queuedNavigation.current = { dir };
+        return;
+      }
       const list = pagesRef.current;
       const st = stepRef.current;
       const maxLeft = Math.floor((list.length - 1) / st) * st;
@@ -516,7 +509,10 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
   const goToUnit = useCallback(
     (unitId) => {
       if (closingRef.current) return;
-      if (jumpRef.current) finishJumpNow();
+      if (navigationLocked.current) {
+        queuedNavigation.current = { unitId };
+        return;
+      }
       if (flipRef.current) {
         if (flipRef.current.mode === 'drag') return;
         finishFlipNow();
@@ -533,8 +529,16 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
       }
       startNavigation(target);
     },
-    [finishFlipNow, finishJumpNow, requestUrlUnit, startNavigation],
+    [finishFlipNow, requestUrlUnit, startNavigation],
   );
+
+  useEffect(() => {
+    if (!probeDone || covering || !queuedNavigation.current) return;
+    const request = queuedNavigation.current;
+    queuedNavigation.current = null;
+    if (request.dir) goAdjacent(request.dir);
+    else goToUnit(request.unitId);
+  }, [probeDone, covering, goAdjacent, goToUnit]);
 
   // Nhớ spread gần nhất của từng unit để back/forward trở lại đúng chỗ cũ.
   const lastSpreadByUnitRef = useRef(new Map());
@@ -559,7 +563,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
     const raw = unitFirstIndexRef.current.get(derivedUnitId) ?? 0;
     let target = raw - (raw % st);
     urlUnitRef.current = derivedUnitId;
-    const active = flipRef.current || jumpRef.current;
+    const active = flipRef.current;
     if (active && list[active.toBaseIdx]?.unitId === derivedUnitId) return;
     const cur = baseIdxRef.current;
     if (list[cur]?.unitId === derivedUnitId) return;
@@ -589,11 +593,16 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
     const s = sampleShades(p);
     if (shadeFrontRef.current) shadeFrontRef.current.style.opacity = String(s.front);
     if (shadeBackRef.current) shadeBackRef.current.style.opacity = String(s.back);
-    if (castRef.current) castRef.current.style.opacity = String(s.cast);
+    if (castRef.current) {
+      castRef.current.style.opacity = String(s.cast);
+      if (stepRef.current === 2) castRef.current.style.transform = `scaleX(${s.width})`;
+    }
   }, []);
 
   const animateShadesRange = useCallback((fromP, toP, duration, easing) => {
-    const stops = [0, 0.12, 0.25, 0.38, 0.5, 0.62, 0.75, 0.88, 1].filter((s) => s > fromP && s < toP);
+    const stops = [0.12, 0.25, 0.38, 0.5, 0.62, 0.75, 0.88]
+      .filter((s) => s > Math.min(fromP, toP) && s < Math.max(fromP, toP));
+    if (fromP > toP) stops.reverse();
     const points = [fromP, ...stops, toP];
     const span = toP - fromP || 1;
     const offsets = points.map((p) => clamp((p - fromP) / span, 0, 1));
@@ -603,7 +612,10 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
     const opts = { duration, easing, fill: 'forwards' };
     shadeFrontRef.current?.animate(front.map((v, i) => ({ opacity: v, offset: offsets[i] })), opts);
     shadeBackRef.current?.animate(back.map((v, i) => ({ opacity: v, offset: offsets[i] })), opts);
-    castRef.current?.animate(cast.map((v, i) => ({ opacity: v, offset: offsets[i] })), opts);
+    castRef.current?.animate(cast.map((v, i) => ({
+      opacity: v, offset: offsets[i],
+      transform: stepRef.current === 2 ? `scaleX(${sampleShades(points[i]).width})` : 'none',
+    })), opts);
   }, []);
 
   useLayoutEffect(() => {
@@ -617,9 +629,9 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
       return undefined;
     }
     const duration = reducedMotion ? 1 : FLIP_MS;
-    const easing = 'cubic-bezier(0.36, 0.05, 0.2, 1)';
+    const easing = 'cubic-bezier(0.32, 0.04, 0.24, 1)';
     const anim = leaf.animate(
-      [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(' + dirSign * 180 + 'deg)' }],
+      [0, .25, .5, .75, 1].map(p => ({ transform: turnPose(dirSign, p) })),
       { duration, easing, fill: 'forwards' },
     );
     animRef.current = anim;
@@ -627,56 +639,15 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
     anim.onfinish = () => {
       if (flipRef.current?.id === flip.id) commitFlip(flip);
     };
-    return undefined;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flip]);
-
-  // Ảnh động "lật nhanh" khi nhảy xa (bấm mục lục/tới chương khác).
-  useLayoutEffect(() => {
-    if (!jump) return undefined;
-    const sheet = jumpSheetRef.current;
-    if (!sheet) return undefined;
-    if (reducedMotionRef.current) {
-      finishJumpNow();
-      return undefined;
-    }
-    const sign = jump.dir === 'next' ? 1 : -1;
-    let cancelled = false;
-    const a1 = sheet.animate(
-      [
-        { opacity: 0, transform: 'translate3d(' + sign * 26 + 'px, 0, 0) scale(0.985)' },
-        { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
-      ],
-      { duration: 170, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)', fill: 'forwards' },
-    );
-    jumpAnimRef.current = a1;
-    a1.onfinish = () => {
-      if (cancelled || jumpRef.current?.id !== jump.id) return;
-      baseIdxRef.current = jump.toBaseIdx;
-      setBaseKey(pagesRef.current[jump.toBaseIdx]?.key ?? null);
-      const a2 = sheet.animate(
-        [
-          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
-          { opacity: 0, transform: 'translate3d(' + sign * -18 + 'px, 0, 0) scale(0.99)' },
-        ],
-        { duration: 190, easing: 'cubic-bezier(0.4, 0, 0.7, 0.4)', fill: 'forwards' },
-      );
-      jumpAnimRef.current = a2;
-      a2.onfinish = () => {
-        if (cancelled || jumpRef.current?.id !== jump.id) return;
-        jumpRef.current = null;
-        jumpAnimRef.current = null;
-        setJump(null);
-      };
-    };
     return () => {
-      cancelled = true;
+      anim.onfinish = null;
+      anim.cancel();
     };
-  }, [jump, finishJumpNow]);
+  }, [flip, reducedMotion, applyShades, animateShadesRange, commitFlip]);
 
   // ---------- Kéo mép trang để lật theo tay (chỉ ghi style, không setState mỗi frame) ----------
   const beginDrag = (dir) => (event) => {
-    if (closingRef.current || jumpRef.current || flipRef.current) return;
+    if (closingRef.current || reducedMotion || flipRef.current) return;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     const list = pagesRef.current;
     const st = stepRef.current;
@@ -714,7 +685,8 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
     if (!drag || !leaf) return;
     const dx = event.clientX - drag.startX;
     const raw = drag.dir === 'next' ? -dx : dx;
-    const progress = clamp(raw / (pageWRef.current * 0.88), 0, 1);
+    const distance = pageWRef.current * (stepRef.current === 2 ? 2 : 1);
+    const progress = Math.acos(1 - 2 * clamp(raw / distance, 0, 1)) / Math.PI;
     const now = performance.now();
     drag.vel = (event.clientX - drag.lastX) / Math.max(1, now - drag.lastT);
     drag.lastX = event.clientX;
@@ -722,7 +694,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
     drag.progress = progress;
     if (progress > 0.02) drag.moved = true;
     const dirSign = drag.dir === 'next' ? -1 : 1;
-    leaf.style.transform = 'rotateY(' + dirSign * 180 * progress + 'deg)';
+    leaf.style.transform = turnPose(dirSign, progress);
     applyShades(progress);
   };
 
@@ -754,10 +726,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
     const duration = Math.max(150, Math.round((complete ? 430 : 300) * remaining));
     const easing = complete ? 'cubic-bezier(0.25, 0.6, 0.25, 1)' : 'cubic-bezier(0.4, 0, 0.2, 1)';
     const anim = leaf.animate(
-      [
-        { transform: 'rotateY(' + dirSign * 180 * fromP + 'deg)' },
-        { transform: 'rotateY(' + dirSign * 180 * toP + 'deg)' },
-      ],
+      [0, .5, 1].map(p => ({ transform: turnPose(dirSign, fromP + p * (toP - fromP)) })),
       { duration, easing, fill: 'forwards' },
     );
     animRef.current = anim;
@@ -796,9 +765,10 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
   const handleClose = useCallback(() => {
     if (closingRef.current) return;
     closingRef.current = true;
+    if (reducedMotion) return closeCbRef.current?.();
+    finishFlipNow();
     setClosing(true);
-    window.setTimeout(() => closeCbRef.current?.(), CLOSE_MS);
-  }, []);
+  }, [finishFlipNow, reducedMotion]);
   const handleCloseRef = useRef(handleClose);
   handleCloseRef.current = handleClose;
 
@@ -842,15 +812,18 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
   }, []);
 
   // ---------- Mở bìa sách ----------
-  useEffect(() => {
-    if (coverPhase !== 'pending' || !detailsReady || !probeDone) return undefined;
-    setCoverPhase('showing');
-  }, [coverPhase, detailsReady, probeDone]);
-  useEffect(() => {
-    if (coverPhase !== 'showing') return undefined;
-    const timer = window.setTimeout(() => setCoverPhase('done'), COVER_MS + 40);
-    return () => window.clearTimeout(timer);
-  }, [coverPhase]);
+  useLayoutEffect(() => {
+    if (!closing && coverPhase !== 'showing') return;
+    const start = closing ? 1 - progress.current : progress.current;
+    const stop = animateBook(panelRef.current, origin, closing, start, () => {
+      if (closing) closeCbRef.current?.();
+      else setCoverPhase('done');
+    });
+    return () => {
+      const position = stop();
+      progress.current = closing ? 1 - position : Math.min(1, position);
+    };
+  }, [coverPhase, origin, closing, pageW, pageH]);
 
   // ---------- Quiz cuối chương / cuối cuốn + ngữ cảnh AI ----------
   const quizzes = useBookQuizzes(mod.key);
@@ -882,8 +855,8 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
 
   // Flow của các unit chỉ dựng lại khi dữ liệu/quiz đổi — không dựng lại theo từng lần lật trang.
   const baseFlowsById = useMemo(
-    () => (detailsReady ? buildFlowElements({ mod, modIndex, detailsBySlug, ctx, continueUnitId }) : new Map()),
-    [detailsReady, mod, modIndex, detailsBySlug, ctx, continueUnitId],
+    () => (detailsReady || initialUnitId === 'toc' ? buildFlowElements({ mod, modIndex, detailsBySlug, ctx, continueUnitId }) : new Map()),
+    [detailsReady, initialUnitId, mod, modIndex, detailsBySlug, ctx, continueUnitId],
   );
   // Riêng Mục lục cần highlight unit đang xem: tách khỏi memo chung để đổi highlight
   // không kéo theo việc tạo lại element của mọi bài học khác.
@@ -989,13 +962,13 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
 
   // Spread hiển thị (khi đang lật: lộ trang bên dưới lá; khi nghỉ: spread hiện tại).
   const flipActive = Boolean(flip);
-  const spreadPair = flipActive ? duringFlipSpread(flip.fromBaseIdx, flip.dir, step) : normalSpread(baseIdx, step);
+  const spreadPair = flipActive ? duringFlipSpread(flip, step) : normalSpread(baseIdx, step);
   const leftLeaf = pages[spreadPair[0]] || null;
   const rightLeaf = step === 2 && spreadPair[1] != null ? pages[spreadPair[1]] || null : null;
   const showRight = step === 2;
 
   // Khi đang lật/nhảy: chân trang & nhãn nút hiển thị theo spread ĐÍCH để không bị nhảy số giữa chừng.
-  const pendingBaseIdx = flip && flip.mode !== 'drag' ? flip.toBaseIdx : jump ? jump.toBaseIdx : null;
+  const pendingBaseIdx = flip && flip.mode !== 'drag' ? flip.toBaseIdx : null;
   const navBaseIdx = clamp(pendingBaseIdx != null ? pendingBaseIdx : baseIdx, 0, Math.max(0, ((pages.length - 1) / step | 0) * step));
   const prevLeftIdx = navBaseIdx - step;
   const nextLeftIdx = navBaseIdx + step;
@@ -1009,7 +982,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
   let leafBox = null;
   if (flip) {
     const frontIdx = flip.dir === 'next' ? flip.fromBaseIdx + step - 1 : flip.fromBaseIdx;
-    const backIdx = flip.dir === 'next' ? flip.fromBaseIdx + step : flip.fromBaseIdx - 1;
+    const backIdx = flip.dir === 'next' ? flip.toBaseIdx : flip.toBaseIdx + step - 1;
     const geo = leafGeometry(flip.dir, step);
     leafBox = geo.style;
     leafFaces = {
@@ -1027,15 +1000,18 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
   const navRightLeaf = showRight ? pages[navBaseIdx + 1] || null : null;
   const shownRange = showRight && navRightLeaf ? navBaseIdx + 1 + '–' + (navBaseIdx + 2) : String(navBaseIdx + 1);
   const shownLabel = navLeftLeaf?.unit.label || '';
-  const pct = Math.min(100, Math.round((navBaseIdx / Math.max(1, totalPages)) * 100));
-  const isOnToc = baseUnitId === 'toc';
+  const pct = Math.round(navBaseIdx / Math.max(1, Math.floor((totalPages - 1) / step) * step) * 100);
+  const isOnToc = baseUnitId === 'toc' && baseIdx === 0;
   const isOnQuiz = baseUnitId === 'quiz';
   const showPages = detailsReady && probeDone && flowsById.size > 0;
+  // The shelf already has the full TOC. Its visible FlowPage measures its own
+  // columns while the rest of the book loads and paginates in the background.
+  const previewToc = initialUnitId === 'toc' && !showPages && !detailError;
 
   return createPortal(
-    <div className="fixed inset-0 z-50" role="presentation">
+    <div className="reading-room fixed inset-0 z-50" role="presentation" style={{ '--binding': meta.color }}>
       <div
-        className="absolute inset-0 bg-black/65 backdrop-blur-[3px] book-backdrop-in"
+        className="reading-backdrop absolute inset-0"
         aria-hidden="true"
         onMouseDown={handleClose}
       />
@@ -1049,16 +1025,16 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
           role="dialog"
           aria-modal="true"
           aria-label={'Cuốn sách ' + mod.vi}
-          className={clsx('book-shell pointer-events-auto relative flex flex-col outline-none', closing ? 'book-pop-out' : 'book-pop-in')}
-          style={{ width: panelW, height: panelH, backgroundColor: meta.color }}
+          className="book-shell pointer-events-auto relative flex flex-col outline-none"
+          style={{ width: panelW, height: panelH }}
           onMouseDown={(event) => event.stopPropagation()}
         >
           {/* Thanh công cụ mảnh */}
           <div className="book-toolbar" style={{ height: toolbarH }}>
             <div className="flex shrink-0 items-center gap-1.5">
               <button type="button" className="book-tool-btn" onClick={handleClose} aria-label="Đóng sách, về kệ">
-                <Icon name="close" className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Đóng sách</span>
+                <Icon name="chevronRight" className="h-4 w-4 rotate-180" />
+                <span className="hidden sm:inline">Kệ sách</span>
               </button>
               <button
                 type="button"
@@ -1074,10 +1050,10 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
             <div className="mx-2 flex min-w-0 flex-1 items-center gap-2.5">
               <div className="min-w-0 flex-1">
                 <p className="truncate font-display text-[13px] font-extrabold leading-tight text-slate-900 dark:text-white">
-                  Tập {String(modIndex + 1).padStart(2, '0')} · {mod.vi}
+                  Tập {String(modIndex + 1).padStart(2, '0')} · {mod.key === 'nutr' ? 'Dinh dưỡng & năng lượng' : mod.vi}
                 </p>
                 <div className="mt-1 flex items-center gap-2">
-                  <div className="book-progress !h-1.5 min-w-0 flex-1" aria-hidden="true">
+                  <div className="book-progress min-w-0 flex-1" aria-hidden="true">
                     <div style={{ width: Math.max(2, pct) + '%', backgroundColor: meta.color }} />
                   </div>
                   <span className="hidden shrink-0 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400 md:inline">
@@ -1101,7 +1077,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
 
           {/* Vùng sách (nền bìa màu + trang giấy) */}
           <div className="flex min-h-0 flex-1 items-center justify-center" style={{ padding: coverPadY + 'px ' + coverPadX + 'px' }}>
-            {!detailsReady ? (
+            {!detailsReady && !previewToc ? (
               <div
                 className="book-stage-loading flex items-center justify-center"
                 style={{ width: bookW, height: bookH }}
@@ -1118,28 +1094,27 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
               <div
                 className={clsx(
                   'book-stage relative select-none',
-                  coverPhase !== 'done' && 'is-covering',
+                  covering && 'is-covering',
                   flipActive && 'is-flipping',
-                  jump && 'is-jumping',
                 )}
                 style={{ width: spreadW + 4, height: bookH }}
               >
-                {showPages ? (
+                {showPages || previewToc ? (
                   <>
                     <div
                       className="book-base absolute inset-0 flex justify-center"
                       style={{ perspective: showRight ? '3000px' : '2000px', perspectiveOrigin: '50% 50%' }}
                     >
-                      <div className="relative overflow-hidden" style={{ width: pageW, height: pageH }}>
+                      <div className={clsx('relative overflow-hidden book-stack', showRight && 'book-base-left')} style={{ width: pageW, height: pageH }}>
                         {leftLeaf ? (
                           renderBasePage(leftLeaf, showRight ? 'left' : 'single')
                         ) : (
                           <PlaceholderPage dims={dims} side={showRight ? 'left' : 'single'} />
                         )}
-                        <div className="book-page-shade book-page-shade-left" aria-hidden="true" />
+                          {showRight && <div className="book-page-shade book-page-shade-left" aria-hidden="true" />}
                       </div>
                       {showRight && (
-                        <div className="relative overflow-hidden" style={{ width: pageW, height: pageH }}>
+                        <div className="relative overflow-hidden book-stack" style={{ width: pageW, height: pageH }}>
                           {rightLeaf ? renderBasePage(rightLeaf, 'right') : <PlaceholderPage dims={dims} side="right" />}
                           <div className="book-page-shade book-page-shade-right" aria-hidden="true" />
                         </div>
@@ -1152,8 +1127,9 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
                       <div
                         ref={castRef}
                         className="book-leaf-cast pointer-events-none absolute inset-y-0 z-20"
-                        style={{
-                          opacity: 0,
+                          style={{
+                            opacity: 0,
+                            transformOrigin: flip.dir === 'next' ? 'left' : 'right',
                           ...(step === 2
                             ? flip.dir === 'next'
                               ? { left: '50%', width: '50%', background: 'linear-gradient(to right, rgba(0,0,0,.55), rgba(0,0,0,0) 62%)' }
@@ -1204,56 +1180,21 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
                       </div>
                     )}
 
-                    {/* Tấm che khi lật nhanh tới trang xa */}
-                    {jump && (
-                      <div
-                        ref={jumpSheetRef}
-                        className="book-jump absolute inset-0 z-40 flex flex-col items-center justify-center px-8 text-center"
-                        aria-hidden="true"
-                      >
-                        <span
-                          className="grid h-12 w-12 place-items-center rounded-full border-2 border-[#1e1d1b] text-[#1e1d1b]"
-                          style={{ backgroundColor: meta.color }}
-                        >
-                          <Icon name={meta.icon} className="h-5 w-5" />
-                        </span>
-                        <p className="mt-3 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
-                          {mod.vi}
-                        </p>
-                        <p className="mt-1 max-w-[85%] font-display text-[22px] font-black leading-tight text-slate-900 dark:text-white">
-                          {jump.label}
-                        </p>
-                      </div>
-                    )}
-
                     {/* Bìa sách lật mở khi vào cuốn */}
-                    {coverPhase !== 'done' && (
+                    {covering && (
                       <div
                         className="book-cover-wrap pointer-events-none absolute inset-y-0 z-40"
                         style={step === 2 ? { left: '50%', width: '50%' } : { left: 0, width: '100%' }}
                         aria-hidden="true"
                       >
-                        <div className="book-cover-fade absolute inset-0">
-                          <div className="book-cover-leaf absolute inset-0">
-                            <CoverFront mod={mod} modIndex={modIndex} meta={meta} />
-                          <div
-                            className="book-leaf-face book-leaf-back book-inside-cover absolute inset-0 flex flex-col items-center justify-center gap-2.5 px-8 text-center text-[#1e1d1b]"
-                            style={{ backgroundColor: meta.soft }}
-                          >
-                            <span
-                              className="grid h-12 w-12 place-items-center rounded-full border-2 border-[#1e1d1b]"
-                              style={{ backgroundColor: meta.color }}
-                            >
-                              <Icon name={meta.icon} className="h-6 w-6" />
-                            </span>
-                            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#1e1d1b]/65">
-                              Tập {String(modIndex + 1).padStart(2, '0')} · {mod.en}
-                            </p>
-                            <p className="max-w-[85%] font-display text-[24px] font-black uppercase leading-[1.12]">{mod.vi}</p>
-                            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#1e1d1b]/55">
-                              Exsmart · PT Academy
-                            </p>
-                          </div>
+                        <div className="book-cover-leaf absolute inset-0">
+                          <CoverFront mod={mod} modIndex={modIndex} meta={meta} />
+                          <div className="book-leaf-face book-leaf-back absolute inset-0" inert="">
+                            <div className="book-stack book-base-left absolute inset-0 overflow-hidden">
+                              {showRight && renderFace(leftLeaf, 'left', 'board-')}
+                              <div className="book-page-shade book-page-shade-left" />
+                              <div className="board-shadow absolute inset-0 bg-black opacity-0" />
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -1309,8 +1250,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
             {prevLeaf ? (
               <button type="button" className="book-nav-btn" onClick={() => goAdjacent('prev')} aria-label={'Trang trước: ' + prevLabel}>
                 <Icon name="chevronRight" className="h-3.5 w-3.5 rotate-180" />
-                <span className="hidden max-w-40 truncate lg:inline">{prevLabel}</span>
-                <span className="lg:hidden">Trước</span>
+                <span>Trước</span>
               </button>
             ) : (
               <span className="book-nav-btn invisible" aria-hidden="true">
@@ -1329,8 +1269,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
             </p>
             {nextLeaf ? (
               <button type="button" className="book-nav-btn book-nav-btn-next" onClick={() => goAdjacent('next')} aria-label={'Trang sau: ' + nextLabel}>
-                <span className="hidden max-w-40 truncate lg:inline">{nextLabel}</span>
-                <span className="lg:hidden">Sau</span>
+                <span>Sau</span>
                 <Icon name="chevronRight" className="h-3.5 w-3.5" />
               </button>
             ) : nextBook && showPages && !flipActive ? (
@@ -1354,7 +1293,7 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
         </div>
       </div>
 
-      {detailsReady && (
+      {showPages && !covering && (
         <BookAiCompanion
           mod={mod}
           modIndex={modIndex}
@@ -1370,7 +1309,10 @@ function BookView({ mod, modIndex, nextBook, initialSlug, initialPage, initialFo
           <MuscleAtlasModal slug={atlasMuscle} onClose={() => setAtlasMuscle('')} />
         </Suspense>
       )}
-      {needsProbe && <FlowProbe units={units} flows={flowsById} dims={dims} onMeasured={handleProbeMeasured} onSettled={handleProbeSettled} />}
+      <BookGlossaryLayer glossary={glossaryByKey} />
+      {needsProbe && !closing && coverPhase !== 'showing' && (
+        <FlowProbe progressive units={units} flows={flowsById} dims={dims} onMeasured={handleProbeMeasured} onSettled={handleProbeSettled} />
+      )}
     </div>,
     document.body,
   );

@@ -12,8 +12,10 @@
     --lg-rim: rgba(26, 33, 29, 0.16);
     --lg-rim-top: rgba(255, 255, 255, 0.78);
     --lg-rim-bottom: rgba(26, 33, 29, 0.06);
+    /* Độ trong (--lg-clarity) chỉ điều khiển blur (--lg-frost*); độ đậm nền tint
+       cố định theo mốc mặc định 0.95 và chỉ nhân theo --lg-opacity. */
     --lg-density: calc(
-      (var(--lg-dense) - (var(--lg-dense) - var(--lg-thin)) * var(--lg-clarity, 0.95)) *
+      (var(--lg-dense) - (var(--lg-dense) - var(--lg-thin)) * 0.95) *
         var(--lg-opacity)
     );
     --lg-tint: color-mix(
@@ -76,13 +78,13 @@
     --lg-tint: color-mix(
       in oklch,
       var(--ts-accent-live)
-        calc((84% - 40% * var(--lg-clarity, 0.95)) * var(--lg-opacity, 1)),
+        calc(46% * var(--lg-opacity, 1)),
       transparent
     );
     --lg-frost: calc(9px - 8px * var(--lg-clarity, 0.95));
     --lg-saturate: 1.9;
     --lg-brightness: 1.05;
-    /* Accent tint ở clarity cao khá nhạt: chọn mực theo scheme để đủ tương phản. */
+    /* Accent tint cố định; chọn mực theo scheme để đủ tương phản. */
     color: rgb(var(--ts-ink-950));
   }
 

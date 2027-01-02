@@ -1,224 +1,256 @@
-/**
- * Tăng cơ: cơ chế và bằng chứng hiện tại.
- *
- * Nguồn: Schoenfeld 2010 (cite-only), evidence base Exsmart E1–E8
- * (đã kiểm chứng metadata qua Europe PMC), Morton 2018 (BJSM, CC BY).
- */
 export default {
-  slug: 'phys-4-1',
-  module: 'phys',
+  slug: "phys-4-1",
+  module: "phys",
   chapter: 4,
-  chapterTitle: 'Thích ứng khi tập luyện',
+  chapterTitle: "Thích ứng khi tập luyện",
   order: 1,
-  title: 'Tăng cơ: cơ chế và bằng chứng — đặt "biến số nào đúng chỗ nào"',
-  subtitle:
-    'Cơ học chủ đạo là áp lực cơ học; volume, tần suất, mức tới thất bại và nghỉ giữa set là bốn biến số bạn chỉnh được — mỗi biến có bằng chứng riêng.',
-  minutes: 13,
+  title: "Phì đại cơ: từ lực trên sợi cơ tới cách sắp xếp hiệp tập",
+  subtitle: "Phân biệt tăng kích thước cơ với căng đầy sau buổi tập và học cách phối hợp số hiệp, mức gắng, tiến triển tải cùng cách đo vòng chi.",
+  minutes: 17,
   objectives: [
-    'Mô tả cân bằng tổng hợp–phân giải protein cơ (MPS vs MPB) và điều kiện để cơ dày lên.',
-    'Trình bày 3 giả thuyết cơ chế tăng cơ và vị trí hiện tại của từng giả thuyết trong bằng chứng.',
-    'Áp dụng khoảng thực hành có bằng chứng: volume 10–20 set/nhóm cơ/tuần, tần suất 2 lần, RIR 1–3, nghỉ compound 2–3 phút.',
-    'Phân biệt tăng lực giai đoạn đầu (thần kinh) và tăng cơ (phì đại) khi đọc tiến bộ của khách.',
+    "Giải thích vai trò của phì đại cơ và lực căng cơ học trong tình huống của bài.",
+    "Dùng đúng hai thuật ngữ: tổng hợp protein cơ và phân giải protein cơ.",
+    "Liên hệ số lần dự trữ với thất bại cơ tức thời qua một ví dụ cụ thể.",
+    "Nêu ý nghĩa thực hành của số hiệp mỗi tuần và tăng tải dần.",
+    "Thiết kế phép so sánh để đánh giá tiến bộ khi mục tiêu là tăng cơ."
   ],
   sections: [
     {
-      heading: 'Cơ dày lên bằng cán cân MPS – MPB',
-      body: `Sợi cơ vân là "tế bào dài kỳ" — không chia đôi thành tế bào mới; nó **dày lên** khi các myofibril bên trong được thêm vào. Cán cân quyết định:
-
-- **MPS** (muscle protein synthesis — tổng hợp protein cơ): tăng mạnh sau buổi tập kháng lực và bữa ăn giàu protein.
-- **MPB** (muscle protein breakdown — phân giải): cũng tăng khi tập, nhưng nhỏ hơn.
-
-Cơ dày lên khi MPS vượt MPB **tích luỹ đủ lâu**. Ba yếu tố quyết định: tín hiệu tập (cơ học), nguyên liệu (protein — xem bài Protein), năng lượng (không ăn thiếu kéo dài). Bài này tập trung vào biến số thứ nhất: **tín hiệu tập**.
-
-Mỗi lần tập tạo "cửa sổ nhạy cảm" ~24–48 giờ mà MPS được nhấc lên. Hệ quả trực tiếp: tập cùng nhóm cơ **2 lần/tuần** tận dụng được 2 cửa sổ thay vì 1 — đúng bằng chứng tần suất (E2).`,
+      heading: "Điều gì thật sự lớn lên?",
+      body: "Khách tăng được số lần đẩy nhưng vòng cánh tay chưa đổi và không còn đau cơ. Đau sau bài lạ và tích lũy protein qua thời gian là hai hiện tượng khác nhau.\n\nMột bắp tay có thể trông to ra ngay sau nhiều lần cuốn nhờ thay đổi lưu lượng máu và dịch tại chỗ. Khi hết cảm giác căng đầy, số đo có thể trở về gần cũ. Để tăng kích thước lâu dài, sợi cần tích lũy thêm thành phần cấu trúc qua nhiều chu kỳ tập và phục hồi. Hai thay đổi này diễn ra trên thang thời gian khác nhau.\n\n**Muscle hypertrophy (phì đại cơ)**. Sự tăng kích thước của mô cơ, thường gắn với tăng tiết diện sợi. Phân biệt với thay đổi tạm thời do dịch hoặc do cách đặt thước. Vòng tay lớn hơn ngay sau bài cuốn chưa đủ để khẳng định phì đại cơ.\n\n**Mechanical tension (lực căng cơ học)**. Lực kéo mà cấu trúc sợi cơ chịu trong quá trình tạo hoặc tiếp nhận lực. Tín hiệu cơ học có thể khởi động các quá trình điều hòa thích ứng trong tế bào. Cùng một quả tạ đặt xa khuỷu hơn có thể đòi hỏi nhóm gấp khuỷu tạo lực lớn hơn.",
+      image: "phys-4-1-fibers.png"
     },
     {
-      heading: 'Ba cơ chế giả thuyết — ai đang thắng?',
-      body: `Khoa học phì đại cơ xếp ba giả thuyết kinh điển:
-
-1. **Áp lực cơ học (mechanical tension)** — sợi cơ bị kéo giãn + co lại dưới tải. Hiện được coi **cơ chế chủ đạo**: tín hiệu trực tiếp bật đường mTOR và tổng hợp myofibril. "Tải đủ lớn, biên độ đủ đầy, tiến bộ dần" là bản chất của mọi giáo án hiệu quả.
-2. **Stress chuyển hoá (metabolic stress)** — tích luỹ sản phẩm trao đổi (cảm giác "sưng căng" khi set nhiều rep). Có vai trò phụ, nhưng không phải điều kiện bắt buộc.
-3. **Tổn thương cơ (muscle damage)** — DOMS. Bằng chứng gần đây hạ thấp vai trò của nó: cơ **không cần đau mới lớn**; tập mỏi dai dẳng còn cản trở volume tuần sau.
-
-Kết luận thực hành: tối ưu **chất lượng mỗi rep** (tải + biên độ + kiểm soát) trước, sau đó mới tới chi tiết kiểu "ép căng". "Tôi đau 4 ngày sau buổi nên chắc hiệu quả" là dấu hiệu bạn phá khách, không phải bạn giúp khách.`,
-      image: 'phys-4-1-fibers.png',
+      heading: "Protein được xây mới và thay thế đồng thời",
+      body: "Tế bào không chờ tới khi tập mới bắt đầu tạo protein. Protein cũ liên tục được tháo dỡ và thay mới. Tập kháng lực có thể thay đổi tốc độ tổng hợp, còn dinh dưỡng cung cấp nguyên liệu. Một phần công việc sau buổi tập mới lạ có thể phục vụ sửa chữa. Không thể nhân một lần đo ngay sau tập với số buổi để dự báo số kilôgam cơ.\n\n**Muscle protein synthesis (tổng hợp protein cơ)**. Quá trình tế bào lắp các axit amin thành protein trong mô cơ, thường viết tắt là MPS. Chỉ số này cần được đặt cạnh phân giải và thời gian quan sát. MPS tăng sau một buổi chưa cho biết vòng đùi sẽ tăng bao nhiêu.\n\n**Muscle protein breakdown (phân giải protein cơ)**. Quá trình tháo dỡ protein trong cơ thành các thành phần nhỏ hơn, thường viết tắt là MPB. Đây cũng là một phần của đổi mới và kiểm soát chất lượng mô. Khi giải thích tăng cơ, hãy đặt MPB cạnh lượng protein được tổng hợp trong cùng khoảng."
     },
     {
-      heading: 'Bốn biến số giáo án có bằng chứng',
-      body: `**1. Volume (E1 — Schoenfeld 2017):** quan hệ liều–đáp; khoảng thực hành **10–20 set/nhóm cơ/tuần** với người có nền tảng; mới tập bắt đầu 8–12 và tăng dần. Volume vẫn là biến số "đắt giá" nhất của phì đại.
-
-**2. Tần suất (E2 — Schoenfeld 2016):** khi volume đã cân bằng, mỗi nhóm cơ **2 lần/tuần** thường tốt hơn dồn 1 lần — chia nhỏ volume, mỗi buổi mệt ít hơn, hai cửa sổ MPS mỗi tuần.
-
-**3. Mức tới thất bại (E4 — Refalo 2023):** RIR 0–3 cho phì đại **tương đương** nhau ở nhiều bối cảnh, nhưng tập failure thường xuyên làm giảm năng suất các set sau. Khoang thực hành: **RIR 1–3 cho đa số set**, chỉ set cuối bài mới chạm 0–1.
-
-**4. Nghỉ giữa set (E5 — Grgic 2018):** compound **2–3 phút** duy trì chất lượng set tốt hơn nghỉ ~1 phút; isolation 60–90 giây là đủ.
-
-Umbrella review (E6 — McLeod 2024) chốt: **không có một giáo án tối ưu duy nhất** — volume, tần suất, nỗ lực, nghỉ đều quan trọng, và cá nhân hóa theo trình độ/thời gian/hồi phục mới là "biến số thứ năm". Deload (E8): giảm 40–50% volume 1 tuần sau 4–8 tuần tích lũy **hoặc** khi có 2–3 tín hiệu quá tải — không theo lịch cứng, không cần nếu khách vẫn tiến bộ.`,
+      heading: "Tập tới đâu trong mỗi hiệp?",
+      body: "Hai khách cùng thực hiện mười lần đẩy. Một người có thể làm thêm nhiều lần, người kia chỉ làm được thêm một lần giữ nguyên kỹ thuật. Số lần giống nhau nhưng mức gắng tương đối khác. Các tổng quan chưa cho thấy lợi ích vượt trội nhất quán của việc đưa mọi hiệp đến mức không thể hoàn thành lần tiếp theo.\n\n**Repetitions in reserve (số lần dự trữ)**. Ước lượng số lần có thể làm thêm với cùng tải và tiêu chuẩn kỹ thuật, thường ghi RIR. Độ chính xác phụ thuộc kinh nghiệm và độ gần giới hạn. Dừng sau mười lần vì nghĩ còn làm thêm hai lần hợp lệ tương ứng RIR 2.\n\n**Momentary muscular failure (thất bại cơ tức thời)**. Điểm không thể hoàn tất pha nâng theo yêu cầu dù vẫn cố gắng trong điều kiện quy định. Khác với chủ động dừng vì đau hoặc vì không an tâm. Người tập không thể đẩy tay cầm tới mốc dù cố đúng kỹ thuật đã gặp giới hạn của lượt đó."
     },
     {
-      heading: 'Tăng lực trước, tăng cơ sau',
-      body: `Ba tháng đầu khách mới tập tăng sức mạnh vọt lên — nhưng cơ chưa lớn tương xứng. Đó là **thích ứng thần kinh**:
-
-- Tuyến động (motor unit recruitment) tốt hơn — "mở được hết công tắc".
-- Đồng bộ và đánh lừa bảo vệ (inhibition) giảm — nervous system cho phép gắng hơn.
-- Kỹ thuật hiệu quả hơn — ít rò năng lượng.
-
-Sau đó, phì đại dần trở thành động cơ chính. Hệ quả khi đọc kết quả khách: nếu 6–8 tuần đầu 1RM tăng nhanh mà cân/vòng cơ chưa nhích — bình thường, chưa phải "không hiệu quả". Ngược lại, người tập lâu năm tăng lực chậm là lẽ tự nhiên — tập trung theo dõi volume chất lượng và số đo.`,
+      heading: "Liều cả tuần quan trọng hơn một hiệp ấn tượng",
+      body: "Tổng hợp nghiên cứu thường cho thấy nhiều hiệp hơn có thể đem lại lợi ích trung bình lớn hơn trong phạm vi đã khảo sát. Điều đó không xác định mức tối ưu riêng. Các hiệp cuối quá mệt có thể làm mất biên độ, giảm tải thực hiện được hoặc ảnh hưởng buổi sau. Số hiệp chỉ hữu ích khi cách đếm tương đối nhất quán.\n\n**Weekly set volume (số hiệp mỗi tuần)**. Cách mô tả lượng tập bằng tổng hiệp làm việc cho bài hoặc nhóm cơ trong tuần. Phải quy định cách tính hiệp khởi động và bài nhiều khớp. Hai buổi mỗi buổi ba hiệp cuốn tay cho sáu hiệp trực tiếp trong tuần.\n\n**Progressive overload (tăng tải dần)**. Điều chỉnh yêu cầu theo khả năng đang phát triển để tiếp tục kích thích thích ứng. Có thể thay số lần, mức tạ hoặc khối lượng công việc phù hợp. Nếu đã đạt đầu trên khoảng lặp mà vẫn còn dư, khách có thể thử nấc tạ nhỏ kế tiếp.\n\nNếu khách tăng số lần đúng kỹ thuật ở tải cũ và thấy đỡ đau hơn, bạn có thể xác nhận khả năng hoàn thành nhiệm vụ đã cải thiện. Để nói riêng về kích thước cơ, vẫn cần đo qua thời gian. Tăng thêm hiệp chỉ để tìm lại cảm giác đau sẽ làm kế hoạch khó đánh giá hơn."
     },
     {
-      heading: 'Vì sao "chữa cháy kiểu influencer" không bền',
-      body: `Các phương thức viral thường vi phạm một trong bốn biến số trên:
-
-- *Drop set / rest-pause khắp lịch*: nợ mệt mỏi lớn (E4 nói rõ failure thường xuyên làm giảm năng suất set sau) — dùng làm gia vị, không làm món chính.
-- *Thay toàn bộ bài sang "căng nhất" mỗi tuần*: mất tính chất ổn định để siêu bù (progressive overload) làm việc.
-- *Volume "trên giấy" 30+ set/nhóm/tuần*: đa số khách không hồi phục kịp — chất lượng set thực tế rơi dưới ngưỡng có lợi.
-
-Giáo án bền = tải tăng **chậm** theo thang khách chịu được, 4 biến số ở đúng khoảng bằng chứng, và deload khi cơ thể xin nghỉ.`,
+      heading: "Lập sổ hiệp tập mà không đếm hai lần cùng một kích thích",
+      body: "Một người tập có ba hiệp đẩy ngực, hai hiệp đẩy vai và hai hiệp duỗi khuỷu bằng dây trong một buổi. Nếu mục tiêu là theo dõi tay sau, hãy ghi riêng hai hiệp duỗi khuỷu trực tiếp và năm hiệp đẩy có sự tham gia của tay sau. Gọi tất cả là bảy hiệp giống hệt nhau bỏ qua cơ nào thực sự giới hạn từng bài. Chỉ tính hai hiệp trực tiếp lại có thể bỏ qua phần mệt tích lũy trước đó.\n\nSo với tuần sau, khách vẫn tập hai hiệp duỗi khuỷu nhưng chuyển chúng lên đầu buổi. Họ làm thêm được vài lần. Một lời giải thích đơn giản là tay sau còn khỏe khi bắt đầu. Muốn xem sức làm việc có thay đổi lâu dài không, cố định thứ tự ở các buổi dùng để so. Nếu chủ đích là ưu tiên tay sau, việc đổi thứ tự có thể hoàn toàn hợp lý; chỉ cần ghi ngày bắt đầu dùng cách mới.\n\nChọn một quy ước riêng cho hiệp làm nóng. Một lượt thử rất nhẹ để tìm vị trí ghế không nên nằm chung với lượt làm việc khó. Ngược lại, nếu khách gọi là khởi động nhưng đã gần giới hạn, cần ghi nhận phần gắng sức đó. Ở cuối tuần, đọc cả số hiệp đã thực hiện, số lần hợp lệ, nguyên nhân dừng và chất lượng buổi sau. Khi ấy bạn mới biết thêm một hiệp sẽ giải quyết vấn đề gì."
     },
+    {
+      heading: "Đo vòng cơ: giảm sai số trước khi giải thích thay đổi",
+      body: "Giả sử bạn đo vòng cánh tay trước buổi tập thứ hai và đo lại ngay sau buổi tập thứ sáu. Số đo sau lớn hơn. Có ít nhất ba điều đã thay đổi: thời điểm so với vận động, mức dịch ở mô và có thể cả vị trí thước. Nếu người tập còn vô thức gồng ở lần sau, hình dạng cánh tay tiếp tục khác đi. Không có cách hợp lý để quy trọn chênh lệch đó cho tăng mô cơ.\n\nChọn một mốc có thể tìm lại trên cùng bên tay, ghi khoảng cách từ mốc xương và tư thế khuỷu. Đặt thước vuông góc với trục cánh tay, áp sát nhưng không siết lõm da. Đo trong điều kiện tương tự trước vận động. Tháo thước, đặt lại rồi đọc lần nữa. Nếu chính hai lần liên tiếp đã chênh đáng kể, cần cải thiện kỹ thuật đo trước khi so một thay đổi nhỏ giữa hai tuần.\n\nVòng chi gồm cả da, mô mỡ và các thành phần khác. Hãy đặt kết quả cạnh xu hướng cân nặng và khả năng thực hiện bài ở cùng mức gắng. Lực tăng trong khi vòng ít đổi có thể phản ánh học động tác hoặc thay đổi nhỏ nằm dưới độ phân giải của thước. Vòng tăng trong khi thành tích đi xuống lại cần xem bối cảnh mệt và thời điểm đo. Không có cặp số nào tự nó phân tách chính xác bao nhiêu gam cơ đã tăng."
+    }
   ],
-  applyBox: `**Gian tập thực hành — tune 4 biến số cho một khách trung cấp:**
-1. Volume: đang 12 set/tuần nhóm ngực → thêm 2 set mỗi 3–4 tuần nếu còn tiến bộ, không vượt 20.
-2. Tần suất: chia 12 set đó thành 2 buổi (6+6) thay vì dồn 1 buổi.
-3. RIR: các set giữa giữ RIR 2; chỉ set cuối cùng của 1–2 bài chạm RIR 0–1.
-4. Nghỉ: compound (bench, row) 2–3 phút; isolation 60–90 giây.
-5. Theo dõi 4–6 tuần: 1RM ước lượng + vòng cơ; không tiến → chỉnh từng biến số một, không thay toàn bộ.`,
+  applyBox: "**Đánh giá tiến bộ khi mục tiêu là tăng cơ**\n\n1. **Lấy mốc so sánh.** Chọn cùng một bên tay, cùng tư thế và mốc đặt thước. Đo trước buổi thay vì ngay sau cuốn tay. Ghi riêng các hiệp trực tiếp, hiệp đẩy và số lần khách tin còn có thể thực hiện sau hiệp cuối.\n2. **Đọc nhật ký.** Đối chiếu nhật ký hiệp tập với số đo lặp trong điều kiện giống nhau. Câu hỏi cần trả lời là: số lần hợp lệ và số đo thay đổi cùng hay khác hướng? Ghi lại phần khác với lịch quen thuộc, kể cả thay đổi ngoài giờ tập. Nếu thiếu dữ liệu, để trống thay vì lấy một ngày thuận lợi nhất làm đại diện cho cả tuần.\n3. **Trao đổi với khách.** “Mình sẽ đo trước buổi tập và ghi cả những lần đẩy đúng biên độ.” Hẹn lần xem lại trong điều kiện gần với mốc ban đầu. Nếu kết quả thay đổi, kiểm tra xem lịch thực hiện có khớp dự định hay không rồi mới quyết định giữ hay sửa chương trình.",
   terms: [
     {
-      en: 'Mechanical tension',
-      vi: 'Áp lực cơ học',
-      def: 'Lực kéo–co tác động lên sợi cơ khi có tải; cơ chế chủ đạo kích hoạt phì đại qua đường mTOR.',
+      en: "Muscle hypertrophy",
+      vi: "Phì đại cơ",
+      def: "Sự tăng kích thước của mô cơ, thường gắn với tăng tiết diện sợi. Phân biệt với thay đổi tạm thời do dịch hoặc do cách đặt thước.",
+      example: "Vòng tay lớn hơn ngay sau bài cuốn chưa đủ để khẳng định phì đại cơ.",
+      aliases: [
+        "phì đại cơ"
+      ]
     },
     {
-      en: 'MPS / MPB',
-      vi: 'Tổng hợp / phân giải protein cơ',
-      def: 'Cán cân xây–dỡ protein cơ; phì đại xảy ra khi MPS vượt MPB tích luỹ qua nhiều tuần.',
+      en: "Mechanical tension",
+      vi: "Lực căng cơ học",
+      def: "Lực kéo mà cấu trúc sợi cơ chịu trong quá trình tạo hoặc tiếp nhận lực. Tín hiệu cơ học có thể khởi động các quá trình điều hòa thích ứng trong tế bào.",
+      example: "Cùng một quả tạ đặt xa khuỷu hơn có thể đòi hỏi nhóm gấp khuỷu tạo lực lớn hơn.",
+      aliases: [
+        "lực căng cơ học"
+      ]
     },
     {
-      en: 'RIR (reps in reserve)',
-      vi: 'Số rep dự trữ',
-      def: 'Số rep còn làm được khi dừng set; RIR 2 = còn 2 rep trong túi. Khoang thực hành 1–3 cho đa số set.',
+      en: "Muscle protein synthesis",
+      vi: "Tổng hợp protein cơ",
+      def: "Quá trình tế bào lắp các axit amin thành protein trong mô cơ, thường viết tắt là MPS. Chỉ số này cần được đặt cạnh phân giải và thời gian quan sát.",
+      example: "MPS tăng sau một buổi chưa cho biết vòng đùi sẽ tăng bao nhiêu.",
+      aliases: [
+        "tổng hợp protein cơ"
+      ]
     },
     {
-      en: 'Progressive overload',
-      vi: 'Tăng tải dần',
-      def: 'Tăng dần tải/volume/theo thời gian để tín hiệu cơ học luôn vượt mức đã thích ứng — động cơ dài hạn của tiến bộ.',
+      en: "Muscle protein breakdown",
+      vi: "Phân giải protein cơ",
+      def: "Quá trình tháo dỡ protein trong cơ thành các thành phần nhỏ hơn, thường viết tắt là MPB. Đây cũng là một phần của đổi mới và kiểm soát chất lượng mô.",
+      example: "Khi giải thích tăng cơ, hãy đặt MPB cạnh lượng protein được tổng hợp trong cùng khoảng.",
+      aliases: [
+        "phân giải protein cơ"
+      ]
     },
     {
-      en: 'DOMS',
-      vi: 'Đau cơ muộn',
-      def: 'Đau xuất hiện 24–72 giờ sau vận động lạ; không phải điều kiện bắt buộc để cơ lớn.',
+      en: "Repetitions in reserve",
+      vi: "Số lần dự trữ",
+      def: "Ước lượng số lần có thể làm thêm với cùng tải và tiêu chuẩn kỹ thuật, thường ghi RIR. Độ chính xác phụ thuộc kinh nghiệm và độ gần giới hạn.",
+      example: "Dừng sau mười lần vì nghĩ còn làm thêm hai lần hợp lệ tương ứng RIR 2.",
+      aliases: [
+        "số lần dự trữ"
+      ]
     },
     {
-      en: 'Motor unit recruitment',
-      vi: 'Tuyến động đơn vị vận động',
-      def: 'Khả năng "mở công tắc" các motor unit; thích ứng thần kinh giải thích tăng lực nhanh ở người mới tập.',
+      en: "Momentary muscular failure",
+      vi: "Thất bại cơ tức thời",
+      def: "Điểm không thể hoàn tất pha nâng theo yêu cầu dù vẫn cố gắng trong điều kiện quy định. Khác với chủ động dừng vì đau hoặc vì không an tâm.",
+      example: "Người tập không thể đẩy tay cầm tới mốc dù cố đúng kỹ thuật đã gặp giới hạn của lượt đó.",
+      aliases: [
+        "thất bại cơ tức thời"
+      ]
     },
+    {
+      en: "Weekly set volume",
+      vi: "Số hiệp mỗi tuần",
+      def: "Cách mô tả lượng tập bằng tổng hiệp làm việc cho bài hoặc nhóm cơ trong tuần. Phải quy định cách tính hiệp khởi động và bài nhiều khớp.",
+      example: "Hai buổi mỗi buổi ba hiệp cuốn tay cho sáu hiệp trực tiếp trong tuần.",
+      aliases: [
+        "số hiệp mỗi tuần"
+      ]
+    },
+    {
+      en: "Progressive overload",
+      vi: "Tăng tải dần",
+      def: "Điều chỉnh yêu cầu theo khả năng đang phát triển để tiếp tục kích thích thích ứng. Có thể thay số lần, mức tạ hoặc khối lượng công việc phù hợp.",
+      example: "Nếu đã đạt đầu trên khoảng lặp mà vẫn còn dư, khách có thể thử nấc tạ nhỏ kế tiếp.",
+      aliases: [
+        "tăng tải dần"
+      ]
+    }
   ],
   images: [
     {
-      file: 'phys-4-1-fibers.png',
-      caption: 'Mặt cắt ngang sợi cơ vân người: các sợi tròn xếp bó, mỗi sợi là một tế bào dài (bản khắc Gray\u2019s Anatomy).',
+      file: "phys-4-1-fibers.png",
+      caption: "Mặt cắt ngang sợi cơ vân người: các sợi tròn xếp bó, mỗi sợi là một tế bào dài (bản khắc Gray’s Anatomy).",
       source: "Gray's Anatomy / Wikimedia Commons",
-      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gray373.png',
-      license: 'Public domain',
-    },
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Gray373.png",
+      license: "Public domain"
+    }
   ],
   quiz: [
     {
-      q: 'Cơ chế nào hiện được coi là chủ đạo của tăng cơ?',
+      q: "Vòng tay tăng ngay sau buổi cuốn chứng minh điều gì?",
       choices: [
-        'Tổn thương cơ (DOMS càng to càng tốt)',
-        'Áp lực cơ học — tải kéo co sợi cơ',
-        'Stress chuyển hoá (sưng căng)',
-        'Mất nước khi tập',
+        "Chắc chắn thêm mô co vĩnh viễn",
+        "Số đo lúc đó lớn hơn",
+        "Đã đạt lượng tập tối ưu",
+        "Mọi thay đổi đều do mỡ"
       ],
       answer: 1,
-      explain:
-        'Áp lực cơ học là tín hiệu trực tiếp bật mTOR; stress chuyển hoá chỉ vai trò phụ, còn DOMS không phải điều kiện cần của phì đại.',
+      explain: "Dịch và lượng máu tại chỗ có thể làm thay đổi chu vi tức thời. Cần đo lặp trong điều kiện tương tự để đánh giá xu hướng."
     },
     {
-      q: 'Theo evidence base E1 (Schoenfeld 2017), khoảng volume thực hành cho người có nền tảng là?',
-      choices: ['2–5 set/nhóm cơ/tuần', '10–20 set/nhóm cơ/tuần', '30–40 set/nhóm cơ/tuần', 'Chỉ tính số buổi'],
-      answer: 1,
-      explain:
-        'Meta-analysis cho thấy quan hệ liều–đáp; 10–20 set/nhóm/tuần là khoảng cân bằng lợi ích và hồi phục cho người có nền tảng.',
-    },
-    {
-      q: 'Theo E4 (Refalo 2023), tập RIR 1–3 so với failure (RIR 0) cho phì đại thế nào?',
+      q: "“Quá trình tháo dỡ protein trong cơ thành các thành phần nhỏ hơn, thường viết tắt là MPB.” Mô tả này ứng với thuật ngữ nào?",
       choices: [
-        'Failure luôn tốt hơn hẳn',
-        'Tương đương nhiều bối cảnh, nhưng failure thường làm giảm năng suất các set sau',
-        'RIR 1–3 không bao giờ có tác dụng',
-        'Chưa nghiên cứu bao giờ',
+        "Phân giải protein cơ",
+        "Số lần dự trữ",
+        "Thất bại cơ tức thời",
+        "Phì đại cơ"
       ],
-      answer: 1,
-      explain:
-        'Meta-analysis cho thấy phì đại tương đương giữa các mức tới gần thất bại; chi phí mệt mỏi của failure là lý do giữ RIR 1–3 cho đa số set.',
+      answer: 0,
+      explain: "Đây cũng là một phần của đổi mới và kiểm soát chất lượng mô. Khi giải thích tăng cơ, hãy đặt MPB cạnh lượng protein được tổng hợp trong cùng khoảng."
     },
     {
-      q: 'Khách mới tập 6 tuần: 1RM tăng nhanh nhưng vòng tay gần như không đổi. Kết luận đúng?',
-      choices: [
-        'Khách phản ứng kém, đổi hết giáo án',
-        'Bình thường — tăng lực đầu giai đoạn chủ yếu là thích ứng thần kinh, phì đại đến sau',
-        'Khách tập gian lận',
-        'Ngừng tập tạ, chỉ cardio',
-      ],
-      answer: 1,
-      explain:
-        'Thích ứng tuyến động + kỹ thuật tốt hóa tạo "sức mạnh miễn phí" vài tuần đầu; khối cơ đi theo sau — theo dõi thêm số đo mới kết luận.',
-    },
-    {
-      q: 'Cửa sổ nhạy cảm MPS sau một buổi khoảng bao lâu — và hệ quả lên tần suất?',
-      choices: [
-        '1 giờ → chỉ cần tập 1 lần/tuần',
-        'Khoảng 24–48 giờ → chia volume thành 2 lần/tuần tận dụng 2 cửa sổ (E2)',
-        '2 tuần → càng hiếm tập càng tốt',
-        '6 tháng → tập 1 lần/năm',
-      ],
-      answer: 1,
-      explain:
-        'MPS nhô lên ~24–48 giờ sau buổi; tần suất 2 lần/tuần cho cùng volume thường cho phì đại tốt hơn dồn 1 lần (E2 — Schoenfeld 2016).',
-    },
-    {
-      q: 'Umbrella review E6 (McLeod 2024) nhấn mạnh điều gì?',
-      choices: [
-        'Chỉ volume là quan trọng',
-        'Có một giáo án tối ưu cho tất cả',
-        'Volume, tần suất, nỗ lực, nghỉ đều ảnh hưởng — phải cá nhân hóa theo hồi phục và thời gian',
-        'Nghỉ giữa set càng ngắn càng tốt',
-      ],
+      q: "Khách tăng được số lần đẩy nhưng vòng cánh tay chưa đổi và không còn đau cơ. Để đánh giá tiến bộ khi mục tiêu là tăng cơ, bạn nên thử cách nào trước?",
       answer: 2,
-      explain:
-        'Umbrella review tổng hợp nhiều meta-analysis: mọi biến số đều đóng góp, không có giáo án "vạn năng" — cá nhân hóa là chìa khóa cuối cùng.',
+      choices: [
+        "Mặc định rằng phải đau cơ mới có tăng trưởng",
+        "Đổi đồng thời nhiều yếu tố rồi quy kết cho phì đại cơ",
+        "Đối chiếu nhật ký hiệp tập với số đo lặp trong điều kiện giống nhau",
+        "Chỉ giữ kết quả tốt nhất, bỏ qua chênh lệch giữa các lượt"
+      ],
+      explain: "Theo dõi xem số lần hợp lệ và số đo thay đổi cùng hay khác hướng. Đau sau bài lạ và tích lũy protein qua thời gian là hai hiện tượng khác nhau."
     },
+    {
+      q: "Trong sổ tay, mục nào nên có lời giải thích “Ước lượng số lần có thể làm thêm với cùng tải và tiêu chuẩn kỹ thuật, thường ghi RIR”?",
+      choices: [
+        "Thất bại cơ tức thời",
+        "Số lần dự trữ",
+        "Số hiệp mỗi tuần",
+        "Lực căng cơ học"
+      ],
+      answer: 1,
+      explain: "Độ chính xác phụ thuộc kinh nghiệm và độ gần giới hạn. Dừng sau mười lần vì nghĩ còn làm thêm hai lần hợp lệ tương ứng RIR 2."
+    },
+    {
+      q: "Hai buổi mỗi buổi ba hiệp cuốn và hai hiệp kéo lưng. Số hiệp cuốn trực tiếp là bao nhiêu?",
+      choices: [
+        "10",
+        "3",
+        "4",
+        "6"
+      ],
+      answer: 3,
+      explain: "Hai lần ba hiệp là sáu hiệp trực tiếp. Bốn hiệp kéo có thể góp tải gián tiếp nhưng không phải bốn hiệp cuốn."
+    }
   ],
   related: {
-    muscles: ['pectoralis-major', 'quadriceps', 'biceps-brachii', 'latissimus-dorsi'],
-    exercises: ['barbell-bench-press', 'barbell-back-squat', 'pull-up', 'one-arm-dumbbell-row'],
-    calculators: ['one-rm', 'volume', 'tonnage'],
+    muscles: [
+      "pectoralis-major",
+      "quadriceps",
+      "biceps-brachii",
+      "latissimus-dorsi"
+    ],
+    exercises: [
+      "barbell-bench-press",
+      "barbell-back-squat",
+      "pull-up",
+      "one-arm-dumbbell-row"
+    ],
+    calculators: [
+      "one-rm",
+      "volume",
+      "tonnage"
+    ],
     conditions: [],
-    evidence: ['E1', 'E2', 'E4', 'E5', 'E6', 'E8'],
+    evidence: [
+      "E1",
+      "E2",
+      "E4",
+      "E5",
+      "E6",
+      "E8"
+    ]
   },
   sources: [
     {
-      label: 'Schoenfeld 2010 — The mechanisms of muscle hypertrophy (JSCR)',
-      url: 'https://doi.org/10.1519/JSC.0b013e3181e82781',
-      license: 'cite-only',
+      label: "CDC · Signs and symptoms of rhabdomyolysis",
+      url: "https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'Schoenfeld et al. 2017 — Volume dose-response (E1, đã kiểm chứng)',
-      url: 'https://doi.org/10.1080/02640414.2016.1210197',
-      license: 'cite-only',
+      label: "OpenStax · Anatomy and Physiology 2e — 10.6 · exercise and muscle performance",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-6-exercise-and-muscle-performance",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'Refalo et al. 2023 — Proximity-to-failure (E4, đã kiểm chứng)',
-      url: 'https://doi.org/10.1007/s40279-022-01784-y',
-      license: 'cite-only',
+      label: "Schoenfeld và cộng sự · Weekly training volume and increases in muscle mass",
+      url: "https://doi.org/10.1080/02640414.2016.1210197",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'McLeod et al. 2024 — Umbrella review prescription (E6, đã kiểm chứng)',
-      url: 'https://doi.org/10.1016/j.jshs.2023.06.005',
-      license: 'CC BY-NC-ND (cite-only)',
+      label: "Refalo và cộng sự · Proximity to failure and skeletal muscle hypertrophy",
+      url: "https://doi.org/10.1007/s40279-022-01784-y",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
+    {
+      label: "ACSM · Resistance training prescription in healthy adults",
+      url: "https://doi.org/10.1249/MSS.0000000000003897",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "Zourdos và cộng sự · Resistance training–specific rating of perceived exertion",
+      url: "https://doi.org/10.1519/JSC.0000000000001049",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "West và cộng sự · Acute hormonal responses and muscle protein synthesis in young men",
+      url: "https://doi.org/10.1113/jphysiol.2009.177220",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "Mechanisms of mechanical overload-induced skeletal muscle hypertrophy",
+      url: "https://doi.org/10.1152/physrev.00039.2022",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    }
   ],
+  safetyBox: "Đau cơ nặng bất thường, yếu rõ hoặc nước tiểu sẫm như trà sau gắng sức cần được đánh giá y tế ngay vì có thể liên quan đến tiêu cơ vân. Không cần chờ đủ cả ba dấu hiệu. Dừng tập, ghi lại loại vận động vừa thực hiện và báo nhân viên y tế."
 };

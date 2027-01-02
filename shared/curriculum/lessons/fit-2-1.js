@@ -1,179 +1,228 @@
-/**
- * Sức mạnh & công suất (power): đường cong lực–tốc độ.
- *
- * Nguồn: NSCA Essentials (cite-only), bài 1RM & Motor unit của app,
- * máy tính one-rm + percent-1rm.
- */
 export default {
-  slug: 'fit-2-1',
-  module: 'fit',
-  chapter: 2,
-  chapterTitle: 'Sức mạnh & sức bền cơ',
-  order: 1,
-  title: 'Sức mạnh và công suất: đọc đường cong lực–tốc độ',
-  subtitle:
-    'Power = lực × tốc độ; muốn nổ mạnh cần nền lực trước, rồi luyện tốc độ đúng vị trí trên đường cong.',
-  minutes: 11,
-  objectives: [
-    'Phân biệt sức mạnh tối đa (max strength), sức mạnh tương đối và công suất (power).',
-    'Giải thích đường cong lực–tốc độ: hai đầu đường cong cần hai cách luyện khác nhau.',
-    'Chọn %1RM và phương pháp cho từng mục tiêu: nặng chậm, trung gian, ballistic.',
-    'Sắp xếp block power sau khi nền lực đã có — không nhảy thẳng vào "luyện nổ".',
+  "slug": "fit-2-1",
+  "module": "fit",
+  "chapter": 2,
+  "chapterTitle": "Sức mạnh & sức bền cơ",
+  "order": 1,
+  "title": "Sức mạnh và công suất: đọc quan hệ lực – vận tốc",
+  "subtitle": "Tuấn nâng được tạ nặng hơn trước nhưng độ cao bật nhảy gần như không thay đổi sau cả đợt tập. Làm sao biết nên tiếp tục tăng tạ hay dành thời gian luyện động tác nhanh?",
+  "minutes": 17,
+  "objectives": [
+    "Giải thích sự khác nhau giữa sức mạnh tối đa và sức mạnh tương đối.",
+    "Phân tích tình huống: Làm sao biết nên tiếp tục tăng tạ hay dành thời gian luyện động tác nhanh?",
+    "Áp dụng quy trình: lực và vận tốc trong phép tính công suất.",
+    "Chọn cách theo dõi phù hợp: Ghi mức tải, độ cao chạm tay trên cùng vạch và chất lượng tiếp đất khi cơ thể còn tỉnh táo."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Ba con số thường bị trộn lẫn',
-      body: `- **Sức mạnh tối đa (max strength)**: lực lớn nhất một lần đẩy — đo bằng 1RM (máy tính của app ước lượng từ số rep).
-- **Sức mạnh tương đối (relative strength)**: 1RM chia cân nặng — con số công bằng hơn khi so khách khác cỡ.
-- **Công suất (power)**: **lực × tốc độ** — cùng tạ, đẩy nhanh hơn là power cao hơn. Nhảy, sprint, đổi hướng đều là chuyện power.
-
-Với khách phổ thông, sức mạnh tương đối là con số đáng theo dõi: giữ 1RM khi cân giảm là "mạnh lên thật" trong giai đoạn cut (bài Giảm mỡ thực hành). Với khách chơi môn có nổ, **power là cầu nối từ phòng gym ra sân thật**.`,
+      "heading": "Ba cách đọc cùng một lần nâng",
+      "body": "Tuấn nâng được tạ nặng hơn trước nhưng độ cao bật nhảy gần như không thay đổi sau cả đợt tập. Làm sao biết nên tiếp tục tăng tạ hay dành thời gian luyện động tác nhanh?\n\n**Sức mạnh tối đa**. Đây là mức lực lớn nhất có thể tạo trong điều kiện xác định. Trong phòng tập, tải lớn nhất nâng đúng một lần thường được dùng làm chỉ dấu riêng cho bài đó.\n\nTuấn có thể kéo một lần với tải lớn hơn khi thanh tạ được kê cao so với khi kéo từ sàn. Thay điểm xuất phát làm đổi biên độ và lợi thế cơ học. Đừng gọi mức tạ mới là kỷ lục của phiên bản cũ.\n\n**Sức mạnh tương đối**. Chỉ số đơn giản lấy thành tích tải chia cho khối lượng cơ thể. Nó hữu ích khi nhiệm vụ cần di chuyển chính cơ thể nhưng không loại bỏ mọi ảnh hưởng của kích thước cơ thể.\n\nTuấn nặng 75 kg nâng được 90 kg nên tỉ số tải trên thể trọng bằng 1,2. Một người khác có cùng tỉ số chưa chắc bật cao như Tuấn. Thời gian phát lực và trình tự duỗi các khớp cũng tham gia.\n\nKhối lượng tạ tính bằng kilôgam còn lực tính bằng niutơn, ký hiệu N. Khi nâng vật lên nhanh dần, người tập phải tác dụng lực lớn hơn trọng lực lên vật. Hai lần nâng cùng tạ vì thế có thể khác lực ở từng thời điểm, đặc biệt khi khởi động và hãm lại."
     },
     {
-      heading: 'Đường cong lực–tốc độ: hai đầu cần hai bài',
-      body: `Đường cong lực–tốc độ nói một chuyện đơn giản: **càng nặng càng chậm, càng nhanh càng nhẹ** (tối đa lực ở tốc độ gần zero; tối đa tốc độ ở tải gần zero). Mỗi điểm trên đường cong cần "việc riêng":
-
-| Phần đường cong | Tải | Bài tiêu biểu | Luyện gì |
-| --- | --- | --- | --- |
-| Cận lực (nặng chậm) | 85–95% 1RM | Squat/press 1–3 rep | Nền lực tối đa |
-| Trung gian | 30–70% 1RM đẩy **có chủ đích nhanh** | Squat jump nhẹ, bench press tốc độ | Chuyển lực thành tốc độ |
-| Cận tốc (ballistic) | Thân trọng/đòn bay | Nhảy hộp, medicine ball ném | Tốc độ tối đa |
-
-Sai lệch phổ biến: khách "muốn nổ" nhưng nền lực chưa có (nhảy hoài không cao hơn vì lực đầu vào thấp), hoặc nền lực tốt nhưng chưa từng đẩy **cố ý nhanh** — hai ca, hai bài thuốc khác nhau.`,
+      "heading": "Công suất khác cảm giác gắng sức",
+      "body": "**Công cơ học**. Công của lực phụ thuộc thành phần lực theo chuyển dời và quãng đường vật đi được. Nếu vật đứng yên, lực tác dụng lên vật đó không tạo công cơ học ngoài dù cơ vẫn tiêu hao năng lượng.\n\nTuấn giữ tạ bất động trước ngực và thấy tay mỏi dần. Tế bào vẫn cần năng lượng để duy trì lực. Không thể lấy công trên quả tạ làm phép đo toàn bộ chi phí chuyển hoá của cơ thể.\n\n**Công suất cơ học**. Công suất trung bình là công thực hiện chia cho thời gian tương ứng. Công suất đỉnh là giá trị tức thời cao nhất nên có thể khác nhiều với mức trung bình cả lần nâng.\n\nCùng thực hiện 300 joule công trong hai giây thay vì ba giây làm công suất trung bình tăng từ 100 lên 150 W. Joule là đơn vị công. Khi đọc thiết bị, xem nó đo chuyển động của thanh tạ hay tính cả cơ thể trước khi so hai bài khác nhau.\n\nKhi lực và chuyển động cùng hướng, công suất tức thời bằng lực nhân vận tốc. Ví dụ 200 N nhân 0,5 mét mỗi giây cho 100 watt, ký hiệu W. Nếu vận tốc tăng gấp đôi trong khi lực giữ nguyên thì công suất gấp đôi. Khi lực lệch hướng chỉ tính thành phần theo hướng chuyển động.",
+      "image": "fit-2-1-quy-trinh.svg"
     },
     {
-      heading: 'Đặt %1RM và phương pháp đúng mục tiêu',
-      body: `Bảng chọn nhanh (máy tính **%1RM** của app in sẵn thang này):
-
-- **Nền lực**: 80–95% 1RM, 1–5 rep, nghỉ 3–5 phút (phosphagen hồi đầy — bài Hệ năng lượng), RIR 1–2.
-- **Power – thanh tạ đẩy nhanh (CAT/_intent to move)**: 30–60% 1RM, 2–3 rep/set với **ý định di chuyển tối đa tốc độ** — mục tiêu là tốc độ thanh, không phải mệt.
-- **Ballistic**: nhảy hộp, hurdle nhỏ, med ball — 3–5 set × 3–5 rep, nghỉ đầy 2–3 phút, dừng khi tốc độ rơi.
-
-Nguyên tắc vàng luyện power: **tập khi tươi** — đặt sau khởi động, trước các bài mệt; stop khi chiều cao/âm thanh tiếp đất xấu đi. "Luyện nổ tới kiệt" là luyện mệt, không phải luyện nổ.`,
+      "heading": "Đường cong lực – vận tốc nói gì?",
+      "body": "**Quan hệ lực – vận tốc**. Trong co cơ rút ngắn với mức hoạt hoá tương đương, khả năng tạo lực thường giảm khi tốc độ rút ngắn tăng. Quan hệ ở cơ riêng lẻ không mô tả trọn vẹn chuyển động nhiều khớp.\n\nTuấn đứng lên nhanh hơn với thanh đòn nhẹ so với tạ nặng gần giới hạn. Góc khớp, đòn bẩy và kỹ thuật cùng thay đổi trong một lần đứng lên. Không thể dùng một phần trăm tải cố định làm điểm công suất cao nhất cho mọi động tác.\n\n**Tốc độ phát lực**. Đây là mức lực tăng được trong một khoảng thời gian, thường biểu diễn bằng thay đổi lực chia cho thời gian. Khi tiếp xúc mặt đất ngắn, lực đạt sớm có thể quan trọng hơn đỉnh đạt muộn.\n\nTuấn phải tạo lực trước khi chân rời sàn trong pha bật tranh bóng. Muốn đo trực tiếp cần dữ liệu lực theo thời gian. Chiều cao nhảy cho biết kết quả tổng hợp, không cho biết chính xác đường lực đã thay đổi thế nào.\n\nMột vật rất nặng có thể di chuyển chậm dù người tập đã cố hết sức. Vật rất nhẹ dễ di chuyển nhanh nhưng lực cần để tiếp tục chuyển động có thể nhỏ. Tích của hai đại lượng thường đạt giá trị lớn ở vùng giữa trong một số nhiệm vụ; vị trí cụ thể phụ thuộc cách đo."
     },
     {
-      heading: 'Sắp block power vào kế hoạch',
-      body: `Trình tự cho khách có mục tiêu nổ (chạy nhảy, võ, bóng):
-
-1. **Nền lực trước** (4–8 tuần): compound 8–12 → 4–6 rep tăng dần — không có gì để "chuyển hoá" nếu lực chưa có.
-2. **Ghép power sau khi nền có**: 1–2 buổi/tuần, mỗi buổi 2 bài (1 thanh tạ nhanh + 1 ballistic) đặt đầu buổi.
-3. **Theo môn**: sprint từng đoạn, nhảy tiếp đất, đổi hướng — đúng nhu cầu thi đấu (bài Yếu tố thể chất).
-
-Khách phổ thông cũng hưởng lợi ở liều nhỏ: 1 set nhảy/throw mỗi tuần giữ dây thần kinh "sống" và bước đi lên cầu thang nhẹ hơn — không cần block to lớn.`,
+      "heading": "Ghép hai loại kích thích trong buổi",
+      "body": "**Chủ đích tăng tốc**. Đây là nỗ lực chủ động đưa tải đi nhanh trong pha nâng khi kỹ thuật cho phép. Vận tốc quan sát được có thể thấp vì tải lớn dù ý định tăng tốc rất rõ.\n\nTuấn cố đẩy sàn mạnh để đứng lên với tạ nặng nhưng thanh vẫn đi chậm. Chủ đích tăng tốc không phải thả rơi pha hạ hoặc giật tải khỏi vị trí thiếu ổn định. Thống nhất điểm xuất phát và giữ đường đi an toàn.\n\n**Tập động tác phóng**. Ở dạng bài này, vật hoặc cơ thể có giai đoạn rời điểm tựa hay rời tay sau pha tăng tốc. Điều đó làm thay đổi yêu cầu hãm cuối biên độ so với nâng tạ có kiểm soát.\n\nTuấn ném bóng mềm phù hợp vào tường chịu lực trong khu vực riêng. Đường bóng bật về và khả năng bắt bóng cũng tạo nguy cơ. Nếu không có không gian phù hợp, chọn bài khác thay vì cố mô phỏng bằng cách thả thanh tạ.\n\nNếu kỹ năng nhanh là ưu tiên, xếp nó sau khởi động và trước phần gây mỏi kéo dài. Dùng ít lần mỗi lượt để quan sát từng lần, nghỉ đến khi sẵn sàng. Khi độ cao giảm liên tiếp hoặc tiếp đất ồn và loạng choạng, kết thúc phần nhanh dù giáo án còn số lần."
     },
+    {
+      "heading": "Đọc bảng kết quả khi công suất và lực không cùng tăng",
+      "body": "Tuấn thử ba lượt trên một thiết bị đo lực và vận tốc theo cùng hướng. Để học cách tính, hãy lấy ba cặp giá trị tức thời giả định: lượt nhẹ 150 N và 1,6 m/s; lượt vừa 300 N và 1 m/s; lượt nặng 500 N và 0,4 m/s. Ở đây m/s là mét mỗi giây. Nhân từng cặp được 240, 300 và 200 W.\n\nLượt nặng có lực cao nhất nhưng công suất thấp nhất trong ba thời điểm. Lượt nhẹ có vận tốc cao nhất nhưng lực thấp hơn, nên tích vẫn thấp hơn lượt giữa. Ba điểm chỉ minh hoạ cách nhân. Chúng chưa xác định đường cong đầy đủ, chưa cho biết công suất trung bình của từng lượt và không chứng minh mọi người nên tập với đúng tải ở giữa.\n\nBây giờ giả sử thiết bị chỉ cho biết lực đỉnh và tốc độ đỉnh ở hai thời điểm khác nhau trong cùng một lần nâng. Nhân hai đỉnh có thể tạo ra con số chưa từng xảy ra. Muốn tìm đỉnh công suất từ chuỗi đo, phải ghép lực và vận tốc tại cùng thời điểm, tính tích theo đúng hướng rồi mới tìm giá trị cao nhất. Khi báo cáo, kiểm tra thiết bị có thực sự đo cả hai hay ước tính một đại lượng từ mô hình.\n\nNếu phòng tập không có thiết bị, bạn vẫn có thể theo dõi độ cao chạm tay khi bật từ cùng vị trí, cùng kiểu vung tay và cùng cách khởi động. Gọi kết quả đó là thành tích bật chạm. Thành tích có ý nghĩa trực tiếp với người chơi bóng dù không suy ra được số watt chính xác. Quan sát thêm lần tiếp đất để phát hiện trường hợp khách đạt vạch cao hơn nhưng không còn đủ kiểm soát cho lượt tiếp theo."
+    }
   ],
-  applyBox: `**Gian tập thực hành — micro-block power 15 phút (đầu buổi chân, khi nền lực đã có):**
-1. Nhảy hộp 3 × 3 (nghỉ đầy 2 phút; dừng nếu tiếp đất ồn).
-2. Squat 40–50% 1RM × 3, ý định đẩy tối đa tốc độ, 4 set.
-3. Bước vào bài sức mạnh chính của buổi như thường.
-4. Ghi chiều cao tiếp đất/âm thanh làm "thước tốc độ" — xu hướng qua các tuần là số liệu power rẻ nhất phòng gym.`,
-  terms: [
+  "applyBox": "1. **Làm rõ tình huống.** Khi Tuấn còn khoẻ, quan sát vài lần bật nhảy dưới mức tối đa nếu đã biết tiếp đất an toàn. So với khả năng đứng lên có tải và hỏi anh muốn cải thiện pha nào khi chơi bóng.\n2. **Thực hiện.** Đặt bài bật đơn giản ở đầu buổi sau khởi động, cho nghỉ đủ để lần sau có chất lượng tương đương. Sau đó dùng bài chân có tải quen thuộc để duy trì khả năng tạo lực.\n3. **Nếu điều kiện thay đổi.** Nếu chưa kiểm soát được tiếp đất, thay bằng đứng lên nhanh từ ghế chắc rồi ngồi xuống chậm. Nếu có đau, ngừng động tác gây đau và đánh giá lại trước khi thử biến thể khác.\n4. **Theo dõi và điều chỉnh.** Ghi mức tải, độ cao chạm tay trên cùng vạch và chất lượng tiếp đất khi cơ thể còn tỉnh táo. Khi bật cao hơn nhưng tiếp đất mất kiểm soát, giảm độ khó. Nếu tạ tăng mà thành tích sân vẫn đứng, xem lại kỹ thuật và thời gian ra lực.",
+  "terms": [
     {
-      en: 'Max / relative strength',
-      vi: 'Sức mạnh tối đa / tương đối',
-      def: 'Lực tối đa một lần (1RM) và 1RM chia cân nặng — con số công bằng để theo dõi trong cut và so giữa khách.',
+      "en": "Maximal strength",
+      "vi": "Sức mạnh tối đa",
+      "def": "Đây là mức lực lớn nhất có thể tạo trong điều kiện xác định. Trong phòng tập, tải lớn nhất nâng đúng một lần thường được dùng làm chỉ dấu riêng cho bài đó.",
+      "example": "Tuấn nâng một lần từ bục cao hơn có thể dùng nhiều tạ hơn khi kéo từ sàn.",
+      "aliases": [
+        "sức mạnh tối đa"
+      ]
     },
     {
-      en: 'Power (force × velocity)',
-      vi: 'Công suất',
-      def: 'Lực nhân tốc độ: cùng tạ đẩy nhanh hơn là power hơn — cầu nối từ gym ra sprint/nhảy/thi đấu.',
+      "en": "Relative strength",
+      "vi": "Sức mạnh tương đối",
+      "def": "Chỉ số đơn giản lấy thành tích tải chia cho khối lượng cơ thể. Nó hữu ích khi nhiệm vụ cần di chuyển chính cơ thể nhưng không loại bỏ mọi ảnh hưởng của kích thước cơ thể.",
+      "example": "Tuấn nặng 75 kg nâng được 90 kg nên tỉ số tải trên thể trọng bằng 1,2.",
+      "aliases": [
+        "sức mạnh tương đối"
+      ]
     },
     {
-      en: 'Force–velocity curve',
-      vi: 'Đường cong lực–tốc độ',
-      def: 'Nặng thì chậm, nhanh thì nhẹ: mỗi phần đường cong cần một kiểu tải/động tác riêng.',
+      "en": "Mechanical work",
+      "vi": "Công cơ học",
+      "def": "Công của lực phụ thuộc thành phần lực theo chuyển dời và quãng đường vật đi được. Nếu vật đứng yên, lực tác dụng lên vật đó không tạo công cơ học ngoài dù cơ vẫn tiêu hao năng lượng.",
+      "example": "Tuấn giữ tạ bất động trước ngực và thấy tay mỏi dần.",
+      "aliases": [
+        "công cơ học"
+      ]
     },
     {
-      en: 'Intent to move (CAT)',
-      vi: 'Ý định di chuyển tối đa',
-      def: 'Đẩy tạ vừa với tốc độ chủ đích tối đa — biến bài tạ thành bài power; tốc độ thanh là thước đo.',
+      "en": "Mechanical power",
+      "vi": "Công suất cơ học",
+      "def": "Công suất trung bình là công thực hiện chia cho thời gian tương ứng. Công suất đỉnh là giá trị tức thời cao nhất nên có thể khác nhiều với mức trung bình cả lần nâng.",
+      "example": "Cùng thực hiện 300 joule công trong hai giây thay vì ba giây làm công suất trung bình tăng từ 100 lên 150 W.",
+      "aliases": [
+        "công suất cơ học"
+      ]
     },
     {
-      en: 'Ballistic training',
-      vi: 'Luyện ballistic',
-      def: 'Tải bay khỏi tay/chân (nhảy, med ball) — đoạn cận tốc của đường cong, dừng khi chất lượng rơi.',
+      "en": "Force–velocity relationship",
+      "vi": "Quan hệ lực – vận tốc",
+      "def": "Trong co cơ rút ngắn với mức hoạt hoá tương đương, khả năng tạo lực thường giảm khi tốc độ rút ngắn tăng. Quan hệ ở cơ riêng lẻ không mô tả trọn vẹn chuyển động nhiều khớp.",
+      "example": "Tuấn đứng lên nhanh hơn với thanh đòn nhẹ so với tạ nặng gần giới hạn.",
+      "aliases": [
+        "quan hệ lực – vận tốc"
+      ]
     },
+    {
+      "en": "Rate of force development",
+      "vi": "Tốc độ phát lực",
+      "def": "Đây là mức lực tăng được trong một khoảng thời gian, thường biểu diễn bằng thay đổi lực chia cho thời gian. Khi tiếp xúc mặt đất ngắn, lực đạt sớm có thể quan trọng hơn đỉnh đạt muộn.",
+      "example": "Tuấn phải tạo lực trước khi chân rời sàn trong pha bật tranh bóng.",
+      "aliases": [
+        "tốc độ phát lực"
+      ]
+    },
+    {
+      "en": "Movement intent",
+      "vi": "Chủ đích tăng tốc",
+      "def": "Đây là nỗ lực chủ động đưa tải đi nhanh trong pha nâng khi kỹ thuật cho phép. Vận tốc quan sát được có thể thấp vì tải lớn dù ý định tăng tốc rất rõ.",
+      "example": "Tuấn cố đẩy sàn mạnh để đứng lên với tạ nặng nhưng thanh vẫn đi chậm.",
+      "aliases": [
+        "chủ đích tăng tốc"
+      ]
+    },
+    {
+      "en": "Ballistic training",
+      "vi": "Tập động tác phóng",
+      "def": "Ở dạng bài này, vật hoặc cơ thể có giai đoạn rời điểm tựa hay rời tay sau pha tăng tốc. Điều đó làm thay đổi yêu cầu hãm cuối biên độ so với nâng tạ có kiểm soát.",
+      "example": "Tuấn ném bóng mềm phù hợp vào tường chịu lực trong khu vực riêng.",
+      "aliases": [
+        "tập động tác phóng"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Power (công suất) được định nghĩa là gì?',
-      choices: [
-        'Chỉ là lực tối đa',
-        'Lực × tốc độ — cùng tạ, di chuyển nhanh hơn là công suất cao hơn',
-        'Số rep làm được trong 1 phút',
-        'Cân nặng chia chiều cao',
-      ],
-      answer: 1,
-      explain:
-        'Power ghép hai biến: sprint/nhay/đổi hướng đều là chuyện lực phát ra trong thời gian ngắn — không chỉ lực thuần.',
-    },
-    {
-      q: 'Vì sao "luyện nổ hoài" không giúp khách nhảy cao hơn nếu nền lực chưa có?',
-      choices: [
-        'Vì nhảy làm mất cơ',
-        'Vì power = lực × tốc độ: lực đầu vào thấp thì nhân với tốc độ nào cũng cho kết quả thấp — cần nền 1RM trước',
-        'Vì nhảy chỉ dành cho VĐV',
-        'Vì nên giãn trước khi nhảy',
-      ],
-      answer: 1,
-      explain:
-        'Phép nhân không tha thứ số 0: block nền lực trước, block power sau — thứ tự này tiết kiệm nhiều tháng mò mẫm.',
-    },
-    {
-      q: 'Đẩy tạ 40–50% 1RM "có chủ đích nhanh" (intent) luyện phần nào của đường cong?',
-      choices: [
-        'Cận lực (nặng chậm)',
-        'Trung gian — chuyển lực thành tốc độ; thước đo là tốc độ thanh tạ',
-        'Cận tốc ballistic',
-        'Không phần nào',
-      ],
-      answer: 1,
-      explain:
-        'Khu vực trung gian là chỗ lực và tốc độ gặp nhau — ý định di chuyển tối đa là biến tạ vừa thành kích thích power.',
-    },
-    {
-      q: 'Nguyên tắc thời gian cho block power trong buổi tập là gì?',
-      choices: [
-        'Cuối buổi, lúc kiệt cho "chịu đựng tốt"',
-        'Đầu buổi khi tươi; dừng khi tốc độ/tiếp đất xấu đi — luyện nổ tới mệt là luyện mệt',
-        'Bất kỳ lúc nào như nhau',
-        'Chỉ sau cardio 30 phút',
-      ],
-      answer: 1,
-      explain:
-        'Power cần hệ thần kinh tươi: đặt đầu buổi, nghỉ đầy, stop khi chất lượng rơi — chất lượng từng rep là toàn bộ giá trị của bài.',
-    },
-    {
-      q: 'Khách phổ thông "không thi đấu" có cần power không?',
-      choices: [
-        'Tuyệt đối không',
-        'Lợi ở liều nhỏ: vài rep nhảy/throw mỗi tuần giữ dây thần kinh sống và sinh hoạt nhẹ hơn',
-        'Chỉ khi trên 50 tuổi',
-        'Chỉ sau khi đạt 1RM 200 kg',
-      ],
-      answer: 1,
-      explain:
-        'Bắt xe buýt, leo cầu thang nhanh, chống té — tất cả là power đời thường; liều nhỏ đều đặn là đủ cho khách phổ thông.',
-    },
+      "file": "fit-2-1-quy-trinh.svg",
+      "caption": "So ba trường hợp cùng lực 200 N. Khi vật đứng yên, công suất cơ học của lực trên vật bằng không dù người giữ vẫn gắng sức.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: ['quadriceps', 'gluteus-maximus', 'gastrocnemius'],
-    exercises: ['barbell-back-squat', 'overhead-press', 'walking-lunge'],
-    calculators: ['one-rm', 'percent-1rm'],
-    conditions: [],
-    evidence: ['E4'],
+  "quiz": [
+    {
+      "q": "Mô tả sau nói đến khái niệm nào? Chỉ số đơn giản lấy thành tích tải chia cho khối lượng cơ thể.",
+      "choices": [
+        "Công cơ học",
+        "Quan hệ lực – vận tốc",
+        "Tập động tác phóng",
+        "Sức mạnh tương đối"
+      ],
+      "answer": 3,
+      "explain": "Tuấn nặng 75 kg nâng được 90 kg nên tỉ số tải trên thể trọng bằng 1,2. Nó hữu ích khi nhiệm vụ cần di chuyển chính cơ thể nhưng không loại bỏ mọi ảnh hưởng của kích thước cơ thể."
+    },
+    {
+      "q": "Lực 300 N cùng hướng vận tốc 1 m/s tạo công suất tức thời bao nhiêu?",
+      "choices": [
+        "30 W",
+        "300 W",
+        "3.000 W",
+        "0 W"
+      ],
+      "answer": 1,
+      "explain": "Nhân lực với vận tốc cùng hướng được 300 W. Công suất trên vật chỉ bằng không trong ví dụ vật đứng yên hoặc khi lực vuông góc vận tốc."
+    },
+    {
+      "q": "Bạn chọn thuật ngữ nào cho mô tả này? Đây là mức lực tăng được trong một khoảng thời gian, thường biểu diễn bằng thay đổi lực chia cho thời gian.",
+      "choices": [
+        "Tốc độ phát lực",
+        "Chủ đích tăng tốc",
+        "Sức mạnh tối đa",
+        "Công suất cơ học"
+      ],
+      "answer": 0,
+      "explain": "Tuấn phải tạo lực trước khi chân rời sàn trong pha bật tranh bóng. Khi tiếp xúc mặt đất ngắn, lực đạt sớm có thể quan trọng hơn đỉnh đạt muộn."
+    },
+    {
+      "q": "Thiết bị báo lực đỉnh và vận tốc đỉnh ở hai thời điểm khác nhau. Có nên nhân hai số để tìm công suất đỉnh?",
+      "choices": [
+        "Có, vì cả hai đều lớn nhất",
+        "Có, nếu tạ nặng",
+        "Không, cần ghép các giá trị cùng thời điểm",
+        "Chỉ cần cộng hai đỉnh"
+      ],
+      "answer": 2,
+      "explain": "Tích của hai đỉnh lệch thời gian có thể chưa từng xuất hiện. Muốn biết đỉnh thực cần xét các cặp đồng thời."
+    },
+    {
+      "q": "Khái niệm nào phù hợp nhất? Ở dạng bài này, vật hoặc cơ thể có giai đoạn rời điểm tựa hay rời tay sau pha tăng tốc.",
+      "choices": [
+        "Sức mạnh tối đa",
+        "Công cơ học",
+        "Tốc độ phát lực",
+        "Tập động tác phóng"
+      ],
+      "answer": 3,
+      "explain": "Tuấn ném bóng mềm phù hợp vào tường chịu lực trong khu vực riêng. Điều đó làm thay đổi yêu cầu hãm cuối biên độ so với nâng tạ có kiểm soát."
+    }
+  ],
+  "related": {
+    "muscles": [
+      "quadriceps",
+      "gluteus-maximus",
+      "gastrocnemius"
+    ],
+    "exercises": [
+      "barbell-back-squat",
+      "overhead-press",
+      "walking-lunge"
+    ],
+    "calculators": [
+      "one-rm",
+      "percent-1rm"
+    ],
+    "conditions": [],
+    "evidence": [
+      "E4"
+    ]
   },
-  sources: [
+  "sources": [
     {
-      label: 'NSCA Essentials of Strength Training and Conditioning — Force–velocity & power training (cite-only)',
-      url: 'https://www.humankinetics.com/products/nsca-s-essentials-of-strength-training-and-conditioning-4th-edition',
-      license: 'cite-only',
+      "label": "ACSM — Progression models in resistance training for healthy adults",
+      "url": "https://doi.org/10.1249/MSS.0b013e3181915670",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'OpenStax Anatomy & Physiology — Types of muscle fibers & performance (cite-only)',
-      url: 'https://openstax.org/books/anatomy-and-physiology/pages/10-6-exercise-and-muscle-performance',
-      license: 'CC BY-NC-SA 4.0 (cite-only)',
+      "label": "OpenStax — Exercise and Muscle Performance",
+      "url": "https://openstax.org/books/anatomy-and-physiology/pages/10-6-exercise-and-muscle-performance",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
+    {
+      "label": "NHS — Chest pain",
+      "url": "https://www.nhs.uk/conditions/chest-pain/",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    },
+    {
+      "label": "OpenStax — Work, Energy, and Power in Humans",
+      "url": "https://openstax.org/books/college-physics-2e/pages/7-8-work-energy-and-power-in-humans",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    },
+    {
+      "label": "Hopkins — Measures of reliability in sports medicine and science",
+      "url": "https://doi.org/10.2165/00007256-200030010-00001",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    }
   ],
+  "safetyBox": "Không thử mức tạ tối đa một mình hoặc ném vật nặng ở khu vực có người qua lại. Kiểm tra chốt an toàn, khoảng trống và mặt sàn. Dừng nếu đau nhói, choáng hoặc mất kiểm soát tải; đau ngực kéo dài, ngất hay khó thở nặng cần cấp cứu. Sau chấn thương, tuân thủ tiêu chí trở lại của chuyên gia phục hồi."
 };

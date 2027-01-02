@@ -84,6 +84,16 @@ fn content_dto(lesson: &Lesson) -> LessonContentDto {
                 en: t.en.clone(),
                 vi: t.vi.clone(),
                 def: t.def.clone(),
+                example: if t.example.trim().is_empty() {
+                    None
+                } else {
+                    Some(t.example.clone())
+                },
+                aliases: if t.aliases.is_empty() {
+                    None
+                } else {
+                    Some(t.aliases.clone())
+                },
             })
             .collect(),
         images: lesson

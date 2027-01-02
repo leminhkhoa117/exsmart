@@ -137,6 +137,21 @@
         },
         "def": {
           "type": "string"
+        },
+        "example": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "aliases": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
         }
       },
       "required": [

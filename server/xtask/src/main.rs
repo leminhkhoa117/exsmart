@@ -1,6 +1,6 @@
 use std::{fs, path::PathBuf};
 
-use pt_brain_server::contract::{
+use exsmart_server::contract::{
     AiQuizDto, AiUsageResponse, AuthUser, BarcodeProductDto, BodyAssessmentDto, BodyLogDto,
     CalcHistoryItem, CurriculumTreeDto, ErrorBody, ErrorDetail, ExerciseDto, FlashcardDto,
     FoodFavoriteDto, HealthResponse, LearningSummaryDto, LessonContentDto, MealDto,

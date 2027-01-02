@@ -7,7 +7,7 @@ use axum::{
 };
 use serde_json::{json, Value};
 
-use pt_brain_server::app::AppState;
+use exsmart_server::app::AppState;
 
 use common::{
     call, call_raw, call_text, create_ready_summary, long_text, png_1x1, register, research_env,
@@ -18,7 +18,7 @@ use common::{
 // truong file khong duoc nhan dien (test PDF o research_ai cung fail vi
 // builder nay). Test file nay dung builder dung quote rieng, khong sua common.
 fn build_multipart_correct(parts: &[MultiPart]) -> (Vec<u8>, String) {
-    let boundary = "----ptbrain-test-boundary-9f3a";
+    let boundary = "----exsmart-test-boundary-9f3a";
     let mut body: Vec<u8> = Vec::new();
     for part in parts {
         body.extend_from_slice(format!("--{boundary}\r\n").as_bytes());

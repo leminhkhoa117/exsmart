@@ -11,8 +11,8 @@
 
     // Biến CSS của theme đã lưu, được useTheme ghi sẵn cho cả 2 chế độ.
     // Áp dụng trước khi React mount để không nháy về bảng màu mặc định.
-    var raw = localStorage.getItem('ptbrain.studio.vars.v1');
-    var hasConfig = !!localStorage.getItem('ptbrain.studio.v1');
+    var raw = localStorage.getItem('exsmart.studio.vars.v1');
+    var hasConfig = !!localStorage.getItem('exsmart.studio.v1');
     if (raw && hasConfig) {
       var boot = JSON.parse(raw);
       var vars = boot && boot[dark ? 'dark' : 'light'];

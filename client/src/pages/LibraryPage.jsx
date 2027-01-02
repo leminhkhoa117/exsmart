@@ -18,7 +18,7 @@ import { useAuth } from '../hooks/useAuth.jsx';
 import { usePersistentState } from '../hooks/usePersistentState.js';
 import { formatDateKey } from '../lib/date.js';
 
-const UI_STATE_PREFIX = 'ptbrain.library.ui.v1.';
+const UI_STATE_PREFIX = 'exsmart.library.ui.v1.';
 const DEFAULT_UI_STATE = { search: '', onlyFavorite: false };
 
 const LEVEL_STYLES = {

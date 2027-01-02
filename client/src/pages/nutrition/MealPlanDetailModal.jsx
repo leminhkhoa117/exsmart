@@ -4,26 +4,8 @@ import { formatDateKey } from '../../lib/date.js';
 import { formatNumber, GOAL_LABELS } from '../../lib/format.js';
 import { mealPlanPhase } from '@shared/nutrition/mealPlan.js';
 import MealPlanDays from './MealPlanDays.jsx';
-
-const DIET_LABELS = {
-  omnivore: 'Ăn đa dạng',
-  high_protein: 'Ưu tiên đạm cao',
-  vegetarian: 'Ăn chay (có trứng/sữa)',
-  vegan: 'Thuần chay',
-  pescatarian: 'Cá/hải sản',
-};
-
-const BUDGET_LABELS = {
-  low: 'Tiết kiệm',
-  medium: 'Trung bình',
-  high: 'Thoải mái',
-};
-
-const SOURCE_LABELS = {
-  ai: 'AI đề xuất',
-  fallback: 'Phương án dự phòng',
-  manual: 'Bạn tự tạo',
-};
+import PlanExport from '../../components/PlanExport.jsx';
+import { BUDGET_LABELS, DIET_LABELS, SOURCE_LABELS } from '../../lib/planExport.js';
 
 export default function MealPlanDetailModal({
   plan,
@@ -53,6 +35,7 @@ export default function MealPlanDetailModal({
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
+            <PlanExport kind="nutrition" plan={plan} />
             <span
               className={`badge ${
                 isActive
@@ -64,9 +47,11 @@ export default function MealPlanDetailModal({
             >
               {isActive
                 ? 'Đang áp dụng'
-                : phase.status === 'upcoming'
-                  ? `Bắt đầu sau ${phase.daysUntilStart} ngày`
-                  : 'Đã kết thúc'}
+                  : phase.status === 'ended'
+                    ? 'Đã kết thúc'
+                    : phase.status === 'upcoming'
+                      ? `Bắt đầu sau ${phase.daysUntilStart} ngày`
+                      : 'Chưa áp dụng'}
             </span>
             <span className="badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
               {formatNumber(plan.dailyTargets?.calories, 0)} kcal/ngày

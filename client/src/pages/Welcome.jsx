@@ -9,6 +9,7 @@ import { getErrorMessage } from '../api/client.js';
 import Glass from '../glass/Glass.jsx';
 import { BAR_GLASS_OPTICS } from '../glass/config.js';
 import JourneyMap from './welcome/JourneyMap.jsx';
+import HeroIntro from './welcome/HeroIntro.jsx';
 import ScrollConnector from './welcome/ScrollConnector.jsx';
 import { FeatureArtGym } from './welcome/gymArt.jsx';
 import { useIdleVisible } from './welcome/useIdleVisible.js';
@@ -76,7 +77,7 @@ const welcomeStyles = stylex.create({
     marginTop: 'calc(10px + env(safe-area-inset-top))',
     zIndex: 50,
     width: 'calc(100% - 20px)',
-    maxWidth: 1180,
+    maxWidth: 1320,
     marginLeft: 'auto',
     marginRight: 'auto',
     borderRadius: sketch.radiusPill,
@@ -85,14 +86,9 @@ const welcomeStyles = stylex.create({
     '@media (min-width: 1280px)': { width: 'calc(100% - 96px)' },
   },
   logoImg: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    borderWidth: 2,
-    borderStyle: 'solid',
-    borderColor: sketch.ink,
-    backgroundColor: sketch.surface,
-    padding: 2,
+    width: 48,
+    height: 48,
+    objectFit: 'contain',
   },
   wordmark: {
     display: { default: 'none', '@media (min-width: 380px)': 'block' },
@@ -131,6 +127,9 @@ const welcomeStyles = stylex.create({
     ':hover': { boxShadow: `7px 7px 0 ${sketch.shadow}` },
   },
   pad5: { padding: 20 },
+  // Nút CTA kiểu "sticker nổi": viền mực 2px, highlight sáng cạnh trên, shade mỏng
+  // cạnh dưới và bóng cứng lệch 3/3. Hover nhấc -1/-1 (bóng 5/5), active lún 2/2
+  // (bóng 1/1). Màu highlight/shade đặt riêng theo từng nền (vàng/trắng/mực).
   btnBase: {
     display: 'inline-flex',
     alignItems: 'center',
@@ -142,23 +141,69 @@ const welcomeStyles = stylex.create({
     borderStyle: 'solid',
     borderColor: sketch.ink,
     borderRadius: sketch.radiusPill,
-    boxShadow: `3px 3px 0 ${sketch.shadow}`,
     fontFamily: sketch.fontSans,
     fontWeight: 900,
     textTransform: 'uppercase',
-    letterSpacing: '0.025em',
+    letterSpacing: '0.03em',
     color: sketch.tintInk,
     textDecoration: 'none',
     cursor: 'pointer',
-    transitionProperty: 'transform, box-shadow, background-color',
-    transitionDuration: '140ms',
-    ':hover': { transform: 'translate(-1px, -1px)', boxShadow: `5px 5px 0 ${sketch.shadow}` },
-    ':active': { transform: 'translate(2px, 2px)', boxShadow: `1px 1px 0 ${sketch.shadow}` },
-    ':disabled': { opacity: 0.6 },
+    userSelect: 'none',
+    WebkitTapHighlightColor: 'transparent',
+    transform: 'translate(0px, 0px)',
+    transitionProperty: 'transform, box-shadow, background-color, color',
+    transitionDuration: '150ms',
+    transitionTimingFunction: 'cubic-bezier(0.2, 0.75, 0.3, 1)',
+    ':hover': { transform: 'translate(-1px, -1px)' },
+    ':active': { transform: 'translate(2px, 2px)' },
+    ':focus-visible': {
+      outlineWidth: 3,
+      outlineStyle: 'solid',
+      outlineColor: sketch.ink,
+      outlineOffset: 3,
+    },
+    ':disabled': { opacity: 0.62, cursor: 'default', transform: 'translate(0px, 0px)' },
   },
-  btnYellow: { backgroundColor: sketch.yellow },
-  btnWhite: { backgroundColor: sketch.surface, color: sketch.ink },
-  btnDark: { backgroundColor: sketch.ink, color: sketch.yellow },
+  btnYellow: {
+    backgroundColor: sketch.yellow,
+    boxShadow: `inset 0 2px 0 rgba(255, 255, 255, 0.62), inset 0 -3px 0 rgba(122, 82, 0, 0.26), 3px 3px 0 ${sketch.shadow}`,
+    ':hover': {
+      backgroundColor: '#ffe066',
+      boxShadow: `inset 0 2px 0 rgba(255, 255, 255, 0.74), inset 0 -3px 0 rgba(122, 82, 0, 0.24), 5px 5px 0 ${sketch.shadow}`,
+    },
+    ':active': {
+      backgroundColor: '#f6cd3c',
+      boxShadow: `inset 0 1.5px 0 rgba(255, 255, 255, 0.42), inset 0 -1px 0 rgba(122, 82, 0, 0.22), 1px 1px 0 ${sketch.shadow}`,
+    },
+  },
+  btnWhite: {
+    backgroundColor: sketch.surface,
+    color: sketch.ink,
+    boxShadow: `inset 0 2px 0 #ffffff, inset 0 -3px 0 rgba(30, 29, 27, 0.11), 3px 3px 0 ${sketch.shadow}`,
+    ':hover': {
+      backgroundColor: '#ffffff',
+      boxShadow: `inset 0 2px 0 #ffffff, inset 0 -3px 0 rgba(30, 29, 27, 0.09), 5px 5px 0 ${sketch.shadow}`,
+    },
+    ':active': {
+      backgroundColor: sketch.surface2,
+      boxShadow: `inset 0 1.5px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(30, 29, 27, 0.1), 1px 1px 0 ${sketch.shadow}`,
+    },
+  },
+  // Trên card vàng, nút mực đơn thuần dễ chìm vào bóng ink; thêm lớp bóng cứng
+  // màu giấy (#fffdf6) lệch thêm 2px làm "đế sticker" để nút nổi hẳn khỏi nền.
+  btnDark: {
+    backgroundColor: sketch.ink,
+    color: sketch.yellow,
+    boxShadow: `inset 0 2px 0 rgba(255, 255, 255, 0.26), inset 0 -3px 0 rgba(0, 0, 0, 0.5), 3px 3px 0 ${sketch.shadow}, 5px 5px 0 #fffdf6`,
+    ':hover': {
+      backgroundColor: '#2c2a27',
+      boxShadow: `inset 0 2px 0 rgba(255, 255, 255, 0.32), inset 0 -3px 0 rgba(0, 0, 0, 0.46), 5px 5px 0 ${sketch.shadow}, 7px 7px 0 #fffdf6`,
+    },
+    ':active': {
+      backgroundColor: '#161513',
+      boxShadow: `inset 0 1.5px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.46), 1px 1px 0 ${sketch.shadow}, 2px 2px 0 #fffdf6`,
+    },
+  },
   btnLg: {
     height: 44,
     paddingLeft: { default: 14, '@media (min-width: 640px)': 20 },
@@ -172,21 +217,24 @@ const welcomeStyles = stylex.create({
     fontSize: 14,
   },
   btnFooterSm: { height: 44, paddingLeft: 16, paddingRight: 16, fontSize: 11.5 },
-  inlineLink: {
-    fontWeight: 700,
-    color: sketch.ink,
-    textDecorationLine: 'underline',
-    textDecorationColor: sketch.red,
-    textDecorationThickness: 2,
-    textUnderlineOffset: 3,
-    ':hover': { textDecorationColor: sketch.ink },
+  // CTA trong header kính: viền focus 3px nhưng offset 2px để vòng focus không
+  // chạm viền kính trên/dưới của capsule (nút chỉ cách mép kính 8px).
+  btnOnGlass: {
+    ':focus-visible': { outlineOffset: 2 },
   },
 });
 
-function Squiggle({ className = '', color = RED }) {
+// Ngôi sao bùng nổ 8 cánh (fill đỏ, viền mực) thay ký tự ✳ trong dải marquee.
+function MarqueeStar({ className = '' }) {
   return (
-    <svg viewBox="0 0 120 14" className={className} fill="none" aria-hidden="true">
-      <path d="M2 9 C14 2 26 12 38 7 C50 2 62 12 74 7 C86 3 98 10 118 6" stroke={color} strokeWidth="3" strokeLinecap="round" />
+    <svg viewBox="0 0 24 24" className={clsx('h-5 w-5 shrink-0', className)} aria-hidden="true" focusable="false">
+      <polygon
+        points="12 1.4 13.61 8.12 19.5 4.5 15.88 10.39 22.6 12 15.88 13.61 19.5 19.5 13.61 15.88 12 22.6 10.39 15.88 4.5 19.5 8.12 13.61 1.4 12 8.12 10.39 4.5 4.5 10.39 8.12"
+        fill={RED}
+        stroke="#1e1d1b"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -201,7 +249,7 @@ function LandingHeader({ user, onStart, busy, primaryLabel }) {
     >
       <div className="mx-auto flex h-[56px] w-full items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4">
         <a href="#top" className="flex min-w-0 items-center gap-2 rounded-xl sm:gap-3">
-          <img src="/logo-mark.png" alt="" width="40" height="40" fetchpriority="high" decoding="async" className="shrink-0" {...stylex.props(welcomeStyles.logoImg)} />
+          <img src="/logo-mark.png" alt="" width="48" height="48" fetchpriority="high" decoding="async" className="shrink-0" {...stylex.props(welcomeStyles.logoImg)} />
           <span {...stylex.props(welcomeStyles.wordmark)}>Exsmart</span>
           <span className="hidden items-center gap-2 sm:inline-flex">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#ff6b5a]" />
@@ -215,18 +263,18 @@ function LandingHeader({ user, onStart, busy, primaryLabel }) {
         </nav>
         <div className="flex shrink-0 items-center gap-2">
           {user ? (
-            <button type="button" onClick={onStart} disabled={busy} className={clsx(stylex.props(welcomeStyles.btnBase, welcomeStyles.btnYellow, welcomeStyles.btnLg).className)}>
+            <button type="button" onClick={onStart} disabled={busy} className={clsx('group', stylex.props(welcomeStyles.btnBase, welcomeStyles.btnYellow, welcomeStyles.btnLg, welcomeStyles.btnOnGlass).className)}>
               {primaryLabel}
-              <Icon name="arrowRight" className="h-4 w-4" />
+              <Icon name="arrowRight" className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5" />
             </button>
           ) : (
             <>
               <Link to="/login" className="hidden min-h-11 items-center px-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#1e1d1b]/75 transition-colors hover:text-[#1e1d1b] sm:inline-flex">
                 Đăng nhập
               </Link>
-              <Link to="/register" className={clsx(stylex.props(welcomeStyles.btnBase, welcomeStyles.btnYellow, welcomeStyles.btnLg).className)}>
+              <Link to="/register" className={clsx('group', stylex.props(welcomeStyles.btnBase, welcomeStyles.btnYellow, welcomeStyles.btnLg, welcomeStyles.btnOnGlass).className)}>
                 Tạo tài khoản
-                <Icon name="arrowRight" className="h-4 w-4" />
+                <Icon name="arrowRight" className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5" />
               </Link>
             </>
           )}
@@ -285,65 +333,17 @@ export default function Welcome() {
       <main>
         <section id="hanh-trinh" className="relative overflow-hidden">
 
-          <div className="relative mx-auto grid w-full max-w-[1440px] items-center gap-12 px-4 pb-12 pt-10 sm:px-6 sm:pt-12 lg:grid-cols-[0.88fr_1.12fr] lg:px-10 lg:pb-16 lg:pt-16">
-            <div className="min-w-0 max-w-[46rem]">
-              <div className="flex flex-wrap items-end gap-x-3 gap-y-1">
-                <p {...stylex.props(welcomeStyles.hand26)}>phòng gym × phòng lab, bằng chứng thật</p>
-                <Squiggle className="mb-1 hidden h-3 w-20 shrink-0 sm:block" color={PUR} />
-              </div>
-              <h1 className="mt-4 text-[clamp(38px,6vw,78px)] font-black uppercase leading-[1.1] tracking-[-0.02em]">
-                <span className="block">Tập không</span>
-                <span className="block">đoán mò.</span>
-                <span className="mt-1 block">Tập có</span>
-                <span className={clsx(stylex.props(welcomeStyles.marker).className, 'inline-block pb-1')}>khoa học.</span>
-              </h1>
-              <p className="mt-6 max-w-[54ch] text-[15px] leading-relaxed text-[#1e1d1b]/75 sm:text-base">
-                Exsmart gom việc đọc bài báo, tính chỉ số, theo dõi cân nặng – số đo – cardio và lên giáo án vào một chỗ. Không phải một app ghi chép thêm, mà là một vòng lặp học → áp dụng → đo lại.
-              </p>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <button type="button" onClick={start} disabled={busy} className={clsx(stylex.props(welcomeStyles.btnBase, welcomeStyles.btnYellow, welcomeStyles.btnHero).className)}>
-                  {primaryLabel}
-                  <Icon name="arrowRight" className="h-5 w-5" />
-                </button>
-                <a href="#cach-tap" className={clsx(stylex.props(welcomeStyles.btnBase, welcomeStyles.btnWhite, welcomeStyles.btnHero).className)}>
-                  Xem cách tập
-                  <Icon name="chevronDown" className="h-5 w-5" />
-                </a>
-              </div>
-              {!user && (
-                <p className="mt-4 text-[13px] text-[#1e1d1b]/75 sm:hidden">
-                  Đã có tài khoản?{' '}
-                  <Link to="/login" {...stylex.props(welcomeStyles.inlineLink)}>
-                    Đăng nhập
-                  </Link>
-                </p>
-              )}
-              {user?.onboardingRequired && (
-                <p className="mt-4 flex items-start gap-2 font-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#1e1d1b]/75">
-                  <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff6b5a]" />
-                  Tài khoản mới: xem nhanh trang này trước khi vào Tổng quan.
-                </p>
-              )}
-              <div className="mt-9 grid grid-cols-2 gap-x-6 gap-y-5 border-t-2 border-[#1e1d1b] pt-5 sm:grid-cols-4">
+          <div className="welcome-spread">
+            <HeroIntro user={user} start={start} busy={busy} primaryLabel={primaryLabel} />
+            <JourneyMap />
+          </div>
+          <div className="welcome-facts">
                 {HERO_STATS.map(([label, value]) => (
                   <div key={label}>
                     <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#1e1d1b]/60">{label}</p>
                     <p className="mt-1.5 text-[13px] font-bold leading-snug text-[#1e1d1b]">{value}</p>
                   </div>
                 ))}
-              </div>
-            </div>
-
-            <div className="min-w-0">
-              <JourneyMap />
-              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-                <Squiggle className="hidden h-3 w-16 shrink-0 sm:block" color={GRN} />
-                <p className="text-center font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#1e1d1b]/60">
-                  Kéo slider — kettlebell chạy hết 4 trạm
-                </p>
-                <Squiggle className="hidden h-3 w-16 shrink-0 sm:block" color={PUR} />
-              </div>
-            </div>
           </div>
 
           <div ref={marqueeRef} data-idle={marqueeIdle ? 'run' : 'pause'} aria-hidden="true" className="relative overflow-hidden border-y-2 border-[#1e1d1b] bg-[#ffd84d] py-3">
@@ -353,7 +353,7 @@ export default function Welcome() {
                   {MARQUEE_ITEMS.map((item) => (
                     <span key={copy + '-' + item} className="flex items-center">
                       <span className="px-5 text-[20px] font-black uppercase leading-none text-[#1e1d1b]/80">{item}</span>
-                      <span className="text-[18px] font-black text-[#ff6b5a]">✳</span>
+                      <MarqueeStar />
                     </span>
                   ))}
                 </div>
@@ -519,9 +519,9 @@ export default function Welcome() {
               <p className="mt-4 max-w-[48ch] text-[14px] font-medium leading-relaxed text-[#1e1d1b]/75">
                 Chỉ cần 3 bước. Dữ liệu của bạn chỉ bạn thấy, có thể xuất CSV/PDF hoặc xóa toàn bộ bất cứ lúc nào.
               </p>
-              <button type="button" onClick={start} disabled={busy} className={clsx(stylex.props(welcomeStyles.btnBase, welcomeStyles.btnDark, welcomeStyles.btnHero).className, 'mt-6')}>
+              <button type="button" onClick={start} disabled={busy} className={clsx('group', stylex.props(welcomeStyles.btnBase, welcomeStyles.btnDark, welcomeStyles.btnHero).className, 'mt-6')}>
                 {primaryLabel}
-                <Icon name="arrowRight" className="h-5 w-5" />
+                <Icon name="arrowRight" className="h-5 w-5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5" />
               </button>
             </div>
             <div>
@@ -558,16 +558,16 @@ export default function Welcome() {
             <a href="#hanh-trinh" className="inline-flex min-h-11 items-center transition-colors hover:text-[#1e1d1b]">Hành trình</a>
             <a href="#cach-tap" className="inline-flex min-h-11 items-center transition-colors hover:text-[#1e1d1b]">Cách tập</a>
             {user ? (
-              <button type="button" onClick={start} disabled={busy} className={clsx(stylex.props(welcomeStyles.btnBase, welcomeStyles.btnYellow, welcomeStyles.btnFooterSm).className)}>
+              <button type="button" onClick={start} disabled={busy} className={clsx('group', stylex.props(welcomeStyles.btnBase, welcomeStyles.btnYellow, welcomeStyles.btnFooterSm).className)}>
                 {primaryLabel}
-                <Icon name="arrowRight" className="h-4 w-4" />
+                <Icon name="arrowRight" className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5" />
               </button>
             ) : (
               <>
                 <Link to="/login" className="inline-flex min-h-11 items-center transition-colors hover:text-[#1e1d1b]">Đăng nhập</Link>
-                <Link to="/register" className={clsx(stylex.props(welcomeStyles.btnBase, welcomeStyles.btnYellow, welcomeStyles.btnFooterSm).className)}>
+                <Link to="/register" className={clsx('group', stylex.props(welcomeStyles.btnBase, welcomeStyles.btnYellow, welcomeStyles.btnFooterSm).className)}>
                   Tạo tài khoản
-                  <Icon name="arrowRight" className="h-4 w-4" />
+                  <Icon name="arrowRight" className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5" />
                 </Link>
               </>
             )}

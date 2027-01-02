@@ -12,19 +12,8 @@ import AiMealPlanModal from './AiMealPlanModal.jsx';
 import MealPlanDetailModal from './MealPlanDetailModal.jsx';
 import MealPlanEditorModal from './MealPlanEditorModal.jsx';
 import MealPlanReviewModal from './MealPlanReviewModal.jsx';
-
-const MEAL_LABELS = {
-  breakfast: 'Sáng',
-  lunch: 'Trưa',
-  dinner: 'Tối',
-  snack: 'Phụ',
-};
-
-const SOURCE_LABELS = {
-  ai: 'AI đề xuất',
-  fallback: 'Phương án dự phòng',
-  manual: 'Bạn tự tạo',
-};
+import PlanExport from '../../components/PlanExport.jsx';
+import { MEAL_LABELS, SOURCE_LABELS } from '../../lib/planExport.js';
 
 function PhaseBadge({ phase }) {
   if (!phase) return null;
@@ -69,6 +58,7 @@ export default function MealPlanCard() {
   const activate = useMutation({
     mutationFn: (id) => activateMealPlan(id),
     onSuccess: () => {
+      setDetail(null);
       queryClient.invalidateQueries({ queryKey: ['meal-plans'] });
       setNotice('Đã chọn kế hoạch ăn uống.');
       setError(null);
@@ -227,6 +217,7 @@ export default function MealPlanCard() {
             <button type="button" className="btn-secondary btn-sm" onClick={() => setDetail(active)}>
               Xem 7 ngày
             </button>
+            <PlanExport key={active._id} kind="nutrition" plan={active} />
             <button
               type="button"
               className="btn-ghost btn-sm ml-auto text-vermilion-600 dark:text-vermilion-300"
@@ -270,36 +261,26 @@ export default function MealPlanCard() {
             htmlFor="meal-plan-select"
             className="font-mono text-[11px] uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400"
           >
-            Plan đã lưu
+            Xem hoặc xuất kế hoạch đã lưu
           </label>
           <select
             id="meal-plan-select"
-            className="select max-w-md"
-            value={active?._id || ''}
+            className="select min-w-0 max-w-md"
+            value=""
             disabled={activate.isPending}
             onChange={(e) => {
-              if (e.target.value) activate.mutate(e.target.value);
+              setDetail(plans.find((plan) => plan._id === e.target.value) || null);
             }}
           >
-            <option value="">— Chọn plan —</option>
+            <option value="">— Chọn kế hoạch —</option>
             {plans.map((plan) => (
-              <option key={plan._id} value={plan._id} disabled={plan.endDate < today}>
-                {plan.name} · {formatDateKey(plan.startDate)}–{formatDateKey(plan.endDate)}
+              <option key={plan._id} value={plan._id}>
+                {plan.name} · {formatDateKey(plan.startDate, true)}–{formatDateKey(plan.endDate, true)}
                 {plan.endDate < today ? ' (đã kết thúc)' : ''}
               </option>
             ))}
           </select>
         </div>
-      )}
-
-      {plans.length > 0 && (
-        <button
-          type="button"
-          className="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400 underline-offset-2 hover:text-pine-700 hover:underline dark:hover:text-pine-300"
-          onClick={() => setDetail(active || plans[0])}
-        >
-          Xem lại thực đơn của plan đã lưu
-        </button>
       )}
 
       {aiOpen && (

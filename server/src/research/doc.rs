@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::contract::{FigureHintDto, PaperDto, QaItemDto, SummaryDto, TranslationDto};
 
-pub const PROMPT_VERSION: &str = "v4";
+pub const PROMPT_VERSION: &str = "v10.3";
 
 /// Metadata bai bao trung gian giua cac nguon (EuropePMC/OpenAlex/Crossref/Unpaywall) va Finder/Reader.
 #[derive(Debug, Clone, Default, Serialize)]

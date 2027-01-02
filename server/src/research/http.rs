@@ -319,7 +319,7 @@ pub fn truncate_text(text: &str, max_chars: usize) -> String {
 pub use super::text_chunks::split_into_chunks;
 
 pub fn user_agent(state: &AppState) -> String {
-    format!("PTBrain/0.2 (mailto:{})", state.config.contact_email)
+    format!("Exsmart/0.2 (mailto:{})", state.config.contact_email)
 }
 
 fn ipv4_in(v4: u32, base: u32, prefix: u32) -> bool {

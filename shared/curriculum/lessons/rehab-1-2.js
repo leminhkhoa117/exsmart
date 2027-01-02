@@ -1,183 +1,239 @@
-/**
- * Tiến trình phục hồi & return-to-play: điều khiển bằng tiêu chí.
- *
- * Nguồn: Dubois & Esculier 2020 (PEACE & LOVE — DOI đã kiểm chứng),
- * ACSM Guidelines (cite-only), bài Lành thương & Khoa học về đau của app.
- */
 export default {
-  slug: 'rehab-1-2',
-  module: 'rehab',
-  chapter: 1,
-  chapterTitle: 'Nguyên tắc phục hồi',
-  order: 2,
-  title: 'Tiến trình phục hồi theo tiêu chí: bỏ lịch cứng, dùng "cửa nữa"',
-  subtitle:
-    '"Bao lâu thì khỏi?" là câu sai — đúng là "tiêu chí nào mở cửa bước tiếp": đau cho phép, phản ứng 24 giờ, và một biến số tăng mỗi lần.',
-  minutes: 11,
-  objectives: [
-    'Thay tư duy "ngày-cứng" bằng tiến trình theo tiêu chí (criteria-based) cho mọi ca phục hồi.',
-    'Vận hành thang theo dõi đau đơn giản: ≤ 3/10, ổn trong buổi, không dồn 24 giờ.',
-    'Áp dụng luật "một biến số mỗi lần" khi tăng tải: tải, volume, tốc độ, độ phức tạp.',
-    'Xác định vai trò phối hợp PT – physio trong cùng một kế hoạch khách.',
+  "slug": "rehab-1-2",
+  "module": "rehab",
+  "chapter": 1,
+  "chapterTitle": "Nguyên tắc phục hồi",
+  "order": 2,
+  "title": "Tiến trình phục hồi: khi nào giữ, tăng hoặc lùi tải?",
+  "subtitle": "Cùng số lần nhón gót, hai khách có thể cần mức hỗ trợ khác nhau. Học cách ghi điều kiện thực hiện, diễn biến sau buổi và tiêu chí chuyển bước.",
+  "minutes": 18,
+  "objectives": [
+    "Giải thích tiến triển theo tiêu chí và co cơ đẳng trường qua ví dụ cụ thể.",
+    "Phân biệt co cơ lệch tâm với mức dễ khởi phát triệu chứng khi đọc tình huống.",
+    "Mô tả cách thực hiện bước “nhón gót có điểm tựa” và điều kiện cần kiểm tra trước đó.",
+    "Ghi nhận số lần tự làm, mức trợ giúp, dáng đi cuối ca để đối chiếu giữa các lần gặp.",
+    "Nhận diện tình huống cần dừng và chuyển nhân viên y tế."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Vì sao lịch cứng hay sai',
-      body: `Hai khách cùng "bong gân nhẹ cổ chân" có thể cần số tuần khác nhau tới vài lần — khác tuổi, khác nền lực, khác công việc đứng/đi, khác mức sợ vận động. Kế hoạch "tuần 3 được chạy" viết sẵn từ ngày 1 là predicts-by-magic, không phải y học.
-
-**Tiêu chí (criteria)** giải quyết vấn đề này: mỗi bước lên có "cửa" riêng — khi khách chạm đủ điều kiện, cửa mở; chưa chạm, cửa đóng thêm chút nữa không sao. Tiến độ do **dữ liệu của chính khách** quyết định, không phải ngày trên lịch.
-
-Nền của khung này đã dựng ở bài PEACE & LOVE: mô lành theo mốc sinh học (floor), còn **chức năng** lên theo tín hiệu tải (driver).`,
+      "heading": "Hai người cùng được phép tập lại, vì sao liều khác nhau?",
+      "body": "Sau bong gân, một người làm việc tại nhà còn người kia phục vụ bàn. Cả hai đã được phép rèn chân trong giới hạn chuyên viên đặt ra. Họ đều hoàn thành một lượt nhón gót có vịn vào buổi sáng. Đến tối, người phục vụ phải đổi ca vì chân sưng và đi khập khiễng. Nếu bảng theo dõi chỉ có ô hoàn thành, bạn sẽ tăng bài cho cả hai. Câu hỏi hữu ích hơn là liệu sau phần tập khách còn đủ khả năng cho những việc không thể bỏ trong ngày hay không. Với người thứ hai, cần báo lại diễn biến trước khi lên lịch thử tiếp.\n\nKhi khách nói đã được cho phép, hỏi cụ thể được đi lại, tập sức mạnh hay chạy. Ba mức này không mặc nhiên thay thế nhau. Xin xem phần hướng dẫn khách đồng ý chia sẻ và đánh dấu ngày tái khám. Nếu chưa có điều kiện tăng bài, dùng buổi gặp để thống nhất cách báo cáo thay vì thử tới giới hạn."
     },
     {
-      heading: 'Thang theo dõi đau: bản duy nhất cần',
-      body: `Đơn giản hóa từ các mô hình theo dõi đau trong y học thể thao cho PT dùng hàng ngày:
-
-| Tín hiệu | Đọc | Hành động |
-| --- | --- | --- |
-| Đau TRONG buổi ≤ 3/10, không leo dần | Cho phép | Giữ nguyên hoặc +1 bước khi 2 buổi liền ổn |
-| Đau sau buổi nhích rồi về trong 24h | Phản ứng nhẹ | Giữ nguyên bước, theo dõi tiếp |
-| Đau dồn sáng hôm sau / leo qua 24h | Vượt tải | Lùi 1 nấc (giảm 20–30% tải hoặc 1 cấp) |
-| Đau đêm, sưng, nóng đỏ tăng | Red flag | Dừng tăng tải — phối hợp physio/bác sĩ (bài Red flags) |
-
-Điểm mấu chốt: đo bằng **phản ứng 24 giờ**, không đo bằng "đau thoáng lúc làm" — một chút khó chịu khi vận động sau tổn thương là bình thường, còn phản ứng dồn hôm sau mới là ngôn ngữ của mô.`,
+      "heading": "Hai điều kiện phải cùng thỏa",
+      "body": "Thời gian cho biết mô đã có cơ hội sửa chữa bao lâu, đặc biệt quan trọng khi có khâu nối hoặc mảnh ghép. Tiêu chí chức năng cho biết khách làm được gì trong điều kiện đã định. Đi được sau mổ không cho phép rút ngắn thời gian bảo vệ của phẫu thuật viên. Ngược lại, hết thời hạn hạn chế chỉ tạo cơ hội đánh giá, chứ không chứng minh khách đã lấy lại lực. Hãy ghi cả ngày sớm nhất được xem xét lẫn người có quyền cho phép chuyển giai đoạn. Nếu hai yêu cầu xung đột, giữ giới hạn bảo vệ và xin làm rõ.\n\n**Tiến triển theo tiêu chí**. Việc chuyển bước dựa vào các yêu cầu quan sát được và hạn chế y tế hiện hành. Mỗi yêu cầu phải gắn với một nhiệm vụ cụ thể. Khách cần đi bình thường theo chỉ dẫn trước khi được xem xét tăng quãng đi.\n\n**Co cơ đẳng trường**. Cơ tạo lực trong khi góc khớp gần như giữ nguyên. Giữ yên vẫn có thể tạo lực lớn nếu khách gắng tối đa. Khách giữ gót hơi nâng khi hai tay tựa vào bàn chắc.\n\n**Co cơ lệch tâm**. Cơ đang hoạt động trong lúc dài ra để hãm chuyển động. Tốc độ, lực ngoài và biên độ đều ảnh hưởng yêu cầu kiểm soát. Khi hạ gót chậm, cơ bắp chân hãm cơ thể đi xuống.\n\n**Mức dễ khởi phát triệu chứng**. Khái niệm mô tả cần bao nhiêu hoạt động để triệu chứng xuất hiện và bao lâu mới dịu. Cần so với chính khách trong điều kiện gần nhau. Một lượt xuống cầu thang khiến cổ chân nhức suốt buổi chiều.\n\nVí dụ, nếu chỉ dẫn là chịu trọng lượng một phần, hỏi chuyên viên cách thực hiện với dụng cụ đã cấp. Không tự chuyển sang đứng một chân vì khách thấy ít đau."
     },
     {
-      heading: 'Thang bước tải và luật một biến số',
-      body: `Chuỗi tải mẫu cho phần mềm (tùy vùng mà tên bài đổi, thứ tự giữ nguyên):
-
-1. **Isometric nhẹ** (co giữ không biên độ): wake up mô, giảm sợ, ít kích ứng.
-2. **Isometric nặng dần** (tăng thời gian giữ/tải).
-3. **Eccentric chậm** (hạ có kiểm soát 3 giây — phần "việc nhà" của gân).
-4. **Concentric + tải toàn biên độ** (đẩy lên và hạ đều).
-5. **Tốc độ** (nhanh dần, rồi nhảy/sprint khi vùng đã có nền).
-6. **Đa hướng + hoàn cảnh thật** (đổi hướng, bền, quay lại môn).
-
-Luật **một biến số mỗi lần**: chỉ tăng tải HOẶC volume HOẶC tốc độ — tăng cả ba cùng lúc thì khi phản ứng xấu, bạn không biết thủ phạm. Mỗi bước giữ 2–4 buổi trước khi xét cửa tiếp.`,
+      "heading": "Thiết kế một phép thử có thể lặp",
+      "body": "Giả sử chuyên viên đã duyệt nhón gót hai chân trên sàn. Đánh dấu vị trí bàn chân, chọn cùng thanh vịn và thống nhất thế nào là một lần hoàn chỉnh. Một lượt sáu lần là ví dụ để ghi chép. Lần thứ năm, khách đẩy mạnh bằng tay hoặc dồn người sang chân khỏe thì số đếm sáu đã che mất thay đổi quan trọng. Ghi bốn lần tự kiểm soát, hai lần cần trợ giúp. Lần tới có thể giữ số lần và giảm trợ giúp nếu được phép; bỏ tay vịn, chuyển sang một chân và thêm tạ cùng lúc sẽ khiến mức tăng khó dự đoán. Co giữ, nâng và hạ có thể cùng xuất hiện trong một bài, không có thứ tự bắt buộc cho mọi tổn thương.\n\n**Làm cho hai lần quan sát so sánh được**\n\nGiả sử một đồng nghiệp sẽ phụ trách buổi kế tiếp và chỉ có sổ của bạn. Dòng “làm tốt hơn” khiến họ phải đoán bạn đang nói về tốc độ, sự tự tin hay lượng công việc. Một **mốc ban đầu** dùng được gồm nhiệm vụ, dụng cụ, mức hỗ trợ và lý do dừng. Trước khi bắt đầu, thống nhất có cho làm quen hay không và thế nào là một lần hoàn thành. Nhiều người làm tốt hơn ngay lần hai vì đã hiểu yêu cầu. Khi ấy, đừng quy toàn bộ chênh lệch cho sự thích nghi thể chất.\n\n**Chuẩn hóa phép đo** vẫn cho phép đổi bài nếu điều kiện cũ không an toàn. Khi đổi, mở một dòng mới và ghi rõ phần thay đổi; đừng nối hai dãy kết quả như thể cùng thước đo. Nếu khách vắng buổi, để trống thay vì điền số không. Số không có nghĩa đã quan sát và không làm được lần nào. Cuối cùng, hỏi một việc bên ngoài phòng tập có cải thiện tương ứng không. Một kết quả lặp lại đáng tin cậy chỉ đáng giữ lâu dài khi nó giúp bạn đưa ra quyết định khách thực sự quan tâm."
     },
     {
-      heading: 'PT và physio: hai vai trong cùng một kế hoạch',
-      body: `Phân công gọn và không chồng chéo:
-
-- **Physio/bác sĩ**: đánh giá chẩn đoán, điều trị vùng tổn thương, điều chỉnh giao thức vùng đó.
-- **PT (bạn)**: giữ phần còn lại của khách mạnh (tay/lưng/không tổn thương), ghép bài vùng đó vào giáo án tổng, giáo dục vận động, theo dõi phản ứng 24h giữa các buổi hẹn.
-
-Ba câu phối hợp cần thống nhất ngay: *giao thức vùng đang ở bước mấy? — mức đau cho phép là bao nhiêu? — ai đọc tín hiệu nào thì báo ai?* Ghi ba câu trả lời vào Sổ tay tag "rehab" của khách — mọi thay đổi có dấu vết.`,
+      "heading": "Đọc phản ứng hôm sau mà không lập luật cứng",
+      "body": "Hỏi sau khoảng 24 giờ là cách thuận tiện để nhớ buổi trước, không phải phép xác nhận mô an toàn. Với người làm ca đêm, hãy hỏi thêm lúc hết ca và sau giấc ngủ chính. Mức đau tự báo từ 0 đến 10 giúp khách diễn đạt thay đổi; cùng một số có thể đi kèm dáng đi bình thường hoặc né chân. Nếu đau ít nhưng sưng tăng hay mất tầm vận động, không nâng bài. Nếu chức năng ổn nhiều lần và đội điều trị đã cho phép, chọn thay đổi nhỏ hướng tới yêu cầu tiếp theo. Một buổi thiếu ngủ có thể khiến khách mệt dù tổn thương không xấu đi; đừng tự suy ra nguyên nhân từ một lần đo.\n\n**Đặt câu hỏi đúng cho chuyên viên**\n\nTrước khi gửi dữ liệu không khẩn cấp, giải thích bạn muốn hỏi ai, cần đưa thông tin nào và điều đó giúp ích gì. Để có **đồng thuận sau giải thích**, cho khách lựa chọn tự mang bản ghi đến buổi hẹn. Nếu được phép gửi video, hãy cắt phần có người khác, chỉ dùng kênh đã thống nhất và làm rõ cách lưu, xóa. Một đoạn quay từ góc thuận lợi vẫn có thể che đi việc khách đang dồn sức lên phía nào. Lời kể và quan sát trực tiếp cần đi cùng hình ảnh.\n\nKhi **bàn giao thông tin chăm sóc**, gửi một cặp quan sát có thể đối chiếu: ngày không đi làm, khách nhón gót có vịn rồi đi lại bình thường; ngày phục vụ bàn, cuối ca đi khập khiễng và cổ chân sưng hơn. Nói rõ buổi nào có người quan sát và phần nào khách tự báo. Hỏi có cần khám lại trước khi tiếp tục, có giới hạn tổng thời gian đứng hoặc cần thay đổi hỗ trợ khi làm việc không. Nếu chưa nhận phản hồi, không tự chuyển sang biến thể một chân. Xin một mốc xem lại để giới hạn tạm thời không bị kéo dài do hai bên đều chờ nhau."
     },
+    {
+      "heading": "Thử đổi một chi tiết trong tình huống",
+      "body": "Thử đọc hai dòng nhật ký. Thứ Ba, khách nhón sáu lần với hai tay đỡ và đi lại cuối ca như thường. Thứ Năm, cũng sáu lần nhưng chỉ chạm ngón tay vào bàn, tối phải đi khập khiễng. Số lần không đổi song lực đỡ có thể đã giảm. Cũng cần hỏi hôm đó ca làm dài bao lâu trước khi quy toàn bộ thay đổi cho bài nhón gót.\n\nKhi viết cho chuyên viên, nêu rõ điều chưa biết: bàn có thấp hơn, khách có mang giày khác hoặc bắt đầu buổi khi đã mỏi không? Nếu thông tin không chắc, không cần tạo lại buổi gây đau để tìm câu trả lời. Trở về mức đã được duyệt khi đủ điều kiện.\n\n**Kiểm tra cách diễn giải.** Với ghi nhận “đủ sáu lần có vịn”, bạn có thể nói gì khi khách hỏi về ý nghĩa của kết quả? Cần biết mức trợ giúp và phản ứng sau ca làm. Nếu ghi thêm vào hồ sơ, hãy tách dữ kiện quan sát được khỏi lời giải thích còn cần kiểm tra.",
+      "image": "rehab-1-2-quyet-dinh.svg"
+    }
   ],
-  applyBox: `**Gian tập thực hành — chạy "cuốn tiến trình" cho một khách đang phục hồi:**
-1. Lập bảng 3 cột: buổi — mức đau trong/sau — phản ứng 24h (0–10). Khách tự ghi, bạn đọc cuối buổi.
-2. Mỗi buổi chỉ MỘT thay đổi từ menu: +tải, +rep, +tốc độ, +độ phức tạp.
-3. Cửa +1 bước mở khi: 2 buổi liên tiếp đau ≤ 3/10 và 24h sạch.
-4. Cửa đóng khi phản ứng dồn: lùi đúng 1 nấc, không lùi về zero.
-5. Mỗi 2 tuần gửi 5 dòng cập nhật cho physio — hai bên luôn nhìn cùng một cuốn phim.`,
-  terms: [
+  "applyBox": "**Bài thực hành.** Lập phiếu cho hai khách nhón gót. Điền số lần tự kiểm soát và số lần phải dùng tay, sau đó ghi riêng công việc diễn ra sau buổi tập.\n\n**Trình tự của ca minh họa**\n1. Kiểm tra giới hạn y tế.\n2. Nhón gót có điểm tựa.\n3. So sánh cuối ca làm.\n4. Chọn lại mức hỗ trợ.\n\n**Gợi ý trao đổi**\n> “Em thấy bốn lần đầu anh lên được cùng độ cao. Hai lần cuối anh phải đẩy tay nhiều hơn. Mình sẽ ghi riêng để chuyên viên biết chính xác mức anh thực hiện được.”\n\n**Phiếu theo dõi.** Ghi ba mục: số lần tự làm; mức trợ giúp; dáng đi cuối ca. Đối chiếu ngày có ca làm và ngày được nghỉ. Nếu cuối ca đi khập khiễng hoặc sưng hơn, gửi diễn biến cho người điều trị trước khi quyết định tăng bài.",
+  "terms": [
     {
-      en: 'Criteria-based progression',
-      vi: 'Tiến trình theo tiêu chí',
-      def: 'Mỗi bước tăng tải có "cửa" riêng: đau cho phép + phản ứng 24h sạch — thay cho lịch ngày cứng.',
+      "en": "Criteria-based progression",
+      "vi": "Tiến triển theo tiêu chí",
+      "def": "Việc chuyển bước dựa vào các yêu cầu quan sát được và hạn chế y tế hiện hành. Mỗi yêu cầu phải gắn với một nhiệm vụ cụ thể.",
+      "example": "Khách cần đi bình thường theo chỉ dẫn trước khi được xem xét tăng quãng đi.",
+      "aliases": [
+        "tiến triển theo tiêu chí"
+      ]
     },
     {
-      en: 'Pain monitoring (24h rule)',
-      vi: 'Theo dõi đau (quy tắc 24 giờ)',
-      def: 'Đau cho phép ≤ 3/10 trong buổi, không dồn sáng hôm sau — đo phản ứng chậm hơn đo đau tức thì.',
+      "en": "Isometric contraction",
+      "vi": "Co cơ đẳng trường",
+      "def": "Cơ tạo lực trong khi góc khớp gần như giữ nguyên. Giữ yên vẫn có thể tạo lực lớn nếu khách gắng tối đa.",
+      "example": "Khách giữ gót hơi nâng khi hai tay tựa vào bàn chắc.",
+      "aliases": [
+        "co cơ đẳng trường"
+      ]
     },
     {
-      en: 'One-variable rule',
-      vi: 'Luật một biến số',
-      def: 'Mỗi lần tăng chỉ đổi MỘT thứ (tải/volume/tốc độ/độ phức tạp) để tìm đúng thủ phạm nếu phản ứng xấu.',
+      "en": "Eccentric contraction",
+      "vi": "Co cơ lệch tâm",
+      "def": "Cơ đang hoạt động trong lúc dài ra để hãm chuyển động. Tốc độ, lực ngoài và biên độ đều ảnh hưởng yêu cầu kiểm soát.",
+      "example": "Khi hạ gót chậm, cơ bắp chân hãm cơ thể đi xuống.",
+      "aliases": [
+        "co cơ lệch tâm"
+      ]
     },
     {
-      en: 'Isometric → eccentric loading',
-      vi: 'Tải isometric → eccentric',
-      def: 'Chuỗi mở màn phục hồi: co giữ đánh thức mô, sau đó hạ chậm có tải là "việc nhà" của gân.',
+      "en": "Irritability",
+      "vi": "Mức dễ khởi phát triệu chứng",
+      "def": "Khái niệm mô tả cần bao nhiêu hoạt động để triệu chứng xuất hiện và bao lâu mới dịu. Cần so với chính khách trong điều kiện gần nhau.",
+      "example": "Một lượt xuống cầu thang khiến cổ chân nhức suốt buổi chiều.",
+      "aliases": [
+        "mức dễ khởi phát triệu chứng"
+      ]
     },
     {
-      en: 'PT–physio handoff',
-      vi: 'Bàn giao PT–physio',
-      def: 'Physio điều trị vùng; PT giữ phần thân còn mạnh + giáo dục + theo dõi 24h — ba câu thống nhất từ đầu.',
+      "en": "Baseline",
+      "vi": "Mốc ban đầu",
+      "def": "Thông tin thu trước một thay đổi trong điều kiện được mô tả rõ. Mốc này làm điểm đối chiếu cho chính người được theo dõi.",
+      "example": "Khách ghi số lần đứng lên từ cùng một chiếc ghế trước khi đổi chương trình.",
+      "aliases": [
+        "mốc ban đầu"
+      ]
     },
+    {
+      "en": "Standardisation",
+      "vi": "Chuẩn hóa phép đo",
+      "def": "Giữ nhất quán dụng cụ, tư thế, lời hướng dẫn và cách xác định kết thúc. Mục đích là giảm biến thiên do cách đo thay đổi.",
+      "example": "Cả hai buổi đều ghi lượt cuối còn giữ được kỹ thuật đã thỏa thuận.",
+      "aliases": [
+        "chuẩn hóa phép đo"
+      ]
+    },
+    {
+      "en": "Informed consent",
+      "vi": "Đồng thuận sau giải thích",
+      "def": "Khách hiểu nội dung, mục đích và lựa chọn trước khi tự nguyện đồng ý. Đồng ý tập không đồng nghĩa đồng ý chia sẻ phim hay video.",
+      "example": "Khách cho phép gửi tóm tắt buổi tập nhưng không muốn chuyển hình ảnh.",
+      "aliases": [
+        "đồng thuận sau giải thích"
+      ]
+    },
+    {
+      "en": "Clinical handover",
+      "vi": "Bàn giao thông tin chăm sóc",
+      "def": "Chuyển thông tin cần thiết giữa những người cùng hỗ trợ một khách để phối hợp an toàn. Cần nêu diễn biến, giới hạn và câu hỏi còn mở.",
+      "example": "Chuyên viên nhận được mô tả nhiệm vụ gây khó và thời điểm triệu chứng thay đổi.",
+      "aliases": [
+        "bàn giao thông tin chăm sóc"
+      ]
+    },
+    {
+      "en": "Weight bearing",
+      "vi": "Chịu trọng lượng",
+      "def": "Mức lực cơ thể truyền qua chi khi đứng hoặc di chuyển. Sau chấn thương hay phẫu thuật, mức được phép có thể bị giới hạn riêng cho từng người.",
+      "example": "Khách chỉ chuyển một phần sức nặng sang chân mới mổ theo chỉ dẫn.",
+      "aliases": [
+        "chịu trọng lượng"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Vì sao kế hoạch "tuần 3 được chạy lại" viết từ ngày 1 dễ sai?',
-      choices: [
-        'Vì bác sĩ không bao giờ cho chạy',
-        'Vì tiến độ phục hồi phụ thuộc cá nhân khách — tiêu chí của chính khách quyết định cửa mở, không phải ngày lịch',
-        'Vì chạy không tốt cho ai',
-        'Vì khách quên lịch',
-      ],
-      answer: 1,
-      explain:
-        'Criteria-based thay predicts-by-magic: dữ liệu (đau, phản ứng 24h, chức năng) mở từng bước, dù nhanh hơn hay chậm hơn lịch dự kiến.',
-    },
-    {
-      q: 'Tín hiệu nào cho phép mở cửa bước tiếp theo?',
-      choices: [
-        'Khách nói "khỏi rồi đó"',
-        '2 buổi liên tiếp đau ≤ 3/10 và phản ứng 24 giờ sạch',
-        'Đau trong buổi 7/10 nhưng khách chịu được',
-        'Hết sưng là được',
-      ],
-      answer: 1,
-      explain:
-        'Một buổi đẹp chưa đủ — cần sự ổn định liên tiếp: đau cho phép + không dồn hôm sau là cặp tín hiệu tin được.',
-    },
-    {
-      q: 'Khách báo đau dồn sáng hôm sau khi tăng tạ. Hành động đúng?',
-      choices: [
-        'Tăng tiếp để "vượt cửa"',
-        'Lùi đúng MỘT nấc (giảm 20–30% hoặc 1 cấp) — không lùi về zero',
-        'Nghỉ tuyệt đối 2 tuần',
-        'Đổi hẳn môn thể thao',
-      ],
-      answer: 1,
-      explain:
-        'Phản ứng 24h là ngôn ngữ của mô: lùi một nấc giữ tiến trình đã xây, về zero là mất thích ứng và làm lại từ đầu.',
-    },
-    {
-      q: 'Luật "một biến số mỗi lần" tồn tại vì lý do gì?',
-      choices: [
-        'Để khách chán từ từ',
-        'Tăng cả tải + volume + tốc độ cùng lúc thì phản ứng xấu không rõ thủ phạm — không học được gì',
-        'Vì thiết bị gym giới hạn',
-        'Không có lý do cụ thể',
-      ],
-      answer: 1,
-      explain:
-        'Phục hồi là thí nghiệm n=1: mỗi thay đổi phải đo được tác dụng riêng để biết bước nào có công, bước nào chưa.',
-    },
-    {
-      q: 'Phân công đúng giữa PT và physio trong cùng kế hoạch khách?',
-      choices: [
-        'PT thay thế physio để khách tiết kiệm',
-        'Physio điều trị vùng + giao thức; PT giữ phần thân còn mạnh, ghép vào giáo án tổng và theo dõi 24h',
-        'Hai bên tự làm, không cần trao đổi',
-        'PT chỉ làm massage',
-      ],
-      answer: 1,
-      explain:
-        'Hai vai không chồng chéo: khách giữ được toàn diện (không mất lực phần còn lại) và vùng tổn thương có người chuyên trách.',
-    },
+      "file": "rehab-1-2-quyet-dinh.svg",
+      "caption": "Đọc từ trên xuống: kiểm tra giới hạn y tế → nhón gót có điểm tựa → so sánh cuối ca làm → chọn lại mức hỗ trợ. Cột phải là ba mục cần đối chiếu.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: ['multifidus', 'gluteus-medius', 'gastrocnemius'],
-    exercises: ['plank', 'side-plank', 'copenhagen-plank', 'nordic-curl', 'seated-calf-raise'],
-    calculators: [],
-    conditions: ['low_back_pain', 'shoulder_pain', 'knee_pain'],
-    evidence: [],
+  "quiz": [
+    {
+      "q": "Đã đủ số lần nhưng phải đẩy mạnh bằng tay ở cuối lượt, nên ghi gì?",
+      "choices": [
+        "Chỉ ghi tổng số sáu",
+        "Bỏ qua hai lần cuối không chú thích",
+        "Ghi đã sẵn sàng bỏ tay vịn",
+        "Tách số lần tự làm và số lần có trợ giúp"
+      ],
+      "answer": 3,
+      "explain": "Lực từ tay đã thay đổi yêu cầu lên chân. Cộng chung rồi tăng tạ khiến hai buổi không còn so sánh được."
+    },
+    {
+      "q": "“Một lượt xuống cầu thang khiến cổ chân nhức suốt buổi chiều.” Khái niệm nào sát nhất với ví dụ này?",
+      "choices": [
+        "Co cơ đẳng trường",
+        "Co cơ lệch tâm",
+        "Mức dễ khởi phát triệu chứng",
+        "Tiến triển theo tiêu chí"
+      ],
+      "answer": 2,
+      "explain": "Khái niệm mô tả cần bao nhiêu hoạt động để triệu chứng xuất hiện và bao lâu mới dịu. Cần so với chính khách trong điều kiện gần nhau."
+    },
+    {
+      "q": "Từ dữ kiện “đủ sáu lần có vịn”, cách diễn giải nào phù hợp nhất?",
+      "choices": [
+        "Có thể thay vịn tay bằng thêm tốc độ",
+        "Cần biết mức trợ giúp và phản ứng sau ca làm",
+        "Chắc chắn đã tăng sức bắp chân",
+        "Chỉ cần đủ thời gian kể từ chấn thương"
+      ],
+      "answer": 1,
+      "explain": "Cần biết mức trợ giúp và phản ứng sau ca làm. Cùng tổng số lần nhưng tay đỡ nhiều hơn thì chân có thể phải tạo ít lực hơn."
+    },
+    {
+      "q": "Tình huống nào minh họa rõ nhất cho mốc ban đầu?",
+      "choices": [
+        "Khách ghi số lần đứng lên từ cùng một chiếc ghế trước khi đổi chương trình.",
+        "Cả hai buổi đều ghi lượt cuối còn giữ được kỹ thuật đã thỏa thuận.",
+        "Khách cho phép gửi tóm tắt buổi tập nhưng không muốn chuyển hình ảnh.",
+        "Chuyên viên nhận được mô tả nhiệm vụ gây khó và thời điểm triệu chứng thay đổi."
+      ],
+      "answer": 0,
+      "explain": "Thông tin thu trước một thay đổi trong điều kiện được mô tả rõ. Mốc này làm điểm đối chiếu cho chính người được theo dõi."
+    },
+    {
+      "q": "Một đồng nghiệp hỏi cách hiểu “Isometric contraction” (co cơ đẳng trường). Bạn chọn giải thích nào?",
+      "choices": [
+        "Việc chuyển bước dựa vào các yêu cầu quan sát được và hạn chế y tế hiện hành.",
+        "Cơ đang hoạt động trong lúc dài ra để hãm chuyển động.",
+        "Khái niệm mô tả cần bao nhiêu hoạt động để triệu chứng xuất hiện và bao lâu mới dịu.",
+        "Cơ tạo lực trong khi góc khớp gần như giữ nguyên."
+      ],
+      "answer": 3,
+      "explain": "Cơ tạo lực trong khi góc khớp gần như giữ nguyên. Giữ yên vẫn có thể tạo lực lớn nếu khách gắng tối đa. Khách giữ gót hơi nâng khi hai tay tựa vào bàn chắc."
+    }
+  ],
+  "related": {
+    "muscles": [
+      "multifidus",
+      "gluteus-medius",
+      "gastrocnemius"
+    ],
+    "exercises": [
+      "plank",
+      "side-plank",
+      "copenhagen-plank",
+      "nordic-curl",
+      "seated-calf-raise"
+    ],
+    "calculators": [],
+    "conditions": [
+      "low_back_pain",
+      "shoulder_pain",
+      "knee_pain"
+    ],
+    "evidence": []
   },
-  sources: [
+  "sources": [
     {
-      label: 'Dubois & Esculier 2020 — PEACE & LOVE (BJSM, DOI đã kiểm chứng 10.1136/bjsports-2019-101253)',
-      url: 'https://doi.org/10.1136/bjsports-2019-101253',
-      license: 'cite-only',
+      "label": "Dubois & Esculier — PEACE & LOVE cho chấn thương mô mềm (bài bình luận)",
+      "url": "https://doi.org/10.1136/bjsports-2019-101253",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: "ACSM's Guidelines for Exercise Testing and Prescription — return to activity",
-      url: 'https://www.acsm.org/education-resources/books-and-multimedia-resources',
-      license: 'cite-only',
+      "label": "JOSPT 2021 — Hướng dẫn phục hồi bong gân ngoài cổ chân",
+      "url": "https://doi.org/10.2519/jospt.2021.0302",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
+    {
+      "label": "Smith và cộng sự — Đồng thuận PAASS về trở lại thể thao",
+      "url": "https://doi.org/10.1136/bjsports-2021-104087",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "Aspetar — Hướng dẫn phục hồi sau tái tạo dây chằng chéo trước",
+      "url": "https://doi.org/10.1136/bjsports-2022-106158",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "NHS — Huyết khối tĩnh mạch sâu",
+      "url": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    }
   ],
+  "safetyBox": "Nếu có sưng mới đáng kể, cảm giác khớp khuỵu, mất chức năng hoặc đau tăng liên tục, dừng phần tập và liên hệ chuyên viên điều trị. Sau mổ, khó thở đột ngột hoặc đau ngực cần cấp cứu. Không cho khách chạy thử để chứng minh đã đủ thời gian hồi phục."
 };

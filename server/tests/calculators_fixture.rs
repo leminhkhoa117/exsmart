@@ -1,6 +1,6 @@
 //! Golden fixture: doi chieu engine Rust voi hanh vi JS cu (shared/calculators).
 
-use pt_brain_server::calc::engine::*;
+use exsmart_server::calc::engine::*;
 use serde_json::{json, Value};
 
 fn num(v: &Value) -> f64 {

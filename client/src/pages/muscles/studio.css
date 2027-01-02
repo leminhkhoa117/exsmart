@@ -1,0 +1,94 @@
+.muscle-studio {
+  --studio-height: max(450px, calc(100dvh - 170px));
+  --studio-paper: #fbf7ec;
+  --studio-surface: #fffdf6;
+  --studio-ink: #1e1d1b;
+  --studio-muted: #605c53;
+  --studio-line: #d4cdbd;
+  --studio-active: #ffd84d;
+  --studio-accent-ink: #1e1d1b;
+  --studio-stage: #f2f3f3;
+  color: var(--studio-ink);
+}
+
+.dark .muscle-studio {
+  --studio-paper: #171410;
+  --studio-surface: #23201a;
+  --studio-ink: #f3ecdb;
+  --studio-muted: #c7bfaf;
+  --studio-line: #514b40;
+  --studio-stage: #0b1220;
+}
+
+.studio-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 12px;
+}
+.studio-header h1 {
+  margin: 0;
+  font-size: clamp(21px, 2vw, 30px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.studio-header nav {
+  display: flex;
+  padding: 3px;
+  border: 2px solid var(--studio-ink);
+  border-radius: 16px;
+  background: var(--studio-surface);
+}
+.studio-header button {
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 38px;
+  padding: 0 18px;
+  border-radius: 11px;
+}
+.studio-header button:hover {
+  background: var(--studio-paper);
+}
+.studio-header button[aria-current] {
+  background: var(--studio-active);
+  color: var(--studio-accent-ink);
+}
+.muscle-studio :focus-visible {
+  outline: 3px solid var(--studio-ink);
+  outline-offset: 2px;
+}
+.studio-chat-trigger {
+  display: none;
+  cursor: grab;
+}
+@media (min-width: 1024px) and (min-height: 600px) {
+  body:has(.atlas-embedded:not(.atlas-inspecting)) .studio-chat-trigger[aria-expanded='false'] {
+    display: flex;
+  }
+  .atlas-embedded:not(.atlas-inspecting) .atlas-tools .atlas-ask {
+    display: none;
+  }
+  .atlas-embedded:not(.atlas-inspecting) .atlas-tools > button:nth-last-child(2) {
+    margin-left: auto;
+  }
+}
+@media (max-width: 740px) {
+  .studio-header h1 {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .studio-header nav {
+    width: 100%;
+  }
+  .studio-header button {
+    flex: 1 0 auto;
+    font-size: clamp(12px, 3.4vw, 14px);
+    padding: 0 5px;
+    min-height: 42px;
+  }
+  .studio-header {
+    padding-bottom: 8px;
+  }
+}

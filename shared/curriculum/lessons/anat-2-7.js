@@ -1,196 +1,236 @@
-/**
- * Cơ đùi trước & sau: quadriceps và hamstrings.
- *
- * Nguồn: Gray432 color (public domain, ảnh quadriceps đã verify qua bài
- * Wikipedia), OpenStax A&P (cite-only).
- */
 export default {
-  slug: 'anat-2-7',
-  module: 'anat',
+  slug: "anat-2-7",
+  module: "anat",
   chapter: 2,
-  chapterTitle: 'Hệ cơ theo vùng',
+  chapterTitle: "Hệ cơ theo vùng",
   order: 7,
-  title: 'Cơ đùi trước và đùi sau: cỗ máy hai đầu của squat',
-  subtitle:
-    'Quadriceps bốn đầu với ba đầu thuần gối, hamstrings ba cơ hai khớp — hiểu "cơ hai khớp" là chìa khóa chọn bài cho đùi.',
-  minutes: 11,
+  title: "Đùi trước và đùi sau: hai khớp cùng thay đổi chiều dài cơ",
+  subtitle: "Dựa vào điểm bám và góc hông, gối để giải thích sự khác nhau giữa ngồi xổm, gập chân trên máy và hạ thân từ tư thế quỳ.",
+  minutes: 17,
   objectives: [
-    'Gọi tên 4 đầu của quadriceps và phân biệt đầu chạy qua hông (rectus femoris) với ba đầu thuần gối.',
-    'Liệt kê 3 cơ hamstring và nhóm chức năng kép: gấp gối + duỗi hông.',
-    'Giải thích vì sao RDL và leg curl huấn luyện hamstring ở hai tư thế dài/ngắn khác nhau.',
-    'Áp dụng mô hình "cơ hai khớp" để chọn và điều chỉnh bài cho đùi.',
+    "Giải thích vai trò của cơ tứ đầu đùi và ba cơ rộng trong tình huống của bài.",
+    "Dùng đúng hai thuật ngữ: cơ thẳng đùi và cơ hai khớp.",
+    "Liên hệ nhóm cơ đùi sau với đầu ngắn cơ nhị đầu đùi qua một ví dụ cụ thể.",
+    "Nêu ý nghĩa thực hành của gấp gối và co lệch tâm.",
+    "Thiết kế phép so sánh để phân biệt nhiệm vụ gấp gối và duỗi hông."
   ],
   sections: [
     {
-      heading: 'Quadriceps: bốn đầu, hai loại bám',
-      body: `Nhóm cơ đùi trước gồm **bốn đầu** hội tụ về một gân chung bám vào xương bánh chè rồi xuống **gờ chày**:
-
-- **Rectus femoris**: bắt đầu từ gai chậu trước (xương chậu) — chạy **qua cả khớp hông lẫn khớp gối**: gấp hông + duỗi gối. Vì bám qua hông, nó chỉ duỗi gối tốt khi hông đang gập (đó là lý do leg press/squat "gọi" đầu này nhiều hơn leg extension ngồi thẳng).
-- **Vastus lateralis / medialis / intermedius**: bám từ thân xương đùi, **chỉ qua khớp gối** — chuyên duỗi gối, hoạt động mọi tư thế hông.
-
-Lưu ý thực hành: quan niệm "tập VMO riêng để chữa đau gối" hiện không được ủng hộ mạnh — các vastus cùng gân chung, không thể tuyển chọn tách bạch bằng một tư thế; nhắm cả nhóm + kiểm soát bánh chè theo đường rãnh là hướng có bằng chứng.`,
-      image: 'anat-2-7-quads.png',
+      heading: "Theo gân từ đùi tới cẳng chân",
+      body: "Khách tập gập gối tốt nhưng thấy khó khi cúi nâng tạ từ bục. Đầu gần và đầu xa của các cơ dài chịu ảnh hưởng của hai khớp khác nhau.\n\nĐặt tay lên đùi trước khi ngồi và từ từ duỗi gối. Theo hướng từ cơ xuống dưới, lực đi qua gân chung tới xương bánh chè rồi qua dây chằng bánh chè tới lồi củ chày. Xương bánh chè làm thay đổi đường kéo của bộ máy duỗi, giúp lực cơ có cánh tay đòn quanh gối.\n\n**Quadriceps femoris (cơ tứ đầu đùi)**. Nhóm bốn đầu cơ phía trước đùi cùng tham gia duỗi gối. Chúng cũng có thể tạo lực khi gối gấp để điều tiết tốc độ hạ người. Đi xuống cầu thang chậm cần đùi trước chân trụ hãm gối gấp.\n\n**Vasti (ba cơ rộng)**. Cơ rộng trong, rộng ngoài và rộng giữa đều xuất phát từ xương đùi. Vì không vượt qua hông, chiều dài của chúng phụ thuộc chủ yếu vào góc gối. Khi ngồi duỗi gối, cả ba cơ rộng đều có thể tham gia nâng cẳng chân.\n\nCố xoay mũi chân để cô lập một đầu cơ có thể đổi cả hướng đùi và bàn chân. Hãy ưu tiên đường gối khách kiểm soát được.",
+      image: "anat-2-7-quads.png"
     },
     {
-      heading: 'Hamstrings: ba cơ hai khớp',
-      body: `Nhóm đùi sau gồm **ba cơ**: biceps femoris (ngoài), semitendinosus, semimembranosus (trong). Tất cả bám gốc từ **mỏm ngồi xương chậu**, chạy qua hai khớp: **gấp gối + duỗi hông**.
-
-Đặc tính "hai khớp" tạo ra hai tư thế huấn luyện khác nhau:
-
-- **Hông gập (đùi ở tư thế dài)** — RDL, deadlift: hamstring vừa duỗi hông vừa bị kéo dài → tải lớn ở **tư thế dài cơ**; đây là vị trí thường bị rách khi sprint.
-- **Gối gập (đùi ở tư thế ngắn)** — leg curl, Nordic curl: tải vào chức năng **gấp gối**.
-
-Nordic curl (đã có trong thư viện app) là bài **eccentric** — giai đoạn mà nghiên cứu cho giảm rõ rủi ro chấn thương hamstring cho người chạy nước rút; nhóm này cũng giúp gánh điều khiển tốc độ hạ người trong squat.`,
+      heading: "Đầu thứ tư đi xa hơn ở phía trên",
+      body: "Thử ngồi và gấp gối, sau đó hình dung giữ góc gối đó nhưng đưa đùi về sau so với chậu. Tư thế sau kéo dài mặt trước hông. Trong khi ba cơ rộng có hai đầu ở phía dưới hông, một đầu của nhóm đùi trước lại nối lên xương chậu. Do vậy cùng góc gối chưa chắc cho cùng trạng thái chiều dài.\n\n**Rectus femoris (cơ thẳng đùi)**. Đầu của cơ tứ đầu xuất phát ở xương chậu và đi qua phía trước hông. Nó có thể vừa gấp hông vừa duỗi gối tùy phần cơ thể được cố định. Nâng chân thẳng khi nằm cần phối hợp giữ gối duỗi và gấp hông.\n\n**Biarticular muscle (cơ hai khớp)**. Cơ có đường đi vượt qua hai khớp và có thể tạo mômen tại cả hai. Chuyển động ở hai đầu có thể cộng hoặc bù tác động lên chiều dài. Khi ngồi xuống, gấp hông làm ngắn phía trên cơ thẳng đùi còn gấp gối kéo dài phía dưới.\n\nNếu khách thấy khó giữ chân thẳng, thử đỡ chân và chỉ yêu cầu nhấc đùi để giảm bớt một nhiệm vụ."
     },
     {
-      heading: 'Sức mạnh trên tư thế dài cơ: vì sao squat đáy "nặng gấp"',
-      body: `Ở đáy squat, mọi cơ hai khớp đều ở thế khó:
-
-- Hamstrings **không thể dài thêm nữa** vì gối gập đồng thời hông gập — chúng "đứng yên" làm cố định, không hỗ trợ duỗi đáng kể.
-- Gánh duỗi hông chuyển sang **gluteus maximus** và adductor magnus (đã gặp ở bài Hông & mông).
-
-Hệ quả khi đọc kỹ thuật khách:
-
-- "Squat đáy mông yếu → lưng thấp/toại ra trước" — thường đúng hơn "quadriceps yếu".
-- Khách than "đùi sau căng khi squat sâu dù không gập gối" — bình thường: chúng đang bị kéo dài qua hông.
-- Nhảy sau chạy nước rút đau đùi sau: đó chính là lúc hamstring tối dài + co tối đại — nơi rủi ro rách cao nhất; warm-up + bài eccentric (Nordic) là phòng ngừa chuẩn.`,
+      heading: "Đùi sau có một ngoại lệ quan trọng",
+      body: "Ở phía trong, cơ bán gân và bán màng đi từ ụ ngồi xuống xương chày. Ở phía ngoài, đầu dài cơ nhị đầu đùi cũng bắt đầu ở ụ ngồi nhưng đi tới xương mác. Khi truy theo đầu ngắn, đường đi dừng trên xương đùi nên không thể tạo lực trực tiếp qua khớp hông.\n\n**Hamstrings (nhóm cơ đùi sau)**. Tên thường dùng cho cơ bán gân, bán màng và nhị đầu đùi. Các phần đi từ ụ ngồi qua gối có thể gấp gối và duỗi hông. Khi cúi từ hông với gối ít đổi góc, phần đùi sau qua hông dài ra.\n\n**Short head of biceps femoris (đầu ngắn cơ nhị đầu đùi)**. Phần cơ phía ngoài đùi sau bắt đầu trên xương đùi và chỉ vượt qua gối. Nó tham gia gấp gối nhưng không trực tiếp duỗi hông. Bài gập gối tạo nhiệm vụ trực tiếp cho đầu ngắn mà chỉ duỗi hông không tạo được.\n\nKhi thay máy gập gối nằm bằng máy ngồi, gấp hông thường tăng, làm thay đổi chiều dài ban đầu của những phần vượt qua hông."
     },
+    {
+      heading: "Ở đáy lần ngồi xổm, đầu nào đang dài ra?",
+      body: "Gấp hông làm dài nhóm đùi sau ở đầu trên, còn gấp gối làm ngắn ở đầu dưới. Mức bù trừ tùy từng người và cách ngồi. Không thể nhìn độ sâu rồi khẳng định mọi cơ đang bị kéo dài tối đa. Muốn đặt yêu cầu rõ hơn lên một đầu, hãy giới hạn chuyển động ở khớp còn lại.\n\n**Knee flexion (gấp gối)**. Chuyển động làm gót tiến về phía sau đùi khi đùi cố định. Nếu chân trụ, đùi cũng có thể là phần di chuyển so với cẳng chân. Gập chân trên máy làm góc phía sau gối nhỏ dần.\n\n**Eccentric action (co lệch tâm)**. Hoạt động cơ tạo lực trong khi đơn vị cơ và gân dài ra dưới tải ngoài. Cần biết hướng lực ngoài mới nhận ra nhóm nào đang hãm. Trong bài quỳ có người giữ cổ chân, đùi sau hãm thân đổ tới khi gối duỗi dần.\n\nTrong bài quỳ, dùng điểm đỡ tay và cung ngắn để giảm yêu cầu hãm lúc mới tập, tránh để người tập đổ tự do.\n\nNgười gập gối tốt nhưng ngại cúi nâng có thể chưa quen phối hợp chậu với thân khi chịu lực. Thử động tác nghiêng thân không tạ giúp phân biệt khó khăn trong học đường đi với khó khăn khi thêm tải. Kết quả bài gập gối không thể thay cho lần quan sát này."
+    },
+    {
+      heading: "So ba bài đùi sau bằng vị trí hai đầu cơ",
+      body: "Đầu tiên là bài gập gối khi nằm sấp. Hông gần tư thế duỗi, gối bắt đầu gần thẳng. Khi kéo gót về mông, phần cơ đi qua mặt sau gối ngắn dần ở đầu dưới. Khi trả gót ra chậm dưới sức cản, chính các cơ gấp gối có thể đang dài ra trong lúc phát lực. Giữ chậu tương đối yên giúp nhận ra hai pha.\n\nChuyển sang máy ngồi. Hông gấp nhiều hơn nên những phần cơ bắt đầu từ ụ ngồi được đặt ở độ dài lớn hơn phía trên nếu các điều kiện khác tương đương. Cùng một góc gối vì vậy có thể cho cảm giác khác. Hãy kiểm tra điểm xoay máy, vị trí đệm và khoảng di chuyển được phép trước khi so tải. Số ký trên hai máy không nhất thiết tạo cùng mômen ở gối.\n\nCuối cùng, đứng với gối hơi chùng và đưa hông về sau trong lúc giữ vật nhẹ sát đùi. Lần này, khớp thay đổi nhiều nhất là hông. Khi quay lại tư thế đứng, cần mômen duỗi hông từ cả mông và những phần đùi sau liên quan. Nếu khách muốn khỏe ở cả nhiệm vụ kéo gót và dựng người, hai kiểu bài có thể bổ sung cho nhau dù cùng được xếp vào ngày tập đùi sau."
+    },
+    {
+      heading: "Chọn độ khó khi tập hãm người từ tư thế quỳ",
+      body: "Trong bài Nordic (quỳ hạ thân về trước), cổ chân được giữ bởi thiết bị chắc chắn phù hợp. Đầu gối tì trên đệm và thân cùng đùi di chuyển như một đoạn tương đối thẳng. Khi trọng tâm đi xa khỏi đường thẳng đứng qua gối, trọng lực tạo mômen duỗi gối lớn hơn. Các cơ gấp gối phải tạo mômen ngược lại để người tập không đổ xuống đột ngột.\n\nĐiểm khó thường tăng nhanh khi thân đi xa. Nếu ở giữa đường khách phải đẩy mông ra sau, họ đã thay đổi khoảng cách từ trọng tâm tới trục gối. Đây có thể là cách tự làm bài dễ hơn chứ chưa chứng minh nhóm đùi sau mất hoạt động. Đặt một bề mặt đỡ cao trước người, cho phép dùng tay và giới hạn cung hạ là những cách điều chỉnh nhiệm vụ.\n\nChỉ chọn biến thể quỳ khi đầu gối chịu tì thoải mái, điểm giữ cổ chân đáng tin cậy và khách có khả năng chống tay an toàn. Nếu thiếu các điều kiện này, bài gập gối với sức cản điều chỉnh được vẫn cho phép tập pha trả chậm. Không cần dùng một bài khó làm phép thử bắt buộc cho mọi người chơi thể thao. Hỏi xem nhiệm vụ họ muốn cải thiện đòi hỏi hãm gối ở đoạn nào và tốc độ nào."
+    }
   ],
-  applyBox: `**Gian tập thực hành — phân bổ 1 buổi đùi cân bằng:**
-1. Squat hoặc leg press 4 set (compound): toàn nhóm quad + mông cùng làm việc.
-2. Leg extension 2–3 set cuối: cô lập duỗi gối mọi tư thế hông.
-3. RDL 3 set: hamstring ở tư thế dài — kiểm soát pha hạ 3 giây.
-4. Leg curl hoặc Nordic curl 2–3 set: gấp gối + eccentric bảo vệ sprint.
-5. Ghi chú: khách chạy bộ/chơi bóng → Nordic 1–2 set mỗi tuần quanh năm, không đợi tới mùa.`,
+  applyBox: "**Phân biệt nhiệm vụ gấp gối và duỗi hông**\n\n1. **Chuẩn bị lượt thử.** Giữ chậu tựa khi tập gập gối rồi dùng tay vịn ở lượt nghiêng thân. Ghi hai góc thay đổi nhiều nhất và mời khách chỉ vào đầu trên hoặc dưới của đùi sau. Không dùng vị trí cảm nhận để kết luận chính xác cơ nào đang chịu nhiều lực nhất.\n2. **Quan sát.** So sánh gập gối không tải với gập từ hông có điểm tựa. Câu hỏi cần trả lời là: góc hông hoặc góc gối thay đổi nhiều hơn ở mỗi lượt? Cho khách nghỉ giữa hai lượt. Nếu phải thay cả tải lẫn tư thế để thực hiện thoải mái, ghi rõ hai thay đổi để tránh quy kết kết quả cho riêng một yếu tố.\n3. **Trao đổi với khách.** “Em thử giữ gối hơi chùng rồi đưa hông về sau.” Hỏi khách điều gì dễ hơn, điều gì khó hơn. Dùng một câu mô tả kết quả có kèm điều kiện để người hướng dẫn khác tái hiện được lượt thử ở buổi sau.",
   terms: [
     {
-      en: 'Rectus femoris',
-      vi: 'Cơ thẳng đùi',
-      def: 'Đầu quad bám qua hông: gấp hông + duỗi gối; hoạt động mạnh khi hông gập (leg press/squat).',
+      en: "Quadriceps femoris",
+      vi: "Cơ tứ đầu đùi",
+      def: "Nhóm bốn đầu cơ phía trước đùi cùng tham gia duỗi gối. Chúng cũng có thể tạo lực khi gối gấp để điều tiết tốc độ hạ người.",
+      example: "Đi xuống cầu thang chậm cần đùi trước chân trụ hãm gối gấp.",
+      aliases: [
+        "cơ tứ đầu đùi"
+      ]
     },
     {
-      en: 'Vastus lateralis / medialis / intermedius',
-      vi: 'Cơ rộng ngoài / trong / giữa',
-      def: 'Ba đầu vastus bám từ xương đùi, chỉ qua khớp gối — chuyên duỗi gối mọi tư thế.',
+      en: "Vasti",
+      vi: "Ba cơ rộng",
+      def: "Cơ rộng trong, rộng ngoài và rộng giữa đều xuất phát từ xương đùi. Vì không vượt qua hông, chiều dài của chúng phụ thuộc chủ yếu vào góc gối.",
+      example: "Khi ngồi duỗi gối, cả ba cơ rộng đều có thể tham gia nâng cẳng chân.",
+      aliases: [
+        "ba cơ rộng"
+      ]
     },
     {
-      en: 'Hamstrings (3 cơ)',
-      vi: 'Nhóm đùi sau',
-      def: 'Biceps femoris + semitendinosus + semimembranosus: gấp gối và duỗi hông, bám từ mỏm ngồi.',
+      en: "Rectus femoris",
+      vi: "Cơ thẳng đùi",
+      def: "Đầu của cơ tứ đầu xuất phát ở xương chậu và đi qua phía trước hông. Nó có thể vừa gấp hông vừa duỗi gối tùy phần cơ thể được cố định.",
+      example: "Nâng chân thẳng khi nằm cần phối hợp giữ gối duỗi và gấp hông.",
+      aliases: [
+        "cơ thẳng đùi"
+      ]
     },
     {
-      en: 'Two-joint muscle',
-      vi: 'Cơ hai khớp',
-      def: 'Cơ chạy qua hai khớp: chức năng và độ dài thay đổi theo tư thế — quyết định chọn bài (RDL vs leg curl).',
+      en: "Biarticular muscle",
+      vi: "Cơ hai khớp",
+      def: "Cơ có đường đi vượt qua hai khớp và có thể tạo mômen tại cả hai. Chuyển động ở hai đầu có thể cộng hoặc bù tác động lên chiều dài.",
+      example: "Khi ngồi xuống, gấp hông làm ngắn phía trên cơ thẳng đùi còn gấp gối kéo dài phía dưới.",
+      aliases: [
+        "cơ hai khớp"
+      ]
     },
     {
-      en: 'Nordic curl (eccentric)',
-      vi: 'Nordic curl pha hạ',
-      def: 'Bài eccentric hamstring điển hình — công cụ giảm rủi ro chấn thương sprint có bằng chứng.',
+      en: "Hamstrings",
+      vi: "Nhóm cơ đùi sau",
+      def: "Tên thường dùng cho cơ bán gân, bán màng và nhị đầu đùi. Các phần đi từ ụ ngồi qua gối có thể gấp gối và duỗi hông.",
+      example: "Khi cúi từ hông với gối ít đổi góc, phần đùi sau qua hông dài ra.",
+      aliases: [
+        "nhóm cơ đùi sau"
+      ]
     },
+    {
+      en: "Short head of biceps femoris",
+      vi: "Đầu ngắn cơ nhị đầu đùi",
+      def: "Phần cơ phía ngoài đùi sau bắt đầu trên xương đùi và chỉ vượt qua gối. Nó tham gia gấp gối nhưng không trực tiếp duỗi hông.",
+      example: "Bài gập gối tạo nhiệm vụ trực tiếp cho đầu ngắn mà chỉ duỗi hông không tạo được.",
+      aliases: [
+        "đầu ngắn cơ nhị đầu đùi"
+      ]
+    },
+    {
+      en: "Knee flexion",
+      vi: "Gấp gối",
+      def: "Chuyển động làm gót tiến về phía sau đùi khi đùi cố định. Nếu chân trụ, đùi cũng có thể là phần di chuyển so với cẳng chân.",
+      example: "Gập chân trên máy làm góc phía sau gối nhỏ dần.",
+      aliases: [
+        "gấp gối"
+      ]
+    },
+    {
+      en: "Eccentric action",
+      vi: "Co lệch tâm",
+      def: "Hoạt động cơ tạo lực trong khi đơn vị cơ và gân dài ra dưới tải ngoài. Cần biết hướng lực ngoài mới nhận ra nhóm nào đang hãm.",
+      example: "Trong bài quỳ có người giữ cổ chân, đùi sau hãm thân đổ tới khi gối duỗi dần.",
+      aliases: [
+        "co lệch tâm"
+      ]
+    }
   ],
   images: [
     {
-      file: 'anat-2-7-quads.png',
-      caption: 'Nhóm cơ đùi trước — quadriceps (bản khắc Gray\u2019s Anatomy, Plate 432, bản tô màu).',
+      file: "anat-2-7-quads.png",
+      caption: "Nhóm cơ đùi trước — quadriceps (bản khắc Gray’s Anatomy, Plate 432, bản tô màu).",
       source: "Gray's Anatomy (H.V. Carter) / Wikimedia Commons",
-      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gray432_color.png',
-      license: 'Public domain',
-    },
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Gray432_color.png",
+      license: "Public domain"
+    }
   ],
   quiz: [
     {
-      q: 'Đầu quadriceps nào hoạt động mạnh hơn khi hông đang gập (leg press, squat)?',
+      q: "Đầu nào của nhóm đùi sau không trực tiếp duỗi hông?",
       choices: [
-        'Vastus medialis',
-        'Rectus femoris — vì bám qua khớp hông',
-        'Vastus intermedius',
-        'Không đầu nào khác biệt',
+        "Đầu dài nhị đầu đùi",
+        "Đầu ngắn nhị đầu đùi",
+        "Cơ bán gân",
+        "Cơ bán màng"
       ],
       answer: 1,
-      explain:
-        'Rectus femoris là đầu duy nhất bám từ xương chậu: gập hông càng nhiều, nó càng vào "đúng hướng sợi" để duỗi gối.',
+      explain: "Đầu ngắn bắt đầu trên xương đùi nên không qua khớp hông. Ba phần còn lại xuất phát ở ụ ngồi và có thể duỗi hông."
     },
     {
-      q: 'RDL và leg curl cùng nhắm hamstrings nhưng khác nhau ở đâu?',
+      q: "“Cơ có đường đi vượt qua hai khớp và có thể tạo mômen tại cả hai.” Mô tả này ứng với thuật ngữ nào?",
       choices: [
-        'Hoàn toàn giống nhau',
-        'RDL tải vào tư thế dài cơ (duỗi hông + kéo dài), leg curl tải vào chức năng gấp gối với cơ ngắn hơn',
-        'RDL là bài gấp gối, leg curl là bài duỗi hông',
-        'Leg curl không tác động tới hamstrings',
+        "Nhóm cơ đùi sau",
+        "Đầu ngắn cơ nhị đầu đùi",
+        "Cơ hai khớp",
+        "Cơ tứ đầu đùi"
       ],
-      answer: 1,
-      explain:
-        'Cơ hai khớp cần được huấn luyện ở nhiều tư thế dài/ngắn — RDL cho đường dài (nơi rách sprint), leg curl cho gấp gối.',
+      answer: 2,
+      explain: "Chuyển động ở hai đầu có thể cộng hoặc bù tác động lên chiều dài. Khi ngồi xuống, gấp hông làm ngắn phía trên cơ thẳng đùi còn gấp gối kéo dài phía dưới."
     },
     {
-      q: 'Vì sao hamstring ít hỗ trợ duỗi hông ở đáy squat sâu?',
+      q: "Khách tập gập gối tốt nhưng thấy khó khi cúi nâng tạ từ bục. Để phân biệt nhiệm vụ gấp gối và duỗi hông, bạn nên thử cách nào trước?",
+      answer: 0,
       choices: [
-        'Chúng không bám vào hông',
-        'Gối gập + hông gập khiến chúng đã tối dài — "đứng yên" làm cố định, không còn biên độ co thêm',
-        'Chúng chỉ hoạt động khi đứng một chân',
-        'Squat không cần duỗi hông',
+        "So sánh gập gối không tải với gập từ hông có điểm tựa",
+        "Mặc định rằng hai bài dùng đùi sau có thể thay thế hoàn toàn cho nhau",
+        "Đổi đồng thời nhiều yếu tố rồi quy kết cho cơ tứ đầu đùi",
+        "Chỉ giữ kết quả tốt nhất, bỏ qua chênh lệch giữa các lượt"
       ],
-      answer: 1,
-      explain:
-        'Ở đáy squat, hamstrings ngắn hóa vì hai đầu bám lại gần nhau; gánh duỗi hông chuyển sang mông và adductor magnus — lý do "đáy squat là bài mông".',
+      explain: "Theo dõi xem góc hông hoặc góc gối thay đổi nhiều hơn ở mỗi lượt. Đầu gần và đầu xa của các cơ dài chịu ảnh hưởng của hai khớp khác nhau."
     },
     {
-      q: 'Khách chạy nước rút muốn giảm rủi ro rách đùi sau. Bài nào là tiêu chuẩn phòng ngừa?',
+      q: "Trong sổ tay, mục nào nên có lời giải thích “Tên thường dùng cho cơ bán gân, bán màng và nhị đầu đùi”?",
       choices: [
-        'Leg extension nặng',
-        'Nordic curl (eccentric hamstring) đều đặn quanh năm',
-        'Sit-up mỗi ngày',
-        'Chỉ giãn tĩnh trước buổi',
+        "Đầu ngắn cơ nhị đầu đùi",
+        "Gấp gối",
+        "Ba cơ rộng",
+        "Nhóm cơ đùi sau"
       ],
-      answer: 1,
-      explain:
-        'Eccentric hamstring training (Nordic) là một trong số ít can thiệp có bằng chứng mạnh giảm tỉ lệ chấn thương sprint.',
+      answer: 3,
+      explain: "Các phần đi từ ụ ngồi qua gối có thể gấp gối và duỗi hông. Khi cúi từ hông với gối ít đổi góc, phần đùi sau qua hông dài ra."
     },
     {
-      q: 'Quan niệm "tập VMO riêng để chữa đau quanh xương bánh chè" hiện được đánh giá thế nào?',
+      q: "Khi ngồi xuống, tác động của gấp hông và gấp gối lên cơ thẳng đùi ra sao?",
       choices: [
-        'Được ủng hộ tuyệt đối',
-        'Các vastus dùng chung gân, khó tuyển chọn tách bạch — hướng có bằng chứng là tập cả nhóm + kiểm soát đường rãnh bánh chè',
-        'VMO không tồn tại',
-        'Chỉ chữa được bằng phẫu thuật',
+        "Dài ở cả hai đầu",
+        "Ngắn ở cả hai đầu",
+        "Không có thay đổi nào ở hai đầu",
+        "Ngắn phía hông, dài phía gối"
       ],
-      answer: 1,
-      explain:
-        'Không có tư thế nào "đóng" hoàn toàn các đầu vastus khác; cải thiện lực toàn nhóm và giảm tải đột ngột là hướng thực tế.',
-    },
+      answer: 3,
+      explain: "Cơ thẳng đùi gấp hông nhưng duỗi gối. Hai chuyển động khi ngồi xuống có tác động đối chiều, nên độ sâu không cho biết cơ đã dài tối đa."
+    }
   ],
   related: {
     muscles: [
-      'quadriceps',
-      'biceps-femoris',
-      'semimembranosus',
-      'semitendinosus',
-      'gluteus-maximus',
-      'adductor-magnus',
+      "quadriceps",
+      "biceps-femoris",
+      "semimembranosus",
+      "semitendinosus",
+      "gluteus-maximus",
+      "adductor-magnus"
     ],
     exercises: [
-      'barbell-back-squat',
-      'leg-press',
-      'leg-extension',
-      'leg-curl',
-      'nordic-curl',
-      'romanian-deadlift',
+      "barbell-back-squat",
+      "leg-press",
+      "leg-extension",
+      "leg-curl",
+      "nordic-curl",
+      "romanian-deadlift"
     ],
     calculators: [],
-    conditions: ['knee_pain'],
-    evidence: [],
+    conditions: [
+      "knee_pain"
+    ],
+    evidence: []
   },
   sources: [
     {
-      label: "Gray's Anatomy of the Human Body (Plate 432 — quadriceps, đã verify qua bài Wikipedia 'Quadriceps')",
-      url: 'https://commons.wikimedia.org/wiki/File:Gray432_color.png',
-      license: 'Public domain',
+      label: "NHS · Sprains and strains",
+      url: "https://www.nhs.uk/conditions/sprains-and-strains/",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
     {
-      label: 'OpenStax Anatomy & Physiology — Muscles of the hip and thigh',
-      url: 'https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-hip-and-thigh',
-      license: 'CC BY-NC-SA 4.0 (cite-only)',
+      label: "OpenStax · Anatomy and Physiology 2e — 11.6 · appendicular muscles of the pelvic girdle and lower limbs",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
     },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 9.5 · types of body movements",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 9.6 · anatomy of selected synovial joints",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    },
+    {
+      label: "OpenStax · Anatomy and Physiology 2e — 11.1 · interactions of skeletal muscles their fascicle arrangement and their lever systems",
+      url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems",
+      license: "Trích dẫn tham khảo — không sao chép nội dung"
+    }
   ],
+  safetyBox: "Sau một sự cố, hãy dừng bài nếu khách đau tăng, sưng nhiều hoặc khó sử dụng chi. Nếu khớp biến dạng, đầu chi lạnh, đổi màu hay mất cảm giác, cần chăm sóc cấp cứu. Đỡ chi ở tư thế dễ chịu, không tự nắn chỉnh hoặc cho khách nâng lại để tìm góc gây đau."
 };

@@ -40,7 +40,7 @@ pub async fn export_markdown_handler(
             ),
             (
                 header::CONTENT_DISPOSITION,
-                attachment_header(&format!("pt-brain-{slug}.md")),
+                attachment_header(&format!("exsmart-{slug}.md")),
             ),
         ],
         markdown,
@@ -67,7 +67,7 @@ pub async fn export_pdf_handler(
             ),
             (
                 header::CONTENT_DISPOSITION,
-                attachment_header(&format!("pt-brain-{slug}.pdf")),
+                attachment_header(&format!("exsmart-{slug}.pdf")),
             ),
         ],
         Bytes::from(pdf),
@@ -137,7 +137,7 @@ pub async fn export_translation_handler(
             ),
             (
                 header::CONTENT_DISPOSITION,
-                attachment_header(&format!("pt-brain-{slug}-vi.txt")),
+                attachment_header(&format!("exsmart-{slug}-vi.txt")),
             ),
         ],
         body,
@@ -181,7 +181,7 @@ pub async fn citation_handler(
             ),
             (
                 header::CONTENT_DISPOSITION,
-                attachment_header(&format!("pt-brain-{slug}.{ext}")),
+                attachment_header(&format!("exsmart-{slug}.{ext}")),
             ),
         ],
         text,

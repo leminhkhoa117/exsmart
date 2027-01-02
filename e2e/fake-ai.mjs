@@ -40,7 +40,7 @@ const facts = {
 
 const writer = {
   metadata: { title: 'Bài báo giả lập E2E', authors: ['Nguyễn A'], year: 2024, journal: 'Tạp chí Thể thao', volume: '1', issue: '2', pages: '10-20', doi: '10.1000/e2e.1' },
-  tldr: 'Tăng tải dần giúp tăng 12% sức mạnh sau tám tuần tập luyện đều đặn.',
+  tldr: 'Đây là thử nghiệm ngẫu nhiên có đối chứng trên 24 người tập lâu năm, đánh giá liệu tăng tải dần mỗi tuần có hiệu quả hơn giữ nguyên tải hay không. Sau tám tuần, nhóm tăng tải dần tăng 12% sức mạnh so với nhóm đối chứng. Kết quả này có ý nghĩa thống kê với p = 0.03, nhưng cỡ mẫu còn nhỏ nên độ chắc chắn ở mức vừa phải. Giới hạn chính là thời gian theo dõi ngắn và mẫu chưa đủ lớn để khẳng định chắc chắn. Trong thực hành, có thể áp dụng tăng tải dần mỗi tuần cho người tập lâu năm và theo dõi kỹ thuật.',
   researchQuestion: 'Tăng tải dần có hiệu quả hơn giữ nguyên tải không?',
   studyType: 'Thử nghiệm ngẫu nhiên có đối chứng',
   evidenceLevel: { level: 2, explanation: 'RCT' },

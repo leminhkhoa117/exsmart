@@ -1,201 +1,238 @@
-/**
- * Ca 10: nữ 24 tuổi sau ACL reconstruct 9 tháng, muốn quay lại bóng chuyền.
- *
- * Nguồn: ACSM Guidelines (cite-only), bài Tendinopathy & Tiến trình phục hồi
- * của app, NSCA Essentials (cite-only).
- */
 export default {
-  slug: 'case-2-10',
-  module: 'case',
-  chapter: 2,
-  chapterTitle: 'Ca cụ thể',
-  order: 10,
-  title: 'Ca 10 — Nữ 24 tuổi sau ACL reconstruct: đường 9 tháng quay lại sân',
-  subtitle:
-    'Từ "chạy được" tới "tiếp đất xoay người không sợ" — tiêu chí return-to-sport thật sự, không phải "hết đau là vào".',
-  minutes: 13,
-  objectives: [
-    'Hiểu tiến trình 4 pha ACL rehab từ tháng 0–9 theo bằng chứng hiện đại.',
-    'Đánh giá readiness bằng test đo được (hop test, quad strength symmetry).',
-    'Thiết kế block power/agility cuối cùng trước khi trả khách về môn.',
-    'Giải thích vì sao 30% tái chấn thương ACL: quay SỚM hơn là quay THIẾU chuẩn bị.',
+  "slug": "case-2-10",
+  "module": "case",
+  "chapter": 2,
+  "chapterTitle": "Ca cụ thể",
+  "order": 10,
+  "title": "Ca 10 — Thảo, 24 tuổi: trở lại bóng chuyền sau tái tạo dây chằng chéo trước",
+  "subtitle": "Cách đọc tỷ lệ nhảy hai chân, xem chất lượng hãm và phối hợp với đội điều trị để Thảo trở lại từng phần buổi bóng chuyền sau tái tạo dây chằng chéo trước.",
+  "minutes": 18,
+  "objectives": [
+    "Giải thích dây chằng chéo trước và mảnh ghép tự thân qua ví dụ cụ thể.",
+    "Phân biệt chỉ số đối xứng hai chân với tràn dịch khớp khi đọc tình huống.",
+    "Mô tả cách thực hiện bước “so lực và cách tiếp đất” và điều kiện cần kiểm tra trước đó.",
+    "Ghi nhận yêu cầu được duyệt, số lượt tiếp đất, sưng và tầm duỗi để đối chiếu giữa các lần gặp.",
+    "Nhận diện tình huống cần dừng và chuyển nhân viên y tế."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Hồ sơ khách',
-      body: `**Thảo, 24 tuổi, sinh viên, chơi bóng chuyền câu lạc bộ 3 buổi/tuần. 165 cm, 58 kg. ACL trái đứt hoàn toàn khi tiếp đất xoay người 10 tháng trước; mổ reconstruct (hamstring autograft) 9 tháng trước. Physio 1–2 lần/tuần đến tháng 6; hiện tự tập ở nhà. Đi bộ và đạp xe không đau; chạy thẳng 10 phút được nhưng "không dám xoay người". Độ mạnh chân trái/chân phải ước ~80% (chưa đo chính thức). Chưa nhảy, chưa sprint, chưa tiếp đất.**
-
-**Mục tiêu khách nói:** "Em muốn chơi lại bóng chuyền mùa giải tháng 3 — cách đây 4 tháng. Mọi người bảo 'chạy được là vào được' nhưng em vẫn sợ tiếp đất."
-
-**Điểm cần nói trước:**
-1. **"Chạy được" ≠ "sẵn sàng thể thao"** — chạy thẳng chỉ là ~50% đường; tiếp đất, đổi hướng, sprint là nửa còn lại.
-2. **Tái chấn thương ACL 20–30% trong 2 năm** — quay sớm khi quad chưa đạt ≥ 90% bên lành là yếu tố rủi ro rõ nhất.
-3. **Nỗi sợ tiếp đất** là phản ứng bảo vệ bình thường — giảm dần qua graded exposure, không phải "cố vượt qua".`,
+      "heading": "Chín tháng sau mổ, vì sao chạy được vẫn chưa đủ để thi đấu?",
+      "body": "Thảo chơi bóng chuyền câu lạc bộ, đứt dây chằng chéo trước gối trái khi tiếp đất xoay người. Chín tháng trước cô được tái tạo dây chằng bằng gân cơ đùi sau của mình. Sau tháng thứ sáu cô chủ yếu tự tập. Hiện Thảo đi bộ, đạp xe và chạy thẳng khoảng mười phút không đau nhưng ngại tiếp đất khi có người chắn trước mặt. Đội sắp thiếu người ở giải địa phương. Đề nghị đầu tiên là hẹn lại nhóm phẫu thuật và phục hồi để cập nhật đánh giá trước khi thêm bật nhảy hoặc xoay đổi hướng. Lịch thi đấu không cung cấp dữ liệu về sức mạnh, phản ứng khớp hoặc sự sẵn sàng tâm lý.\n\nHỏi khi nào cô bắt đầu ngại tiếp đất: ngay cả khi không có bóng, khi phải nhìn lên hay lúc gần lưới có người khác? Câu trả lời giúp xác định điều kiện cần mô tả cho chuyên viên. Không cần tái tạo ngay một pha tranh bóng để kiểm chứng nỗi lo đó."
     },
     {
-      heading: 'Bốn pha ACL rehab — Thảo đang ở đâu',
-      body: `| Pha | Thời gian | Trọng tâm | Thảo hiện tại |
-| --- | --- | --- | --- |
-| **1. Bảo vệ + ROM** | Tháng 0–2 | full extension, giảm sưng, quad activation | ✅ Đã qua |
-| **2. Strength** | Tháng 2–5 | quad/glute/hamstring tăng dần, gait bình thường | ✅ Đã qua |
-| **3. Running** | Tháng 5–7 | chạy thẳng → chạy nhẹ về trước | ✅ Đã qua (10 phút) |
-| **4. Return to sport** | Tháng 7–12 | nhảy, sprint, đổi hướng, tiếp đất | ⬅ **ĐANG Ở ĐÂY** |
-
-Pha 4 là chỗ PT thể hiện giá trị: nó **không phải "tập thêm" mà là "test từng cửa"** trước khi trả khách về môn.
-
-**Test readiness Thảo cần đạt trước khi vào bóng chuyền đầy đủ:**
-- **Hop test symmetry ≥ 90%**: nhảy 1 chân xa (so bên trái/phải)
-- **Quad strength ≥ 90%** bên lành (leg press 1RM ước lượng)
-- **Landing quality**: tiếp đất 2 chân → 1 chân, hông không valgus, mềm
-- **Confidence**: tự đánh giá ≥ 8/10 khi nghĩ về tiếp đất xoay người`,
+      "heading": "Mảnh ghép, cơ đùi và tình huống bất ngờ",
+      "body": "Dây chằng chéo trước góp phần hạn chế xương chày trượt ra trước so với đùi và kiểm soát xoay. Sau tái tạo, mảnh ghép trải qua quá trình tích hợp và biến đổi sinh học. Cơ tứ đầu cần tạo lực để hãm lúc gối gập; nhóm cơ đùi sau và hông cùng tham gia kiểm soát. Chạy theo đường biết trước ít yêu cầu lựa chọn điểm đặt chân trong khoảnh khắc hơn lúc vừa nhìn bóng vừa tránh chân đồng đội. Khả năng chịu nhiều lần bật ở cuối buổi cũng khác một lần nhảy đẹp lúc còn khỏe. Cần xem cả phẫu thuật kèm theo, chẳng hạn khâu sụn chêm, vì điều đó có thể thay đổi giới hạn.\n\n**Dây chằng chéo trước**. Dây chằng trong khớp gối thường được viết tắt là ACL, góp phần kiểm soát trượt ra trước và xoay. Phẫu thuật tái tạo không tự khôi phục toàn bộ kỹ năng thể thao. Thảo cần đánh giá khả năng hãm sau khi đã chạy thẳng được.\n\n**Mảnh ghép tự thân**. Mô được lấy từ chính người bệnh để tái tạo cấu trúc tổn thương. Vùng lấy mô cũng cần được cân nhắc khi đánh giá sức mạnh. Thảo được kiểm tra sức cơ gấp gối vì đã lấy gân đùi sau.\n\n**Chỉ số đối xứng hai chân**. Với nhiệm vụ càng xa càng tốt, có thể lấy kết quả chân mổ chia chân đối diện rồi nhân 100%. Hai chân cùng suy giảm vẫn có thể cho tỷ lệ cao. Nhảy xa 135 cm và 150 cm cho tỷ lệ 90% trong ví dụ của Thảo.\n\n**Tràn dịch khớp**. Dịch trong khớp tăng có thể gây căng, giảm vận động và ảnh hưởng hoạt động cơ. Sưng mới sau tăng yêu cầu cần được đội điều trị xem xét. Thảo báo gối căng và khó duỗi vào sáng sau buổi tập sân."
     },
     {
-      heading: 'Block pha 4: 12 tuần cho tháng 3',
-      body: `**Tuần 1–4 (nền power):**
-- Squat hộp → squat tự do 3×8 · RDL 3×10 · Bulgarian split squat nhẹ 3×8 mỗi bên
-- **Nhảy 2 chân**: hộp thấp 20–30cm, tiếp đất MỀM, 3×5 — dừng khi tiếp đất ồn/chân lệch
-- Chạy thẳng tăng dần: 4×2 phút
-
-**Tuần 5–8 (tiếp đất + đổi hướng):**
-- **Nhảy 1 chân** cùng bên, tiếp đất ổn · **Drop jump** từ hộp 30cm (bước xuống rồi nhảy lên)
-- **Sprint thẳng**: 6×30m tăng dần · **Zích zắc chậm → nhanh** 3 set
-- Hop test đo symmetry mỗi 2 tuần
-
-**Tuần 9–12 (môn cụ thể):**
-- **Tiếp đất xoay người**: nhảy 2 chân, xoay 90° → 180° tiếp đất ổn
-- Sprint + đổi hướng **có bóng** (đưa yếu tố nhận thức vào)
-- 2 buổi/tuần mô phỏng buổi tập bóng chuyền (không thi đấu)
-
-**Mỗi tuần** đo: hop symmetry + tự đánh giá nỗi sợ; nếu rơi < 85% → lùi 1 tuần.`,
+      "heading": "Đọc bảng kiểm tra thay vì tìm một điểm đỗ",
+      "body": "Giả sử trong đánh giá chuyên môn, chân trái nhảy xa 135 cm, bên phải 150 cm. Tỷ lệ 135 chia 150 bằng 0,9, tức 90%. Nếu trước chấn thương chân phải từng đạt 175 cm trong cùng điều kiện, bên so sánh cũng đã suy giảm. Hơn nữa, một người có thể đạt khoảng cách bằng cách dùng hông nhiều và giảm gập gối khi tiếp đất. Xem lực cơ đùi tuyệt đối, chất lượng tiếp đất, tầm duỗi, sưng đau, phản ứng sau buổi và mức tự tin. Hướng dẫn Aspetar ghi nhận bằng chứng cho tiêu chí chuyển giai đoạn còn hạn chế. Không tự dùng một tỷ lệ, một điểm tự tin hoặc tháng thứ chín làm giấy phép thi đấu. Bài nhảy chỉ thực hiện khi đã được phép và có giám sát phù hợp.\n\n**Ai cần xem kết quả kiểm tra?**\n\nBảng đánh giá của Thảo có thể chứa thông tin phẫu thuật, hình ảnh tiếp đất và câu trả lời về nỗi sợ. Trước khi chia sẻ với huấn luyện viên đội, cần **đồng thuận sau giải thích**. Thảo có thể cho phép gửi giới hạn số lượt và bài được làm, đồng thời giữ riêng dữ liệu sức khỏe chi tiết cho chuyên viên. Khi quay để đánh giá kỹ thuật, hỏi cả người khác trong khung hình hoặc chọn khu vực không có đồng đội. Không đăng video lên nhóm chung để mọi người bỏ phiếu xem cô đã sẵn sàng chưa.\n\nKhi **bàn giao thông tin chăm sóc**, đề nghị chuyên viên làm rõ bài kiểm tra được thực hiện sau khởi động ra sao, cách tính kết quả hai bên và pha nào còn cần luyện. Nếu có ghi lực tuyệt đối trước chấn thương bằng cùng dụng cụ, hỏi có thể sử dụng làm tham chiếu không. Viết lại cho đội dưới dạng hoạt động cụ thể: được chuyền tại chỗ, chưa tham gia tranh bóng sát lưới, hoặc các giới hạn khác đúng theo quyết định chuyên môn. Đặt ngày xem lại thay vì để một chỉ dẫn hết hạn tự động."
     },
     {
-      heading: 'Ăn + ngủ cho pha phục hồi cao cường',
-      body: `- **Protein ~1,8 g/kg** (~105 g): Thảo đang trong giai đoạn xây lại cơ + gân hamstring lấy mảnh ghép.
-- **Calo maintain nhẹ** (~1.900–2.000): pha 4 có sprint + plyometric — cần nhiên liệu, không cắt sâu.
-- **Ngủ 7–8 tiếng**: gân và dây chằng ghép cần giấc ngủ sâu để củng cố collagen (bài Sarcomere & gân).
-- **Không tập 2 ngày nặng liền** — plyometric cần 48h giữa các buổi để mô và hệ thần kinh hồi.`,
+      "heading": "Từ tập kỹ năng sang tham gia một phần buổi đội",
+      "body": "Sau khi chuyên viên xác nhận từng mức, Thảo có thể bắt đầu bằng tập đường di chuyển không bóng theo tín hiệu biết trước. Sau đó luyện tiếp đất từ mức thấp trong không gian trống, thêm bóng theo hướng dự báo rồi mới thêm tình huống cần phản ứng. Đếm cả số lượt bật khi khởi động. Ghi lúc Thảo bắt đầu né chân trái và cảm giác vào sáng hôm sau. Khi vào đội, thỏa thuận rõ được tham gia phần nào, dừng trước bài đối kháng nào, ai giám sát. Tập trọn buổi, thi đấu có giới hạn và trở lại phong độ cũ là các đích riêng. Cho phép cô từ chối bước mới mà không bị đánh giá thiếu quyết tâm. Bữa ăn và giấc ngủ đủ hỗ trợ lịch tập nhưng không xác định độ bền mảnh ghép.\n\n**Khi ký ức về lần tiếp đất cũ xuất hiện**\n\nHỏi Thảo nếu chỉ có bóng và lưới thì cô dự đoán mình sẽ tiếp đất ra sao. Sau đó hỏi điều gì thay đổi khi nhìn thấy một chân khác bên kia lưới. **Niềm tin vào khả năng thực hiện** có thể phụ thuộc vào tình huống cụ thể dù sức chân không đổi trong vài phút. Không cho đồng đội bất ngờ lao vào để kiểm tra phản ứng tâm lý. Nếu nỗi sợ kéo dài và cản trở quá trình trở lại, trao đổi với chuyên viên phục hồi về hỗ trợ tâm lý thể thao khi phù hợp.\n\nĐể **cùng ra quyết định**, xác định mục tiêu gần nhất mà Thảo muốn đạt trong phạm vi được duyệt: có mặt cùng đội, tham gia một phần kỹ thuật hay hoàn thành một buổi tập đầy đủ. Từng mục tiêu cần điều kiện theo dõi riêng. Có mặt trên sân có thể giúp cô gắn kết với đội, nhưng không thay cho đánh giá sức chịu tải. Ngược lại, đạt một bài nhảy trong phòng cũng không bắt buộc cô thi đấu ngay khi chưa sẵn sàng. Ghi lại ý kiến của chính Thảo bên cạnh kết quả kiểm tra thể lực."
     },
+    {
+      "heading": "Thử đổi một chi tiết trong tình huống",
+      "body": "Trong buổi được phép tham gia một phần, huấn luyện viên đội đề nghị Thảo đứng chuyền bóng, không bật. Khi bóng bay lệch, cô phản xạ chạy cắt ngang và nhảy cứu bóng. Tên bài trên lịch không còn mô tả đúng yêu cầu thực. Hãy thống nhất vùng bóng được nhận, ai nhặt bóng ngoài vùng và tín hiệu dừng với cả đội.\n\nNếu Thảo thấy khó từ chối khi đồng đội thúc giục, tập trước câu trả lời: “Hôm nay mình chỉ nhận bóng trong khu vực này theo hướng dẫn phục hồi”. Ranh giới rõ ràng vừa giúp cô tham gia vừa tránh tự thêm thử thách mà nhóm điều trị chưa đánh giá.\n\n**Kiểm tra cách diễn giải.** Với ghi nhận “chạy thẳng được mười phút”, bạn có thể nói gì khi khách hỏi về ý nghĩa của kết quả? Đổi hướng bất ngờ và hãm lặp lại còn cần đánh giá. Nếu ghi thêm vào hồ sơ, hãy tách dữ kiện quan sát được khỏi lời giải thích còn cần kiểm tra.",
+      "image": "case-2-10-quyet-dinh.svg"
+    }
   ],
-  applyBox: `**Checklist chuyển thể cho ca "Thảo" của bạn:**
-1. Đo baseline TRƯỚC block pha 4: hop test symmetry + quad symmetry + tự đánh giá nỗi sợ — không đo thì không biết ready.
-2. Block power đặt ĐẦU buổi khi hệ thần kinh tươi (bài Phòng chấn thương).
-3. Mỗi test là một "cửa": không đạt → lùi 1 tuần, không "gắng qua cửa".
-4. Tuần cuối: mô phỏng buổi tập bóng chuyền thật (không thi đấu) — khách tự đánh giá sau.
-5. Trả khách về môn khi cả 4 test đạt + khách nói "em thấy sẵn sàng" — không chỉ vì "hết 9 tháng rồi".`,
-  safetyBox:
-    'ACL rehab cần phối hợp physio/bác sĩ thể thao xuyên suốt — PT không tự quyết "được vào môn". Sưng khớp tăng, cảm giác "kẹt" khớp, hoặc instability khi xoay người → dừng tăng tải và quay physio. Graft hamstring mất 9–12 tháng để chín.',
-  terms: [
+  "applyBox": "**Bài thực hành.** Cùng Thảo xem lịch đội và đánh dấu phần được nhóm điều trị duyệt. Ghi người phụ trách bóng ngoài khu vực cho phép và cách kết thúc lượt khi không còn kiểm soát tốt.\n\n**Trình tự của ca minh họa**\n1. Hẹn đánh giá sau mổ.\n2. So lực và cách tiếp đất.\n3. Tập phần đã được duyệt.\n4. Xem phản ứng hôm sau.\n\n**Gợi ý trao đổi**\n> “135 chia 150 cho tỷ lệ 90%, nhưng trước đây bên so sánh từng đạt 175 cm. Mình sẽ hỏi chuyên viên về sức mạnh từng bên và chất lượng tiếp đất trước khi bàn thi đấu.”\n\n**Phiếu theo dõi.** Ghi ba mục: yêu cầu được duyệt; số lượt tiếp đất; sưng và tầm duỗi. Đưa phiếu cho Thảo xem trước khi chia sẻ với đội. Chỉ thêm tình huống bóng khó đoán khi người phụ trách phục hồi đã đồng ý và xác định cách giám sát.",
+  "safetyBox": "Gối sưng mới, mất duỗi, khuỵu, khóa khớp hoặc đau tăng rõ cần ngừng phần tập và liên hệ nhóm điều trị. Sốt kèm khớp nóng đỏ hay bắp chân sưng đau một bên cần khám khẩn; khó thở đột ngột hoặc đau ngực cần cấp cứu. Không tự làm nghiệm pháp kéo kiểm tra mảnh ghép hoặc ký cho thi đấu.",
+  "terms": [
     {
-      en: 'Hop test symmetry',
-      vi: 'Test nhảy so đôi xứng',
-      def: 'Nhảy xa 1 chân so trái/phải — ≥ 90% là cửa mở cho return to sport; đo mỗi 2 tuần.',
+      "en": "Anterior cruciate ligament",
+      "vi": "Dây chằng chéo trước",
+      "def": "Dây chằng trong khớp gối thường được viết tắt là ACL, góp phần kiểm soát trượt ra trước và xoay. Phẫu thuật tái tạo không tự khôi phục toàn bộ kỹ năng thể thao.",
+      "example": "Thảo cần đánh giá khả năng hãm sau khi đã chạy thẳng được.",
+      "aliases": [
+        "dây chằng chéo trước",
+        "ACL"
+      ]
     },
     {
-      en: 'Landing quality',
-      vi: 'Chất lượng tiếp đất',
-      def: 'Tiếp đất mềm, hông không valgus, chân không lệch — thước quan trọng hơn khoảng cách nhảy.',
+      "en": "Autograft",
+      "vi": "Mảnh ghép tự thân",
+      "def": "Mô được lấy từ chính người bệnh để tái tạo cấu trúc tổn thương. Vùng lấy mô cũng cần được cân nhắc khi đánh giá sức mạnh.",
+      "example": "Thảo được kiểm tra sức cơ gấp gối vì đã lấy gân đùi sau.",
+      "aliases": [
+        "mảnh ghép tự thân"
+      ]
     },
     {
-      en: 'Graded exposure (landing fear)',
-      vi: 'Tiếp xúc tăng dần (sợ tiếp đất)',
-      def: 'Nhảy thấp → cao → xoay người → có bóng: giảm nỗi sợ theo bậc, không "cố vượt qua".',
+      "en": "Limb symmetry index",
+      "vi": "Chỉ số đối xứng hai chân",
+      "def": "Với nhiệm vụ càng xa càng tốt, có thể lấy kết quả chân mổ chia chân đối diện rồi nhân 100%. Hai chân cùng suy giảm vẫn có thể cho tỷ lệ cao.",
+      "example": "Nhảy xa 135 cm và 150 cm cho tỷ lệ 90% trong ví dụ của Thảo.",
+      "aliases": [
+        "chỉ số đối xứng hai chân"
+      ]
     },
     {
-      en: 'Drop jump',
-      vi: 'Nhảy từ trên xuống',
-      def: 'Bước xuống hộp 30cm rồi bật lên — bài đo cơ chế hấp thu lực + phát lực nhanh.',
+      "en": "Joint effusion",
+      "vi": "Tràn dịch khớp",
+      "def": "Dịch trong khớp tăng có thể gây căng, giảm vận động và ảnh hưởng hoạt động cơ. Sưng mới sau tăng yêu cầu cần được đội điều trị xem xét.",
+      "example": "Thảo báo gối căng và khó duỗi vào sáng sau buổi tập sân.",
+      "aliases": [
+        "tràn dịch khớp"
+      ]
     },
     {
-      en: 'Graft maturation',
-      vi: 'Chín ghép (ACL)',
-      def: 'Graft hamstring mất 9–12 tháng để đạt độ mạnh kết cấu — quay MỚI 9 tháng là đúng khung.',
+      "en": "Informed consent",
+      "vi": "Đồng thuận sau giải thích",
+      "def": "Khách hiểu nội dung, mục đích và lựa chọn trước khi tự nguyện đồng ý. Đồng ý tập không đồng nghĩa đồng ý chia sẻ phim hay video.",
+      "example": "Khách cho phép gửi tóm tắt buổi tập nhưng không muốn chuyển hình ảnh.",
+      "aliases": [
+        "đồng thuận sau giải thích"
+      ]
     },
+    {
+      "en": "Clinical handover",
+      "vi": "Bàn giao thông tin chăm sóc",
+      "def": "Chuyển thông tin cần thiết giữa những người cùng hỗ trợ một khách để phối hợp an toàn. Cần nêu diễn biến, giới hạn và câu hỏi còn mở.",
+      "example": "Chuyên viên nhận được mô tả nhiệm vụ gây khó và thời điểm triệu chứng thay đổi.",
+      "aliases": [
+        "bàn giao thông tin chăm sóc"
+      ]
+    },
+    {
+      "en": "Self-efficacy",
+      "vi": "Niềm tin vào khả năng thực hiện",
+      "def": "Mức tin tưởng mình có thể làm được một nhiệm vụ cụ thể trong hoàn cảnh xác định. Cảm giác này có thể khác đáng kể giữa lúc có người hỗ trợ và khi tự tập.",
+      "example": "Khách tự tin làm bài cùng bạn nhưng chưa dám chỉnh thiết bị một mình.",
+      "aliases": [
+        "niềm tin vào khả năng thực hiện"
+      ]
+    },
+    {
+      "en": "Shared decision making",
+      "vi": "Cùng ra quyết định",
+      "def": "Khách và người hỗ trợ cân nhắc lợi ích, rủi ro cùng sở thích để chọn phương án trong giới hạn chuyên môn. Khách có thể từ chối thử mức mới.",
+      "example": "Khách chọn lặp bài quen thay vì tăng độ khó trong ngày thiếu ngủ.",
+      "aliases": [
+        "cùng ra quyết định"
+      ]
+    },
+    {
+      "en": "Return to performance",
+      "vi": "Trở lại phong độ thi đấu",
+      "def": "Vận động viên trở lại mức thực hiện chuyên môn mong đợi trong môn của mình. Mốc này có thể tới muộn hơn ngày đầu được phép tham gia cùng đội.",
+      "example": "Thảo đã tập cùng đội nhưng chưa duy trì được chất lượng bật ở cuối trận.",
+      "aliases": [
+        "trở lại phong độ"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Vì sao "chạy được" CHƯA có nghĩa "sẵn sàng bóng chuyền"?',
-      choices: [
-        'Vì chạy là đủ rồi',
-        'Chạy thẳng chỉ là ~50% — tiếp đất, xoay người, sprint, đổi hướng là nửa còn lại với tải hệ thần kinh hoàn toàn khác',
-        'Vì bóng chuyền nhẹ',
-        'Vì bác sĩ nói vậy',
-      ],
-      answer: 1,
-      explain:
-        'Chạy thẳng: một hướng, không xoay, tiếp đất mềm. Bóng chuyền: tiếp đất xoay người 180°, sprint, đổi hướng tức thì — pha 4 là chỗ này.',
-    },
-    {
-      q: 'Test "cửa" quan trọng nhất trước khi trả Thảo về môn?',
-      choices: [
-        'Cân nặng',
-        'Hop test symmetry ≥ 90% + quad ≥ 90% + tiếp đất chất lượng + tự tin ≥ 8/10',
-        'Chạy được 30 phút',
-        'Không đau lúc ngồi',
-      ],
-      answer: 1,
-      explain:
-        'Bốn test tạo "cửa return-to-sport" — mỗi cái đo một mặt: lực, đối xứng, kỹ thuật, tâm lý. Thiếu một cái là rủi ro tái chấn thương.',
-    },
-    {
-      q: 'Vì sao 20–30% ACL TÁI chấn thương trong 2 năm đầu?',
-      choices: [
-        'Vì graft hỏng luôn',
-        'Quay MỚI khi quad chưa đạt ≥ 90% bên lành + chưa qua bài tiếp đất/xoay người — rủi ro rõ nhất',
-        'Vì khách lười',
-        'Vì thời tiết',
-      ],
-      answer: 1,
-      explain:
-        'Tái chấn thương ACL là bài học lớn nhất của sports rehab: tiêu chí THẬT (hop symmetry, quad ≥ 90%, landing quality) quyết định, không phải "hết tháng thứ 9".',
-    },
-    {
-      q: 'Nỗi sợ tiếp đất của Thảo xử lý thế nào?',
-      choices: [
-        '"Cố lên, không có gì đâu"',
-        'Graded exposure: nhảy thấp → cao → xoay người → có bóng — mỗi bậc an toàn giảm nỗi sợ tự nhiên',
-        'Bỏ nhảy hoàn toàn',
-        'Thuốc giảm đau trước khi nhảy',
-      ],
-      answer: 1,
-      explain:
-        'Sợ là phản ứng bảo vệ bình thường sau chấn thương — trải nghiệm TĂNG DẦN THÀNH CÔNG là "liều" duy nhất hạ nó, không phải lời động viên.',
-    },
-    {
-      q: 'Vì sao ghép ACL hamstring cần 9–12 tháng để "chín"?',
-      choices: [
-        'Vì hamstring yếu',
-        'Graft mất thời gian củng cố collagen + tái tạo mạch để đạt độ mạnh kết cấu — quay đúng khung, không sớm hơn',
-        'Vì khớp khô',
-        'Vì metformin',
-      ],
-      answer: 1,
-      explain:
-        'Graft "sống" khi mạch nuôi và collagen sắp xếp lại — quá trình sinh học không rút ngắn được bằng ý chí; chỉ rút bằng tải đúng liều.',
-    },
+      "file": "case-2-10-quyet-dinh.svg",
+      "caption": "Đọc từ trên xuống: hẹn đánh giá sau mổ → so lực và cách tiếp đất → tập phần đã được duyệt → xem phản ứng hôm sau. Cột phải là ba mục cần đối chiếu.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: ['quadriceps', 'biceps-femoris', 'gluteus-maximus', 'gluteus-medius', 'gastrocnemius'],
-    exercises: ['barbell-back-squat', 'romanian-deadlift', 'bulgarian-split-squat', 'hip-thrust', 'nordic-curl'],
-    calculators: ['one-rm', 'hr-zones'],
-    conditions: ['knee_pain'],
-    evidence: [],
+  "quiz": [
+    {
+      "q": "Chỉ số nhảy đạt 90% nhưng cả hai chân đều yếu hơn trước, kết luận gì?",
+      "choices": [
+        "Cần xem lực tuyệt đối, chất lượng và đánh giá chuyên môn",
+        "Cho thi đấu đủ trận ngay",
+        "Chỉ xem chân lành",
+        "Bỏ qua chất lượng tiếp đất"
+      ],
+      "answer": 0,
+      "explain": "Mẫu số giảm có thể làm tỷ lệ trông tốt hơn. Độ đối xứng cao không chứng minh năng lực đã đáp ứng bóng chuyền."
+    },
+    {
+      "q": "“Thảo cần đánh giá khả năng hãm sau khi đã chạy thẳng được.” Khái niệm nào sát nhất với ví dụ này?",
+      "choices": [
+        "Mảnh ghép tự thân",
+        "Chỉ số đối xứng hai chân",
+        "Tràn dịch khớp",
+        "Dây chằng chéo trước"
+      ],
+      "answer": 3,
+      "explain": "Dây chằng trong khớp gối thường được viết tắt là ACL, góp phần kiểm soát trượt ra trước và xoay. Phẫu thuật tái tạo không tự khôi phục toàn bộ kỹ năng thể thao."
+    },
+    {
+      "q": "Từ dữ kiện “chạy thẳng được mười phút”, cách diễn giải nào phù hợp nhất?",
+      "choices": [
+        "Chỉ cần thử một cú nhảy tối đa",
+        "Cứ đủ tháng thứ chín là được vào trận",
+        "Đổi hướng bất ngờ và hãm lặp lại còn cần đánh giá",
+        "Đã sẵn sàng mọi pha tiếp đất"
+      ],
+      "answer": 2,
+      "explain": "Đổi hướng bất ngờ và hãm lặp lại còn cần đánh giá. Chạy thẳng thiếu tác động bất ngờ khi chắn bóng, còn mốc thời gian sau mổ không đo được chất lượng hãm."
+    },
+    {
+      "q": "Tình huống nào minh họa rõ nhất cho bàn giao thông tin chăm sóc?",
+      "choices": [
+        "Khách chọn lặp bài quen thay vì tăng độ khó trong ngày thiếu ngủ.",
+        "Chuyên viên nhận được mô tả nhiệm vụ gây khó và thời điểm triệu chứng thay đổi.",
+        "Khách cho phép gửi tóm tắt buổi tập nhưng không muốn chuyển hình ảnh.",
+        "Khách tự tin làm bài cùng bạn nhưng chưa dám chỉnh thiết bị một mình."
+      ],
+      "answer": 1,
+      "explain": "Chuyển thông tin cần thiết giữa những người cùng hỗ trợ một khách để phối hợp an toàn. Cần nêu diễn biến, giới hạn và câu hỏi còn mở."
+    },
+    {
+      "q": "Một đồng nghiệp hỏi cách hiểu “Limb symmetry index” (chỉ số đối xứng hai chân). Bạn chọn giải thích nào?",
+      "choices": [
+        "Với nhiệm vụ càng xa càng tốt, có thể lấy kết quả chân mổ chia chân đối diện rồi nhân 100%.",
+        "Dây chằng trong khớp gối thường được viết tắt là ACL, góp phần kiểm soát trượt ra trước và xoay.",
+        "Mô được lấy từ chính người bệnh để tái tạo cấu trúc tổn thương.",
+        "Dịch trong khớp tăng có thể gây căng, giảm vận động và ảnh hưởng hoạt động cơ."
+      ],
+      "answer": 0,
+      "explain": "Với nhiệm vụ càng xa càng tốt, có thể lấy kết quả chân mổ chia chân đối diện rồi nhân 100%. Hai chân cùng suy giảm vẫn có thể cho tỷ lệ cao. Nhảy xa 135 cm và 150 cm cho tỷ lệ 90% trong ví dụ của Thảo."
+    }
+  ],
+  "related": {
+    "muscles": [
+      "quadriceps",
+      "biceps-femoris",
+      "gluteus-maximus",
+      "gluteus-medius",
+      "gastrocnemius"
+    ],
+    "exercises": [
+      "barbell-back-squat",
+      "romanian-deadlift",
+      "bulgarian-split-squat",
+      "hip-thrust",
+      "nordic-curl"
+    ],
+    "calculators": [
+      "one-rm",
+      "hr-zones"
+    ],
+    "conditions": [
+      "knee_pain"
+    ],
+    "evidence": []
   },
-  sources: [
+  "sources": [
     {
-      label: "ACSM's Guidelines — Return to sport after ACL reconstruction (cite-only)",
-      url: 'https://www.acsm.org/education-resources/books-and-multimedia-resources',
-      license: 'cite-only',
+      "label": "Aspetar — Hướng dẫn phục hồi sau tái tạo dây chằng chéo trước",
+      "url": "https://doi.org/10.1136/bjsports-2022-106158",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'NSCA Essentials — Plyometric & return-to-sport criteria (cite-only)',
-      url: 'https://www.humankinetics.com/products/nsca-s-essentials-of-strength-training-and-conditioning-4th-edition',
-      license: 'cite-only',
+      "label": "NHS — Đau gối và dấu hiệu cần khám khẩn",
+      "url": "https://www.nhs.uk/conditions/knee-pain/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'OpenStax Anatomy & Physiology — The knee joint (cite-only)',
-      url: 'https://openstax.org/books/anatomy-and-physiology/pages/9-6-types-of-body-movements',
-      license: 'CC BY-NC-SA 4.0 (cite-only)',
+      "label": "NHS — Hồi phục sau phẫu thuật dây chằng chéo trước",
+      "url": "https://www.nhs.uk/tests-and-treatments/acl-anterior-cruciate-ligament-surgery/recovering/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
-  ],
+    {
+      "label": "NHS — Huyết khối tĩnh mạch sâu",
+      "url": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    }
+  ]
 };

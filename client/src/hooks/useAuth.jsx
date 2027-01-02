@@ -17,7 +17,7 @@ const AuthContext = createContext(null);
 
 // Bản sao nhẹ của user để lần mở app sau hiện ngay phiên cũ thay vì nháy về
 // trang đăng nhập khi Render đang thức dậy. Không chứa token.
-const AUTH_HINT_KEY = 'ptbrain:auth:last-user';
+const AUTH_HINT_KEY = 'exsmart:auth:last-user';
 const RESUME_REFRESH_MS = 10 * 60 * 1000;
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

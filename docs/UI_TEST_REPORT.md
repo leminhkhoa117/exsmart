@@ -1,7 +1,7 @@
-# PT Brain — Báo cáo test giao diện
+# Exsmart — Báo cáo test giao diện
 
-> Ngày: 2026-11-11  
-> Môi trường: production build (`client/dist`) do Express phục vụ tại `http://127.0.0.1:4100`, MongoDB local, database tạm `pt-brain-ui-test`.  
+> Ngày: 2026-11-11
+> Môi trường: production build (`client/dist`) do Express phục vụ tại `http://127.0.0.1:4100`, MongoDB local, database tạm `exsmart-ui-test`.
 > Trình duyệt: Chrome desktop + viewport mobile 390×844.
 
 ## Phạm vi đã test
@@ -26,7 +26,7 @@
 | Cơ bắp 3D | Trang `/muscles`, canvas Three.js, danh sách 15 hệ cơ quan, tìm kiếm | OK |
 | Cài đặt | AI usage card, dark mode, xuất CSV, xóa tài khoản | OK |
 | Mobile | Bottom nav, menu drawer, dashboard responsive ở 390×844 | OK |
-| PWA | Service worker đăng ký, cache `ptbrain-v5` | OK |
+| PWA | Service worker đăng ký, cache `exsmart-v5` | OK |
 | 404 | Route không tồn tại redirect về `/` | OK |
 
 ## Lỗi phát hiện và đã sửa ngay

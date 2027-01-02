@@ -4,6 +4,8 @@ use crate::ai::jsonx;
 
 use super::doc::{PaperDoc, SummaryDoc};
 
+mod disclosures;
+
 pub fn strip_diacritics(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for ch in text.chars() {
@@ -208,6 +210,7 @@ pub fn summary_to_markdown(summary: &SummaryDoc, paper: Option<&PaperDoc>) -> St
     }
     lines.push(String::new());
 
+    let mut evidence = Vec::new();
     if let Some(axes) = c.get("evidenceAxes").and_then(|v| v.as_object()) {
         let labels: [(&str, &str); 3] = [
             ("design", "Thiết kế"),
@@ -227,9 +230,9 @@ pub fn summary_to_markdown(summary: &SummaryDoc, paper: Option<&PaperDoc>) -> St
             }
         }
         if !axis_lines.is_empty() {
-            lines.push("## Ba trục bằng chứng".to_string());
-            lines.extend(axis_lines);
-            lines.push(String::new());
+            evidence.push("## Ba trục bằng chứng".to_string());
+            evidence.extend(axis_lines);
+            evidence.push(String::new());
         }
     }
 
@@ -249,11 +252,16 @@ pub fn summary_to_markdown(summary: &SummaryDoc, paper: Option<&PaperDoc>) -> St
             );
         }
         lines.push(String::new());
-    } else {
-        lines.push("## Tóm tắt nhanh".to_string());
-        push_line(&mut lines, jsonx::get_str(c, "tldr"));
+    }
+    let overview = jsonx::get_str(c, "tldr");
+    if !overview.trim().is_empty() {
+        lines.push("## Giải thích cho học viên".to_string());
+        for paragraph in overview.lines() {
+            lines.push(paragraph.to_owned());
+        }
         lines.push(String::new());
     }
+    lines.extend(evidence);
 
     let conclusion_summary = c
         .pointer("/conclusion/summary")
@@ -281,11 +289,16 @@ pub fn summary_to_markdown(summary: &SummaryDoc, paper: Option<&PaperDoc>) -> St
         ));
     }
     if let Some(participants) = c.get("participants") {
-        lines.push(format!(
-            "- **Người tham gia:** n = {}. {}",
-            jsonx::get_i64(participants, "n"),
-            jsonx::get_str(participants, "description")
-        ));
+        let n = jsonx::get_i64(participants, "n");
+        let desc = jsonx::get_str(participants, "description");
+        let count = if n > 0 {
+            format!("n = {n}. ")
+        } else if desc.starts_with("Chưa rõ tổng số người") {
+            String::new()
+        } else {
+            "Chưa rõ tổng số người. ".into()
+        };
+        lines.push(format!("- **Người tham gia:** {count}{desc}"));
     }
     for (label, key) in [
         ("Thiết kế", "design"),
@@ -451,12 +464,7 @@ pub fn summary_to_markdown(summary: &SummaryDoc, paper: Option<&PaperDoc>) -> St
         lines.push(String::new());
     }
 
-    let coi = jsonx::get_str(c, "conflictOfInterest");
-    if !coi.trim().is_empty() {
-        lines.push("## Xung đột lợi ích / tài trợ".to_string());
-        push_line(&mut lines, coi);
-        lines.push(String::new());
-    }
+    disclosures::append(&mut lines, c, &summary.source_text);
 
     if let Some(self_check) = c.get("selfCheck").and_then(|v| v.as_array()) {
         if !self_check.is_empty() {

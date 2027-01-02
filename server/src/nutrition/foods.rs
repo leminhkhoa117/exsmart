@@ -27,7 +27,7 @@ fn off_user_agent(state: &AppState) -> String {
     if !configured.is_empty() {
         return configured.to_string();
     }
-    format!("PTBrain/1.0 ({})", state.config.contact_email.trim())
+    format!("Exsmart/1.0 ({})", state.config.contact_email.trim())
 }
 
 async fn fetch_open_food_facts(state: &AppState, gtin: &str) -> Result<Option<Value>, AppError> {

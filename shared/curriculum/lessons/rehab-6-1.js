@@ -1,229 +1,243 @@
-/**
- * Khoa học về đau và red flags — ranh giới chuyển hướng khách.
- *
- * Nguồn: Raja et al. 2020 — Revised IASP definition of pain (Pain
- * 161(9):1976-82, PMC7680716, đã kiểm chứng nguyên văn), Moseley &
- * Butler — Explain Pain (cite-only).
- */
 export default {
-  slug: 'rehab-6-1',
-  module: 'rehab',
-  chapter: 6,
-  chapterTitle: 'Khoa học về đau & red flags',
-  order: 1,
-  title: 'Khoa học về đau và red flags: khi nào PT phải dừng và chuyển hướng',
-  subtitle:
-    'Đau là trải nghiệm cá nhân, không phải thước đo tổn thương — nhưng có những dấu hiệu mà bạn bắt buộc gửi khách đi khám.',
-  minutes: 12,
-  objectives: [
-    'Phát biểu định nghĩa đau của IASP 2020 và giải thích pain ≠ nociception.',
-    'Mô tả mô hình sinh-tâm-xã (biopsychosocial) ảnh hưởng cường độ đau thế nào.',
-    'Phân biệt đau cấp, đau mạn và nociplastic pain ở góc độ ứng xử PT.',
-    'Ghi nhớ bảng red flags buộc dừng và chuyển hướng khách tới bác sĩ/physio.',
-    'Dùng ngôn ngữ giảm sợ hãi (hurt ≠ harm) khi hướng dẫn khách đang đau nhẹ.',
+  "slug": "rehab-6-1",
+  "module": "rehab",
+  "chapter": 6,
+  "chapterTitle": "Khoa học về đau & red flags",
+  "order": 1,
+  "title": "Khoa học về đau và dấu hiệu cảnh báo: khi nào phải dừng?",
+  "subtitle": "Cùng một điểm đau có thể dẫn tới hai cách xử trí. Học cách hỏi về thay đổi thần kinh, chấn thương, nhiễm trùng và tiền sử ung thư.",
+  "minutes": 18,
+  "objectives": [
+    "Giải thích cảm thụ kích thích có hại và mô hình sinh tâm xã hội qua ví dụ cụ thể.",
+    "Phân biệt dấu hiệu cảnh báo với hội chứng chùm đuôi ngựa khi đọc tình huống.",
+    "Mô tả cách thực hiện bước “nhận diện nguy cơ khẩn” và điều kiện cần kiểm tra trước đó.",
+    "Ghi nhận giờ khởi phát, dấu hiệu mới, người nhận bàn giao để đối chiếu giữa các lần gặp.",
+    "Nhận diện tình huống cần dừng và chuyển nhân viên y tế."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Định nghĩa đau hiện đại (IASP 2020)',
-      body: `Hiệp hội Nghiên cứu Đau quốc tế (IASP) sửa định nghĩa năm 2020:
-
-> "Pain is an unpleasant sensory and emotional experience associated with, or resembling that associated with, actual or potential tissue damage."
-> *Đau là một trải nghiệm giác quan và cảm xúc khó chịu, gắn liền với tổn thương mô thực sự hoặc tiềm năng, hoặc giống với trải nghiệm gắn liền với tổn thương đó.*
-
-Ba hệ quả thực hành rút ra từ định nghĩa (kèm ghi chú chính thức của IASP):
-
-1. **Đau luôn là trải nghiệm cá nhân** — chịu ảnh hưởng các yếu tố sinh học, tâm lý và xã hội ở mức khác nhau. Khách "đau 8/10" không phóng đại; con số đó là thật với họ.
-2. **Đau và nociception là hai hiện tượng khác nhau** — không thể suy ra đau chỉ từ hoạt động thần kinh cảm giác; cũng không thể suy ra tổn thương chỉ từ mức đau.
-3. **Lời khách tự nhận là đau cần được tôn trọng** — kể cả khi mọi máy móc "bình thường".`,
+      "heading": "Hai người đều báo đau bốn trên mười, ai cần cấp cứu?",
+      "body": "Người thứ nhất có đau lưng quen thuộc sau buổi ngồi dài, đã được khám và vẫn đi lại như thường. Người thứ hai nói đau tương tự nhưng từ sáng không cảm nhận rõ giấy vệ sinh khi lau và phải rặn mới tiểu được. Người thứ hai cần cấp cứu ngay. Hỏi thêm vài chi tiết đã thay đổi hoàn toàn quyết định dù hai con số bằng nhau. Trong phòng tập, quyền riêng tư ảnh hưởng trực tiếp chất lượng thông tin: khách khó kể về tiểu tiện nếu bạn hỏi lớn giữa lớp. Mời khách ra chỗ kín và giải thích ngắn vì sao cần hỏi trước khi tiếp tục.\n\nCách mở lời có thể là: “Một số thay đổi ở vùng dưới thắt lưng cần xử trí nhanh. Gần đây anh có khó bắt đầu đi tiểu, mất cảm giác khi ngồi lên yên xe hoặc khó kiểm soát đi vệ sinh không?”. Nếu có, hỏi thời điểm bắt đầu trong lúc thu xếp trợ giúp, không kéo dài phỏng vấn."
     },
     {
-      heading: 'Sinh – tâm – xã hội: ba lớp điều khiển "âm lượng" đau',
-      body: `Tư duy cũ (Cartesian): *mô hỏng bao nhiêu → đau bấy nhiêu*. Thực tế đau giống một **hệ báo động**: cảm biến (nociceptor) → tủy sống → não; và **não quyết định "đáng báo động không"** dựa trên bối cảnh:
-
-- **Sinh học**: mức tổn thương, viêm, mệt cơ.
-- **Tâm lý**: stress, ngủ kém, lo lắng "chắc mình teo đĩa đệm", từng trải nghiệm đau xấu.
-- **Xã hội**: công việc, tiền bạc, người xung quanh phản ứng thế nào với cơn đau.
-
-Vì sao điều này quan trọng với PT: khách đọc MRI "thoát vị đĩa đệm" rồi sợ cử động, có khi đau nhiều hơn khách cùng MRI nhưng chưa biết kết quả. Ngôn ngữ của bạn ("đĩa đệm hỏng rồi, đừng cúi nữa!") có thể trực tiếp **tăng** âm lượng báo động. Giải thích đúng ngược lại ("cột sống khỏe mạnh, cử động an toàn và là thuốc") giảm sợ hãi, tăng vận động, thường giảm đau thật.`,
+      "heading": "Trải nghiệm đau và thông tin về mô",
+      "body": "Theo định nghĩa cập nhật của Hiệp hội Nghiên cứu Đau Quốc tế năm 2020, đau là trải nghiệm cảm giác và cảm xúc khó chịu gắn với, hoặc giống trải nghiệm gắn với, tổn thương mô thực tế hay tiềm tàng. Tín hiệu từ ngoại vi được xử lý trong hệ thần kinh, trong bối cảnh chú ý, kinh nghiệm và ý nghĩa của sự kiện. Một vận động viên có thể chỉ nhận ra đau sau trận. Một khách mất ngủ, lo mất việc vì đau lại có thể thấy hoạt động quen thuộc khó hơn. Cả hai đều đáng được lắng nghe. Gán đau cho tâm lý khi chưa đánh giá nguy cơ có thể làm chậm điều trị.\n\n**Cảm thụ kích thích có hại**. Hệ thần kinh mã hóa những kích thích có khả năng gây tổn thương. Hoạt động thần kinh này và trải nghiệm đau có liên quan nhưng không đồng nhất. Tay rụt khỏi bề mặt nóng trước khi người tập kịp mô tả cảm giác.\n\n**Mô hình sinh tâm xã hội**. Cách xem xét đồng thời yếu tố cơ thể, suy nghĩ, cảm xúc và môi trường sống. Mỗi yếu tố có thể ảnh hưởng cách khách trải nghiệm và ứng phó với đau. Khách đau lưng lo mất thu nhập khi không thể bê hàng.\n\n**Dấu hiệu cảnh báo**. Chi tiết bệnh sử hoặc triệu chứng làm tăng nghi ngờ một vấn đề nghiêm trọng cần đánh giá. Mức khẩn phụ thuộc dấu hiệu và bối cảnh đi kèm. Đau lưng mới kèm sốt và rét run khiến buổi tập phải dừng.\n\n**Hội chứng chùm đuôi ngựa**. Các rễ thần kinh cuối ống sống bị chèn ép có thể làm rối loạn cảm giác vùng đáy chậu và chức năng cơ tròn. Nghi ngờ hội chứng này là tình huống cấp cứu. Khách đau lan chân vừa xuất hiện tê quanh hậu môn được chuyển cấp cứu ngay."
     },
     {
-      heading: 'Cấp vs mạn vs nociplastic',
-      body: `**Đau cấp** (dưới ~3 tháng, thường rõ nguyên nhân): vai trò bảo vệ — xử như bài PEACE & LOVE: bảo vệ ngắn, tải lại sớm.
-
-**Đau mạn** (quá ~3 tháng): hệ báo động trở nên **nhạy hóa** — ngưỡng báo động hạ, đau xuất hiện với kích thích ngày càng nhỏ. Lúc này tia trọng tâm chuyển từ "tìm và sửa mô hỏng" sang **chức năng**: ngủ, đi lại, sức mạnh dần dần, giảm sợ vận động. Tập luồng (graded exposure) và xây lại sức mạnh là "thuốc chính", không phải nghỉ.
-
-**Nociplastic pain** (IASP): đau khi không có bằng chứng tổn thương mô rõ hoặc bệnh thần kinh — phổ biến trong đau lưng mạn, đau lan kiểu xơ hóa. Đặc điểm gợi ý: đau lan không theo rễ thần kinh, nhạy với nhiều kích thích nhỏ, mệt mỏi/khó tập trung kèm theo.
-
-PT không chẩn đoán các thể này — nhưng **hiểu chúng tồn tại** giúp bạn không nói sai hai câu nguy hiểm: *"ảnh không có gì hỏng, chắc là tưởng tượng"* và *"MRI xấu thế này thôi tập vĩnh viễn đi".*`,
+      "heading": "Ba nhóm thông tin dễ bỏ qua",
+      "body": "**Chấn thương:** sau va chạm mạnh, hoặc ngay cả cú ngã nhẹ ở người xương giòn kèm đau khu trú mới, cần nghĩ tới gãy xương. Không cho thử nhảy. **Nhiễm trùng:** đau lưng mới tăng nhanh đi cùng sốt, rét run hoặc người rất mệt cần đánh giá khẩn, đặc biệt khi miễn dịch suy giảm. **Ung thư:** tiền sử ung thư kết hợp đau cột sống mới, tiến triển, liên tục hay đánh thức về đêm cần liên hệ y tế khẩn. Nếu kèm khó đi, yếu chi hoặc thay đổi cơ tròn, xử trí như cấp cứu vì nguy cơ chèn ép thần kinh. Một đêm mất ngủ vì nằm sai tư thế đơn độc không đủ để kết luận ung thư.\n\n**Bàn giao mà vẫn giữ sự riêng tư**\n\nKhi **phân loại mức khẩn**, thông tin nhạy cảm nên được chuyển thẳng cho nhân viên cứu hộ thay vì nhắc lại trước đám đông. Một người ở cạnh khách, một người gọi trợ giúp và mở lối. Nếu cần nói qua điện thoại, dùng lời ngắn rõ: đau bắt đầu ở đâu, thay đổi thần kinh gì mới xuất hiện và từ lúc nào. Khi nghi chấn thương cột sống, tránh bảo khách đi ra quầy để đợi. Thực hiện theo hướng dẫn của tổng đài cấp cứu; không cho thử các động tác gây đau để tìm thêm bằng chứng.\n\nVới người đã được khám và về tập trong giới hạn cho phép, **dặn dò dấu hiệu trở nặng** nên dùng ví dụ đời thường. “Khó bắt đầu dòng tiểu dù muốn đi” dễ hiểu hơn “rối loạn cơ tròn”. “Cảm giác vùng da chạm yên xe khác thường” có thể giúp khách hình dung tê vùng yên ngựa. Hỏi họ sẽ gọi ai nếu triệu chứng xuất hiện vào ban đêm. Nhấn mạnh một dấu hiệu mới đáng ngại đã đủ để xin trợ giúp, không cần chờ đau nặng hơn hay cả hai chân cùng yếu."
     },
     {
-      heading: 'Red flags: dấu hiệu buộc chuyển hướng ngay',
-      body: `Danh sách "dừng và gửi khách đi khám" mà mọi PT phải thuộc. Xuất hiện **một** dấu hiệu là đủ:
-
-- **Đau về đêm không đổi tư thế** hoặc đau thức dậy vì cơn đau (không phải do nằm đè).
-- **Sốt, gầy sút không rõ nguyên nhân** kèm đau cơ-xương.
-- **Tê/yếu tiến triển** một chi; mất thăng bằng mới xuất hiện.
-- **Rối loạn tiêu tiểu/bàng quang** kèm đau lưng (hội chứng đuôi ngựa — cấp cứu, đi khám NGAY).
-- Đau ngực khi gắng, khó thở bất thường, ngất — dừng tập ngay, gọi hỗ trợ y tế.
-- Chấn thương mạnh (té, va chạm) kèm không mang vác được hoặc biến dạng.
-- Đau dữ dội khởi phát đột ngột không liên quan vận động (đặc biệt người lớn tuổi).
-
-Với khách có red flags tiềm ẩn (đau lưng + tiểu đường, ung thư tiền sử, loãng xương): chuẩn bị sẵn câu chuyển hướng, *"Mình muốn chắc chắn với bài tập nặng hơn — bạn đi kiểm tra trước rồi mình tập tiếp nhé"*. Chuyển hướng sớm là dịch vụ chuyên nghiệp, không phải mất khách.`,
+      "heading": "Đau kéo dài có phải hệ thần kinh đã hỏng?",
+      "body": "Mốc ba tháng thường dùng phân biệt đau lưng cấp và mạn trong hướng dẫn Viện Y tế và Chăm sóc Xuất sắc Anh (NICE). Mốc này mô tả thời gian, không xác định nguyên nhân. Đau do thay đổi xử lý kích thích có hại có thể góp phần ở một số người; không được tự gán cơ chế đó vì phim ít thay đổi. Với khách đã được đánh giá, hãy hỏi điều gì khiến họ dừng việc mình thích, rồi chia hoạt động thành phần nhỏ. Ví dụ, đi cùng bạn tới đầu phố và có chỗ ngồi trở về. Dù đang quản lý đau mạn ổn định, một triệu chứng thần kinh mới vẫn cần được xem xét như sự kiện mới.\n\n**Khi khách đã được đánh giá và vẫn lo vận động**\n\nSau khi đã được khám và có kế hoạch rõ, một số khách vẫn giữ nỗi lo rằng bất kỳ khó chịu nào cũng đồng nghĩa gây thêm tổn thương. **Né tránh vì sợ** có thể khiến họ dần bỏ những hoạt động vốn còn phù hợp. Hỏi lần gần nhất họ muốn ra ngoài mà quyết định ở nhà, điều họ sợ nhất là đau, không tìm được chỗ ngồi hay làm phiền người khác. Với cùng mong muốn đi dạo, lời giải có thể nằm ở chọn tuyến ngắn, tìm ghế nghỉ hoặc đi cùng một người thân.\n\nĐể thực hành **tiếp xúc tăng dần**, cho khách mô tả phiên bản nhẹ nhất họ tự nguyện thử. Thống nhất trước tín hiệu dừng, chỗ đặt dụng cụ và người hỗ trợ. Sau lần thử, so điều khách dự đoán với điều đã xảy ra. Nếu còn lo, có thể lặp lại mức đã quen thay vì lên bước khó hơn. Nếu kết quả xấu hơn dự kiến, thừa nhận điều đó và tìm cách đánh giá lại. Câu “anh thấy chưa, chẳng có gì đâu” dễ khiến khách ngại kể triệu chứng lần tới. Kết thúc bằng việc để chính khách chọn hoạt động phù hợp muốn thử lại trong sinh hoạt."
     },
     {
-      heading: 'Ngôn ngữ PT dùng khi khách đau nhẹ',
-      body: `Khi đau 2–3/10, không red flags, có phiếu của physio hoặc tổn thương cũ đã ổn: nguyên tắc **hurt ≠ harm** (đau thoáng qua ≠ đang phá hoại):
-
-- Nói: *"Cảm giác căng nhẹ khi vận động là bình thường trong giai đoạn này — chúng ta theo dõi sau buổi 24 giờ."*
-- Đo bằng **phản ứng 24 giờ**, không đo trong buổi: đau dồn sáng hôm sau → giảm một nấc; ổn → giữ hoặc tăng 5–10%.
-- Dùng thang 0–10 thống nhất với khách: "đau cho phép" 0–3; trên 5 dừng.
-- Tránh hai cực: "cắn răng đi" (bỏ qua tín hiệu) và "đau chút là nghỉ cả tháng" (mất thích ứng).
-
-Ghi chuỗi này vào Sổ tay cho mỗi khách đang phục hồi — đó là dữ liệu quý khi làm việc cùng physio.`,
-    },
+      "heading": "Thử đổi một chi tiết trong tình huống",
+      "body": "Thử đổi một chi tiết trong câu chuyện ban đầu. Người đau quen thuộc vừa điều trị ung thư và gần đây đau liên tục, đánh thức về đêm. Lúc này, giả định ngồi lâu là nguyên nhân không còn đủ an toàn. Theo hướng dẫn NICE về di căn cột sống, người có tiền sử ung thư và kiểu đau nghi ngờ cần liên hệ dịch vụ chuyên môn khẩn trong vòng 24 giờ.\n\nNếu có thêm yếu chi hoặc khó đi, không dùng khoảng 24 giờ đó để trì hoãn. Gọi trợ giúp cấp cứu và nói rõ tiền sử ung thư cùng triệu chứng thần kinh mới. Giới hạn thời gian càng cần được diễn đạt chính xác khi chuyển lời cho gia đình.\n\n**Kiểm tra cách diễn giải.** Với ghi nhận “cùng mức đau tự báo”, bạn có thể nói gì khi khách hỏi về ý nghĩa của kết quả? Dấu hiệu thần kinh và tiền sử có thể làm thay đổi hoàn toàn xử trí. Nếu ghi thêm vào hồ sơ, hãy tách dữ kiện quan sát được khỏi lời giải thích còn cần kiểm tra.",
+      "image": "rehab-6-1-quyet-dinh.svg"
+    }
   ],
-  applyBox: `**Gian tập thực hành — checklist buổi đầu với khách "đau lưng mạn":**
-1. Hỏi lịch sử + red flags từng dòng (đêm? sốt? tè? chấn thương mới?) — một dấu hiệu là dừng, chuyển hướng.
-2. Không đau mới tiếp: giữ vùng khác của giáo án; cho khách vận động ngạt đau (đi bộ, đạp xe tay).
-3. Đặt thang đau chung: cho phép 0–3/10 trong và sau buổi; trên 5 dừng; đo phản ứng 24 giờ.
-4. Bắt đầu luồng từ mức thấp (ví dụ 5 phút đi nhanh) và tăng 5–10% khi 2 buổi liên tiếp ổn định.
-5. Ghi lại: bài, mức đau trong/sau/24h — tạo tag "pain-log" trong Sổ tay để tra cứu nhanh.`,
-  safetyBox:
-    'Bài học này không cho phép PT chẩn đoán nguyên nhân đau. Mọi khách đau mạn nên được bác sĩ/physio đánh giá trước khi bạn thiết kế giáo án; red flags trong bài là ngưỡng bắt buộc chuyển hướng, không phải gợi ý tùy chọn.',
-  terms: [
+  "applyBox": "**Bài thực hành.** Đóng vai người tiếp nhận khi khách đau lưng lan chân báo mới khó tiểu. Một người phụ trách gọi cấp cứu, người còn lại ở cạnh khách và ghi thông tin cần thiết.\n\n**Trình tự của ca minh họa**\n1. Hỏi riêng về thay đổi.\n2. Nhận diện nguy cơ khẩn.\n3. Dừng và chuyển đúng nơi.\n4. Ghi thời điểm khởi phát.\n\n**Gợi ý trao đổi**\n> “Thay đổi tiểu tiện mới đi cùng đau lan chân cần được kiểm tra ngay. Tôi sẽ gọi cấp cứu. Anh có nhớ lần cuối mình đi tiểu như thường là khi nào không?”\n\n**Phiếu theo dõi.** Ghi ba mục: giờ khởi phát; dấu hiệu mới; người nhận bàn giao. Bàn giao rõ dấu hiệu xuất hiện lúc nào và ai đang ở cùng khách. Giữ kín thông tin nhạy cảm, chỉ cung cấp điều cần thiết cho người hỗ trợ và nhân viên cấp cứu.",
+  "safetyBox": "Gọi cấp cứu khi đau lưng kèm tê vùng yên ngựa, bí tiểu, mất kiểm soát tiểu hoặc đại tiện mới, yếu hai chân tiến triển hoặc rối loạn chức năng tình dục mới. Không chờ đủ cả nhóm triệu chứng, không để khách tự lái xe, không thực hiện khám vùng kín. Nếu nghi chấn thương cột sống, tránh di chuyển không cần thiết.",
+  "terms": [
     {
-      en: 'IASP definition of pain (2020)',
-      vi: 'Định nghĩa đau IASP 2020',
-      def: '"Trải nghiệm giác quan và cảm xúc khó chịu gắn với tổn thương thực/tiềm năng" — đau là cá nhân, tôn trọng lời khách tự nhận.',
+      "en": "Nociception",
+      "vi": "Cảm thụ kích thích có hại",
+      "def": "Hệ thần kinh mã hóa những kích thích có khả năng gây tổn thương. Hoạt động thần kinh này và trải nghiệm đau có liên quan nhưng không đồng nhất.",
+      "example": "Tay rụt khỏi bề mặt nóng trước khi người tập kịp mô tả cảm giác.",
+      "aliases": [
+        "cảm thụ kích thích có hại"
+      ]
     },
     {
-      en: 'Nociception',
-      vi: 'Dẫn truyền kích thích gây đau',
-      def: 'Hoạt động thần kinh cảm giác từ mô tới não; là đầu vào, không phải trải nghiệm đau.',
+      "en": "Biopsychosocial model",
+      "vi": "Mô hình sinh tâm xã hội",
+      "def": "Cách xem xét đồng thời yếu tố cơ thể, suy nghĩ, cảm xúc và môi trường sống. Mỗi yếu tố có thể ảnh hưởng cách khách trải nghiệm và ứng phó với đau.",
+      "example": "Khách đau lưng lo mất thu nhập khi không thể bê hàng.",
+      "aliases": [
+        "mô hình sinh tâm xã hội"
+      ]
     },
     {
-      en: 'Biopsychosocial model',
-      vi: 'Mô hình sinh – tâm – xã hội',
-      def: 'Đau chịu điều chỉnh bởi sinh học + tâm lý + bối cảnh xã hội — mô hình chuẩn thay cho tư duy "hỏng bao nhiêu đau bấy nhiêu".',
+      "en": "Red flags",
+      "vi": "Dấu hiệu cảnh báo",
+      "def": "Chi tiết bệnh sử hoặc triệu chứng làm tăng nghi ngờ một vấn đề nghiêm trọng cần đánh giá. Mức khẩn phụ thuộc dấu hiệu và bối cảnh đi kèm.",
+      "example": "Đau lưng mới kèm sốt và rét run khiến buổi tập phải dừng.",
+      "aliases": [
+        "dấu hiệu cảnh báo"
+      ]
     },
     {
-      en: 'Nociplastic pain',
-      vi: 'Đau do nhạy hóa',
-      def: 'Đau khi không có tổn thương mô rõ — hệ báo động nhạy hóa; thường gặp trong đau lưng mạn.',
+      "en": "Cauda equina syndrome",
+      "vi": "Hội chứng chùm đuôi ngựa",
+      "def": "Các rễ thần kinh cuối ống sống bị chèn ép có thể làm rối loạn cảm giác vùng đáy chậu và chức năng cơ tròn. Nghi ngờ hội chứng này là tình huống cấp cứu.",
+      "example": "Khách đau lan chân vừa xuất hiện tê quanh hậu môn được chuyển cấp cứu ngay.",
+      "aliases": [
+        "hội chứng chùm đuôi ngựa"
+      ]
     },
     {
-      en: 'Graded exposure',
-      vi: 'Tiếp xúc tăng dần',
-      def: 'Quay lại vận động từng bước nhỏ theo phản ứng 24 giờ — công cụ chính với đau mạn không red flags.',
+      "en": "Triage",
+      "vi": "Phân loại mức khẩn",
+      "def": "Bước chọn nơi và thời điểm nhận trợ giúp dựa trên nguy cơ hiện có. Người hỗ trợ không cần biết tên bệnh mới có thể gọi cấp cứu.",
+      "example": "Nhân viên gọi cấp cứu khi thấy bàn chân lạnh và đổi màu sau ngã.",
+      "aliases": [
+        "phân loại mức khẩn"
+      ]
     },
     {
-      en: 'Red flags',
-      vi: 'Dấu hiệu cảnh báo',
-      def: 'Triệu chứng buộc dừng và chuyển hướng y tế: đau đêm, sốt/gầy sút, tè yếu tiến triển, rối loạn bàng quang, chấn thương mạnh.',
+      "en": "Safety netting",
+      "vi": "Dặn dò dấu hiệu trở nặng",
+      "def": "Thỏa thuận rõ điều gì có thể thay đổi, cần liên hệ ai và khẩn đến mức nào. Dặn dò hữu ích cả khi người bệnh đã được khám lần đầu.",
+      "example": "Trước khi về, khách nhắc lại cần xử trí ngay nếu xuất hiện tê mới.",
+      "aliases": [
+        "dặn dò dấu hiệu trở nặng"
+      ]
     },
     {
-      en: 'Hurt ≠ harm',
-      vi: 'Đau thoáng qua ≠ phá hoại',
-      def: 'Nguyên tắc giao tiếp: đau nhẹ cho phép khi phục hồi không đồng nghĩa đang làm hỏng mô — đo bằng phản ứng 24 giờ.',
+      "en": "Fear avoidance",
+      "vi": "Né tránh vì sợ",
+      "def": "Kỳ vọng vận động sẽ gây hại có thể khiến người tập thu hẹp cả hoạt động đã được đánh giá là phù hợp. Phải phân biệt với việc tuân thủ giới hạn bảo vệ mô.",
+      "example": "Khách từ chối cúi lấy khăn dù bác sĩ đã cho phép thử ở tầm dễ chịu.",
+      "aliases": [
+        "né tránh vì sợ"
+      ]
     },
+    {
+      "en": "Graded exposure",
+      "vi": "Tiếp xúc tăng dần",
+      "def": "Cùng khách sắp xếp những tình huống gây lo từ dễ đến khó rồi thử trong phạm vi an toàn. Mục tiêu là học từ trải nghiệm thay vì ép chịu đau.",
+      "example": "Khách tập với cốc rỗng trước khi tự chọn thử chiếc cốc có nước.",
+      "aliases": [
+        "tiếp xúc tăng dần"
+      ]
+    },
+    {
+      "en": "Saddle anaesthesia",
+      "vi": "Mất cảm giác vùng yên ngựa",
+      "def": "Cảm giác giảm hoặc mất ở vùng da tiếp xúc yên xe, có thể gồm vùng sinh dục và quanh hậu môn. Khi mới xuất hiện cùng đau lưng lan chân, cần cấp cứu ngay.",
+      "example": "Khách nhận ra cảm giác khi lau sau đi vệ sinh khác hẳn mọi hôm.",
+      "aliases": [
+        "tê vùng yên ngựa"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Điểm nào là phần lõi của định nghĩa đau IASP 2020?',
-      choices: [
-        'Đau luôn tỷ lệ thuận với mức tổn thương trên MRI',
-        'Đau là trải nghiệm cá nhân, tách biệt với nociception, và lời khách tự nhận cần được tôn trọng',
-        'Đau chỉ tồn tại khi có bệnh lý',
-        'Đau là phản xạ không qua não',
-      ],
-      answer: 1,
-      explain:
-        'Raja et al. 2020 nhấn mạnh: đau luôn cá nhân, chịu ảnh hưởng sinh–tâm–xã hội; pain ≠ nociception; không thể suy tổn thương chỉ từ mức đau.',
-    },
-    {
-      q: 'Khách đau lưng mạn nói "mình chắc là đĩa đệm hỏng tới mức không tập được nữa". Câu trả lời của PT đúng hướng nhất?',
-      choices: [
-        '"Đúng, MRI xấu thì thôi tập vĩnh viễn"',
-        '"Cảm giác căng nhẹ khi vận động an toàn là bình thường; mình tăng từng bước theo phản ứng 24 giờ của bạn"',
-        '"Đau là do tưởng tượng"',
-        '"Chườm đá rồi tập hết mình"',
-      ],
-      answer: 1,
-      explain:
-        'Giảm sợ hãi + graded exposure là hướng có bằng chứng; hai cực "phóng đại tổn thương" và "bỏ qua đau" đều làm khách tệ hơn.',
-    },
-    {
-      q: 'Dấu hiệu nào là red flag buộc chuyển hướng NGAY trong tình huống đau lưng?',
-      choices: [
-        'Đau 2/10 khi squat sâu',
-        'Đau lưng kèm rối loạn tiểu/bàng quang mới xuất hiện',
-        'Mỏi cơ sau buổi tập',
-        'Đau vai khi nâng tay ngang 90 độ',
-      ],
-      answer: 1,
-      explain:
-        'Đau lưng + rối loạn bàng quang/tiểu là hội chứng đuôi ngựa — cấp cứu y tế, không phải bài tập.',
-    },
-    {
-      q: 'Đau mạn (> 3 tháng) khác đau cấp ở điểm thực hành quan trọng nào?',
-      choices: [
-        'Không còn cần vận động nữa',
-        'Hệ báo động nhạy hóa — trọng tâm chuyển sang chức năng, ngủ, sức mạnh tăng dần thay vì "tìm mô hỏng để sửa"',
-        'Phải nghỉ tuyệt đối đến khi hết đau',
-        'Chỉ dùng thuốc mới có tác dụng',
-      ],
-      answer: 1,
-      explain:
-        'Với đau mạn, vận động luồng + xây lại sức mạnh + ngủ/stress là "thuốc chính"; nghỉ dài làm nhạy hóa nặng hơn.',
-    },
-    {
-      q: 'Nguyên tắc đo "đau cho phép" khi phục hồi là gì?',
-      choices: [
-        'Đo ngay trong buổi là đủ',
-        'Thang 0–3/10 trong và sau buổi, kèm phản ứng 24 giờ hôm sau; trên 5 dừng',
-        'Càng đau càng tốt chứng tỏ hiệu quả',
-        'Khách tự quyết, không cần theo dõi',
-      ],
-      answer: 1,
-      explain:
-        'Phản ứng 24 giờ mới là tín hiệu tăng/giữ/giảm tải; đau trong buổi đơn lẻ nói lên ít điều.',
-    },
-    {
-      q: 'PT phát hiện khách có red flags (sốt + đau đêm + gầy sút). Hành xử chuyên nghiệp nhất?',
-      choices: [
-        'Bơ đi, chắc chỉ mệt',
-        'Dừng lập kế hoạch tập mới, khuyên khách đi khám trước rồi mới tiếp tục',
-        'Tự kê thuốc giảm đau cho khách',
-        'Tăng volume để khách "quên đau"',
-      ],
-      answer: 1,
-      explain:
-        'Red flags = ngưỡng chuyển hướng bắt buộc. Nói thẳng và kiên định là dịch vụ chuyên nghiệp — bạn giữ an toàn cho khách và uy tín cho nghề.',
-    },
+      "file": "rehab-6-1-quyet-dinh.svg",
+      "caption": "Đọc từ trên xuống: hỏi riêng về thay đổi → nhận diện nguy cơ khẩn → dừng và chuyển đúng nơi → ghi thời điểm khởi phát. Cột phải là ba mục cần đối chiếu.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: ['erector-spinae', 'multifidus', 'rectus-abdominis'],
-    exercises: ['plank', 'side-plank', 'romanian-deadlift'],
-    calculators: [],
-    conditions: ['low_back_pain', 'herniated_disc', 'shoulder_pain', 'knee_pain'],
-    evidence: [],
+  "quiz": [
+    {
+      "q": "Khách báo đau ít nhưng mới mất cảm giác quanh hậu môn, nên làm gì?",
+      "choices": [
+        "Đợi đến sáng hôm sau",
+        "Thử xoa bóp rồi quyết định",
+        "Yêu cầu đủ ba triệu chứng mới chuyển",
+        "Dừng và chuyển cấp cứu ngay"
+      ],
+      "answer": 3,
+      "explain": "Thay đổi cảm giác vùng đáy chậu có thể báo hiệu chèn ép rễ nghiêm trọng. Đau ít không loại trừ tình huống cấp cứu."
+    },
+    {
+      "q": "Đau lưng lan chân kèm tê vùng đáy chậu và bí tiểu mới khiến bạn cần chuyển cấp cứu vì nghi hội chứng cụ thể nào?",
+      "choices": [
+        "Mô hình sinh tâm xã hội",
+        "Dấu hiệu cảnh báo",
+        "Hội chứng chùm đuôi ngựa",
+        "Cảm thụ kích thích có hại"
+      ],
+      "answer": 2,
+      "explain": "Các rễ thần kinh cuối ống sống bị chèn ép có thể làm rối loạn cảm giác vùng đáy chậu và chức năng cơ tròn. Nghi ngờ hội chứng này là tình huống cấp cứu."
+    },
+    {
+      "q": "Từ dữ kiện “cùng mức đau tự báo”, cách diễn giải nào phù hợp nhất?",
+      "choices": [
+        "Đau ít luôn loại trừ chèn ép thần kinh",
+        "Dấu hiệu thần kinh và tiền sử có thể làm thay đổi hoàn toàn xử trí",
+        "Cùng mức nguy cơ y tế",
+        "Chỉ cần so cường độ đau giữa hai người"
+      ],
+      "answer": 1,
+      "explain": "Dấu hiệu thần kinh và tiền sử có thể làm thay đổi hoàn toàn xử trí. Điểm đau thấp không loại trừ bí tiểu hoặc mất cảm giác vùng đáy chậu, những dấu hiệu có thể cần xử trí ngay."
+    },
+    {
+      "q": "Tình huống nào minh họa rõ nhất cho phân loại mức khẩn?",
+      "choices": [
+        "Nhân viên gọi cấp cứu khi thấy bàn chân lạnh và đổi màu sau ngã.",
+        "Trước khi về, khách nhắc lại cần xử trí ngay nếu xuất hiện tê mới.",
+        "Khách từ chối cúi lấy khăn dù bác sĩ đã cho phép thử ở tầm dễ chịu.",
+        "Khách tập với cốc rỗng trước khi tự chọn thử chiếc cốc có nước."
+      ],
+      "answer": 0,
+      "explain": "Bước chọn nơi và thời điểm nhận trợ giúp dựa trên nguy cơ hiện có. Người hỗ trợ không cần biết tên bệnh mới có thể gọi cấp cứu."
+    },
+    {
+      "q": "Một đồng nghiệp hỏi cách hiểu “Biopsychosocial model” (mô hình sinh tâm xã hội). Bạn chọn giải thích nào?",
+      "choices": [
+        "Hệ thần kinh mã hóa những kích thích có khả năng gây tổn thương.",
+        "Chi tiết bệnh sử hoặc triệu chứng làm tăng nghi ngờ một vấn đề nghiêm trọng cần đánh giá.",
+        "Các rễ thần kinh cuối ống sống bị chèn ép có thể làm rối loạn cảm giác vùng đáy chậu và chức năng cơ tròn.",
+        "Cách xem xét đồng thời yếu tố cơ thể, suy nghĩ, cảm xúc và môi trường sống."
+      ],
+      "answer": 3,
+      "explain": "Cách xem xét đồng thời yếu tố cơ thể, suy nghĩ, cảm xúc và môi trường sống. Mỗi yếu tố có thể ảnh hưởng cách khách trải nghiệm và ứng phó với đau. Khách đau lưng lo mất thu nhập khi không thể bê hàng."
+    }
+  ],
+  "related": {
+    "muscles": [
+      "erector-spinae",
+      "multifidus",
+      "rectus-abdominis"
+    ],
+    "exercises": [
+      "plank",
+      "side-plank",
+      "romanian-deadlift"
+    ],
+    "calculators": [],
+    "conditions": [
+      "low_back_pain",
+      "herniated_disc",
+      "shoulder_pain",
+      "knee_pain"
+    ],
+    "evidence": []
   },
-  sources: [
+  "sources": [
     {
-      label: 'Raja et al. 2020 — The revised IASP definition of pain (Pain 161(9):1976-82, PMC7680716, kiểm chứng nguyên văn)',
-      url: 'https://doi.org/10.1097/j.pain.0000000000001939',
-      license: 'cite-only (trích dẫn định nghĩa chính thức)',
+      "label": "IASP — Định nghĩa đau sửa đổi năm 2020",
+      "url": "https://doi.org/10.1097/j.pain.0000000000001939",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'Moseley & Butler — Explain Pain (Noigroup)',
-      url: 'https://www.noigroup.com/explain-pain/',
-      license: 'cite-only',
+      "label": "NICE NG59 — Đau lưng dưới và đau thần kinh tọa",
+      "url": "https://www.nice.org.uk/guidance/ng59/chapter/Recommendations",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'OpenStax Anatomy & Physiology — Nervous system & nociception',
-      url: 'https://openstax.org/books/anatomy-and-physiology/pages/14-2-central-processing',
-      license: 'CC BY-NC-SA 4.0 (cite-only)',
+      "label": "NICE NG127 — Triệu chứng thần kinh ở người lớn và chuyển khám",
+      "url": "https://www.nice.org.uk/guidance/ng127/chapter/Recommendations-for-adults-aged-over-16",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
-  ],
+    {
+      "label": "NHS — Đau lưng và các tình huống cấp cứu",
+      "url": "https://www.nhs.uk/conditions/back-pain/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "NICE NG234 — Di căn cột sống và chèn ép tủy",
+      "url": "https://www.nice.org.uk/guidance/ng234/chapter/Recommendations",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "NHS — Bong gân, căng cơ và khi nào cần khám",
+      "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    }
+  ]
 };

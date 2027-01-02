@@ -34,6 +34,8 @@ pub mod research_api;
 pub mod summaries;
 pub mod summaries_list;
 pub mod summaries_translate;
+mod summary_prompt;
+pub mod summary_style;
 pub mod synthesize;
 pub mod text;
 pub mod text_chunks;

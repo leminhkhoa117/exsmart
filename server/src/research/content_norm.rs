@@ -150,7 +150,9 @@ fn normalize_results(v: Option<&Value>) -> Vec<Value> {
         .unwrap_or_default()
 }
 
-use super::content_norm_extra::{normalize_figures, normalize_glossary, normalize_self_check};
+use super::content_norm_extra::{
+    backfill_takeaways, normalize_figures, normalize_glossary, normalize_self_check,
+};
 
 use super::content_norm_extra::participants_of;
 
@@ -283,7 +285,14 @@ pub fn normalize_content(
         }),
     );
     out_obj.insert("evidenceLevel".to_string(), evidence_level_of(raw, facts));
-    out_obj.insert("participants".to_string(), participants_of(raw));
+    let mut participants = participants_of(raw);
+    if participants["n"].is_null() {
+        let desc = jsonx::get_str(&participants, "description");
+        if !desc.to_lowercase().contains("chưa rõ tổng số người") {
+            participants["description"] = json!(format!("Chưa rõ tổng số người. {desc}"));
+        }
+    }
+    out_obj.insert("participants".to_string(), participants);
 
     let with_default = |key: &str| -> String {
         let v = s(raw, key);
@@ -362,15 +371,22 @@ pub fn normalize_content(
             "analogy": jsonx::get_str(&mech_raw, "analogy"),
         }),
     );
-    out_obj.insert(
-        "authorsConclusion".to_string(),
-        Value::String(with_default("authorsConclusion")),
-    );
     let authors_view_raw = raw.get("authorsView").cloned().unwrap_or(Value::Null);
+    let mut authors_conclusion = s(raw, "authorsConclusion");
+    if authors_conclusion.is_empty() || authors_conclusion == "Không nêu trong bài" {
+        authors_conclusion = s(&authors_view_raw, "conclusion");
+    }
+    if authors_conclusion.is_empty() || authors_conclusion == "Không nêu trong bài" {
+        let source = &facts["authors"]["conclusion"];
+        if !jsonx::get_str(source, "quote").trim().is_empty() {
+            authors_conclusion = s(source, "value");
+        }
+    }
+    out_obj.insert("authorsConclusion".to_string(), json!(authors_conclusion));
     out_obj.insert(
         "authorsView".to_string(),
         json!({
-            "conclusion": jsonx::get_str(&authors_view_raw, "conclusion"),
+            "conclusion": authors_conclusion,
             "interpretations": jsonx::str_array(authors_view_raw.get("interpretations")),
             "applications": jsonx::str_array(authors_view_raw.get("applications")),
         }),
@@ -508,16 +524,11 @@ pub fn normalize_content(
     });
     out_obj.insert("application".to_string(), application.clone());
 
-    let mut takeaways = jsonx::str_array(raw.get("practicalTakeaways"));
-    if takeaways.is_empty() {
-        if let Some(supported) = application.get("supported").and_then(|v| v.as_array()) {
-            takeaways = supported
-                .iter()
-                .take(4)
-                .filter_map(|x| x.as_str().map(|s| s.to_string()))
-                .collect();
-        }
-    }
+    let takeaways = backfill_takeaways(
+        raw,
+        &application,
+        jsonx::str_array(raw.get("practicalTakeaways")),
+    );
     out_obj.insert(
         "practicalTakeaways".to_string(),
         Value::Array(takeaways.into_iter().map(Value::String).collect()),
@@ -578,5 +589,6 @@ pub fn normalize_content(
             "repairHistory": verification_raw.get("repairHistory").cloned().unwrap_or(json!([])),
         }),
     );
+    super::summary_style::normalize_content(&mut out_obj);
     Value::Object(out_obj)
 }

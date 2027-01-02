@@ -28,7 +28,7 @@ và gọi thử API thật trong ngày nghiên cứu:
   - **10 req/phút/IP** cho tìm kiếm (`/api/v*/search`).
   - Vượt giới hạn toàn cục sẽ nhận HTTP 503; lạm dụng có thể bị ban IP.
   - Hệ quả kiến trúc: **không gọi thẳng từ client của từng người dùng theo kiểu search-as-you-type**;
-    nên proxy qua server PT Brain + cache để toàn bộ người dùng chia sẻ quota theo IP server
+    nên proxy qua server Exsmart + cache để toàn bộ người dùng chia sẻ quota theo IP server
     (15 req/phút = 900 lượt/giờ cho các mã chưa có trong cache — đủ cho quy mô hiện tại).
 - Endpoint sản phẩm: `GET https://world.openfoodfacts.org/api/v3/product/{barcode}.json`
   - Trả `status:"success"` kèm `product`, hoặc HTTP 404 + `status:"failure"` khi không có mã.
@@ -96,7 +96,7 @@ Yêu cầu bắt buộc:
   → hiện ô nhập mã tay (gõ/chụp lại) và nút chuyển sang các chế độ nhập hiện có.
 - Nhớ dừng stream (dừng track) khi đóng màn hình quét — lỗi rò camera kinh điển.
 
-## 5. Kiến trúc đề xuất cho PT Brain (giai đoạn 1)
+## 5. Kiến trúc đề xuất cho Exsmart (giai đoạn 1)
 
 Nguyên tắc: **tận dụng tối đa luồng ghi bữa hiện có**, không thêm đường lưu mới.
 
@@ -122,7 +122,7 @@ Thêm chế độ thứ 4 vào `ENTRY_MODES` của `NutritionPage` (hiện có: 
   `GET /api/foods/barcode/:code` — validate ^\\d{8,14}$ + check-digit ở server.
 - Service tra cứu theo chuỗi fallback:
   1. Cache nội bộ (collection Mongo `FoodCache`, khoá theo GTIN đã chuẩn hoá) →
-  2. Open Food Facts (User-Agent `PTBrain/1.0 (email liên hệ)`) →
+  2. Open Food Facts (User-Agent `Exsmart/1.0 (email liên hệ)`) →
   3. (tuỳ chọn, giai đoạn 2) USDA theo tên nếu người dùng sửa tên để tìm.
 - Chuẩn hoá trả về một shape duy nhất:
 

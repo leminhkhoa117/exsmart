@@ -66,7 +66,7 @@ async fn health_payload(state: &AppState, check_db: bool) -> (StatusCode, Health
         status,
         HealthResponse {
             ok,
-            service: "pt-brain-api".to_string(),
+            service: "exsmart-api".to_string(),
             db: if db_up {
                 "up".to_string()
             } else {
@@ -91,7 +91,7 @@ async fn ready(State(state): State<AppState>) -> impl IntoResponse {
 async fn live() -> impl IntoResponse {
     Json(json!({ "data": {
         "ok": true,
-        "service": "pt-brain-api",
+        "service": "exsmart-api",
         "time": now_iso()
     }}))
 }
@@ -292,7 +292,7 @@ mod tests {
 
     #[tokio::test]
     async fn serve_client_spa_fallback_va_api_404() {
-        let dir = std::env::temp_dir().join(format!("ptbrain-static-{}", uuid::Uuid::new_v4()));
+        let dir = std::env::temp_dir().join(format!("exsmart-static-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(dir.join("assets")).unwrap();
         std::fs::write(dir.join("index.html"), "<title>Exsmart</title>").unwrap();
         std::fs::write(dir.join("assets").join("app.js"), "console.log(1)").unwrap();

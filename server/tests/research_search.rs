@@ -3,7 +3,7 @@ mod common;
 use axum::http::StatusCode;
 use serde_json::json;
 
-use pt_brain_server::app::AppState;
+use exsmart_server::app::AppState;
 
 use common::{
     call, register, research_env, setup, start_fake_ai, start_fake_research, unique_email, FakeAi,

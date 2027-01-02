@@ -38,31 +38,27 @@ export function LessonStatusDot({ status, size = 'md' }) {
 /** Trang Mục lục: giới thiệu cuốn + tiến độ + danh sách chương/bài/ôn tập. */
 export const TocFlow = memo(function TocFlow({ mod, modIndex, ctx, activeUnitId, continueUnitId }) {
   const meta = bookMeta(mod.key);
-  const percent = bookPercent(mod);
   const continueLesson = continueUnitId ? ctx.unitById.get(continueUnitId) : null;
 
   return (
     <>
-      <header className="book-keep book-toc-head">
+      <header className="book-keep book-toc-head" style={{ '--jacket': meta.color }}>
+        {meta.cover && (
+          <div className="book-frontispiece" aria-hidden="true">
+            <img src={`/curriculum/covers/${mod.key}-inside.webp`} width="900" height="600" alt="" draggable="false" />
+          </div>
+        )}
         <p className="book-kicker">
           Tập {String(modIndex + 1).padStart(2, '0')} · {mod.en}
         </p>
-        <h1 className="book-title mt-2">{mod.vi}</h1>
+        <h1 className="book-title mt-2">{mod.key === 'nutr' ? 'Dinh dưỡng & năng lượng' : mod.vi}</h1>
         <p className="book-lede mt-2.5">{mod.blurb}</p>
-        <div className="mt-3.5 max-w-sm">
-          <div
-            className="book-progress"
-            role="progressbar"
-            aria-valuenow={percent}
-            aria-label={'Tiến độ cuốn ' + mod.vi + ': ' + percent + '%'}
-          >
-            <div style={{ width: percent + '%', backgroundColor: meta.color }} />
-          </div>
+        <div className="mt-3.5">
           <p className="book-text-muted mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em]">
             {mod.completed}/{mod.lessonCount} bài · {mod.chapters.length} chương · {mod.minutesTotal} phút đọc
           </p>
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+        <div className="mt-4 flex items-center justify-center gap-2">
           {continueLesson && (
             <button
               type="button"
@@ -70,7 +66,7 @@ export const TocFlow = memo(function TocFlow({ mod, modIndex, ctx, activeUnitId,
               onClick={() => ctx.goToUnit(continueLesson.id)}
             >
               <Icon name="play" className="h-3.5 w-3.5 shrink-0" />
-              <span className="min-w-0 truncate">Đọc tiếp: {continueLesson.label}</span>
+              <span>{mod.completed ? 'Đọc tiếp' : 'Bắt đầu đọc'}</span>
             </button>
           )}
           <button type="button" className="btn-secondary !h-9 !max-w-full !px-4 !text-[12.5px]" onClick={() => ctx.goToUnit('quiz')}>
@@ -78,14 +74,10 @@ export const TocFlow = memo(function TocFlow({ mod, modIndex, ctx, activeUnitId,
             Quiz cuối cuốn
           </button>
         </div>
-        <div className="book-rule mt-4" aria-hidden="true" />
       </header>
 
       <div className="book-keep book-toc-label">
         <h2 className="book-h2">Mục lục</h2>
-        <p className="book-text-muted mt-0.5 text-[11.5px]">
-          Bấm chương, bài hoặc phần ôn tập để lật thẳng tới trang đó.
-        </p>
       </div>
 
       {mod.chapters.map((chapter) => {
@@ -131,7 +123,7 @@ export const TocFlow = memo(function TocFlow({ mod, modIndex, ctx, activeUnitId,
                   <LessonStatusDot status={lesson.status} size="sm" />
                   <span
                     className={clsx(
-                      'min-w-0 flex-1 truncate text-[13px]',
+                      'min-w-0 flex-1 text-[13px] leading-relaxed',
                       active
                         ? 'font-extrabold text-[#1e1d1b] dark:text-[#1e1d1b]'
                         : lesson.status === 'completed'

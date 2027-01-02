@@ -1,198 +1,251 @@
-/**
- * Ca 5: nam 22 tuổi gầy "hardgainer" — surplus + volume + điều chỉnh NEAT.
- *
- * Nguồn (đã kiểm chứng): Schoenfeld 2017 (E1), Morton 2018 (E3),
- * Refalo 2023 (E4), bài Tăng cơ thực hành của app.
- */
 export default {
-  slug: 'case-2-5',
-  module: 'case',
-  chapter: 2,
-  chapterTitle: 'Ca cụ thể',
-  order: 5,
-  title: 'Ca 5 — Nam 22 tuổi gầy hardgainer: "ăn không lên" thường là chưa ăn đủ',
-  subtitle:
-    'Surplus khiêm tốn + volume compound + đếm thật 2 tuần — hồ sơ hardgainer kinh điển và ba câu đàm phán với NEAT cao.',
-  minutes: 12,
-  objectives: [
-    'Đặt surplus +10–12% và protein 2 g/kg cho ca gầy muốn tăng cơ.',
-    'Giải thích vì sao "ăn không lên" của khách NEAT cao thường là sai số ước lượng, không phải "gen không hấp thêu".',
-    'Thiết kế giáo án 4 buổi compound với volume 12–16 set/nhóm, RIR 1–3.',
-    'Đọc tín hiệu vòng bụng vs lực để biết khi nào gaining phase đổi hướng.',
+  "slug": "case-2-5",
+  "module": "case",
+  "chapter": 2,
+  "chapterTitle": "Ca cụ thể",
+  "order": 5,
+  "title": "Ca 5 — Tú, 22 tuổi: tìm nguyên nhân khó tăng cân khi vừa học vừa giao hàng",
+  "subtitle": "Tú muốn tăng cân nhưng hay bỏ bữa khi giao hàng. Kiểm tra chênh lệch giữa nhật ký và ước tính, thiết kế bữa phụ, rồi đọc cân cùng sức tập.",
+  "minutes": 18,
+  "objectives": [
+    "Giải thích thặng dư năng lượng và mật độ năng lượng qua ví dụ cụ thể.",
+    "Phân biệt hồi tưởng khẩu phần với tăng tải tiến triển khi đọc tình huống.",
+    "Mô tả cách thực hiện bước “chọn chỗ dừng ăn” và điều kiện cần kiểm tra trước đó.",
+    "Ghi nhận bữa đã chuẩn bị, phần thực ăn, bữa sau có đổi không để đối chiếu giữa các lần gặp.",
+    "Nhận diện tình huống cần dừng và chuyển nhân viên y tế."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Hồ sơ khách',
-      body: `**Tú, 22 tuổi, sinh viên + shipper part-time. 172 cm, 58 kg ("cân 4 năm không nhích"). NEAT cực cao: chạy xe giao hàng cả buổi chiều. Ngủ 23:30–7:00 khá ổn. Ăn "nhiều mà không lên" theo lời kể — thực ra bỏ bữa sáng thường xuyên. Chưa từng tập tạ bài bản; tập theo app 1 tháng không kỷ luật. Không bệnh nền.**
-
-**Battery:** push-up 14 (khá), plank 60 giây, dặm đi 12:50/HR 158, mọi bài tạ xuất phát rất nhẹ.
-
-**Mục tiêu khách nói:** "Em muốn 68 kg cơ bắp — mà ăn hoài không lên, chắc gen em vậy."
-
-Phân tích archetype: **hardgainer thực sự** = NEAT lớn + protein chưa kiểm + "cảm giác ăn nhiều" sai số ước lượng (bài Năng lượng: cảm giác ăn nhiều ≠ surplus). Gen hiếm khi là thủ phạm chính ở tuổi 22.`,
+      "heading": "Ăn rất nhiều vào tối có đủ cho cả ngày?",
+      "body": "Tú cao 172 cm, nặng 58 kg và nói cân đứng yên nhiều năm. Buổi sáng anh vội đi học, chiều giao hàng bằng xe máy, tối thường ăn hai bát cơm lớn. Một bữa dễ nhớ có thể chi phối cách anh ước lượng cả ngày. Mặt khác, chạy xe nhiều giờ cũng không đồng nghĩa tiêu hao như chạy bộ. Để tránh tranh luận, đề nghị Tú mô tả ngày đi học, ngày giao nhiều đơn và ngày nghỉ, kể cả thời gian dừng ăn. Hỏi thêm về sụt cân gần đây, tiêu hóa, cảm giác thèm ăn và khả năng chi trả. Cân ổn định nhiều năm khác với đang gầy đi mà không rõ lý do.\n\nTú chỉ có thể chuẩn bị đồ trong năm phút trước khi rời nhà. Hỏi anh có tủ lạnh tại nơi học, có điểm dừng được phép ăn và chi phí một bữa phụ nào là khả thi. Những câu hỏi này định hình lựa chọn thực phẩm tốt hơn việc gửi một danh sách dài cần nấu tại chỗ."
     },
     {
-      heading: 'Phân tích số: bắt Tú ăn bằng con số trước',
-      body: `- **BMR** ~1.580; NEAT shipper đẩy hệ số hoạt động lên **~1,7–1,8 → TDEE ước ~2.700 kcal** (điểm bắt đầu).
-- **Surplus khiêm tốn +10–12%** (bài Tăng cơ thực hành) → **~3.000 kcal/ngày**.
-- **Protein 2 g/kg** → ~**115–120 g**; carb cao (gánh việc cho NEAT + volume) ~4–5 g/kg; fat ~0,9 g/kg.
-- **Tốc độ mục tiêu**: +0,25–0,5%/tuần × 58 kg = **+0,15–0,3 kg/tuần** → 68 kg là hành trình ~10–12 tháng; hẹn mốc 12 tuần **+2–3 kg** là thắng chu kỳ 1.
-- **Nhiệm vụ tuần 1–2 không phải tập**: **nhập mọi bữa vào app** (đếm thật) — đa số ca "ăn không lên" phát hiện ngay mình ăn ~2.300 kcal "cảm giác nhiều".`,
+      "heading": "Dùng phép tính để phát hiện giả định sai",
+      "body": "Giả sử nhật ký ăn uống ghi khoảng 2.300 kcal (kilocalo) mỗi ngày, công thức dự đoán cần 2.700 kcal, còn cân đo cùng điều kiện lại ổn định qua nhiều tuần. Nếu mọi con số đều đúng lâu dài, chênh lệch 400 kcal mỗi ngày khó phù hợp với xu hướng đó. Có thể anh quên đồ uống và món ăn thêm, các ngày ghi không đại diện hoặc hệ số vận động đã quá cao. Không lấy ngay 2.700 cộng thêm một tỷ lệ rồi khẳng định cần đúng 3.000 kcal. Hãy chọn thay đổi nhỏ đo được trên lịch hiện có, xem bữa thêm có thực sự được ăn và bữa sau có vô tình giảm đi không.\n\n**Thặng dư năng lượng**. Năng lượng nạp trung bình vượt tiêu hao trong một giai đoạn. Phần tăng cân có thể gồm nước, mỡ và mô nạc tùy nhiều yếu tố. Tú thêm bữa phụ nhưng cần xem tổng ngày có tăng thật không.\n\n**Mật độ năng lượng**. Lượng năng lượng trên một đơn vị khối lượng thực phẩm. Món có mật độ cao hơn có thể hữu ích khi khách nhanh no. Tú thêm bơ đậu phộng vào bánh mì nếu không dị ứng.\n\n**Hồi tưởng khẩu phần**. Cách thu thập thông tin bằng việc nhớ và mô tả món đã ăn trong khoảng thời gian trước. Khẩu phần, nước sốt và thức uống dễ bị bỏ sót. Bạn hỏi Tú đã uống gì trong lúc đợi đơn buổi chiều.\n\n**Tăng tải tiến triển**. Kích thích tập được điều chỉnh khi năng lực cải thiện để tiếp tục tạo yêu cầu thích nghi. Có thể tăng số lần có kiểm soát trước khi tăng tạ. Tú hoàn thành thêm một lần kéo máy với cùng đường đi trước khi đổi nấc."
     },
     {
-      heading: 'Giáo án 4 buổi — compound là vua của ca gầy',
-      body: `Volume 12–16 set/nhóm/tuần (E1), tần suất 2/nhóm (E2), RIR 1–3 (E4), nghỉ compound 2–3 phút (E5). Upper/Lower hoặc Push/Pull/Legs theo lịch shipper của Tú:
-
-| Ngày | Nội dung (55–60 phút) |
-| --- | --- |
-| T2 (Push) | Bench press 4×6–8 · Overhead press 3×8 · Triceps pushdown 3×10 · Push-up plus 2×12 |
-| T4 (Pull) | Pull-up băng hỗ trợ 4×6–8 · Seated cable row 3×10 · Barbell curl 3×10 · Face pull 2×15 |
-| T6 (Legs) | Barbell back squat 4×6–8 · RDL 3×8–10 · Leg press 2×10 · Standing calf raise 3×12 |
-| CN (Push/Pull nhẹ) | Incline dumbbell press 3×8 · One-arm row 3×10 · Nordic curl 2×5 · Core 2 bài |
-
-- **Progression**: quy tắc app — đạt cận trên + RIR ≥ 2 → +2,5 kg (bài Thích ứng thần kinh: giai đoạn này lực lên nhanh, dùng làm "cỏ nuôi" động lực).
-- **Cardio**: chỉ NEAT nghề shipper (đã lớn sẵn) — KHÔNG thêm buổi nào trong chu kỳ 1 (bài Tăng cơ thực hành: cardio cạnh tranh ngân sách calo của ca gầy).
-- **Cardio nghề** không cắt — cắt nghề là cắt đời sống; ta tính nó vào TDEE.`,
+      "heading": "Thiết kế bữa phụ thật sự đi cùng lịch giao hàng",
+      "body": "Dịch vụ Y tế Quốc gia Anh (NHS) gợi ý người lớn muốn tăng cân từ từ có thể thử thêm khoảng 300–500 kcal mỗi ngày. Đây là gợi ý chung để cân nhắc, không phải lượng bắt buộc hay lời hứa tăng cơ. Với Tú, bắt đầu bằng một bữa phụ lúc dừng xe an toàn trước ca chiều. Ví dụ bánh mì, chuối và hộp sữa tiệt trùng còn nguyên bao bì; đọc nhãn theo đúng số phần. Nếu không dung nạp sữa, cân nhắc đồ uống đậu nành phù hợp. Tránh mang thực phẩm cần giữ lạnh suốt chiều trong cốp nóng. Tổng đạm khoảng 1,6 g/kg tương ứng gần 93 g cho 58 kg, là điểm tham khảo từ nghiên cứu người khỏe tập tạ. Xem trước các phần trứng, cá, đậu và sữa trong ngày rồi mới bàn có cần bổ sung hay không.\n\n**Ước lượng một ngày không có cân thực phẩm**\n\nChọn đúng chiếc bát Tú thường ăn để thảo luận về **kích thước khẩu phần**. Bát vun đầy và bát chỉ có một lớp cơm mỏng cho cùng một số đếm. Hỏi thêm phần thịt và đậu được chia cho mấy người, Tú có ăn hết phần hay để lại và đồ uống có đường không. Với thực phẩm đóng gói, xem khối lượng tịnh và số phần mỗi hộp. Khi không biết lượng dầu trong suất cơm ngoài quán, ghi đây là ước lượng. Đừng kết luận Tú ăn thiếu chính xác bao nhiêu chỉ từ ảnh một đĩa cơm.\n\nChọn cách **tự theo dõi hành vi** ít tốn công trong tuần thi. Tú đánh dấu ba thời điểm: rời nhà có mang đồ ăn không, trước khi nhận đơn có ăn không, buổi tối có ăn như thường lệ không. Nếu có thể ghi thêm, hỏi cảm giác no sau bữa phụ. Nếu quá no tới mức bỏ cơm tối, thử chia phần nhỏ hơn hoặc dời sang giờ nghỉ giữa các tiết. Nếu cân tăng chậm nhưng Tú thấy khỏe, học bình thường và nâng tạ tiến bộ, chưa có lý do tự động đổi sang đồ uống năng lượng cao."
     },
     {
-      heading: 'Kế hoạch ăn 3.000 kcal cho sinh viên',
-      body: `| Bữa | Món | ~kcal |
-| --- | --- | --- |
-| Sáng (lắp lại thói quen bỏ bữa) | Yến mạch + sữa + chuối + trứng luộc 2 | ~650 |
-| Trưa (khu trường) | Cơm 1,5 chén + thịt bò/thịt gà + rau | ~700 |
-| Shake chiều (trên đường ship) | Sữa + whey + bơ đậu phộng + chuối | ~500 |
-| Tối (nhà) | Cơm 1,5 chén + trứng/thịt + rau + canh | ~750 |
-| Trước ngủ | Sữa chua + hạt + mật ong | ~400 |
-
-Tổng ≈ **3.000 kcal, protein ~120 g**. Chi tiết "shipper-friendly": shake 500 kcal uống trên đường là **bữa "không cần nhà bếp"** — chọn công cụ theo cuộc sống khách (bài Quy trình 6 bước). Whey ở ca này là tiện lợi thật sự (bài Supplement hạng A).`,
+      "heading": "Lịch tập phải để lại thời gian ăn",
+      "body": "Nếu chỉ rảnh hai ngày, ghép đứng lên ôm tạ, đẩy ngực, kéo máy và gập hông nhẹ vào hai buổi toàn thân. Khi lịch học cho phép bốn buổi ngắn, chia thân trên và thân dưới, mỗi phần lặp hai lần. Ví dụ thân trên gồm đẩy và kéo theo hai hướng thoải mái; thân dưới gồm ngồi xuống, nhấc vật từ bục và nhón gót. Đừng nhân đôi tổng số hiệp ngay khi chia lịch. Đánh giá lại sau vài tuần: cân tăng từ từ, lực cải thiện và ăn thoải mái là lý do giữ. Nếu cân không đổi, hỏi bữa phụ đã thay luôn bữa trưa chưa. Vòng eo tăng ở một lần đo sau bữa no chưa đủ để kết luận phần tăng là mỡ.\n\n**Giữ bữa ăn ngay cả hôm lịch giao thay đổi**\n\nKhi **phân tích nhiệm vụ** chuẩn bị đồ ăn, thử tính ngược từ thời điểm Tú phải ra khỏi nhà. Nếu cần xay, rửa máy và giữ lạnh cả buổi, một công thức giá rẻ vẫn có thể khó áp dụng. Kiểm tra quán gần trường có sẵn bánh mì trứng, cơm hoặc món đậu nào phù hợp ngân sách. Có thể chuẩn bị phần khô từ tối và mua thực phẩm dễ hỏng ngay trước lúc ăn. Hỏi thêm nguy cơ dị ứng và món nào làm anh khó chịu khi đi xe sau bữa.\n\nMột **điều chỉnh môi trường** đơn giản là để túi đựng đồ ăn cạnh chìa khóa nhưng cất thực phẩm theo đúng yêu cầu bảo quản. Khi tan học, Tú ghé điểm có chỗ ngồi và nước sạch thay vì ăn ở lề đường giữa dòng xe. Nếu mưa hoặc cửa hàng đóng, dùng phương án dự phòng đã chuẩn bị. Cuối tuần hỏi khoản nào tốn tiền nhất và món nào thường bị bỏ. Bỏ một món không tiện rồi thay bằng món tương đương dễ mua có thể giúp anh thực hiện tốt hơn việc tăng mục tiêu trên giấy."
     },
     {
-      heading: 'Đọc tín hiệu: vòng bụng là phanh của ca gầy',
-      body: `- **Chủ nhật**: MA7 + vòng bụng 2 tuần/lần (bài Tăng cơ thực hành: lực-vòng là cặp chỉ báo nạc/mỡ).
-- **Đúng kịch bản 12 tuần**: cân +2–3 kg, **vòng bụng nhích nhẹ**, rep mọi bài tăng → tiếp chu kỳ 2 với +50–100 kcal nếu cân phẳng 2 tuần.
-- **Phanh lại khi**: vòng bụng tăng nhanh hơn lực 2 tuần liền → surplus đang chở mỡ: giữ nguyên calo một tuần xem lại, rồi −150 kcal nếu không đổi.
-- **Tín hiệu adherence**: bỏ 2 buổi/tuần do lịch shipper → đổi lịch buổi (sáng sớm) thay vì "bù cuối tuần 3 buổi" (spike volume — bài ACWR).
-
-Câu kết ca: "gen không hấp thêu" của Tú thực ra là **bữa sáng bị bỏ + shake chưa tồn tại** — sau 12 tuần, câu chuyện mới của anh ấy là bảng log tạ tăng đều.`,
-    },
+      "heading": "Thử đổi một chi tiết trong tình huống",
+      "body": "Ví dụ Tú chuẩn bị năm phần ăn nhưng mang về ba phần còn nguyên vì ứng dụng giao đơn liên tục. Nếu chỉ nhìn mục tiêu trên lịch, bạn sẽ tưởng anh đã tăng lượng ăn cả tuần. Đổi thời điểm sang ngay khi tan học và trước khi bật nhận đơn có thể hiệu quả hơn tăng kích cỡ phần vốn đang bị bỏ lại.\n\nSau thay đổi, Tú muốn biết phải tăng bao nhiêu cân thì mới gọi là tăng cơ. Hãy giải thích rằng cân không tách riêng cơ, mỡ và nước; xem thêm mức tạ, kỹ thuật và xu hướng nhiều tuần. Không hứa mọi kilôgam tăng đều là mô cơ.\n\n**Kiểm tra cách diễn giải.** Với ghi nhận “hai bát cơm lớn vào buổi tối”, bạn có thể nói gì khi khách hỏi về ý nghĩa của kết quả? Cần xem cả ngày học và những bữa bỏ khi giao hàng. Nếu ghi thêm vào hồ sơ, hãy tách dữ kiện quan sát được khỏi lời giải thích còn cần kiểm tra.",
+      "image": "case-2-5-quyet-dinh.svg"
+    }
   ],
-  applyBox: `**Checklist chuyển thể cho ca "Tú" của bạn:**
-1. Luôn bắt bằng 2 tuần đếm thật — "ăn nhiều" của khách NEAT cao gần như luôn nhỏ hơn TDEE thật.
-2. Surplus +10–12% + protein 2 g/kg + carb cao; NEAT nghề TÍNH VÀO kế hoạch, không cắt nghề.
-3. Volume quanh compound, progression theo quy tắc; cardio thêm = zero trong chu kỳ 1.
-4. Phanh chỉ bằng cặp lực–vòng bụng; mỗi chu kỳ chỉ đổi MỘT thứ (calo hoặc volume).`,
-  terms: [
+  "applyBox": "**Bài thực hành.** Mở lịch từ lúc tan học tới khi bật nhận đơn. Chọn bữa phụ dễ mua, dự trù khoản tiền phù hợp và xác định nơi dừng xe an toàn để ăn.\n\n**Trình tự của ca minh họa**\n1. Ghi ngày học và ngày làm.\n2. Chọn chỗ dừng ăn.\n3. Lặp bài với cùng kỹ thuật.\n4. Xem cân cùng sức tập.\n\n**Gợi ý trao đổi**\n> “Anh muốn biết mấy phần em chuẩn bị đã được ăn thật và tối còn ăn như thường không. Nếu bữa chiều thay luôn bữa tối, mình cần đổi giờ trước khi tính thêm lượng.”\n\n**Phiếu theo dõi.** Ghi ba mục: bữa đã chuẩn bị; phần thực ăn; bữa sau có đổi không. Nếu phần chuẩn bị thường còn nguyên, đổi giờ hoặc nơi ăn trước. Khi Tú đã ăn đều, xem thêm xu hướng cân và sức tập để quyết định có cần tư vấn dinh dưỡng riêng.",
+  "terms": [
     {
-      en: 'Hardgainer triad',
-      vi: 'Bộ ba hardgainer',
-      def: 'NEAT cao + ước lượng sai calo + protein chưa kiểm — "gen không hấp thê" hiếm khi là thủ phạm chính ở tuổi trẻ.',
+      "en": "Energy surplus",
+      "vi": "Thặng dư năng lượng",
+      "def": "Năng lượng nạp trung bình vượt tiêu hao trong một giai đoạn. Phần tăng cân có thể gồm nước, mỡ và mô nạc tùy nhiều yếu tố.",
+      "example": "Tú thêm bữa phụ nhưng cần xem tổng ngày có tăng thật không.",
+      "aliases": [
+        "thặng dư năng lượng"
+      ]
     },
     {
-      en: 'Surplus for NEAT-heavy jobs',
-      vi: 'Surplus cho nghề NEAT cao',
-      def: 'TDEE tính cả nghề chạy giao hàng; surplus khiêm tốn nhưng tuyệt đối việc tính nghề — không cắt đời sống khách.',
+      "en": "Energy density",
+      "vi": "Mật độ năng lượng",
+      "def": "Lượng năng lượng trên một đơn vị khối lượng thực phẩm. Món có mật độ cao hơn có thể hữu ích khi khách nhanh no.",
+      "example": "Tú thêm bơ đậu phộng vào bánh mì nếu không dị ứng.",
+      "aliases": [
+        "mật độ năng lượng"
+      ]
     },
     {
-      en: 'Shipper-friendly meal',
-      vi: 'Bữa thân thiện với nghề chạy',
-      def: 'Shake 500 kcal uống trên đường — bữa "không cần bếp"; công cụ ăn phải khớp cuộc sống như giáo án khớp lịch.',
+      "en": "Dietary recall",
+      "vi": "Hồi tưởng khẩu phần",
+      "def": "Cách thu thập thông tin bằng việc nhớ và mô tả món đã ăn trong khoảng thời gian trước. Khẩu phần, nước sốt và thức uống dễ bị bỏ sót.",
+      "example": "Bạn hỏi Tú đã uống gì trong lúc đợi đơn buổi chiều.",
+      "aliases": [
+        "hồi tưởng khẩu phần"
+      ]
     },
     {
-      en: 'Waist-as-brake',
-      vi: 'Vòng bụng làm phanh',
-      def: 'Cặp chỉ báo lực–vòng quyết định tăng calo hay phanh lại — chu kỳ gầy thắng bằng dữ liệu, không bằng cảm giác "đang lên".',
+      "en": "Progressive overload",
+      "vi": "Tăng tải tiến triển",
+      "def": "Kích thích tập được điều chỉnh khi năng lực cải thiện để tiếp tục tạo yêu cầu thích nghi. Có thể tăng số lần có kiểm soát trước khi tăng tạ.",
+      "example": "Tú hoàn thành thêm một lần kéo máy với cùng đường đi trước khi đổi nấc.",
+      "aliases": [
+        "tăng tải tiến triển"
+      ]
     },
     {
-      en: 'Strength as fuel (phase 1)',
-      vi: 'Lực làm nhiên liệu động lực',
-      def: 'Giai đoạn mới tập lực tăng nhanh (bài Thích ứng thần kinh) — bảng log leo đều là "cỏ nuôi" adherence giá nhất.',
+      "en": "Portion size",
+      "vi": "Kích thước khẩu phần",
+      "def": "Lượng đồ ăn hoặc thức uống thực sự dùng trong một lần, có thể khác phần quy ước trên nhãn. Cần đối chiếu cùng đơn vị trước khi tính năng lượng.",
+      "example": "Một chai có hai phần ghi trên nhãn nhưng khách uống hết trong một lần.",
+      "aliases": [
+        "kích thước khẩu phần"
+      ]
     },
+    {
+      "en": "Self-monitoring",
+      "vi": "Tự theo dõi hành vi",
+      "def": "Người tập chủ động ghi lại hành động và bối cảnh để tìm điểm dễ thay đổi. Cần chọn mức chi tiết vừa đủ và tránh tạo áp lực quanh ăn uống.",
+      "example": "Khách chỉ đánh dấu có ăn bữa đã chuẩn bị vào ngày làm ca hay không.",
+      "aliases": [
+        "tự theo dõi hành vi"
+      ]
+    },
+    {
+      "en": "Task analysis",
+      "vi": "Phân tích nhiệm vụ",
+      "def": "Chia một việc thành các phần chuẩn bị, thực hiện và kết thúc để tìm phần quyết định độ khó. Mỗi phần có thể cần điều chỉnh khác nhau.",
+      "example": "Khách dễ kéo máy nhưng khó với tay tháo chốt ở vị trí thấp.",
+      "aliases": [
+        "phân tích nhiệm vụ"
+      ]
+    },
+    {
+      "en": "Environmental modification",
+      "vi": "Điều chỉnh môi trường",
+      "def": "Thay đổi cách bố trí vật dụng hoặc không gian để hoạt động dễ tiếp cận và ít rủi ro hơn. Cách này có thể thực hiện song song với rèn thể lực.",
+      "example": "Đặt dụng cụ hay dùng vào tầm với giúp khách tự bắt đầu buổi tập.",
+      "aliases": [
+        "điều chỉnh môi trường"
+      ]
+    },
+    {
+      "en": "Food diary",
+      "vi": "Nhật ký ăn uống",
+      "def": "Ghi món, lượng, thời điểm và hoàn cảnh ăn trong những ngày được chọn. Kết quả có thể sai lệch nếu chỉ ghi ngày thuận tiện hoặc bỏ quên đồ uống.",
+      "example": "Tú chọn cả một ngày thi và một ngày nghỉ để ghi phần ăn.",
+      "aliases": [
+        "nhật ký ăn uống"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: '"Em ăn nhiều mà không lên" của Tú, khả năng cao nhất là gì?',
-      choices: [
-        'Gen không hấp thê thật sự',
-        'NEAT nghề cao + sai số ước lượng: "cảm giác nhiều" thực ra ~2.300 kcal < TDEE ~2.700 — cần 2 tuần đếm thật',
-        'Dạ dày của em bé',
-        'Cơ thể đốt calo bằng ma thuật',
-      ],
-      answer: 1,
-      explain:
-        'Đa số ca hardgainer trẻ: năng lượng ra lớn hơn tưởng và năng lượng vào nhỏ hơn tưởng — hai sai số cùng chiều, gen chỉ là lời kết thứ hai.',
-    },
-    {
-      q: 'Surplus + protein cho Tú (58 kg) theo các bài đã học?',
-      choices: [
-        '+50% calo cho nhanh, protein 1 g/kg',
-        '+10–12% (~3.000 kcal) + protein ~2 g/kg (~115–120 g), carb cao gánh NEAT',
-        'Deficit vì "săn chắc"',
-        'Chỉ whey mỗi ngày',
-      ],
-      answer: 1,
-      explain:
-        'Tăng cơ thực hành: surplus khiêm tốn thắng dirty bulk; carb cao vì vừa là nhiên liệu tập vừa bù NEAT nghề lớn.',
-    },
-    {
-      q: 'Vì sao KHÔNG thêm cardio nào trong chu kỳ 1 của Tú?',
-      choices: [
-        'Vì cardio vô dụng cho mọi người',
-        'NEAT nghề đã rất cao và cardio thêm cạnh tranh ngân sách calo của ca đang khó ăn đủ',
-        'Vì Tú không thích',
-        'Vì cardio làm mất ngủ',
-      ],
-      answer: 1,
-      explain:
-        'Khách gầy khó ăn đủ mà thêm "đường hao xăng" là tự làm khó mình — health thì NEAT nghề đã đóng góp sẵn.',
-    },
-    {
-      q: 'Tuần 8: cân +1,8 kg nhưng vòng bụng nhích nhanh hơn rep tạ. Hành động đúng?',
-      choices: [
-        'Tăng thêm calo vì "cần nhanh"',
-        'Giữ nguyên calo một tuần xem lại cặp số; nếu không đổi, giảm ~150 kcal — surplus đang chở mỡ',
-        'Bỏ luôn gaining',
-        'Cắt cardio... vốn không có',
-      ],
-      answer: 1,
-      explain:
-        'Waist-as-brake: cặp lực–vòng là phanh của ca gầy — phản ứng một bước nhỏ, không đổi hướng cả kế hoạch.',
-    },
-    {
-      q: 'Chi tiết "shipper-friendly" của kế hoạch ăn là gì và vì sao quan trọng?',
-      choices: [
-        'Món nào đẹp ảnh chụp ngon',
-        'Shake 500 kcal uống trên đường — bữa không cần bếp, khớp cuộc sống thật; adherence ăn nằm ở chi tiết này',
-        'Thực đơn 5 sao cuối tuần',
-        'Ăn kiêng theo ca làm việc',
-      ],
-      answer: 1,
-      explain:
-        'Kế hoạch ăn của ca NEAT cao sống chết ở bữa "di động" — đúng tinh thần đóng gói quanh cuộc sống khách của bài Quy trình 6 bước.',
-    },
+      "file": "case-2-5-quyet-dinh.svg",
+      "caption": "Đọc từ trên xuống: ghi ngày học và ngày làm → chọn chỗ dừng ăn → lặp bài với cùng kỹ thuật → xem cân cùng sức tập. Cột phải là ba mục cần đối chiếu.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: ['quadriceps', 'pectoralis-major', 'latissimus-dorsi', 'triceps-brachii', 'biceps-brachii'],
-    exercises: ['barbell-bench-press', 'overhead-press', 'barbell-back-squat', 'pull-up', 'romanian-deadlift', 'seated-cable-row'],
-    calculators: ['bmr', 'tdee', 'calories', 'macro', 'one-rm', 'volume'],
-    conditions: [],
-    evidence: ['E1', 'E2', 'E3', 'E4', 'E5'],
+  "quiz": [
+    {
+      "q": "Tú ăn thêm bữa chiều mà cân vẫn đứng, nên hỏi gì?",
+      "choices": [
+        "Tăng gấp đôi ngay mọi khẩu phần",
+        "Cấm hoàn toàn việc đi bộ",
+        "Kết luận ngay do chuyển hóa bất thường",
+        "Bữa thêm có làm bỏ hoặc giảm bữa khác không"
+      ],
+      "answer": 3,
+      "explain": "Tăng một bữa chưa chắc tăng tổng năng lượng. Kiểm tra cách thực hiện giúp tránh cộng tiếp vào một ước lượng sai."
+    },
+    {
+      "q": "“Tú hoàn thành thêm một lần kéo máy với cùng đường đi trước khi đổi nấc.” Khái niệm nào sát nhất với ví dụ này?",
+      "choices": [
+        "Mật độ năng lượng",
+        "Hồi tưởng khẩu phần",
+        "Tăng tải tiến triển",
+        "Thặng dư năng lượng"
+      ],
+      "answer": 2,
+      "explain": "Kích thích tập được điều chỉnh khi năng lực cải thiện để tiếp tục tạo yêu cầu thích nghi. Có thể tăng số lần có kiểm soát trước khi tăng tạ."
+    },
+    {
+      "q": "Từ dữ kiện “hai bát cơm lớn vào buổi tối”, cách diễn giải nào phù hợp nhất?",
+      "choices": [
+        "Bắt buộc dùng bột tăng cân",
+        "Cần xem cả ngày học và những bữa bỏ khi giao hàng",
+        "Đã chắc chắn dư năng lượng cả ngày",
+        "Nghề giao hàng quyết định chính xác tổng tiêu hao"
+      ],
+      "answer": 1,
+      "explain": "Cần xem cả ngày học và những bữa bỏ khi giao hàng. Bữa tối nhiều không cho biết tổng ngày, còn thời gian chạy xe không quy đổi trực tiếp thành năng lượng tiêu hao."
+    },
+    {
+      "q": "Tình huống nào minh họa rõ nhất cho kích thước khẩu phần?",
+      "choices": [
+        "Một chai có hai phần ghi trên nhãn nhưng khách uống hết trong một lần.",
+        "Khách chỉ đánh dấu có ăn bữa đã chuẩn bị vào ngày làm ca hay không.",
+        "Khách dễ kéo máy nhưng khó với tay tháo chốt ở vị trí thấp.",
+        "Đặt dụng cụ hay dùng vào tầm với giúp khách tự bắt đầu buổi tập."
+      ],
+      "answer": 0,
+      "explain": "Lượng đồ ăn hoặc thức uống thực sự dùng trong một lần, có thể khác phần quy ước trên nhãn. Cần đối chiếu cùng đơn vị trước khi tính năng lượng."
+    },
+    {
+      "q": "Một đồng nghiệp hỏi cách hiểu “Energy density” (mật độ năng lượng). Bạn chọn giải thích nào?",
+      "choices": [
+        "Năng lượng nạp trung bình vượt tiêu hao trong một giai đoạn.",
+        "Cách thu thập thông tin bằng việc nhớ và mô tả món đã ăn trong khoảng thời gian trước.",
+        "Kích thích tập được điều chỉnh khi năng lực cải thiện để tiếp tục tạo yêu cầu thích nghi.",
+        "Lượng năng lượng trên một đơn vị khối lượng thực phẩm."
+      ],
+      "answer": 3,
+      "explain": "Lượng năng lượng trên một đơn vị khối lượng thực phẩm. Món có mật độ cao hơn có thể hữu ích khi khách nhanh no. Tú thêm bơ đậu phộng vào bánh mì nếu không dị ứng."
+    }
+  ],
+  "related": {
+    "muscles": [
+      "quadriceps",
+      "pectoralis-major",
+      "latissimus-dorsi",
+      "triceps-brachii",
+      "biceps-brachii"
+    ],
+    "exercises": [
+      "barbell-bench-press",
+      "overhead-press",
+      "barbell-back-squat",
+      "pull-up",
+      "romanian-deadlift",
+      "seated-cable-row"
+    ],
+    "calculators": [
+      "bmr",
+      "tdee",
+      "calories",
+      "macro",
+      "one-rm",
+      "volume"
+    ],
+    "conditions": [],
+    "evidence": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ]
   },
-  sources: [
+  "sources": [
     {
-      label: 'Schoenfeld et al. 2017 — Volume dose-response (E1, đã kiểm chứng)',
-      url: 'https://doi.org/10.1080/02640414.2016.1210197',
-      license: 'cite-only',
+      "label": "NHS — Tăng cân lành mạnh",
+      "url": "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/healthy-ways-to-gain-weight/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'Morton et al. 2018 — Protein (E3, đã kiểm chứng)',
-      url: 'https://doi.org/10.1136/bjsports-2017-097608',
-      license: 'CC BY 4.0',
+      "label": "Morton và cộng sự — Tổng quan về đạm và thích nghi với tập kháng lực",
+      "url": "https://doi.org/10.1136/bjsports-2017-097608",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'Refalo et al. 2023 — Proximity to failure (E4, đã kiểm chứng)',
-      url: 'https://doi.org/10.1007/s40279-022-01784-y',
-      license: 'cite-only',
+      "label": "Tổng quan các tổng quan — Biến số tập kháng lực ở người trưởng thành khỏe mạnh",
+      "url": "https://doi.org/10.1016/j.jshs.2023.06.005",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
+    {
+      "label": "NHS — Hướng dẫn phối hợp nhóm thực phẩm Eatwell",
+      "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "NHS — Nhận biết rối loạn ăn uống",
+      "url": "https://www.nhs.uk/conditions/eating-disorders/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    }
   ],
+  "safetyBox": "Giảm cân ngoài ý muốn, tiêu chảy kéo dài, hồi hộp, khát và tiểu nhiều hoặc mệt không giải thích được cần khám trước khi thúc tăng khẩu phần. Khó ăn do lo âu hình thể cần chuyên gia phù hợp. Không khuyến khích ăn khi đang lái xe, ép ăn tới buồn nôn hoặc dùng sản phẩm không rõ thành phần."
 };

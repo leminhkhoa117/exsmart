@@ -10,8 +10,8 @@ function Invoke-Cargo([string]$CargoArgs, [string[]]$DockerExtra = @()) {
     $dockerArgs = @(
         'run', '--rm',
         '-v', "${Root}:/repo",
-        '-v', 'ptbrain-cargo-registry:/usr/local/cargo/registry',
-        '-v', 'ptbrain-cargo-target:/repo/server/target',
+        '-v', 'exsmart-cargo-registry:/usr/local/cargo/registry',
+        '-v', 'exsmart-cargo-target:/repo/server/target',
         '-w', '/repo/server'
     )
     & docker @dockerArgs @DockerExtra 'rust:1-slim' 'sh' '-c' "rustup component add clippy rustfmt >/dev/null 2>&1; $CargoArgs"
@@ -23,7 +23,7 @@ Invoke-Cargo "cargo clippy --all-targets -- -D warnings"
 Write-Host "== dung Mongo test (docker compose)" -ForegroundColor Cyan
 docker compose up -d mongo-test | Out-Null
 docker compose up mongo-test-init | Out-Null
-Invoke-Cargo "cargo test" -DockerExtra @('--network', 'pt-brain_default', '-e', 'TEST_MONGO_URI=mongodb://mongo-test:27017/pt-brain-test?replicaSet=rs0')
+Invoke-Cargo "cargo test" -DockerExtra @('--network', 'exsmart_default', '-e', 'TEST_MONGO_URI=mongodb://mongo-test:27017/exsmart-test?replicaSet=rs0')
 
 Write-Host "== codegen freshness (xtask)" -ForegroundColor Cyan
 Invoke-Cargo "cargo run --quiet -p xtask"

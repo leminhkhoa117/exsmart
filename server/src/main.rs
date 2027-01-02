@@ -1,6 +1,6 @@
 use std::{process::ExitCode, sync::Arc};
 
-use pt_brain_server::{
+use exsmart_server::{
     app::{build_app, AppState},
     config::Config,
     db,
@@ -56,11 +56,11 @@ async fn main() -> ExitCode {
     };
     init_tracing(&cfg);
 
-    if let Err(e) = pt_brain_server::muscles::init() {
+    if let Err(e) = exsmart_server::muscles::init() {
         error!(error = %e, "Du lieu giai phau khong hop le");
         return ExitCode::FAILURE;
     }
-    if let Err(e) = pt_brain_server::learning::data::init() {
+    if let Err(e) = exsmart_server::learning::data::init() {
         error!(error = %e, "Du lieu giao trinh khong hop le");
         return ExitCode::FAILURE;
     }
@@ -86,7 +86,7 @@ async fn main() -> ExitCode {
     }
 
     let state = AppState::new(Arc::new(cfg.clone()), Some(database));
-    match pt_brain_server::research::reader::resume_interrupted_summaries(&state).await {
+    match exsmart_server::research::reader::resume_interrupted_summaries(&state).await {
         Ok((resumed, failed)) => info!(resumed, failed, "Da khoi phuc job tom tat dang do"),
         Err(e) => error!(error = %e, "Khong khoi phuc duoc job tom tat dang do"),
     }

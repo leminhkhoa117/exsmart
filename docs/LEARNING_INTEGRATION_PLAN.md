@@ -1,4 +1,4 @@
-# PT Brain — Plan: gắn Học tập vào toàn bộ vòng lặp sử dụng app
+# Exsmart — Plan: gắn Học tập vào toàn bộ vòng lặp sử dụng app
 
 > Trạng thái: **đã triển khai Phase 0–4 + Phase 5 (test/QA), đang tiếp tục thu thập phản hồi**.  
 > Ngày: 21/11/2026.  

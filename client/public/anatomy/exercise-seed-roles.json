@@ -1,0 +1,7338 @@
+{
+  "note": "Vai trò cơ chi tiết cho một số bài Exsmart, đối chiếu từ Anatomy for PT (khớp tên chắc chắn hoặc soát thủ công). Chỉ là gợi ý tham khảo.",
+  "source": "Anatomy for PT",
+  "count": 56,
+  "items": {
+    "ab-wheel": {
+      "aptId": "lan-banh-xe",
+      "ten": "Lăn bánh xe bụng",
+      "en": "Ab wheel rollout",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Ab wheel",
+      "nameEn": "Ab Wheel Rollout",
+      "chinh": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        },
+        {
+          "vi": "Cơ ngang bụng",
+          "slug": "transversus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        },
+        {
+          "vi": "Cơ răng trước",
+          "slug": "serratus-anterior",
+          "fma": "FMA13397"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-thang-bung",
+          "ten": "Thẳng bụng"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-thang-bung",
+          "ten": "Thẳng bụng"
+        },
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        },
+        {
+          "id": "cd-gap-hong",
+          "ten": "Thắt lưng chậu"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-cheo-ngoai",
+          "ten": "Chéo ngoài"
+        },
+        {
+          "id": "cd-cheo-trong",
+          "ten": "Chéo trong"
+        }
+      ]
+    },
+    "arnold-press": {
+      "aptId": "day-vai-arnold",
+      "ten": "Đẩy vai kiểu Arnold",
+      "en": "Arnold press",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Đẩy vai Arnold",
+      "nameEn": "Arnold Press",
+      "chinh": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ đen-ta, bó cùng vai (bó giữa)",
+          "slug": "deltoid",
+          "fma": "FMA34678"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        },
+        {
+          "vi": "Cơ thang trên",
+          "slug": "trapezius",
+          "fma": "FMA32557"
+        },
+        {
+          "vi": "Cơ răng trước",
+          "slug": "serratus-anterior",
+          "fma": "FMA13397"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        },
+        {
+          "id": "cd-vai-giua",
+          "ten": "Vai giữa"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        },
+        {
+          "id": "cd-vai-giua",
+          "ten": "Vai giữa"
+        },
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-tam-dau-ngoai",
+          "ten": "Tam đầu, đầu ngoài và đầu trong"
+        },
+        {
+          "id": "cd-thang-tren",
+          "ten": "Thang trên"
+        },
+        {
+          "id": "cd-rang-truoc",
+          "ten": "Răng trước"
+        }
+      ]
+    },
+    "barbell-back-squat": {
+      "aptId": "squat-ta-don",
+      "ten": "Squat tạ đòn",
+      "en": "Barbell back squat",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Squat tạ đòn",
+      "nameEn": "Barbell Back Squat",
+      "chinh": [
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        },
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        },
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        },
+        {
+          "vi": "Cơ dép",
+          "slug": "soleus",
+          "fma": "FMA22542"
+        },
+        {
+          "vi": "Cơ bụng chân, đầu trong",
+          "slug": "gastrocnemius",
+          "fma": "FMA45956"
+        },
+        {
+          "vi": "Cơ bụng chân, đầu ngoài",
+          "slug": "gastrocnemius",
+          "fma": "FMA45959"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ mông nhỡ",
+          "slug": "gluteus-medius",
+          "fma": "FMA22315"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        },
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        },
+        {
+          "id": "cd-dep",
+          "ten": "Cơ dép"
+        },
+        {
+          "id": "cd-bung-chan",
+          "ten": "Bụng chân"
+        }
+      ]
+    },
+    "barbell-bench-press": {
+      "aptId": "day-nguc-ta-don",
+      "ten": "Đẩy ngực ngang tạ đòn",
+      "en": "Barbell bench press",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Bench press tạ đòn",
+      "nameEn": "Barbell Bench Press",
+      "chinh": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ ngực to, phần đòn (ngực trên)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34687"
+        },
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        },
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ cánh tay",
+          "slug": null,
+          "fma": "FMA37667"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        },
+        {
+          "id": "cd-nguc-tren",
+          "ten": "Ngực trên"
+        },
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        },
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-tam-dau-ngoai",
+          "ten": "Tam đầu, đầu ngoài và đầu trong"
+        }
+      ]
+    },
+    "barbell-curl": {
+      "aptId": "cuon-tay-ta-don",
+      "ten": "Cuốn tay tạ đòn",
+      "en": "Barbell curl",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Cuốn tay trước tạ đòn",
+      "nameEn": "Barbell Curl",
+      "chinh": [
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ cánh tay",
+          "slug": null,
+          "fma": "FMA37667"
+        },
+        {
+          "vi": "Cơ cánh tay quay",
+          "slug": "brachioradialis",
+          "fma": "FMA38485"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-nhi-dau",
+          "ten": "Nhị đầu, đầu dài"
+        },
+        {
+          "id": "cd-nhi-dau-ngan",
+          "ten": "Nhị đầu, đầu ngắn"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-nhi-dau",
+          "ten": "Nhị đầu, đầu dài"
+        },
+        {
+          "id": "cd-nhi-dau-ngan",
+          "ten": "Nhị đầu, đầu ngắn"
+        },
+        {
+          "id": "cd-canh-tay",
+          "ten": "Cơ cánh tay"
+        }
+      ]
+    },
+    "barbell-row": {
+      "aptId": "keo-ta-don-cui-nguoi",
+      "ten": "Kéo tạ đòn cúi người",
+      "en": "Barbell bent-over row",
+      "score": null,
+      "manual": true,
+      "nameVi": "Gập người kéo tạ đòn",
+      "nameEn": "Barbell Row",
+      "ghiChuCo": "Nhóm dựng sống ở lưng dưới chủ yếu co tĩnh để giữ thân ở góc nghiêng khi kéo tạ.",
+      "chinh": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ cánh tay",
+          "slug": null,
+          "fma": "FMA37667"
+        },
+        {
+          "vi": "Cơ cánh tay quay",
+          "slug": "brachioradialis",
+          "fma": "FMA38485"
+        },
+        {
+          "vi": "Cơ tròn to",
+          "slug": "teres-major",
+          "fma": "FMA32549"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        },
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709",
+          "coTinh": true
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702",
+          "coTinh": true
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        },
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        },
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        },
+        {
+          "id": "cd-vai-sau",
+          "ten": "Vai sau"
+        },
+        {
+          "id": "cd-nhi-dau",
+          "ten": "Nhị đầu, đầu dài"
+        },
+        {
+          "id": "cd-nhi-dau-ngan",
+          "ten": "Nhị đầu, đầu ngắn"
+        },
+        {
+          "id": "cd-canh-tay",
+          "ten": "Cơ cánh tay"
+        },
+        {
+          "id": "cd-tron-to",
+          "ten": "Tròn to"
+        }
+      ]
+    },
+    "bulgarian-split-squat": {
+      "aptId": "squat-bulgaria",
+      "ten": "Squat kiểu Bulgaria",
+      "en": "Bulgarian split squat",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Squat Bulgaria",
+      "nameEn": "Bulgarian Split Squat",
+      "chinh": [
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        },
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ mông nhỡ",
+          "slug": "gluteus-medius",
+          "fma": "FMA22315"
+        },
+        {
+          "vi": "Cơ mông bé",
+          "slug": "gluteus-minimus",
+          "fma": "FMA22317"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        },
+        {
+          "vi": "Cơ chày trước",
+          "slug": "tibialis-anterior",
+          "fma": "FMA22532"
+        },
+        {
+          "vi": "Cơ dép",
+          "slug": "soleus",
+          "fma": "FMA22542"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        },
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        }
+      ]
+    },
+    "cable-crunch": {
+      "aptId": "quy-gap-bung-cap",
+      "ten": "Quỳ gập bụng với cáp",
+      "en": "Kneeling cable crunch",
+      "score": null,
+      "manual": true,
+      "nameVi": "Gập bụng cáp",
+      "nameEn": "Cable Crunch",
+      "chinh": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ ngang bụng",
+          "slug": "transversus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        },
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-thang-bung",
+          "ten": "Thẳng bụng"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-thang-bung",
+          "ten": "Thẳng bụng"
+        },
+        {
+          "id": "cd-cheo-ngoai",
+          "ten": "Chéo ngoài"
+        },
+        {
+          "id": "cd-cheo-trong",
+          "ten": "Chéo trong"
+        }
+      ]
+    },
+    "cable-fly": {
+      "aptId": "ep-nguc-cap",
+      "ten": "Ép ngực cáp",
+      "en": "Cable fly",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Ép ngực cáp",
+      "nameEn": "Cable Chest Fly",
+      "chinh": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        },
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        }
+      ]
+    },
+    "chest-supported-row": {
+      "aptId": "keo-ta-don-tua-nguc",
+      "ten": "Kéo tạ đơn tựa ngực",
+      "en": "Chest-supported dumbbell row",
+      "score": null,
+      "manual": true,
+      "nameVi": "Kéo lưng tựa ngực",
+      "nameEn": "Chest-Supported Row",
+      "chinh": [
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        },
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ cánh tay",
+          "slug": null,
+          "fma": "FMA37667"
+        },
+        {
+          "vi": "Cơ cánh tay quay",
+          "slug": "brachioradialis",
+          "fma": "FMA38485"
+        },
+        {
+          "vi": "Cơ tròn to",
+          "slug": "teres-major",
+          "fma": "FMA32549"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        },
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        },
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        },
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        },
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        },
+        {
+          "id": "cd-vai-sau",
+          "ten": "Vai sau"
+        },
+        {
+          "id": "cd-nhi-dau",
+          "ten": "Nhị đầu, đầu dài"
+        },
+        {
+          "id": "cd-nhi-dau-ngan",
+          "ten": "Nhị đầu, đầu ngắn"
+        },
+        {
+          "id": "cd-canh-tay",
+          "ten": "Cơ cánh tay"
+        },
+        {
+          "id": "cd-tron-to",
+          "ten": "Tròn to"
+        }
+      ]
+    },
+    "chin-up": {
+      "aptId": "keo-xa-ngua-tay",
+      "ten": "Kéo xà ngửa tay",
+      "en": "Chin-up",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Kéo xà ngửa tay",
+      "nameEn": "Chin-up",
+      "chinh": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ tròn to",
+          "slug": "teres-major",
+          "fma": "FMA32549"
+        },
+        {
+          "vi": "Cơ cánh tay",
+          "slug": null,
+          "fma": "FMA37667"
+        },
+        {
+          "vi": "Cơ cánh tay quay",
+          "slug": "brachioradialis",
+          "fma": "FMA38485"
+        },
+        {
+          "vi": "Cơ thang dưới",
+          "slug": "trapezius",
+          "fma": "FMA32555"
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ đen-ta, bó cùng vai (bó giữa)",
+          "slug": "deltoid",
+          "fma": "FMA34678"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        },
+        {
+          "id": "cd-nhi-dau",
+          "ten": "Nhị đầu, đầu dài"
+        },
+        {
+          "id": "cd-nhi-dau-ngan",
+          "ten": "Nhị đầu, đầu ngắn"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        },
+        {
+          "id": "cd-nhi-dau",
+          "ten": "Nhị đầu, đầu dài"
+        },
+        {
+          "id": "cd-nhi-dau-ngan",
+          "ten": "Nhị đầu, đầu ngắn"
+        },
+        {
+          "id": "cd-tron-to",
+          "ten": "Tròn to"
+        },
+        {
+          "id": "cd-canh-tay",
+          "ten": "Cơ cánh tay"
+        },
+        {
+          "id": "cd-thang-duoi",
+          "ten": "Thang dưới"
+        },
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        }
+      ]
+    },
+    "conventional-deadlift": {
+      "aptId": "deadlift",
+      "ten": "Deadlift",
+      "en": "Conventional deadlift",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Deadlift tạ đòn",
+      "nameEn": "Conventional Deadlift",
+      "ghiChuCo": "Nhóm dựng sống ở lưng dưới chủ yếu co tĩnh để chống gập cột sống khi hông gập và duỗi.",
+      "chinh": [
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        },
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        },
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        },
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709",
+          "coTinh": true
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702",
+          "coTinh": true
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        },
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        },
+        {
+          "id": "cd-dung-song",
+          "ten": "Dựng sống"
+        }
+      ]
+    },
+    "dead-bug": {
+      "aptId": "dead-bug",
+      "ten": "Dead bug",
+      "en": "Dead bug",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Dead bug",
+      "nameEn": "Dead Bug",
+      "chinh": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ ngang bụng",
+          "slug": "transversus-abdominis",
+          "fma": null
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        },
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-thang-bung",
+          "ten": "Thẳng bụng"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-thang-bung",
+          "ten": "Thẳng bụng"
+        },
+        {
+          "id": "cd-cheo-ngoai",
+          "ten": "Chéo ngoài"
+        },
+        {
+          "id": "cd-cheo-trong",
+          "ten": "Chéo trong"
+        }
+      ]
+    },
+    "dumbbell-floor-press": {
+      "aptId": "day-nguc-nam-san",
+      "ten": "Đẩy ngực nằm sàn tạ đơn",
+      "en": "Dumbbell floor press",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Đẩy ngực tạ đơn trên sàn",
+      "nameEn": "Dumbbell Floor Press",
+      "chinh": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        },
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-tam-dau-ngoai",
+          "ten": "Tam đầu, đầu ngoài và đầu trong"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        },
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-tam-dau-ngoai",
+          "ten": "Tam đầu, đầu ngoài và đầu trong"
+        },
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        }
+      ]
+    },
+    "dumbbell-fly": {
+      "aptId": "ep-nguc-ta-don",
+      "ten": "Ép ngực tạ đơn",
+      "en": "Dumbbell fly",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Ép ngực tạ đơn",
+      "nameEn": "Dumbbell Fly",
+      "chinh": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        },
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        }
+      ]
+    },
+    "dumbbell-shoulder-press": {
+      "aptId": "day-vai-ngoi-ta-don",
+      "ten": "Đẩy vai ngồi tựa lưng tạ đơn",
+      "en": "Seated dumbbell shoulder press",
+      "score": null,
+      "manual": true,
+      "nameVi": "Đẩy vai tạ đơn",
+      "nameEn": "Dumbbell Shoulder Press",
+      "chinh": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ đen-ta, bó cùng vai (bó giữa)",
+          "slug": "deltoid",
+          "fma": "FMA34678"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        },
+        {
+          "vi": "Cơ thang trên",
+          "slug": "trapezius",
+          "fma": "FMA32557"
+        },
+        {
+          "vi": "Cơ răng trước",
+          "slug": "serratus-anterior",
+          "fma": "FMA13397"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        },
+        {
+          "id": "cd-vai-giua",
+          "ten": "Vai giữa"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        },
+        {
+          "id": "cd-vai-giua",
+          "ten": "Vai giữa"
+        },
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-tam-dau-ngoai",
+          "ten": "Tam đầu, đầu ngoài và đầu trong"
+        },
+        {
+          "id": "cd-thang-tren",
+          "ten": "Thang trên"
+        },
+        {
+          "id": "cd-rang-truoc",
+          "ten": "Răng trước"
+        }
+      ]
+    },
+    "face-pull": {
+      "aptId": "keo-cap-ve-mat",
+      "ten": "Kéo cáp về mặt",
+      "en": "Face pull",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Face pull",
+      "nameEn": "Face Pull",
+      "chinh": [
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ thang dưới",
+          "slug": "trapezius",
+          "fma": "FMA32555"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        },
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-vai-sau",
+          "ten": "Vai sau"
+        },
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-vai-sau",
+          "ten": "Vai sau"
+        },
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        },
+        {
+          "id": "cd-xoay-ngoai",
+          "ten": "Dưới gai và tròn bé"
+        },
+        {
+          "id": "cd-nhi-dau",
+          "ten": "Nhị đầu, đầu dài"
+        },
+        {
+          "id": "cd-nhi-dau-ngan",
+          "ten": "Nhị đầu, đầu ngắn"
+        },
+        {
+          "id": "cd-thang-duoi",
+          "ten": "Thang dưới"
+        }
+      ]
+    },
+    "front-squat": {
+      "aptId": "squat-ta-truoc",
+      "ten": "Squat tạ trước",
+      "en": "Front squat",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Squat trước",
+      "nameEn": "Front Squat",
+      "chinh": [
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        },
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        },
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        },
+        {
+          "vi": "Cơ mông nhỡ",
+          "slug": "gluteus-medius",
+          "fma": "FMA22315"
+        },
+        {
+          "vi": "Cơ mông bé",
+          "slug": "gluteus-minimus",
+          "fma": "FMA22317"
+        },
+        {
+          "vi": "Cơ chày trước",
+          "slug": "tibialis-anterior",
+          "fma": "FMA22532"
+        },
+        {
+          "vi": "Cơ dép",
+          "slug": "soleus",
+          "fma": "FMA22542"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        }
+      ]
+    },
+    "goblet-squat": {
+      "aptId": "squat-om-ta",
+      "ten": "Squat ôm tạ",
+      "en": "Goblet squat",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Goblet squat",
+      "nameEn": "Goblet Squat",
+      "chinh": [
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        },
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ mông nhỡ",
+          "slug": "gluteus-medius",
+          "fma": "FMA22315"
+        },
+        {
+          "vi": "Cơ mông bé",
+          "slug": "gluteus-minimus",
+          "fma": "FMA22317"
+        },
+        {
+          "vi": "Cơ chày trước",
+          "slug": "tibialis-anterior",
+          "fma": "FMA22532"
+        },
+        {
+          "vi": "Cơ dép",
+          "slug": "soleus",
+          "fma": "FMA22542"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        }
+      ]
+    },
+    "hack-squat": {
+      "aptId": "hack-squat",
+      "ten": "Hack squat máy",
+      "en": "Hack squat",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Hack squat",
+      "nameEn": "Hack Squat",
+      "chinh": [
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        },
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chày trước",
+          "slug": "tibialis-anterior",
+          "fma": "FMA22532"
+        },
+        {
+          "vi": "Cơ dép",
+          "slug": "soleus",
+          "fma": "FMA22542"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        }
+      ]
+    },
+    "hammer-curl": {
+      "aptId": "cuon-tay-kieu-bua",
+      "ten": "Cuốn tay kiểu búa",
+      "en": "Hammer curl",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Hammer curl",
+      "nameEn": "Hammer Curl",
+      "chinh": [
+        {
+          "vi": "Cơ cánh tay",
+          "slug": null,
+          "fma": "FMA37667"
+        },
+        {
+          "vi": "Cơ cánh tay quay",
+          "slug": "brachioradialis",
+          "fma": "FMA38485"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-canh-tay",
+          "ten": "Cơ cánh tay"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-canh-tay",
+          "ten": "Cơ cánh tay"
+        },
+        {
+          "id": "cd-nhi-dau",
+          "ten": "Nhị đầu, đầu dài"
+        },
+        {
+          "id": "cd-nhi-dau-ngan",
+          "ten": "Nhị đầu, đầu ngắn"
+        }
+      ]
+    },
+    "hanging-leg-raise": {
+      "aptId": "treo-xa-nang-chan",
+      "ten": "Treo xà nâng chân",
+      "en": "Hanging leg raise",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Nâng chân treo xà",
+      "nameEn": "Hanging Leg Raise",
+      "chinh": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        },
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-thang-bung",
+          "ten": "Thẳng bụng"
+        },
+        {
+          "id": "cd-gap-hong",
+          "ten": "Thắt lưng chậu"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-thang-bung",
+          "ten": "Thẳng bụng"
+        },
+        {
+          "id": "cd-gap-hong",
+          "ten": "Thắt lưng chậu"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-cheo-ngoai",
+          "ten": "Chéo ngoài"
+        },
+        {
+          "id": "cd-cheo-trong",
+          "ten": "Chéo trong"
+        }
+      ]
+    },
+    "high-cable-crossover": {
+      "aptId": "ep-nguc-cap",
+      "ten": "Ép ngực cáp",
+      "en": "Cable fly",
+      "score": null,
+      "manual": true,
+      "nameVi": "Ép ngực cáp cao",
+      "nameEn": "High Cable Crossover",
+      "chinh": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        },
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        }
+      ]
+    },
+    "hip-abduction": {
+      "aptId": "dang-hong-may",
+      "ten": "Dạng hông máy",
+      "en": "Hip abduction machine",
+      "score": null,
+      "manual": true,
+      "nameVi": "Mở hông máy",
+      "nameEn": "Hip Abduction",
+      "chinh": [
+        {
+          "vi": "Cơ mông nhỡ",
+          "slug": "gluteus-medius",
+          "fma": "FMA22315"
+        },
+        {
+          "vi": "Cơ mông bé",
+          "slug": "gluteus-minimus",
+          "fma": "FMA22317"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ căng mạc đùi",
+          "slug": null,
+          "fma": null
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ khép dài",
+          "slug": "adductor-longus",
+          "fma": "FMA22441"
+        },
+        {
+          "vi": "Cơ khép ngắn",
+          "slug": "adductor-brevis",
+          "fma": "FMA22442"
+        },
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        },
+        {
+          "vi": "Cơ thon",
+          "slug": "gracilis",
+          "fma": "FMA43882"
+        },
+        {
+          "vi": "Cơ lược",
+          "slug": null,
+          "fma": "FMA22440"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-mong-nho",
+          "ten": "Mông nhỡ và mông bé"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-mong-nho",
+          "ten": "Mông nhỡ và mông bé"
+        },
+        {
+          "id": "cd-cang-mac-dui",
+          "ten": "Căng mạc đùi"
+        }
+      ]
+    },
+    "hip-adduction": {
+      "aptId": "khep-hong-may",
+      "ten": "Khép hông máy",
+      "en": "Hip adduction machine",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Khép hông máy",
+      "nameEn": "Hip Adduction",
+      "chinh": [
+        {
+          "vi": "Cơ khép dài",
+          "slug": "adductor-longus",
+          "fma": "FMA22441"
+        },
+        {
+          "vi": "Cơ khép ngắn",
+          "slug": "adductor-brevis",
+          "fma": "FMA22442"
+        },
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        },
+        {
+          "vi": "Cơ thon",
+          "slug": "gracilis",
+          "fma": "FMA43882"
+        },
+        {
+          "vi": "Cơ lược",
+          "slug": null,
+          "fma": "FMA22440"
+        }
+      ],
+      "phu": [],
+      "doi": [
+        {
+          "vi": "Cơ mông nhỡ",
+          "slug": "gluteus-medius",
+          "fma": "FMA22315"
+        },
+        {
+          "vi": "Cơ mông bé",
+          "slug": "gluteus-minimus",
+          "fma": "FMA22317"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        },
+        {
+          "id": "cd-co-thon",
+          "ten": "Cơ thon"
+        },
+        {
+          "id": "cd-co-luoc",
+          "ten": "Cơ lược"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        },
+        {
+          "id": "cd-co-thon",
+          "ten": "Cơ thon"
+        },
+        {
+          "id": "cd-co-luoc",
+          "ten": "Cơ lược"
+        }
+      ]
+    },
+    "hip-thrust": {
+      "aptId": "day-hong-ta-don",
+      "ten": "Đẩy hông tạ đòn",
+      "en": "Barbell hip thrust",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Hip thrust",
+      "nameEn": "Barbell Hip Thrust",
+      "ghiChuCo": "Nhóm dựng sống ở lưng dưới và cơ bụng giúp ổn định thân. Siết mông để duỗi hông, tránh ưỡn lưng khi lên cao.",
+      "chinh": [
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        },
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        },
+        {
+          "vi": "Cơ mông nhỡ",
+          "slug": "gluteus-medius",
+          "fma": "FMA22315"
+        },
+        {
+          "vi": "Cơ mông bé",
+          "slug": "gluteus-minimus",
+          "fma": "FMA22317"
+        },
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709",
+          "coTinh": true
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702",
+          "coTinh": true
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        }
+      ]
+    },
+    "incline-dumbbell-press": {
+      "aptId": "day-nguc-doc-len",
+      "ten": "Đẩy ngực dốc lên tạ đơn",
+      "en": "Incline dumbbell press",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Đẩy ngực nghiêng tạ đơn",
+      "nameEn": "Incline Dumbbell Press",
+      "chinh": [
+        {
+          "vi": "Cơ ngực to, phần đòn (ngực trên)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34687"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-nguc-tren",
+          "ten": "Ngực trên"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-nguc-tren",
+          "ten": "Ngực trên"
+        },
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        },
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-tam-dau-ngoai",
+          "ten": "Tam đầu, đầu ngoài và đầu trong"
+        }
+      ]
+    },
+    "kettlebell-swing": {
+      "aptId": "vung-ta-am",
+      "ten": "Vung tạ ấm",
+      "en": "Kettlebell swing",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Kettlebell swing",
+      "nameEn": "Kettlebell Swing",
+      "ghiChuCo": "Nhóm dựng sống ở lưng dưới chủ yếu co tĩnh để chống gập cột sống khi hông gập và duỗi.",
+      "chinh": [
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        },
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        },
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        },
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709",
+          "coTinh": true
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702",
+          "coTinh": true
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        },
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        },
+        {
+          "id": "cd-dung-song",
+          "ten": "Dựng sống"
+        }
+      ]
+    },
+    "lateral-raise": {
+      "aptId": "dang-vai-ta-don",
+      "ten": "Dang vai tạ đơn",
+      "en": "Dumbbell lateral raise",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Nâng vai ngang",
+      "nameEn": "Dumbbell Lateral Raise",
+      "chinh": [
+        {
+          "vi": "Cơ đen-ta, bó cùng vai (bó giữa)",
+          "slug": "deltoid",
+          "fma": "FMA34678"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ thang trên",
+          "slug": "trapezius",
+          "fma": "FMA32557"
+        },
+        {
+          "vi": "Cơ thang dưới",
+          "slug": "trapezius",
+          "fma": "FMA32555"
+        },
+        {
+          "vi": "Cơ răng trước",
+          "slug": "serratus-anterior",
+          "fma": "FMA13397"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ tròn to",
+          "slug": "teres-major",
+          "fma": "FMA32549"
+        },
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-vai-giua",
+          "ten": "Vai giữa"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-vai-giua",
+          "ten": "Vai giữa"
+        },
+        {
+          "id": "cd-tren-gai",
+          "ten": "Trên gai"
+        },
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        },
+        {
+          "id": "cd-thang-tren",
+          "ten": "Thang trên"
+        },
+        {
+          "id": "cd-thang-duoi",
+          "ten": "Thang dưới"
+        },
+        {
+          "id": "cd-rang-truoc",
+          "ten": "Răng trước"
+        }
+      ]
+    },
+    "leg-curl": {
+      "aptId": "cuon-chan-ngoi",
+      "ten": "Cuốn chân ngồi",
+      "en": "Seated leg curl",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Gập gối máy",
+      "nameEn": "Seated Leg Curl",
+      "chinh": [
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ nhị đầu đùi, đầu ngắn (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45890"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ bụng chân, đầu trong",
+          "slug": "gastrocnemius",
+          "fma": "FMA45956"
+        },
+        {
+          "vi": "Cơ bụng chân, đầu ngoài",
+          "slug": "gastrocnemius",
+          "fma": "FMA45959"
+        },
+        {
+          "vi": "Cơ thon",
+          "slug": "gracilis",
+          "fma": "FMA43882"
+        },
+        {
+          "vi": "Cơ may",
+          "slug": "sartorius",
+          "fma": "FMA22353"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        },
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        },
+        {
+          "id": "cd-dui-sau-ngan",
+          "ten": "Đùi sau, nhị đầu đùi đầu ngắn"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        },
+        {
+          "id": "cd-dui-sau-ngan",
+          "ten": "Đùi sau, nhị đầu đùi đầu ngắn"
+        },
+        {
+          "id": "cd-bung-chan",
+          "ten": "Bụng chân"
+        },
+        {
+          "id": "cd-co-thon",
+          "ten": "Cơ thon"
+        },
+        {
+          "id": "cd-co-may",
+          "ten": "Cơ may"
+        }
+      ]
+    },
+    "leg-extension": {
+      "aptId": "duoi-goi-may",
+      "ten": "Duỗi gối máy",
+      "en": "Leg extension",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Duỗi gối",
+      "nameEn": "Leg Extension",
+      "chinh": [
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        }
+      ],
+      "phu": [],
+      "doi": [
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        }
+      ]
+    },
+    "leg-press": {
+      "aptId": "dap-dui-may",
+      "ten": "Đạp đùi máy",
+      "en": "Leg press",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Đạp chân máy",
+      "nameEn": "Leg Press",
+      "chinh": [
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        },
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        }
+      ]
+    },
+    "low-cable-crossover": {
+      "aptId": "ep-nguc-cap",
+      "ten": "Ép ngực cáp",
+      "en": "Cable fly",
+      "score": null,
+      "manual": true,
+      "nameVi": "Ép ngực cáp thấp",
+      "nameEn": "Low Cable Crossover",
+      "chinh": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        },
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        }
+      ]
+    },
+    "lying-leg-curl": {
+      "aptId": "cuon-chan-nam",
+      "ten": "Cuốn chân nằm",
+      "en": "Lying leg curl",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Gập gối nằm",
+      "nameEn": "Lying Leg Curl",
+      "chinh": [
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        },
+        {
+          "vi": "Cơ nhị đầu đùi, đầu ngắn (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45890"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ bụng chân, đầu trong",
+          "slug": "gastrocnemius",
+          "fma": "FMA45956"
+        },
+        {
+          "vi": "Cơ bụng chân, đầu ngoài",
+          "slug": "gastrocnemius",
+          "fma": "FMA45959"
+        },
+        {
+          "vi": "Cơ thon",
+          "slug": "gracilis",
+          "fma": "FMA43882"
+        },
+        {
+          "vi": "Cơ may",
+          "slug": "sartorius",
+          "fma": "FMA22353"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        },
+        {
+          "id": "cd-dui-sau-ngan",
+          "ten": "Đùi sau, nhị đầu đùi đầu ngắn"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        },
+        {
+          "id": "cd-dui-sau-ngan",
+          "ten": "Đùi sau, nhị đầu đùi đầu ngắn"
+        },
+        {
+          "id": "cd-bung-chan",
+          "ten": "Bụng chân"
+        },
+        {
+          "id": "cd-co-thon",
+          "ten": "Cơ thon"
+        },
+        {
+          "id": "cd-co-may",
+          "ten": "Cơ may"
+        }
+      ]
+    },
+    "machine-chest-press": {
+      "aptId": "day-nguc-may",
+      "ten": "Đẩy ngực máy",
+      "en": "Machine chest press",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Đẩy ngực máy",
+      "nameEn": "Machine Chest Press",
+      "chinh": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        },
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        },
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-tam-dau-ngoai",
+          "ten": "Tam đầu, đầu ngoài và đầu trong"
+        }
+      ]
+    },
+    "machine-shoulder-press": {
+      "aptId": "day-vai-may",
+      "ten": "Đẩy vai máy",
+      "en": "Machine shoulder press",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Đẩy vai máy",
+      "nameEn": "Machine Shoulder Press",
+      "chinh": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ đen-ta, bó cùng vai (bó giữa)",
+          "slug": "deltoid",
+          "fma": "FMA34678"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        },
+        {
+          "vi": "Cơ thang trên",
+          "slug": "trapezius",
+          "fma": "FMA32557"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ răng trước",
+          "slug": "serratus-anterior",
+          "fma": "FMA13397"
+        },
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        },
+        {
+          "id": "cd-vai-giua",
+          "ten": "Vai giữa"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        },
+        {
+          "id": "cd-vai-giua",
+          "ten": "Vai giữa"
+        },
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-tam-dau-ngoai",
+          "ten": "Tam đầu, đầu ngoài và đầu trong"
+        },
+        {
+          "id": "cd-thang-tren",
+          "ten": "Thang trên"
+        }
+      ]
+    },
+    "one-arm-dumbbell-row": {
+      "aptId": "keo-ta-don-mot-tay",
+      "ten": "Kéo tạ đơn một tay",
+      "en": "One-arm dumbbell row",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Kéo tạ đơn một tay",
+      "nameEn": "One-arm Dumbbell Row",
+      "chinh": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ cánh tay",
+          "slug": null,
+          "fma": "FMA37667"
+        },
+        {
+          "vi": "Cơ cánh tay quay",
+          "slug": "brachioradialis",
+          "fma": "FMA38485"
+        },
+        {
+          "vi": "Cơ tròn to",
+          "slug": "teres-major",
+          "fma": "FMA32549"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        },
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        },
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        },
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        },
+        {
+          "id": "cd-vai-sau",
+          "ten": "Vai sau"
+        },
+        {
+          "id": "cd-nhi-dau",
+          "ten": "Nhị đầu, đầu dài"
+        },
+        {
+          "id": "cd-nhi-dau-ngan",
+          "ten": "Nhị đầu, đầu ngắn"
+        },
+        {
+          "id": "cd-canh-tay",
+          "ten": "Cơ cánh tay"
+        },
+        {
+          "id": "cd-tron-to",
+          "ten": "Tròn to"
+        }
+      ]
+    },
+    "overhead-press": {
+      "aptId": "day-vai-dung-ta-don",
+      "ten": "Đẩy vai đứng tạ đòn",
+      "en": "Standing overhead press",
+      "score": null,
+      "manual": true,
+      "nameVi": "Đẩy vai tạ đòn",
+      "nameEn": "Overhead Press",
+      "chinh": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ đen-ta, bó cùng vai (bó giữa)",
+          "slug": "deltoid",
+          "fma": "FMA34678"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        },
+        {
+          "vi": "Cơ thang trên",
+          "slug": "trapezius",
+          "fma": "FMA32557"
+        },
+        {
+          "vi": "Cơ răng trước",
+          "slug": "serratus-anterior",
+          "fma": "FMA13397"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        },
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        },
+        {
+          "id": "cd-vai-giua",
+          "ten": "Vai giữa"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        },
+        {
+          "id": "cd-vai-giua",
+          "ten": "Vai giữa"
+        },
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-tam-dau-ngoai",
+          "ten": "Tam đầu, đầu ngoài và đầu trong"
+        },
+        {
+          "id": "cd-thang-tren",
+          "ten": "Thang trên"
+        },
+        {
+          "id": "cd-rang-truoc",
+          "ten": "Răng trước"
+        }
+      ]
+    },
+    "overhead-triceps-extension": {
+      "aptId": "duoi-tay-qua-dau-cap",
+      "ten": "Duỗi tay qua đầu với cáp",
+      "en": "Overhead triceps extension",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Duỗi tay sau qua đầu",
+      "nameEn": "Overhead Triceps Extension",
+      "chinh": [
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ cánh tay",
+          "slug": null,
+          "fma": "FMA37667"
+        },
+        {
+          "vi": "Cơ cánh tay quay",
+          "slug": "brachioradialis",
+          "fma": "FMA38485"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-tam-dau-ngoai",
+          "ten": "Tam đầu, đầu ngoài và đầu trong"
+        }
+      ]
+    },
+    "pallof-press": {
+      "aptId": "day-chong-xoay",
+      "ten": "Đẩy chống xoay",
+      "en": "Pallof press",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Pallof press",
+      "nameEn": "Pallof Press",
+      "chinh": [
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ ngang bụng",
+          "slug": "transversus-abdominis",
+          "fma": null
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        }
+      ],
+      "doi": [],
+      "on": [
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        },
+        {
+          "vi": "Cơ mông nhỡ",
+          "slug": "gluteus-medius",
+          "fma": "FMA22315"
+        },
+        {
+          "vi": "Cơ mông bé",
+          "slug": "gluteus-minimus",
+          "fma": "FMA22317"
+        },
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-cheo-ngoai",
+          "ten": "Chéo ngoài"
+        },
+        {
+          "id": "cd-cheo-trong",
+          "ten": "Chéo trong"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-cheo-ngoai",
+          "ten": "Chéo ngoài"
+        },
+        {
+          "id": "cd-cheo-trong",
+          "ten": "Chéo trong"
+        },
+        {
+          "id": "cd-thang-bung",
+          "ten": "Thẳng bụng"
+        }
+      ]
+    },
+    "plank": {
+      "aptId": "plank",
+      "ten": "Plank",
+      "en": "Front plank",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Plank",
+      "nameEn": "Plank",
+      "chinh": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ ngang bụng",
+          "slug": "transversus-abdominis",
+          "fma": null
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        },
+        {
+          "vi": "Cơ răng trước",
+          "slug": "serratus-anterior",
+          "fma": "FMA13397"
+        },
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-thang-bung",
+          "ten": "Thẳng bụng"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-thang-bung",
+          "ten": "Thẳng bụng"
+        },
+        {
+          "id": "cd-cheo-ngoai",
+          "ten": "Chéo ngoài"
+        },
+        {
+          "id": "cd-cheo-trong",
+          "ten": "Chéo trong"
+        }
+      ]
+    },
+    "pull-up": {
+      "aptId": "keo-xa-don",
+      "ten": "Kéo xà đơn",
+      "en": "Pull-up",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Kéo xà",
+      "nameEn": "Pull-up",
+      "chinh": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ tròn to",
+          "slug": "teres-major",
+          "fma": "FMA32549"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ cánh tay",
+          "slug": null,
+          "fma": "FMA37667"
+        },
+        {
+          "vi": "Cơ cánh tay quay",
+          "slug": "brachioradialis",
+          "fma": "FMA38485"
+        },
+        {
+          "vi": "Cơ thang dưới",
+          "slug": "trapezius",
+          "fma": "FMA32555"
+        },
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        },
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ đen-ta, bó cùng vai (bó giữa)",
+          "slug": "deltoid",
+          "fma": "FMA34678"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        },
+        {
+          "id": "cd-tron-to",
+          "ten": "Tròn to"
+        },
+        {
+          "id": "cd-nhi-dau",
+          "ten": "Nhị đầu, đầu dài"
+        },
+        {
+          "id": "cd-nhi-dau-ngan",
+          "ten": "Nhị đầu, đầu ngắn"
+        },
+        {
+          "id": "cd-canh-tay",
+          "ten": "Cơ cánh tay"
+        },
+        {
+          "id": "cd-thang-duoi",
+          "ten": "Thang dưới"
+        },
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        },
+        {
+          "id": "cd-vai-sau",
+          "ten": "Vai sau"
+        }
+      ]
+    },
+    "push-up": {
+      "aptId": "hit-dat",
+      "ten": "Hít đất",
+      "en": "Push-up",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Hít đất",
+      "nameEn": "Push-up",
+      "chinh": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ răng trước",
+          "slug": "serratus-anterior",
+          "fma": "FMA13397"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-nguc-giua",
+          "ten": "Ngực giữa"
+        },
+        {
+          "id": "cd-nguc-duoi",
+          "ten": "Ngực dưới"
+        },
+        {
+          "id": "cd-vai-truoc",
+          "ten": "Vai trước"
+        },
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-tam-dau-ngoai",
+          "ten": "Tam đầu, đầu ngoài và đầu trong"
+        }
+      ]
+    },
+    "reverse-lunge": {
+      "aptId": "lunge-lui",
+      "ten": "Lunge lùi",
+      "en": "Reverse lunge",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Bước lùi",
+      "nameEn": "Reverse Lunge",
+      "chinh": [
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        },
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ mông nhỡ",
+          "slug": "gluteus-medius",
+          "fma": "FMA22315"
+        },
+        {
+          "vi": "Cơ mông bé",
+          "slug": "gluteus-minimus",
+          "fma": "FMA22317"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        },
+        {
+          "vi": "Cơ chày trước",
+          "slug": "tibialis-anterior",
+          "fma": "FMA22532"
+        },
+        {
+          "vi": "Cơ dép",
+          "slug": "soleus",
+          "fma": "FMA22542"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        },
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        }
+      ]
+    },
+    "reverse-pec-deck": {
+      "aptId": "ep-vai-sau-may",
+      "ten": "Ép vai sau máy",
+      "en": "Machine reverse fly",
+      "score": null,
+      "manual": true,
+      "nameVi": "Vai sau máy",
+      "nameEn": "Reverse Pec Deck",
+      "chinh": [
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        },
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-vai-sau",
+          "ten": "Vai sau"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-vai-sau",
+          "ten": "Vai sau"
+        },
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        }
+      ]
+    },
+    "romanian-deadlift": {
+      "aptId": "deadlift-romania",
+      "ten": "Deadlift kiểu Romania",
+      "en": "Romanian deadlift",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Romanian deadlift",
+      "nameEn": "Romanian Deadlift",
+      "ghiChuCo": "Nhóm dựng sống ở lưng dưới chủ yếu co tĩnh để chống gập cột sống khi hông gập và duỗi.",
+      "chinh": [
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        },
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709",
+          "coTinh": true
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702",
+          "coTinh": true
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        },
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        },
+        {
+          "id": "cd-dung-song",
+          "ten": "Dựng sống"
+        }
+      ]
+    },
+    "russian-twist": {
+      "aptId": "xoay-than-kieu-nga",
+      "ten": "Xoay thân kiểu Nga",
+      "en": "Russian twist",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Xoay người Nga",
+      "nameEn": "Russian Twist",
+      "chinh": [
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        }
+      ],
+      "doi": [],
+      "on": [
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        },
+        {
+          "vi": "Cơ ngang bụng",
+          "slug": "transversus-abdominis",
+          "fma": null
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-cheo-ngoai",
+          "ten": "Chéo ngoài"
+        },
+        {
+          "id": "cd-cheo-trong",
+          "ten": "Chéo trong"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-cheo-ngoai",
+          "ten": "Chéo ngoài"
+        },
+        {
+          "id": "cd-cheo-trong",
+          "ten": "Chéo trong"
+        },
+        {
+          "id": "cd-thang-bung",
+          "ten": "Thẳng bụng"
+        },
+        {
+          "id": "cd-gap-hong",
+          "ten": "Thắt lưng chậu"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        }
+      ]
+    },
+    "seated-cable-row": {
+      "aptId": "keo-cap-ngoi",
+      "ten": "Kéo cáp ngồi",
+      "en": "Seated cable row",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Kéo cáp ngồi",
+      "nameEn": "Seated Cable Row",
+      "chinh": [
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        },
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ cánh tay",
+          "slug": null,
+          "fma": "FMA37667"
+        },
+        {
+          "vi": "Cơ cánh tay quay",
+          "slug": "brachioradialis",
+          "fma": "FMA38485"
+        },
+        {
+          "vi": "Cơ tròn to",
+          "slug": "teres-major",
+          "fma": "FMA32549"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        },
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        },
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        },
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        },
+        {
+          "id": "cd-vai-sau",
+          "ten": "Vai sau"
+        },
+        {
+          "id": "cd-nhi-dau",
+          "ten": "Nhị đầu, đầu dài"
+        },
+        {
+          "id": "cd-nhi-dau-ngan",
+          "ten": "Nhị đầu, đầu ngắn"
+        },
+        {
+          "id": "cd-canh-tay",
+          "ten": "Cơ cánh tay"
+        },
+        {
+          "id": "cd-tron-to",
+          "ten": "Tròn to"
+        }
+      ]
+    },
+    "side-plank": {
+      "aptId": "plank-nghieng",
+      "ten": "Plank nghiêng",
+      "en": "Side plank",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Plank nghiêng",
+      "nameEn": "Side Plank",
+      "chinh": [
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ vuông thắt lưng",
+          "slug": null,
+          "fma": null
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ ngang bụng",
+          "slug": "transversus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        }
+      ],
+      "doi": [],
+      "on": [
+        {
+          "vi": "Cơ mông nhỡ",
+          "slug": "gluteus-medius",
+          "fma": "FMA22315"
+        },
+        {
+          "vi": "Cơ mông bé",
+          "slug": "gluteus-minimus",
+          "fma": "FMA22317"
+        },
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        },
+        {
+          "vi": "Cơ răng trước",
+          "slug": "serratus-anterior",
+          "fma": "FMA13397"
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-cheo-ngoai",
+          "ten": "Chéo ngoài"
+        },
+        {
+          "id": "cd-cheo-trong",
+          "ten": "Chéo trong"
+        },
+        {
+          "id": "cd-vuong-that-lung",
+          "ten": "Vuông thắt lưng"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-cheo-ngoai",
+          "ten": "Chéo ngoài"
+        },
+        {
+          "id": "cd-cheo-trong",
+          "ten": "Chéo trong"
+        },
+        {
+          "id": "cd-vuong-that-lung",
+          "ten": "Vuông thắt lưng"
+        },
+        {
+          "id": "cd-thang-bung",
+          "ten": "Thẳng bụng"
+        }
+      ]
+    },
+    "single-leg-rdl": {
+      "aptId": "deadlift-mot-chan",
+      "ten": "Deadlift Romania một chân",
+      "en": "Single-leg Romanian deadlift",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Romanian deadlift một chân",
+      "nameEn": "Single-Leg Romanian Deadlift",
+      "ghiChuCo": "Nhóm dựng sống ở lưng dưới chủ yếu co tĩnh để chống gập cột sống khi hông gập và duỗi.",
+      "chinh": [
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        },
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709",
+          "coTinh": true
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702",
+          "coTinh": true
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ mông nhỡ",
+          "slug": "gluteus-medius",
+          "fma": "FMA22315"
+        },
+        {
+          "vi": "Cơ mông bé",
+          "slug": "gluteus-minimus",
+          "fma": "FMA22317"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chày trước",
+          "slug": "tibialis-anterior",
+          "fma": "FMA22532"
+        },
+        {
+          "vi": "Cơ dép",
+          "slug": "soleus",
+          "fma": "FMA22542"
+        },
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        },
+        {
+          "id": "cd-dung-song",
+          "ten": "Dựng sống"
+        }
+      ]
+    },
+    "smith-squat": {
+      "aptId": "squat-smith",
+      "ten": "Squat máy Smith",
+      "en": "Smith machine squat",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Squat Smith",
+      "nameEn": "Smith Machine Squat",
+      "chinh": [
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709"
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        },
+        {
+          "vi": "Cơ chày trước",
+          "slug": "tibialis-anterior",
+          "fma": "FMA22532"
+        },
+        {
+          "vi": "Cơ dép",
+          "slug": "soleus",
+          "fma": "FMA22542"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        }
+      ]
+    },
+    "standing-calf-raise": {
+      "aptId": "nhon-got-dung",
+      "ten": "Nhón gót đứng máy",
+      "en": "Standing calf raise",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Nhón chân đứng",
+      "nameEn": "Standing Calf Raise",
+      "chinh": [
+        {
+          "vi": "Cơ bụng chân, đầu trong",
+          "slug": "gastrocnemius",
+          "fma": "FMA45956"
+        },
+        {
+          "vi": "Cơ bụng chân, đầu ngoài",
+          "slug": "gastrocnemius",
+          "fma": "FMA45959"
+        },
+        {
+          "vi": "Cơ dép",
+          "slug": "soleus",
+          "fma": "FMA22542"
+        }
+      ],
+      "phu": [],
+      "doi": [
+        {
+          "vi": "Cơ chày trước",
+          "slug": "tibialis-anterior",
+          "fma": "FMA22532"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-bung-chan",
+          "ten": "Bụng chân"
+        },
+        {
+          "id": "cd-dep",
+          "ten": "Cơ dép"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-bung-chan",
+          "ten": "Bụng chân"
+        },
+        {
+          "id": "cd-dep",
+          "ten": "Cơ dép"
+        }
+      ]
+    },
+    "step-up": {
+      "aptId": "buoc-len-buc",
+      "ten": "Bước lên bục",
+      "en": "Step-up",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Bước lên bục",
+      "nameEn": "Dumbbell Step-up",
+      "chinh": [
+        {
+          "vi": "Cơ rộng ngoài (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22431"
+        },
+        {
+          "vi": "Cơ rộng trong (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22432"
+        },
+        {
+          "vi": "Cơ rộng giữa (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22433"
+        },
+        {
+          "vi": "Cơ thẳng đùi (tứ đầu)",
+          "slug": "quadriceps",
+          "fma": "FMA22430"
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        },
+        {
+          "vi": "Cơ khép lớn",
+          "slug": "adductor-magnus",
+          "fma": "FMA22443"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ thắt lưng to (thắt lưng chậu)",
+          "slug": "psoas-major",
+          "fma": "FMA18060"
+        },
+        {
+          "vi": "Cơ chậu (thắt lưng chậu)",
+          "slug": "iliacus",
+          "fma": "FMA22310"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ mông nhỡ",
+          "slug": "gluteus-medius",
+          "fma": "FMA22315"
+        },
+        {
+          "vi": "Cơ mông bé",
+          "slug": "gluteus-minimus",
+          "fma": "FMA22317"
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chày trước",
+          "slug": "tibialis-anterior",
+          "fma": "FMA22532"
+        },
+        {
+          "vi": "Cơ dép",
+          "slug": "soleus",
+          "fma": "FMA22542"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-rong-dui",
+          "ten": "Ba cơ rộng (đùi trước)"
+        },
+        {
+          "id": "cd-thang-dui",
+          "ten": "Thẳng đùi"
+        },
+        {
+          "id": "cd-mong-lon",
+          "ten": "Cơ mông lớn"
+        },
+        {
+          "id": "cd-dui-sau",
+          "ten": "Đùi sau, ba cơ qua hai khớp"
+        },
+        {
+          "id": "cd-khep",
+          "ten": "Cơ khép"
+        }
+      ]
+    },
+    "straight-arm-pulldown": {
+      "aptId": "keo-cap-thang-tay",
+      "ten": "Kéo cáp thẳng tay",
+      "en": "Straight-arm pulldown",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Kéo tay thẳng",
+      "nameEn": "Straight-arm Pulldown",
+      "chinh": [
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ tròn to",
+          "slug": "teres-major",
+          "fma": "FMA32549"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ thang dưới",
+          "slug": "trapezius",
+          "fma": "FMA32555"
+        },
+        {
+          "vi": "Cơ trên gai (chóp xoay)",
+          "slug": "supraspinatus",
+          "fma": "FMA9629"
+        },
+        {
+          "vi": "Cơ dưới gai (chóp xoay)",
+          "slug": "infraspinatus",
+          "fma": "FMA32546"
+        },
+        {
+          "vi": "Cơ tròn bé (chóp xoay)",
+          "slug": "teres-minor",
+          "fma": "FMA32550"
+        },
+        {
+          "vi": "Cơ dưới vai (chóp xoay)",
+          "slug": "subscapularis",
+          "fma": "FMA13413"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        },
+        {
+          "id": "cd-tron-to",
+          "ten": "Tròn to"
+        },
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-vai-sau",
+          "ten": "Vai sau"
+        }
+      ]
+    },
+    "t-bar-row": {
+      "aptId": "keo-ta-chu-t",
+      "ten": "Kéo tạ chữ T",
+      "en": "T-bar row",
+      "score": 1,
+      "manual": false,
+      "nameVi": "Kéo T-bar",
+      "nameEn": "T-Bar Row",
+      "ghiChuCo": "Nhóm dựng sống ở lưng dưới chủ yếu co tĩnh để giữ thân ở góc nghiêng khi kéo tạ.",
+      "chinh": [
+        {
+          "vi": "Cơ trám to",
+          "slug": "rhomboid-major",
+          "fma": "FMA13379"
+        },
+        {
+          "vi": "Cơ trám bé",
+          "slug": "rhomboid-major",
+          "fma": "FMA13380"
+        },
+        {
+          "vi": "Cơ thang giữa",
+          "slug": "trapezius",
+          "fma": "FMA32556"
+        },
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        }
+      ],
+      "phu": [
+        {
+          "vi": "Cơ đen-ta, bó gai vai (bó sau)",
+          "slug": "deltoid",
+          "fma": "FMA34679"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ cánh tay",
+          "slug": null,
+          "fma": "FMA37667"
+        },
+        {
+          "vi": "Cơ cánh tay quay",
+          "slug": "brachioradialis",
+          "fma": "FMA38485"
+        },
+        {
+          "vi": "Cơ tròn to",
+          "slug": "teres-major",
+          "fma": "FMA32549"
+        }
+      ],
+      "doi": [
+        {
+          "vi": "Cơ ngực to, phần ức sườn (ngực giữa)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34696"
+        },
+        {
+          "vi": "Cơ ngực to, phần bụng (ngực dưới)",
+          "slug": "pectoralis-major",
+          "fma": "FMA34699"
+        },
+        {
+          "vi": "Cơ đen-ta, bó đòn (bó trước)",
+          "slug": "deltoid",
+          "fma": "FMA34677"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ lưng dài (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22709",
+          "coTinh": true
+        },
+        {
+          "vi": "Cơ chậu sườn thắt lưng (dựng sống)",
+          "slug": "erector-spinae",
+          "fma": "FMA22702",
+          "coTinh": true
+        },
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ nhị đầu đùi, đầu dài (đùi sau)",
+          "slug": "biceps-femoris",
+          "fma": "FMA45887"
+        },
+        {
+          "vi": "Cơ bán gân (đùi sau)",
+          "slug": "semitendinosus",
+          "fma": "FMA22357"
+        },
+        {
+          "vi": "Cơ bán mạc (đùi sau)",
+          "slug": "semimembranosus",
+          "fma": "FMA22438"
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        },
+        {
+          "vi": "Cơ mông lớn",
+          "slug": "gluteus-maximus",
+          "fma": "FMA22314"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        },
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-tram-thang-giua",
+          "ten": "Trám và thang giữa"
+        },
+        {
+          "id": "cd-xo",
+          "ten": "Lưng xô"
+        },
+        {
+          "id": "cd-vai-sau",
+          "ten": "Vai sau"
+        },
+        {
+          "id": "cd-nhi-dau",
+          "ten": "Nhị đầu, đầu dài"
+        },
+        {
+          "id": "cd-nhi-dau-ngan",
+          "ten": "Nhị đầu, đầu ngắn"
+        },
+        {
+          "id": "cd-canh-tay",
+          "ten": "Cơ cánh tay"
+        },
+        {
+          "id": "cd-tron-to",
+          "ten": "Tròn to"
+        }
+      ]
+    },
+    "triceps-pushdown": {
+      "aptId": "an-cap-xuong",
+      "ten": "Ấn cáp xuống",
+      "en": "Cable triceps pushdown",
+      "score": null,
+      "manual": true,
+      "nameVi": "Duỗi tay sau cáp",
+      "nameEn": "Triceps Pushdown",
+      "chinh": [
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu dài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37692"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu ngoài",
+          "slug": "triceps-brachii",
+          "fma": "FMA37694"
+        },
+        {
+          "vi": "Cơ tam đầu cánh tay, đầu trong",
+          "slug": "triceps-brachii",
+          "fma": "FMA37693"
+        }
+      ],
+      "phu": [],
+      "doi": [
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu dài",
+          "slug": "biceps-brachii",
+          "fma": "FMA37683"
+        },
+        {
+          "vi": "Cơ nhị đầu cánh tay, đầu ngắn",
+          "slug": "biceps-brachii",
+          "fma": "FMA37682"
+        },
+        {
+          "vi": "Cơ cánh tay",
+          "slug": null,
+          "fma": "FMA37667"
+        },
+        {
+          "vi": "Cơ cánh tay quay",
+          "slug": "brachioradialis",
+          "fma": "FMA38485"
+        }
+      ],
+      "on": [
+        {
+          "vi": "Cơ thẳng bụng",
+          "slug": "rectus-abdominis",
+          "fma": null
+        },
+        {
+          "vi": "Cơ chéo ngoài của bụng",
+          "slug": "external-oblique",
+          "fma": "FMA13335"
+        },
+        {
+          "vi": "Cơ chéo trong của bụng",
+          "slug": "internal-oblique",
+          "fma": null
+        },
+        {
+          "vi": "Cơ lưng to (cơ xô)",
+          "slug": "latissimus-dorsi",
+          "fma": null
+        },
+        {
+          "vi": "Cơ gấp sâu các ngón tay",
+          "slug": "finger-flexors",
+          "fma": "FMA38478"
+        },
+        {
+          "vi": "Cơ gấp cổ tay quay",
+          "slug": "flexor-carpi-radialis",
+          "fma": "FMA38459"
+        },
+        {
+          "vi": "Cơ duỗi cổ tay quay dài",
+          "slug": "extensor-carpi-radialis-longus",
+          "fma": "FMA38494"
+        }
+      ],
+      "cdChinh": [
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-tam-dau-ngoai",
+          "ten": "Tam đầu, đầu ngoài và đầu trong"
+        }
+      ],
+      "cdLienQuan": [
+        {
+          "id": "cd-tam-dau-dai",
+          "ten": "Tam đầu, đầu dài"
+        },
+        {
+          "id": "cd-tam-dau-ngoai",
+          "ten": "Tam đầu, đầu ngoài và đầu trong"
+        }
+      ]
+    }
+  }
+}

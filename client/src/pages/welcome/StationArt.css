@@ -1,0 +1,153 @@
+.station-art {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  pointer-events: none;
+}
+
+.station-art > svg {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+}
+
+/* Replace only the original backdrop, preserving the shadows and dotted orbits. */
+.station-art > svg > ellipse:first-of-type {
+  display: none;
+}
+
+.station-art .gym-tick {
+  stroke-dasharray: 12;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .station-art .station-lens {
+    transform-box: view-box;
+    transform-origin: 180px 56px;
+    animation: station-scan 1.55s ease-in-out both;
+  }
+
+  .station-art .station-bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: station-grow .55s cubic-bezier(.2,.85,.35,1.3) calc(.25s + var(--bar) * .12s) both;
+  }
+
+  .station-art .station-trend {
+    animation: station-plot .58s .59s ease-out both;
+  }
+
+  .station-art [data-key="2"] { --press: .12s; }
+  .station-art [data-key="4"] { --press: .28s; }
+  .station-art [data-key="5"] { --press: .44s; }
+  .station-art [data-key="0"] { --press: .6s; }
+  .station-art [data-key="="] { --press: .76s; }
+
+  .station-art :is([data-key="2"], [data-key="4"], [data-key="5"], [data-key="0"], [data-key="="]) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: station-press .22s var(--press) ease-in-out;
+  }
+
+  .station-art .gym-needle {
+    animation: station-weigh 1.35s .1s ease-in-out both;
+  }
+
+  .station-art .gym-ecg {
+    --length: 300;
+    animation: station-draw 1.15s .1s linear both;
+  }
+
+  .station-art .gym-heart {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: station-beat .68s .8s ease-out;
+  }
+
+  .station-art .station-row {
+    animation: station-write .4s calc(.1s + var(--row) * .22s) ease-out both;
+  }
+
+  .station-art .gym-tick {
+    --length: 12;
+    animation: station-draw .32s ease-out both;
+    animation-delay: calc(.24s + var(--row) * .22s) !important;
+  }
+
+  .station-art .station-hand {
+    transform-origin: 0 0;
+    animation: station-turn 1.28s ease-in-out;
+  }
+
+  .station-art .station-rays {
+    stroke-dasharray: 10;
+    --length: 10;
+    animation: station-draw .34s .85s ease-out both;
+  }
+
+  .station-art .doodle-pop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: station-flash .44s .85s ease-out both;
+    animation-delay: .85s !important;
+  }
+}
+
+@keyframes station-scan {
+  0% { transform: translate(-113px, 3px) rotate(-14deg); }
+  32% { transform: translate(-72px, 10px) rotate(-4deg); }
+  55% { transform: translate(-44px, 3px) rotate(6deg); }
+  84% { transform: translate(2px, -2px) rotate(-3deg); }
+  100% { transform: none; }
+}
+
+@keyframes station-grow {
+  from { transform: scaleY(0); }
+}
+
+@keyframes station-plot {
+  from { clip-path: inset(-10% 110% -10% -10%) fill-box; }
+  to { clip-path: inset(-20%) fill-box; }
+}
+
+@keyframes station-press {
+  50% { transform: translateY(1px) scale(.78); }
+}
+
+@keyframes station-weigh {
+  0% { transform: rotate(-120deg); }
+  45% { transform: rotate(28deg); }
+  68% { transform: rotate(-11deg); }
+  85% { transform: rotate(4deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes station-draw {
+  from { stroke-dashoffset: var(--length); }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes station-beat {
+  22% { transform: scale(1.15); }
+  42% { transform: scale(.96); }
+  64% { transform: scale(1.09); }
+}
+
+@keyframes station-write {
+  from { opacity: 0; transform: translateX(-6px); }
+}
+
+@keyframes station-turn {
+  from { transform: rotate(-360deg); }
+}
+
+@keyframes station-flash {
+  from { opacity: 0; transform: scale(.6); }
+  65% { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .station-art * { animation: none !important; }
+}

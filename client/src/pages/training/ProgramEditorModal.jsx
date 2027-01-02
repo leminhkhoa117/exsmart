@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { Alert, Icon, Modal, Portal, Spinner } from '../../components/ui.jsx';
 import ExercisePickerModal from './ExercisePickerModal.jsx';
-import { updateProgram, createProgram } from '../../api/training.js';
+import { updateProgram, createProgram, getProgram } from '../../api/training.js';
 import { getErrorMessage } from '../../api/client.js';
 import { GOAL_LABELS } from '../../lib/format.js';
 import { MUSCLE_LABELS_VI } from '@shared/training/planner.js';
@@ -383,7 +383,7 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
   }, [onClose, picker]);
 
   const save = useMutation({
-    mutationFn: () => {
+    mutationFn: async () => {
       const days = draft.days
         .map((day) => ({
           ...day,
@@ -399,8 +399,8 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
                 muscleGroup: ex.muscleGroup,
                 sets: Math.max(1, Math.min(20, Number(ex.sets) || 3)),
                 repRange: { min, max },
-                targetRir: Math.max(0, Math.min(5, Number(ex.targetRir) || 2)),
-                restSec: Math.max(30, Math.min(300, Number(ex.restSec) || 120)),
+                targetRir: Math.max(0, Math.min(5, Number(ex.targetRir ?? 2))),
+                restSec: Math.max(0, Math.min(900, Number(ex.restSec ?? 120))),
               };
             }),
           cardio: (day.cardio || [])
@@ -432,14 +432,22 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
         notes: draft.notes || '',
       };
 
-      return isNew ? createProgram(payload) : updateProgram(draft._id, payload);
+      if (isNew) return createProgram(payload);
+      // A guide opened from the picker can save directly in another tab.
+      // Never silently replace those days with the editor's older snapshot.
+      const latest = await getProgram(draft._id);
+      if (JSON.stringify(latest.program.days) !== JSON.stringify(program.days)) {
+        queryClient.setQueryData(['program', draft._id], latest);
+        throw new Error('Giáo án đã thay đổi ở cửa sổ khác. Để giữ bài vừa thêm, hãy đóng và mở lại trình sửa trước khi lưu.');
+      }
+      return updateProgram(draft._id, payload);
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['programs'] });
       if (!isNew) queryClient.invalidateQueries({ queryKey: ['program', draft._id] });
       onSaved?.(data.program);
     },
-    onError: (err) => setError(getErrorMessage(err)),
+    onError: (err) => setError(err.isAxiosError ? getErrorMessage(err) : err.message),
   });
 
   return (
@@ -640,7 +648,7 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
                         placeholder="Rep min"
                         value={exercise.repRange?.min}
                         min="1"
-                        max="30"
+                        max="100"
                         onChange={(e) =>
                           updateExercise(dayIndex, exIndex, {
                             repRange: { ...exercise.repRange, min: Number(e.target.value) },
@@ -654,7 +662,7 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
                         placeholder="Rep max"
                         value={exercise.repRange?.max}
                         min="1"
-                        max="30"
+                        max="100"
                         onChange={(e) =>
                           updateExercise(dayIndex, exIndex, {
                             repRange: { ...exercise.repRange, max: Number(e.target.value) },
@@ -669,6 +677,7 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
                         value={exercise.targetRir}
                         min="0"
                         max="5"
+                        step="0.5"
                         onChange={(e) =>
                           updateExercise(dayIndex, exIndex, { targetRir: Number(e.target.value) })
                         }
@@ -679,9 +688,8 @@ export default function ProgramEditorModal({ program, onClose, onSaved }) {
                         aria-label="Thời gian nghỉ (giây)"
                         placeholder="Nghỉ (s)"
                         value={exercise.restSec}
-                        min="30"
-                        max="300"
-                        step="15"
+                        min="0"
+                        max="900"
                         onChange={(e) =>
                           updateExercise(dayIndex, exIndex, { restSec: Number(e.target.value) })
                         }

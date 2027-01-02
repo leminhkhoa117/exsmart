@@ -13,8 +13,8 @@ import ThemeFxLayer from '../theme/ThemeFxLayer.jsx';
 
 const ThemeContext = createContext(null);
 const THEME_KEY = 'pt-theme';
-const STUDIO_KEY = 'ptbrain.studio.v1';
-const STUDIO_VARS_KEY = 'ptbrain.studio.vars.v1';
+const STUDIO_KEY = 'exsmart.studio.v1';
+const STUDIO_VARS_KEY = 'exsmart.studio.vars.v1';
 
 function readStudio() {
   try {

@@ -119,16 +119,10 @@ const styles = stylex.create({
     flexShrink: 0,
   },
   logoBox: {
-    width: 40,
-    height: 40,
+    width: 42,
+    height: 42,
     display: 'grid',
     placeItems: 'center',
-    backgroundColor: sketch.surface,
-    borderWidth: 2,
-    borderStyle: 'solid',
-    borderColor: sketch.ink,
-    borderRadius: 13,
-    boxShadow: `2px 2px 0 ${sketch.shadow}`,
     flexShrink: 0,
   },
   wordmark: {
@@ -387,6 +381,14 @@ const styles = stylex.create({
     '@media (min-width: 640px)': { paddingLeft: 24, paddingRight: 24 },
     '@media (min-width: 768px)': { paddingBottom: 56 },
     '@media (min-width: 1024px)': { paddingLeft: 40, paddingRight: 40, paddingTop: 32 },
+  },
+  studio: {
+    maxWidth: 'none',
+    paddingLeft: 10,
+    paddingRight: 10,
+    paddingTop: 10,
+    '@media (min-width: 640px)': { paddingLeft: 18, paddingRight: 18 },
+    '@media (min-width: 1024px)': { paddingLeft: 24, paddingRight: 24, paddingTop: 12 },
   },
   bottomNav: {
     position: 'fixed',
@@ -667,7 +669,7 @@ export default function Layout({ children }) {
 
           <Link to="/dashboard" aria-label="Exsmart" {...stylex.props(styles.logoLink)}>
             <span {...stylex.props(styles.logoBox)}>
-              <BrandLogo size={30} />
+              <BrandLogo size={42} />
             </span>
             <span {...stylex.props(styles.wordmark)}>
               <span {...stylex.props(styles.wordmarkName)}>Exsmart</span>
@@ -758,7 +760,7 @@ export default function Layout({ children }) {
         </div>
       ) : null}
 
-      <main {...stylex.props(styles.main)}>
+      <main {...stylex.props(styles.main, location.pathname === '/muscles' && styles.studio)}>
         <div key={location.pathname} className="animate-fade-up">
           {children}
         </div>
@@ -811,7 +813,7 @@ export default function Layout({ children }) {
             <div {...stylex.props(styles.drawerHead)}>
               <Link to="/dashboard" onClick={() => setDrawerOpen(false)} {...stylex.props(styles.logoLink)}>
                 <span {...stylex.props(styles.logoBox)}>
-                  <BrandLogo size={30} />
+                  <BrandLogo size={42} />
                 </span>
                 <span {...stylex.props(styles.wordmark)}>
                   <span {...stylex.props(styles.wordmarkName)}>Exsmart</span>

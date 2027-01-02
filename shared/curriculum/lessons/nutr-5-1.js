@@ -1,224 +1,235 @@
-/**
- * Supplement hạng A: creatine, caffeine, whey — bằng chứng đã kiểm chứng.
- *
- * Nguồn: Kreider et al. 2017 (ISSN position stand creatine, CC BY — đã
- * kiểm chứng trực tiếp), Goldstein et al. 2010 (ISSN caffeine), Trexler
- * et al. 2015 (ISSN beta-alanine).
- */
 export default {
-  slug: 'nutr-5-1',
-  module: 'nutr',
-  chapter: 5,
-  chapterTitle: 'Supplement',
-  order: 1,
-  title: 'Supplement hạng A: creatine, caffeine, whey',
-  subtitle:
-    'Ba chất hỗ trợ có bằng chứng mạnh nhất, liều chuẩn và điều kiện dùng — cùng cách xếp hạng phần còn lại của thị trường.',
-  minutes: 12,
-  objectives: [
-    'Nêu protocol creatine chuẩn theo ISSN: nạp nhanh 0,3 g/kg × 5–7 ngày hoặc nạp chậm 3 g/ngày 28 ngày, duy trì 3–5 g/ngày.',
-    'Nêu liều caffeine (3–6 mg/kg) và đánh đổi giấc ngủ/lo lắng khi dùng muộn.',
-    'Giải thích whey là "thức ăn tiện lợi", không phải phép màu — và khi nào nó đáng tiền.',
-    'Phân hạng supplement theo mức bằng chứng thay vì theo quảng cáo.',
+  "slug": "nutr-5-1",
+  "module": "nutr",
+  "chapter": 5,
+  "chapterTitle": "Supplement",
+  "order": 1,
+  "title": "Creatine, caffein và đạm whey: ba mục đích khác nhau",
+  "subtitle": "Duy tập lúc 20 giờ, muốn tăng số lần nâng và đang cân nhắc một hộp bột vừa có chất kích thích vừa có đạm. Nên bắt đầu từ thành phần nào?",
+  "minutes": 17,
+  "objectives": [
+    "Giải thích sự khác nhau giữa creatine monohydrat và phosphocreatin.",
+    "Phân tích tình huống: Nên bắt đầu từ thành phần nào?",
+    "Áp dụng quy trình: ba câu hỏi trước khi mua.",
+    "Chọn cách theo dõi phù hợp: Ghi tải và số lần đúng kỹ thuật ở cùng một bài, giờ đi ngủ và tình trạng tỉnh táo sáng hôm sau."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Cách xếp hạng trước, mua sau',
-      body: `Nguyên tắc đọc mọi quảng cáo supplement: **hàng A** (bằng chứng mạnh, liều rõ), **hàng B** (bằng chứng tình huống), **hàng C trở xuống** (chủ yếu là marketing). Ba "hàng A" kinh điển cho sức mạnh/hình thể: **creatine, caffeine, protein bột (whey)** — cả ba đều rẻ, liều rõ và được nghiên cứu hàng nghìn lần.
-
-Kiểm tra nhanh 4 câu trước khi khách mua bất kỳ lọ nào:
-1. Chất này có bằng chứng ở người hay chỉ ở chuột/ống nghiệm?
-2. Liều trong bằng chứng là bao nhiêu — và lọ này chứa bao nhiêu?
-3. Nó thay được bằng thức ăn không?
-4. Khách có đang thiếu "cơ bản" (protein, ngủ, volume tập) mà tưởng thiếu "chất bí mật"?`,
+      "heading": "Tại sao creatine hữu ích khi lặp lại nỗ lực ngắn?",
+      "body": "Duy tập lúc 20 giờ, muốn tăng số lần nâng và đang cân nhắc một hộp bột vừa có chất kích thích vừa có đạm. Nên bắt đầu từ thành phần nào?\n\n**Creatine monohydrat**. Đây là dạng creatine được nghiên cứu rộng để tăng dự trữ creatine trong cơ. Tác dụng thường rõ hơn ở vận động ngắn cường độ cao lặp lại so với duy trì tốc độ nhẹ kéo dài.\n\nDuy theo dõi số lần đẩy tạ ở các hiệp sau khi dùng creatine đều đặn. Không kỳ vọng cảm giác tỉnh táo ngay sau uống. Lợi ích tập luyện phụ thuộc việc khách có chương trình đủ tiến triển để sử dụng khả năng làm việc thêm hay không.\n\n**Phosphocreatin**. Trong một hiệp nặng, tế bào liên tục phân giải ATP (adenosin triphosphat), phân tử cung cấp năng lượng trực tiếp cho co cơ. Hợp chất này mang nhóm phosphat có thể chuyển nhanh để tái tạo ATP trong cơ. Dự trữ giảm trong nỗ lực rất mạnh rồi được phục hồi dần khi nghỉ.\n\nỞ lượt nước rút tiếp theo, nghỉ quá ngắn khiến nguồn phosphocreatin chưa kịp phục hồi đầy đủ. Uống thêm ngay giữa hai hiệp không thay cho nghỉ. Nếu chất lượng giảm vì giáo án quá dày, chỉnh thời gian nghỉ là việc nên thử trước.\n\nDự trữ ATP tại chỗ ít nên tốc độ tái tạo rất quan trọng. Bổ sung creatine có thể giúp một số người duy trì nhiều công việc chất lượng hơn qua nhiều buổi.",
+      "image": "nutr-5-1-quy-trinh.svg"
     },
     {
-      heading: 'Creatine — nghiên cứu nhiều nhất lịch sử supplement',
-      body: `Creatine monohydrate tăng dự trữ phosphocreatine trong cơ khoảng **20–40%**, củng cố hệ phosphagen — bạn lặp cữ tốc-độ-lực nhiều hơn, tập chất lượng hơn, thích ứng tốt hơn.
-
-**Protocol theo ISSN position stand (Kreider 2017, kiểm chứng trực tiếp):**
-
-- Nạp nhanh: **~0,3 g/kg/ngày chia 4 lần, 5–7 ngày** (~20 g/ngày cho người 70 kg).
-- Hoặc nạp chậm: **3 g/ngày trong 28 ngày** — hiệu quả tương tự, chậm hơn.
-- Duy trì sau khi bão hoà: **3–5 g/ngày** (người to/volume cao có thể tới 5–10 g).
-
-Facts PT hay bị hỏi:
-- **Monohydrate là "vàng"** — các dạng "đặc biệt" (buffered, HCL, ethyl ester) chưa chứng minh vượt được nó.
-- **Không cần giai đoạn nghỉ**: ngừng dùng 4–6 tuần mới về nền cũ; không có "đè tuyến nội tiết".
-- **Ăn chay hưởng nhiều hơn** (dự trữ nền thấp).
-- **Tăng cân 1–2 kg** đầu tiên là nước nội cơ — không phải mỡ.
-- An toàn: nghiên cứu tới **30 g/ngày trong 5 năm** không ghi nhận tổn thương ở người khỏe.`,
+      "heading": "Hai đường đến cùng mục tiêu dự trữ",
+      "body": "**Giai đoạn nạp creatine**. Một cách tăng dự trữ nhanh ở người lớn khoẻ mạnh là dùng khoảng 0,3 g/kg/ngày trong 5–7 ngày, chia thành nhiều lần. Đây là lựa chọn để rút ngắn thời gian, không bắt buộc.\n\nVới 70 kg, phép tính minh hoạ cho tổng ngày là 21 g chứ không phải 21 g mỗi lần. Dùng nhiều cùng lúc dễ gây khó chịu tiêu hoá. Nếu không có lý do cần nạp nhanh, bỏ bước này giúp kế hoạch đơn giản hơn.\n\n**Liều duy trì**. Với creatine monohydrat, mức thường nghiên cứu là 3–5 g mỗi ngày sau nạp. Dùng đều mức thấp ngay từ đầu cũng có thể tăng dự trữ dần qua vài tuần.\n\nDuy chọn phương án không nạp và đọc số gam creatine trên mỗi muỗng. Muỗng bột pha hương có thể chứa nhiều thành phần khác. Lấy khối lượng toàn muỗng làm liều hoạt chất sẽ tính sai, đặc biệt khi so giá giữa hai sản phẩm.\n\nNước đi kèm thay đổi dự trữ trong cơ có thể làm cân tăng sớm. Đừng ghi nhận toàn bộ phần tăng này là cơ co bóp mới hoặc mỡ. Với người thi theo hạng cân, sự thay đổi dù chỉ là nước vẫn có thể quan trọng và cần bàn trước với nhóm hỗ trợ.\n\nKhi ghi nhật ký, đánh dấu ngày bắt đầu dùng và dạng sản phẩm. Nếu cân nhích lên đúng thời điểm này, hãy hỏi thêm về nước, bữa ăn và khả năng tập trước khi quyết định cắt khẩu phần."
     },
     {
-      heading: 'Caffeine — trợ lực rẻ nhất, nhưng có điều kiện',
-      body: `Liều có bằng chứng: **3–6 mg/kg** uống **30–60 phút trước** buổi tập (khách 70 kg → 210–420 mg). Tác dụng: giảm cảm giác gắng (RPE), tăng số rep, cải thiện sprint và nhiều bài aerobic.
-
-Đánh đổi phải nói trước với khách:
-
-- **Ngủ**: nửa đời 4–6 giờ — 15h uống 200 mg vẫn còn ~100 mg lúc 21h với người chuyển hoá chậm; hướng khách tập sáng/tối sớm hoặc dùng trước 14h.
-- **Lo lắng, tim đập nhanh** ở người nhạy cảm — bắt đầu 2–3 mg/kg thử.
-- **Dùng thường xuyên gây quen nhẹ** — chu kỳ caffeine (nghỉ vài ngày trước ngày thi đấu/test lớn) tăng lại nhạy cảm.
-- Cà phê là nguồn tốt; lưu ý đồ uống "energy drink" thường kèm đường và liều không rõ.`,
+      "heading": "Tỉnh táo buổi tối có đáng đổi giấc ngủ?",
+      "body": "**Caffein**. Chất kích thích này đối kháng thụ thể adenosin trong hệ thần kinh, có thể làm giảm cảm nhận gắng sức. Khoảng 3–6 mg/kg thường xuất hiện trong nghiên cứu thành tích ở người lớn chứ không phải mục tiêu bắt buộc.\n\nỞ 70 kg, riêng mức 3 mg/kg đã tương đương 210 mg caffein. Mức cao hơn có thể gây bồn chồn, tim đập nhanh và khó ngủ. Không dùng cận trên nghiên cứu làm mức an toàn hoặc khởi đầu cho khách.\n\n**Thời gian bán thải**. Đây là khoảng thời gian để lượng chất trong cơ thể giảm còn một nửa trong giai đoạn thải trừ. Tốc độ thải caffein khác nhau theo cá nhân, thuốc và tình trạng sinh lý.\n\nNếu ban đầu có 200 mg thì sau một thời gian bán thải vẫn còn khoảng 100 mg. Hết cảm giác hưng phấn không đồng nghĩa chất đã biến mất. Khi Duy tập muộn và khó ngủ, ưu tiên bỏ nguồn kích thích buổi tối thay vì chỉ đổi hương vị.\n\nCộng cả cà phê, trà đặc, nước tăng lực và bột uống trước tập. Một tách cà phê có hàm lượng thay đổi theo cách pha nên không dễ quy từ số cốc sang miligam. Khi chưa biết tổng liều, tránh chồng nhiều nguồn chỉ vì mỗi nguồn có vẻ nhỏ."
     },
     {
-      heading: 'Whey và các dạng protein bột',
-      body: `Whey là **phần nước của sữa** khi làm phô mai, giàu leucine, hấp thu nhanh. Về bản chất, whey là **thức ăn tiện lợi dạng bột**, không phải "chất kích thích tăng cơ" — 25 g whey và 150 g ức gà có vai trò protein tương tự nhau.
-
-Khi nào whey đáng tiền:
-
-- Khách bận, không đạt tổng protein ngày bằng thức ăn thường.
-- Bữa quanh buổi tập cần nguồn nhanh mà không muốn ăn đặc.
-- Khách ăn chay cần bù nguồn đầy đủ.
-
-Khi nào **không** cần: đã đủ tổng protein từ thức ăn; ngân sách eo hẹp mà vẫn mua — tiền đập vào thức ăn đáng giá hơn. Casein (phô mai tươi) hấp thu chậm, dùng buổi tối nếu tiện — không bắt buộc.`,
+      "heading": "Đọc nhãn bột đạm và kiểm tra lô",
+      "body": "**Đạm whey**. Đây là protein từ phần dịch sữa, cung cấp các axit amin thiết yếu. Dạng bột thuận tiện khi khó chuẩn bị bữa ăn nhưng không thay được toàn bộ chất xơ và vi chất của bữa đa dạng.\n\nDuy thêm whey vào bữa sáng thiếu đạm thay vì uống bắt buộc ngay sau buổi tối. Người dị ứng đạm sữa cần tránh dù sản phẩm ít đường sữa. Nếu chỉ khó tiêu đường sữa, mức dung nạp lại phụ thuộc loại và lượng dùng.\n\n**Kiểm nghiệm độc lập**. Một tổ chức bên ngoài có thể kiểm tra danh tính, hàm lượng hoặc một số chất cấm theo phạm vi chương trình. Kết quả làm giảm bất định về chất lượng nhưng không chứng minh hiệu quả với từng khách.\n\nDuy tra mã lô trên trang của tổ chức kiểm nghiệm trước khi mua. Biểu tượng trên ảnh quảng cáo có thể thuộc sản phẩm khác. Vận động viên thi đấu cần kiểm tra quy định hiện hành và thảo luận với đội y tế thể thao.\n\nTính giá cho cùng lượng đạm thực thay vì cho mỗi hộp. Một sản phẩm rẻ theo khối lượng có thể chứa nhiều đường và ít đạm hơn. Nếu bữa tối ngay sau tập đã có cá và đậu, việc mua bột có thể chỉ đáng giá vào ngày di chuyển xa."
     },
     {
-      heading: 'Phần còn lại của kệ hàng',
-      body: `**Hàng B có hồ sơ:**
-
-- **Beta-alanine** (ISSN): 3,2–6,4 g/ngày (chia liều tránh ngứa da) giúp cữ 1–4 phút điển hình — row/sprint 60–240 giây; ít ý nghĩa cho powerlifting 1–3 rep.
-- **Citrulline malate**: một số bằng chứng cho sức bền set và cảm giác mệt; liều nghiên cứu 6–8 g — nhiều pre-workout chỉ bỏ vài trăm mg cho... có tên trên nhãn.
-
-**Không đáng tiền khi khách đã đạt tổng protein:**
-
-- **BCAA**: dư thừa khi bữa ăn đã đủ protein đầy đủ.
-- **Glutamine** cho người khỏe mạnh: không có tác dụng tăng cơ/đỡ DOMS đáng kể.
-
-**Cảnh báo đỏ:** "fat burner" (khoảng 60% mẫu bị phát hiện thêm dược liệu không khai báo), booster testosterone (nghĩa là gì?), và mọi lọ hứa "+5 kg cơ trong 30 ngày". Trước khi mua hàng lạ, kiểm tra chứng nhận sản phẩm bên thứ ba (Informed Sport, NSF) — và luôn hỏi khách đang dùng thuốc gì.`,
-    },
+      "heading": "So giá theo lượng hoạt chất và tính cả giấc ngủ",
+      "body": "Duy thấy hai túi bột đạm cùng giá 600.000 đồng. Túi A có 25 phần, mỗi phần 24 g đạm. Túi B có 30 phần, mỗi phần 18 g đạm. Tổng lượng đạm lần lượt là 600 và 540 g. Chia tiền cho lượng thực nhận, A khoảng 1.000 đồng mỗi gam, B khoảng 1.111 đồng. Túi ghi nhiều phần hơn lại đắt hơn nếu chỉ xét lượng đạm.\n\nTuy nhiên Duy thường chỉ thiếu một phần nhỏ vào ngày trực. Nếu túi lớn không dùng hết trước hạn hoặc loại rẻ khiến anh khó chịu tiêu hoá, giá trên mỗi gam chưa phải toàn bộ câu trả lời. So thêm với một món anh mua được gần chỗ làm, tính cả khả năng bảo quản và việc món đó cung cấp thêm chất khác trong bữa.\n\nMột sản phẩm khác ghi mỗi phần hai muỗng có 150 mg caffein và 3 g creatine. Duy định uống thêm một phần buổi tối để lấy đủ creatine vì buổi sáng chỉ dùng nửa phần. Hai lần cộng lại sẽ cho 225 mg caffein từ riêng sản phẩm và 4,5 g creatine. Chưa tính cà phê trong ngày, anh đã đưa thêm chất kích thích vào đúng thời điểm muốn chuẩn bị ngủ.\n\nTách từng mục tiêu giúp Duy thấy không có lý do phải gắn liều một chất với giờ dùng chất kia. Nếu quyết định dùng creatine sau khi xem điều kiện sức khoẻ, dạng đơn thành phần có nhãn rõ giúp tránh kích thích ngoài ý muốn. Nếu khó khăn chính là thiếu ngủ do ca làm, hãy sửa lịch trước khi mua bất cứ thứ gì. Đánh giá hiệu quả cả sáng hôm sau, vì tập thêm được một lần tối nay có thể không đáng nếu nhiều buổi sau giảm chất lượng vì ngủ kém."
+    }
   ],
-  applyBox: `**Gian tập thực hành — gói tối giản cho khách phổ thông:**
-1. Kiểm tra nền: protein đủ 1,6–2,2 g/kg, ngủ 7–9 giờ, volume tập ổn định chưa? Chưa đủ nền thì supplement chỉ đốt tiền.
-2. Gói tối giản (khi khách muốn): creatine monohydrate 3–5 g/ngày sau buổi tập + whey cho bữa thiếu protein + cà phê trước buổi nếu tập > 16h.
-3. Ghi nhận tăng cân nước 1–2 kg tuần đầu creatine để không hoảng.
-4. Khách thi đấu/hoặc dùng thuốc mãn tính: kiểm tra tương tác và chứng nhận sản phẩm (Informed Sport/NSF) trước khi dùng.
-5. Đánh giá lại sau 8–12 tuần: nếu không có gì thay đổi dù nền đã đúng — bỏ hàng "C", giữ tiền.`,
-  safetyBox:
-    'Creatine/caffeine an toàn với người khỏe mạnh ở liều nêu trên, nhưng khách có bệnh thận, tim mạch, đang mang thai/cho con bú hoặc dùng thuốc kê đơn cần hỏi bác sĩ trước. Supplement không được kiểm duyệt như thuốc — chọn nhãn có chứng nhận bên thứ ba.',
-  terms: [
+  "applyBox": "1. **Làm rõ tình huống.** Hỏi Duy thiếu đạm, hụt sức ở các hiệp lặp lại hay chỉ buồn ngủ sau ca làm. Đặt ba câu trả lời cạnh lịch ăn và giờ ngủ để tránh dùng một hỗn hợp cho ba mục đích khác nhau.\n2. **Thực hiện.** Nếu bữa ăn đã đủ đạm, bỏ chi phí mua thêm whey. Với người lớn khoẻ mạnh chọn dùng creatine sau khi đã kiểm tra điều kiện sức khoẻ, xem nhãn có ghi rõ lượng monohydrat trong mỗi phần không.\n3. **Nếu điều kiện thay đổi.** Nếu không muốn dùng sản phẩm, thử sắp lại bữa chiều và tăng thời gian nghỉ giữa những hiệp khó. Tránh đổi thêm cà phê buổi tối khi đang xem ảnh hưởng của lịch ngủ.\n4. **Theo dõi và điều chỉnh.** Ghi tải và số lần đúng kỹ thuật ở cùng một bài, giờ đi ngủ và tình trạng tỉnh táo sáng hôm sau. Nếu buổi tập có vẻ tốt hơn nhưng giấc ngủ xấu đi, ưu tiên phục hồi và rà lại tất cả nguồn kích thích trong ngày.",
+  "safetyBox": "Không tự hướng dẫn dùng chất kích thích cho trẻ em, người mang thai, người có rối loạn nhịp hoặc đang dùng thuốc có tương tác. Bệnh thận cần trao đổi với bác sĩ trước khi dùng creatine hay tăng đạm. Đau ngực, ngất hoặc hồi hộp kèm khó thở sau khi dùng sản phẩm cần cấp cứu. Không dùng bột caffeine tinh khiết để tự đong liều.",
+  "terms": [
     {
-      en: 'Creatine monohydrate',
-      vi: 'Creatine monohydrate',
-      def: 'Dạng creatine được nghiên cứu nhiều nhất; nạp 0,3 g/kg × 5–7 ngày hoặc 3 g/ngày × 28 ngày, duy trì 3–5 g/ngày.',
+      "en": "Creatine monohydrate",
+      "vi": "Creatine monohydrat",
+      "def": "Đây là dạng creatine được nghiên cứu rộng để tăng dự trữ creatine trong cơ. Tác dụng thường rõ hơn ở vận động ngắn cường độ cao lặp lại so với duy trì tốc độ nhẹ kéo dài.",
+      "example": "Duy theo dõi số lần đẩy tạ ở các hiệp sau khi dùng creatine đều đặn.",
+      "aliases": [
+        "creatine monohydrat"
+      ]
     },
     {
-      en: 'Ergogenic aid',
-      vi: 'Chất hỗ trợ thành tích',
-      def: 'Yếu tố tăng hiệu suất vận động; phân hạng theo mức bằng chứng, không theo quảng cáo.',
+      "en": "Phosphocreatine",
+      "vi": "Phosphocreatin",
+      "def": "Hợp chất này mang nhóm phosphat có thể chuyển nhanh để tái tạo ATP trong cơ. Dự trữ giảm trong nỗ lực rất mạnh rồi được phục hồi dần khi nghỉ.",
+      "example": "Ở lượt nước rút tiếp theo, nghỉ quá ngắn khiến nguồn phosphocreatin chưa kịp phục hồi đầy đủ.",
+      "aliases": [
+        "phosphocreatin"
+      ]
     },
     {
-      en: 'Whey protein',
-      vi: 'Protein whey',
-      def: 'Protein sữa hấp thu nhanh giàu leucine; bản chất là thức ăn tiện lợi để đạt tổng protein ngày.',
+      "en": "Creatine loading",
+      "vi": "Giai đoạn nạp creatine",
+      "def": "Một cách tăng dự trữ nhanh ở người lớn khoẻ mạnh là dùng khoảng 0,3 g/kg/ngày trong 5–7 ngày, chia thành nhiều lần. Đây là lựa chọn để rút ngắn thời gian, không bắt buộc.",
+      "example": "Với 70 kg, phép tính minh hoạ cho tổng ngày là 21 g chứ không phải 21 g mỗi lần.",
+      "aliases": [
+        "giai đoạn nạp creatine"
+      ]
     },
     {
-      en: 'Caffeine half-life',
-      vi: 'Nửa đời caffeine',
-      def: 'Thời gian nửa lượng caffeine còn lại trong máu (~4–6 giờ) — lý do tránh dùng muộn để giữ giấc ngủ.',
+      "en": "Maintenance dose",
+      "vi": "Liều duy trì",
+      "def": "Với creatine monohydrat, mức thường nghiên cứu là 3–5 g mỗi ngày sau nạp. Dùng đều mức thấp ngay từ đầu cũng có thể tăng dự trữ dần qua vài tuần.",
+      "example": "Duy chọn phương án không nạp và đọc số gam creatine trên mỗi muỗng.",
+      "aliases": [
+        "liều duy trì"
+      ]
     },
     {
-      en: 'Beta-alanine',
-      vi: 'Beta-alanine',
-      def: 'Hàng B: 3,2–6,4 g/ngày cải thiện cữ 1–4 phút; tác dụng phụ ngứa da thoáng qua khi liều lớn.',
+      "en": "Caffeine",
+      "vi": "Caffein",
+      "def": "Chất kích thích này đối kháng thụ thể adenosin trong hệ thần kinh, có thể làm giảm cảm nhận gắng sức. Khoảng 3–6 mg/kg thường xuất hiện trong nghiên cứu thành tích ở người lớn chứ không phải mục tiêu bắt buộc.",
+      "example": "Ở 70 kg, riêng mức 3 mg/kg đã tương đương 210 mg caffein.",
+      "aliases": [
+        "caffein"
+      ]
     },
     {
-      en: 'Third-party certification',
-      vi: 'Chứng nhận bên thứ ba',
-      def: 'Nhãn được cơ chế độc lập kiểm tra (Informed Sport, NSF...) — cách giảm rủi ro nhiễm/tẩy trong ngành supplement.',
+      "en": "Half-life",
+      "vi": "Thời gian bán thải",
+      "def": "Đây là khoảng thời gian để lượng chất trong cơ thể giảm còn một nửa trong giai đoạn thải trừ. Tốc độ thải caffein khác nhau theo cá nhân, thuốc và tình trạng sinh lý.",
+      "example": "Nếu ban đầu có 200 mg thì sau một thời gian bán thải vẫn còn khoảng 100 mg.",
+      "aliases": [
+        "thời gian bán thải"
+      ]
     },
+    {
+      "en": "Whey protein",
+      "vi": "Đạm whey",
+      "def": "Đây là protein từ phần dịch sữa, cung cấp các axit amin thiết yếu. Dạng bột thuận tiện khi khó chuẩn bị bữa ăn nhưng không thay được toàn bộ chất xơ và vi chất của bữa đa dạng.",
+      "example": "Duy thêm whey vào bữa sáng thiếu đạm thay vì uống bắt buộc ngay sau buổi tối.",
+      "aliases": [
+        "đạm whey"
+      ]
+    },
+    {
+      "en": "Third-party testing",
+      "vi": "Kiểm nghiệm độc lập",
+      "def": "Một tổ chức bên ngoài có thể kiểm tra danh tính, hàm lượng hoặc một số chất cấm theo phạm vi chương trình. Kết quả làm giảm bất định về chất lượng nhưng không chứng minh hiệu quả với từng khách.",
+      "example": "Duy tra mã lô trên trang của tổ chức kiểm nghiệm trước khi mua.",
+      "aliases": [
+        "kiểm nghiệm độc lập"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Protocol creatine theo ISSN (Kreider 2017) cho người 70 kg là gì?',
-      choices: [
-        '20 g một lần rồi nghỉ vĩnh viễn',
-        'Nạp nhanh ~0,3 g/kg/ngày (chia 4 lần) trong 5–7 ngày, sau đó duy trì 3–5 g/ngày',
-        'Chỉ dùng trước buổi tập 30 phút',
-        '5 g mỗi tuần một lần',
-      ],
-      answer: 1,
-      explain:
-        'Nạp nhanh ~21 g/ngày (70 kg) trong 5–7 ngày bão hoà nhanh; nạp chậm 3 g/ngày 28 ngày là thay thế hợp lệ. Sau đó 3–5 g duy trì là đủ.',
-    },
-    {
-      q: 'Khách tăng 1,5 kg sau 1 tuần dùng creatine. Diễn giải đúng?',
-      choices: [
-        'Creatine gây béo phì',
-        'Chủ yếu là nước nội cơ tăng theo phosphocreatine — bình thường, không phải mỡ',
-        'Khách bị phù thận, phải vào viện',
-        'Creatine đổi thành mỡ',
-      ],
-      answer: 1,
-      explain:
-        'Creatine kéo nước vào trong cơ kèm theo — 1–2 kg đầu là dấu hiệu đã nạp, không phải tác dụng phụ.',
-    },
-    {
-      q: 'Liều caffeine cải thiện hiệu suất theo bằng chứng vào khoảng?',
-      choices: ['0,5–1 mg/kg', '3–6 mg/kg trước 30–60 phút', '10–15 mg/kg', 'Chỉ dùng dạng tiêm'],
-      answer: 1,
-      explain:
-        'ISSN khuyến nghị 3–6 mg/kg trước 30–60 phút; bắt đầu cận dưới nếu khách nhạy cảm, và tránh dùng muộn để không phá giấc ngủ.',
-    },
-    {
-      q: 'Whey "đáng tiền" nhất trong tình huống nào?',
-      choices: [
-        'Luôn luôn — càng nhiều whey càng tốt',
-        'Khi khách bận và chưa đạt tổng protein ngày bằng thức ăn thường',
-        'Khi khách muốn thay thế hoàn toàn bữa ăn dài hạn',
-        'Khi muốn giảm cân mà không cần tập',
-      ],
-      answer: 1,
-      explain:
-        'Whey là thức ăn tiện lợi giàu leucine — công cụ đạt tổng protein, không phải chất kích thích tăng cơ.',
-    },
-    {
-      q: 'BCAA có cần thiết cho khách đã ăn đủ tổng protein không?',
-      choices: [
-        'Rất cần, dùng hàng ngày',
-        'Không — bữa ăn đủ protein đã chứa đầy đủ BCAA',
-        'Chỉ dùng khi ngủ',
-        'Phải dùng cùng creatine mới có tác dụng',
-      ],
-      answer: 1,
-      explain:
-        'BCAA là thành phần của protein đầy đủ; khi tổng protein đã đạt, bổ sung BCAA riêng không thêm lợi ích có ý nghĩa.',
-    },
-    {
-      q: 'Dấu hiệu nên cảnh giác nhất khi mua pre-workout "khỏe nhất thị trường"?',
-      choices: [
-        'Vị hơi chua',
-        'Không chứng nhận bên thứ ba + hứa hẹn phi lý ("+5 kg cơ/tháng")',
-        'Bao bì màu đen',
-        'Giá rẻ',
-      ],
-      answer: 1,
-      explain:
-        'Nhiều mẫu "fat burner/pre-workout" bị phát hiện lẫn dược liệu không khai báo; nhãn chứng nhận bên thứ ba và tuyên bố hợp lý là bộ lọc đầu tiên.',
-    },
+      "file": "nutr-5-1-quy-trinh.svg",
+      "caption": "Đọc từng câu hỏi riêng: thiếu đạm, cần hỗ trợ nỗ lực ngắn và tập sát giờ ngủ dẫn đến ba quyết định khác nhau.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: [],
-    exercises: [],
-    calculators: ['macro', 'tdee'],
-    conditions: [],
-    evidence: ['E3'],
+  "quiz": [
+    {
+      "q": "Mô tả sau nói đến khái niệm nào? Hợp chất này mang nhóm phosphat có thể chuyển nhanh để tái tạo ATP trong cơ.",
+      "choices": [
+        "Phosphocreatin",
+        "Giai đoạn nạp creatine",
+        "Caffein",
+        "Kiểm nghiệm độc lập"
+      ],
+      "answer": 0,
+      "explain": "Ở lượt nước rút tiếp theo, nghỉ quá ngắn khiến nguồn phosphocreatin chưa kịp phục hồi đầy đủ. Dự trữ giảm trong nỗ lực rất mạnh rồi được phục hồi dần khi nghỉ."
+    },
+    {
+      "q": "Nhãn ghi 150 mg caffein trên hai muỗng. Ba muỗng cùng kích cỡ cung cấp bao nhiêu?",
+      "choices": [
+        "150 mg",
+        "300 mg",
+        "225 mg",
+        "450 mg"
+      ],
+      "answer": 2,
+      "explain": "Ba muỗng là một phần rưỡi nên nhân 150 với 1,5. Lượng này chưa bao gồm cà phê hoặc trà trong ngày."
+    },
+    {
+      "q": "Bạn chọn thuật ngữ nào cho mô tả này? Với creatine monohydrat, mức thường nghiên cứu là 3–5 g mỗi ngày sau nạp.",
+      "choices": [
+        "Caffein",
+        "Liều duy trì",
+        "Đạm whey",
+        "Phosphocreatin"
+      ],
+      "answer": 1,
+      "explain": "Duy chọn phương án không nạp và đọc số gam creatine trên mỗi muỗng. Dùng đều mức thấp ngay từ đầu cũng có thể tăng dự trữ dần qua vài tuần."
+    },
+    {
+      "q": "Duy muốn tăng dự trữ creatine nhưng hay mất ngủ khi dùng bột hỗn hợp tối. Phương án nào tránh thêm chất kích thích?",
+      "choices": [
+        "Uống gấp đôi bột hỗn hợp",
+        "Thêm cà phê để quen dần",
+        "Chỉ dùng creatine khi thấy buồn ngủ",
+        "Xem xét dạng đơn thành phần phù hợp sau khi kiểm tra sức khoẻ"
+      ],
+      "answer": 3,
+      "explain": "Creatine không cần đi kèm caffein để tăng dự trữ trong cơ. Tăng bột hỗn hợp cũng làm tăng lượng chất kích thích ngoài ý muốn."
+    },
+    {
+      "q": "Khái niệm nào phù hợp nhất? Một tổ chức bên ngoài có thể kiểm tra danh tính, hàm lượng hoặc một số chất cấm theo phạm vi chương trình.",
+      "choices": [
+        "Kiểm nghiệm độc lập",
+        "Creatine monohydrat",
+        "Giai đoạn nạp creatine",
+        "Thời gian bán thải"
+      ],
+      "answer": 0,
+      "explain": "Duy tra mã lô trên trang của tổ chức kiểm nghiệm trước khi mua. Kết quả làm giảm bất định về chất lượng nhưng không chứng minh hiệu quả với từng khách."
+    }
+  ],
+  "related": {
+    "muscles": [],
+    "exercises": [],
+    "calculators": [
+      "macro",
+      "tdee"
+    ],
+    "conditions": [],
+    "evidence": [
+      "E3"
+    ]
   },
-  sources: [
+  "sources": [
     {
-      label: 'Kreider et al. 2017 — ISSN position stand: creatine (kiểm chứng trực tiếp)',
-      url: 'https://doi.org/10.1186/s12970-017-0173-z',
-      license: 'CC BY 4.0',
+      "label": "ISSN — Creatine supplementation",
+      "url": "https://doi.org/10.1186/s12970-017-0173-z",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'Goldstein et al. 2010 — ISSN position stand: caffeine',
-      url: 'https://doi.org/10.1186/1550-2783-7-5',
-      license: 'CC BY 4.0',
+      "label": "ISSN — Caffeine and exercise performance",
+      "url": "https://doi.org/10.1186/s12970-020-00383-4",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
     {
-      label: 'Trexler et al. 2015 — ISSN position stand: beta-alanine',
-      url: 'https://doi.org/10.1186/s12970-015-0099-y',
-      license: 'CC BY 4.0',
+      "label": "ISSN — Protein and exercise",
+      "url": "https://doi.org/10.1186/s12970-017-0177-8",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
     },
-  ],
+    {
+      "label": "IOC — Dietary supplements and the high-performance athlete",
+      "url": "https://doi.org/10.1136/bjsports-2018-099027",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    },
+    {
+      "label": "Iraki và cộng sự — Dinh dưỡng ngoài mùa thi đấu thể hình",
+      "url": "https://doi.org/10.3390/sports7070154",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    },
+    {
+      "label": "NHS — Chest pain",
+      "url": "https://www.nhs.uk/conditions/chest-pain/",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    },
+    {
+      "label": "NHS — kidney disease · living with",
+      "url": "https://www.nhs.uk/conditions/kidney-disease/living-with/",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    },
+    {
+      "label": "NHS — food allergy",
+      "url": "https://www.nhs.uk/conditions/food-allergy/",
+      "license": "Trích dẫn nguồn — không sao chép nội dung"
+    }
+  ]
 };

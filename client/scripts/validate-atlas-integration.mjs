@@ -1,5 +1,5 @@
 /**
- * Validate the repacked Human Atlas assets and the PT Brain metadata bridge.
+ * Validate the repacked Human Atlas assets and the Exsmart metadata bridge.
  * Run with: node scripts/validate-atlas-integration.mjs
  */
 import fs from 'node:fs';
@@ -83,5 +83,5 @@ console.log(
 );
 console.log(`Systems: ${systems.map((system) => `${system}=${counts[system]}`).join(', ')}`);
 console.log(
-  `Curated PT Brain muscles: ${Object.keys(MUSCLES).length}; mapped: ${Object.keys(MUSCLES).length - missing.length}; source-unavailable: ${missing.join(', ')}`,
+  `Curated Exsmart muscles: ${Object.keys(MUSCLES).length}; mapped: ${Object.keys(MUSCLES).length - missing.length}; source-unavailable: ${missing.join(', ')}`,
 );

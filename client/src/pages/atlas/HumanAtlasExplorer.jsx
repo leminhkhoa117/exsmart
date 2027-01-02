@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
 import AtlasScene from './AtlasScene.jsx';
 import {
@@ -17,6 +17,7 @@ import {
 import { registerAtlasTools } from './atlasAgentTools.js';
 import { MUSCLE_GROUPS, MUSCLES } from '@shared/muscles/index.js';
 import { resolveAtlasStructure, BONES, CONNECTIVE_TISSUES } from '@shared/anatomy/index.js';
+import { loadMovementData, movementsForFma, movementsForMuscle } from '../muscles/movementData.js';
 import { Icon, Spinner } from '../../components/ui.jsx';
 import ContextLessonCard from '../../learning/ContextLessonCard.jsx';
 import { useTheme } from '../../hooks/useTheme.jsx';
@@ -283,7 +284,7 @@ function IconButton({ label, active, disabled, onClick, children, className }) {
       disabled={disabled}
       onClick={onClick}
       className={clsx(
-        'inline-flex h-9 w-9 items-center justify-center rounded-xl border text-slate-600 transition',
+        'inline-flex h-10 w-10 items-center justify-center rounded-xl border text-slate-600 transition',
         'border-slate-200/80 bg-white/80 shadow-sm backdrop-blur hover:border-slate-300 hover:bg-white hover:text-slate-900',
         'dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-white/[0.08] dark:hover:text-white',
         active &&
@@ -306,14 +307,14 @@ function Toggle({ checked, onChange, label }) {
       aria-label={label}
       onClick={onChange}
       className={clsx(
-        'relative h-5 w-9 shrink-0 rounded-full transition-colors',
+        'relative h-6 w-11 shrink-0 rounded-full transition-colors',
         checked ? 'bg-brand-600' : 'bg-slate-300 dark:bg-slate-700',
       )}
     >
       <span
         className={clsx(
-          'absolute top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-all',
-          checked ? 'left-[18px]' : 'left-0.5',
+          'absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-all',
+          checked ? 'left-[22px]' : 'left-0.5',
         )}
       />
     </button>
@@ -335,8 +336,9 @@ function SystemsPanel({
     <aside className="atlas-glass flex max-h-full min-h-0 flex-col rounded-lg p-3.5">
       <div className="flex items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] font-bold text-slate-500 dark:bg-white/10 dark:text-slate-300">
-            {activeSystems.length}
+          <strong className="text-sm">Hệ cơ quan</strong>
+          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-500 dark:bg-white/10 dark:text-slate-300">
+            {visible.length}/{activeSystems.length}
           </span>
         </div>
         <div className="flex items-center gap-0.5">
@@ -374,7 +376,7 @@ function SystemsPanel({
               type="button"
               onClick={() => onPreset(ids)}
               className={clsx(
-                'whitespace-nowrap rounded-lg px-0.5 py-1.5 text-[11px] font-semibold transition',
+                'whitespace-nowrap rounded-lg px-0.5 py-2 text-xs font-semibold transition',
                 active
                   ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
                   : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white',
@@ -397,18 +399,18 @@ function SystemsPanel({
                   title={`Chỉ hiện ${system.vi.toLowerCase()}`}
                   onClick={() => onOnly(system.id)}
                   className={clsx(
-                    'flex min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1.5 text-left text-[11px] transition hover:bg-slate-100 dark:hover:bg-white/[0.06]',
+                    'flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-2 text-left text-[13px] transition hover:bg-slate-100 dark:hover:bg-white/[0.06]',
                     enabled
                       ? 'text-slate-700 dark:text-slate-100'
                       : 'text-slate-500 dark:text-slate-500 dark:text-slate-400',
                   )}
                 >
                   <span
-                    className="h-1.5 w-1.5 shrink-0 rounded-full"
+                    className="h-2 w-2 shrink-0 rounded-full"
                     style={{ background: system.color }}
                   />
                   <span className="min-w-0 flex-1 truncate">{system.vi}</span>
-                  <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-500 dark:text-slate-400">
+                  <span className="text-xs tabular-nums text-slate-500 dark:text-slate-500 dark:text-slate-400">
                     {counts[system.id] ?? 0}
                   </span>
                 </button>
@@ -423,11 +425,11 @@ function SystemsPanel({
         </div>
       </div>
 
-      <div className="mt-2 flex items-center justify-between border-t border-slate-200/70 px-1 pt-2 text-[11px] text-slate-500 dark:text-slate-400 dark:border-white/10">
+      <div className="mt-2 flex items-center justify-between border-t border-slate-200/70 px-1 pt-2 text-xs text-slate-500 dark:text-slate-400 dark:border-white/10">
         <span>{formatNumber(visibleCount)} mảnh hiển thị</span>
         <button
           type="button"
-          className="rounded-md px-1.5 py-1 font-semibold hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
+          className="rounded-md px-2 py-1 font-semibold hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
           onClick={() => onPreset([])}
         >
           Ẩn tất cả
@@ -480,27 +482,27 @@ function SearchPanel({ atlas, partsById, query, setQuery, inputRef, results, onC
                 style={{ background: system?.color ?? '#94a3b8' }}
               />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-medium text-slate-800 dark:text-slate-100">
+                <span className="block truncate text-sm font-medium text-slate-800 dark:text-slate-100">
                   {structure?.vi || concept.name}
                 </span>
-                <span className="block truncate text-[11px] text-slate-500 dark:text-slate-500 dark:text-slate-400">
+                <span className="block truncate text-xs text-slate-500 dark:text-slate-500 dark:text-slate-400">
                   {structure?.en ? `${structure.en} · ` : ''}
                   {system?.vi ?? 'Giải phẫu'}
                 </span>
               </span>
-              <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-slate-500 dark:bg-white/10 dark:text-slate-300">
+              <span className="shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-500 dark:bg-white/10 dark:text-slate-300">
                 {concept.elements.length} mảnh
               </span>
             </button>
           );
         })}
         {!results.length && (
-          <p className="px-3 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+          <p className="px-3 py-8 text-center text-[13px] text-slate-500 dark:text-slate-400">
             Không tìm thấy cấu trúc phù hợp.
           </p>
         )}
       </div>
-      <div className="border-t border-slate-200/70 px-3 py-2 text-[11px] text-slate-500 dark:text-slate-400 dark:border-white/10">
+      <div className="border-t border-slate-200/70 px-3 py-2 text-xs text-slate-500 dark:text-slate-400 dark:border-white/10">
         {query
           ? `${formatNumber(results.length)} kết quả · tối đa 80`
           : `${formatNumber(atlas.concepts.length)} cấu trúc · gõ để tìm`}
@@ -509,19 +511,29 @@ function SearchPanel({ atlas, partsById, query, setQuery, inputRef, results, onC
   );
 }
 
-function ViewControls({ view, rotate, explode, onChangeView, onRotate, onReset, shifted }) {
+function ViewControls({
+  view,
+  rotate,
+  explode,
+  onChangeView,
+  onRotate,
+  onReset,
+  compact,
+  shifted,
+}) {
   return (
     <div
       className={clsx(
-        'atlas-glass absolute right-3 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-1 rounded-xl p-1 max-xl:left-auto max-xl:right-3 max-xl:top-20 max-xl:translate-x-0 max-xl:translate-y-0 max-xl:flex-col',
-        shifted && 'max-xl:hidden xl:right-[354px] xl:top-[5rem] xl:translate-y-0',
+        'atlas-glass absolute z-20 flex items-center gap-1 rounded-xl p-1',
+        compact ? 'right-3 top-1/2 -translate-y-1/2 flex-col' : 'atlas-views',
+        compact && shifted && 'max-xl:hidden xl:right-[384px] min-[1500px]:right-[424px]',
       )}
     >
       {[
         ['three-quarter', '¾', 'Góc 3/4'],
-        ['front', 'F', 'Nhìn trước'],
-        ['side', 'S', 'Nhìn nghiêng'],
-        ['back', 'B', 'Nhìn sau'],
+        ['front', 'Trước', 'Nhìn trước'],
+        ['side', 'Bên', 'Nhìn nghiêng'],
+        ['back', 'Sau', 'Nhìn sau'],
       ].map(([id, label, title]) => (
         <button
           key={id}
@@ -532,7 +544,7 @@ function ViewControls({ view, rotate, explode, onChangeView, onRotate, onReset, 
           disabled={explode > 0.8 && id !== 'front'}
           onClick={() => onChangeView(id)}
           className={clsx(
-            'grid h-9 w-9 place-items-center rounded-lg text-[11px] font-bold transition',
+            'grid h-10 min-w-10 place-items-center rounded-lg px-1 text-xs font-bold transition',
             view === id
               ? 'bg-slate-800 text-white shadow-sm dark:bg-white dark:text-slate-900'
               : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white',
@@ -541,7 +553,6 @@ function ViewControls({ view, rotate, explode, onChangeView, onRotate, onReset, 
           {label}
         </button>
       ))}
-      <span className="mx-0.5 h-px w-6 self-center bg-slate-200 max-md:h-6 max-md:w-px dark:bg-white/10" />
       <button
         type="button"
         title={rotate ? 'Tạm dừng xoay' : 'Tự động xoay'}
@@ -550,49 +561,37 @@ function ViewControls({ view, rotate, explode, onChangeView, onRotate, onReset, 
         disabled={explode >= 0.4}
         onClick={onRotate}
         className={clsx(
-          'grid h-9 w-9 place-items-center rounded-lg transition',
+          'grid h-10 w-10 place-items-center rounded-lg transition',
           rotate
             ? 'bg-brand-600 text-white'
             : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white',
           explode >= 0.4 && 'pointer-events-none opacity-35',
         )}
       >
-        {rotate ? <PauseIcon /> : <RotateIcon />}
+        {rotate ? (
+          <PauseIcon className="h-[18px] w-[18px]" />
+        ) : (
+          <RotateIcon className="h-[18px] w-[18px]" />
+        )}
       </button>
       <button
         type="button"
         title="Đặt lại góc nhìn"
         aria-label="Đặt lại góc nhìn"
         onClick={onReset}
-        className="grid h-9 w-9 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
+        className="grid h-10 w-10 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
       >
-        <ResetIcon />
+        <ResetIcon className="h-[18px] w-[18px]" />
       </button>
     </div>
   );
 }
 
-function BottomDock({ explode, onExplode, onReset, onSystems }) {
+function BottomDock({ explode, onExplode, onReset }) {
   return (
-    <div className="atlas-glass absolute bottom-[calc(0.75rem+env(safe-area-inset-bottom))] left-1/2 z-30 flex w-[min(560px,calc(100%-1.5rem))] -translate-x-1/2 items-center gap-3 rounded-lg px-3 py-2.5 xl:left-[calc(50%-41px)] xl:w-[min(560px,calc(100%-40rem))]">
-      <button
-        type="button"
-        className="flex shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-1 text-[11px] font-semibold text-slate-500 hover:bg-slate-100 xl:hidden dark:text-slate-400 dark:hover:bg-white/10"
-        onClick={onSystems}
-        aria-label="Mở bảng hệ cơ quan"
-      >
-        <LayersIcon className="h-4 w-4" />
-        Hệ
-      </button>
-      <div className="min-w-0 flex-1">
-        <div className="mb-1 flex items-center justify-between gap-2">
-          <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-            Tách giải phẫu
-          </label>
-          <output className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-slate-600 dark:bg-white/10 dark:text-slate-300">
-            {Math.round(explode * 100)}%
-          </output>
-        </div>
+    <div className="atlas-dock">
+      <label className="flex min-w-0 flex-1 items-center gap-3 text-xs font-semibold">
+        <span className="shrink-0">Tách lớp</span>
         <input
           type="range"
           min="0"
@@ -600,18 +599,15 @@ function BottomDock({ explode, onExplode, onReset, onSystems }) {
           step="1"
           value={Math.round(explode * 100)}
           onChange={(event) => onExplode(Number(event.target.value) / 100)}
-          className="atlas-range w-full"
+          className="atlas-range min-w-0 flex-1"
           style={{ '--atlas-range': `${Math.round(explode * 100)}%` }}
           aria-label="Mức tách giải phẫu"
         />
-        <div className="mt-1 flex justify-between text-[11px] text-slate-500 dark:text-slate-500 dark:text-slate-400">
-          <span>Nguyên vẹn</span>
-          <span>Từng mảnh</span>
-        </div>
-      </div>
+        <output className="w-10 text-right tabular-nums">{Math.round(explode * 100)}%</output>
+      </label>
       <button
         type="button"
-        className="flex shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-1 text-[11px] font-semibold text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/10"
+        className="flex min-h-10 shrink-0 items-center gap-2 rounded-xl px-2 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-white/10"
         onClick={onReset}
         aria-label="Đặt lại toàn bộ"
       >
@@ -625,49 +621,46 @@ function BottomDock({ explode, onExplode, onReset, onSystems }) {
 function SystemInfoCard({ system, info, count }) {
   if (!system || !info) return null;
   return (
-    <div className="rounded-xl border border-slate-200/70 bg-slate-50/70 p-2.5 dark:border-white/10 dark:bg-white/[0.035]">
+    <div className="rounded-xl border border-slate-200/70 bg-slate-50/70 p-3.5 dark:border-white/10 dark:bg-white/[0.035]">
       <div className="flex items-center justify-between gap-2">
-        <p className="flex min-w-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
-          <span
-            className="h-1.5 w-1.5 shrink-0 rounded-full"
-            style={{ background: system.color }}
-          />
+        <p className="flex min-w-0 items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
+          <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: system.color }} />
           <span className="truncate">{system.vi}</span>
         </p>
-        <span className="shrink-0 rounded-md bg-white px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-slate-500 dark:text-slate-400 shadow-sm dark:bg-white/10 dark:text-slate-400">
+        <span className="shrink-0 rounded-md bg-white px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-500 dark:text-slate-400 shadow-sm dark:bg-white/10 dark:text-slate-400">
           {formatNumber(count)} mảnh
         </span>
       </div>
-      <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="mt-2 text-[13.5px] leading-relaxed text-slate-700 dark:text-slate-200">
         {info.summary}
       </p>
-      <div className="mt-2">
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+      <div className="mt-3">
+        <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
           Chức năng chính
         </p>
-        <ul className="mt-1 space-y-1">
+        <ul className="mt-1.5 space-y-1.5">
           {info.functions.map((item) => (
             <li
               key={item}
-              className="flex gap-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400"
+              className="flex gap-2 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300"
             >
-              <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-brand-400" />
+              <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />
               <span>{item}</span>
             </li>
           ))}
         </ul>
       </div>
-      <p className="mt-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <span className="font-semibold text-slate-600 dark:text-slate-300">Trong mô hình: </span>
+      <p className="mt-3 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
+        <span className="font-semibold text-slate-700 dark:text-slate-200">Trong mô hình: </span>
         {info.structures.join(' · ')}
       </p>
       {info.note && (
-        <p className="mt-2 border-l-2 border-brand-300/70 pl-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 dark:border-brand-700">
+        <p className="mt-2.5 border-l-2 border-brand-300/70 pl-3 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 dark:border-brand-700">
           {info.note}
         </p>
       )}
       {info.related?.length > 0 && (
-        <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-500 dark:text-slate-400">
+        <p className="mt-2.5 text-[13px] text-slate-500 dark:text-slate-400">
           Liên quan:{' '}
           {info.related
             .map((id) => SYSTEM_BY_ID[id]?.vi)
@@ -691,6 +684,9 @@ function DetailPanel({
   onClear,
   isolated,
   onAsk,
+  relatedMovements = [],
+  onOpenMovement,
+  compact = false,
 }) {
   const groupVi = structure?.groupVi || null;
   const groupEn = structure?.groupEn || null;
@@ -708,60 +704,133 @@ function DetailPanel({
     .filter((item) => item.vi);
 
   return (
-    <aside className="atlas-glass atlas-detail absolute right-3 top-[4.6rem] z-30 flex max-h-[calc(100%-7.6rem)] w-[330px] flex-col overflow-hidden rounded-lg min-[1600px]:top-[3.6rem] min-[1600px]:max-h-[calc(100%-6.6rem)] max-xl:inset-x-3 max-xl:bottom-[7rem] max-xl:top-auto max-xl:max-h-[72%] max-xl:w-auto">
+    <aside
+      className={clsx(
+        'atlas-glass atlas-detail absolute right-3 top-3 bottom-3 z-30 flex w-[360px] flex-col overflow-hidden rounded-lg min-[1500px]:w-[400px] max-xl:inset-x-3 max-xl:top-auto max-xl:max-h-[72%] max-xl:w-auto',
+        compact ? 'max-xl:bottom-3' : 'max-xl:bottom-[7rem]',
+      )}
+    >
       <div className="h-1 shrink-0" style={{ background: system?.color ?? '#94a3b8' }} />
-      <div className="flex items-start justify-between gap-2 px-4 pt-3">
+      <div className="flex items-start justify-between gap-2 px-5 pt-4">
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-500 dark:text-slate-400">
-            {system?.vi ?? 'Giải phẫu'}
-          </p>
-          <h2 className="mt-1 font-display text-[20px] font-semibold leading-tight tracking-tight text-slate-900 dark:text-white">
+          <h2 className="mt-1 font-display text-[24px] font-semibold leading-[1.15] tracking-tight text-slate-900 dark:text-white">
             {structure?.vi || chosen?.name}
           </h2>
-          {structure?.en && (
-            <p className="mt-0.5 truncate text-[11px] italic text-slate-500 dark:text-slate-500 dark:text-slate-400">
-              {structure.en}
+          {(structure?.en || chosen?.movement?.en) && (
+            <p className="mt-1 truncate text-[13px] italic text-slate-500 dark:text-slate-400">
+              {structure?.en || chosen?.movement?.en}
             </p>
           )}
         </div>
         <button
           type="button"
-          className="grid min-h-9 min-w-9 place-items-center rounded-lg p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
+          className="grid min-h-10 min-w-10 shrink-0 place-items-center rounded-lg p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
           onClick={onClose}
           aria-label="Đóng bảng thông tin"
         >
-          <CloseIcon className="h-4 w-4" />
+          <CloseIcon className="h-[18px] w-[18px]" />
         </button>
       </div>
 
       <div className="relative flex min-h-0 flex-1">
-        <div className="atlas-detail-scroll min-h-0 w-full space-y-3 overflow-y-auto px-4 pb-6 pt-2">
+        <div className="atlas-detail-scroll min-h-0 w-full space-y-4 overflow-y-auto px-5 pb-7 pt-3">
           {structure && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="badge bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+              <span className="badge bg-amber-100 text-xs text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
                 {groupVi || kindLabel || 'Giải phẫu'}
               </span>
               {groupEn && (
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">{groupEn}</span>
-              )}
-              {kindLabel && (
-                <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:bg-white/[0.06] dark:text-slate-400">
-                  {kindLabel}
-                </span>
+                <span className="text-[13px] text-slate-500 dark:text-slate-400">{groupEn}</span>
               )}
             </div>
           )}
 
-          <p className="text-[12px] leading-relaxed text-slate-600 dark:text-slate-300">
-            {description}
-          </p>
+          {description && (
+            <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+              {description}
+            </p>
+          )}
+
+          {chosen?.movement && (
+            <div className="rounded-lg bg-slate-50/80 px-3 py-2.5 dark:bg-white/[0.04]">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
+                Chuyển động của cơ
+              </p>
+              <dl className="mt-2 space-y-1.5 text-[13px] leading-relaxed">
+                {chosen.movement.khop && (
+                  <div>
+                    <dt className="font-semibold text-slate-700 dark:text-slate-200">
+                      Chuyển động khớp
+                    </dt>
+                    <dd className="text-slate-600 dark:text-slate-300">{chosen.movement.khop}</dd>
+                  </div>
+                )}
+                {chosen.movement.dai && (
+                  <div>
+                    <dt className="font-semibold text-slate-700 dark:text-slate-200">
+                      Cơ dài nhất
+                    </dt>
+                    <dd className="text-slate-600 dark:text-slate-300">{chosen.movement.dai}</dd>
+                  </div>
+                )}
+                {chosen.movement.ngan && (
+                  <div>
+                    <dt className="font-semibold text-slate-700 dark:text-slate-200">
+                      Cơ ngắn nhất
+                    </dt>
+                    <dd className="text-slate-600 dark:text-slate-300">{chosen.movement.ngan}</dd>
+                  </div>
+                )}
+              </dl>
+              {onOpenMovement && (
+                <button
+                  type="button"
+                  onClick={() => onOpenMovement?.(chosen.movement.id)}
+                  className="mt-2.5 inline-flex items-center gap-1 text-[13px] font-semibold text-brand-600 hover:underline dark:text-brand-300"
+                >
+                  Mở chi tiết chuyển động
+                  <ChevronRightIcon className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          )}
+
+          {relatedMovements.length > 0 && onOpenMovement && (
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
+                Chuyển động của cơ
+              </p>
+              <div className="mt-2 space-y-1.5">
+                {relatedMovements.map((movement) => (
+                  <button
+                    key={movement.id}
+                    type="button"
+                    onClick={() => onOpenMovement?.(movement.id)}
+                    className="flex w-full items-start gap-2 rounded-lg border border-slate-200/70 px-3 py-2 text-left text-[13px] transition hover:border-brand-300 hover:bg-slate-50 dark:border-white/10 dark:hover:border-brand-700 dark:hover:bg-white/[0.04]"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold text-slate-700 dark:text-slate-200">
+                        {movement.ten}
+                      </span>
+                      {movement.khop && (
+                        <span className="mt-0.5 block text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                          {movement.khop}
+                        </span>
+                      )}
+                    </span>
+                    <ChevronRightIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-300 dark:text-slate-500" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {structure?.functions?.length ? (
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                 Chức năng chính
               </p>
-              <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[11.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[13.5px] leading-relaxed text-slate-700 dark:text-slate-200">
                 {structure.functions.slice(0, 4).map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -771,14 +840,14 @@ function DetailPanel({
 
           {structure?.exercises?.length ? (
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                 Bài tập thường dùng
               </p>
-              <div className="mt-1.5 flex flex-wrap gap-1">
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 {structure.exercises.map((exercise) => (
                   <span
                     key={exercise}
-                    className="rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+                    className="rounded-md bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
                   >
                     {exercise}
                   </span>
@@ -788,28 +857,28 @@ function DetailPanel({
           ) : null}
 
           {structure?.note && (
-            <p className="border-l-2 border-amber-400 pl-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+            <p className="border-l-2 border-amber-400 pl-3 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
               {structure.note}
             </p>
           )}
 
           {structure?.training && (
-            <div className="rounded-lg bg-pine-50/70 px-2.5 py-2 dark:bg-pine-950/20">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-pine-700 dark:text-pine-300">
+            <div className="rounded-lg bg-pine-50/70 px-3 py-2.5 dark:bg-pine-950/20">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-pine-700 dark:text-pine-300">
                 Ứng dụng tập luyện
               </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-pine-900/80 dark:text-pine-100/80">
+              <p className="mt-1.5 text-[13px] leading-relaxed text-pine-900/80 dark:text-pine-100/80">
                 {structure.training}
               </p>
             </div>
           )}
 
           {structure?.clinical && (
-            <div className="rounded-lg bg-ochre-50/70 px-2.5 py-2 dark:bg-ochre-900/15">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-ochre-700 dark:text-ochre-300">
+            <div className="rounded-lg bg-ochre-50/70 px-3 py-2.5 dark:bg-ochre-900/15">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-ochre-700 dark:text-ochre-300">
                 Lưu ý an toàn
               </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-ochre-900/80 dark:text-ochre-100/80">
+              <p className="mt-1.5 text-[13px] leading-relaxed text-ochre-900/80 dark:text-ochre-100/80">
                 {structure.clinical}
               </p>
             </div>
@@ -817,14 +886,14 @@ function DetailPanel({
 
           {relatedMuscles.length > 0 && (
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                 Cơ liên quan trực tiếp
               </p>
-              <div className="mt-1.5 flex flex-wrap gap-1">
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 {relatedMuscles.map((item) => (
                   <span
                     key={item.slug}
-                    className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-white/[0.06] dark:text-slate-300"
+                    className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-white/[0.06] dark:text-slate-300"
                   >
                     {item.vi}
                   </span>
@@ -833,24 +902,26 @@ function DetailPanel({
             </div>
           )}
 
-          {!structure && chosen && (
-            <p className="rounded-lg bg-slate-50 px-2 py-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 dark:bg-white/[0.04]">
+          {!structure && chosen && !chosen.movement && (
+            <p className="rounded-lg bg-slate-50 px-3 py-2 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400 dark:bg-white/[0.04]">
               Mô tả ở cấp hệ cơ quan · cấu trúc được nhận diện từ bộ dữ liệu nguồn.
             </p>
           )}
 
           <SystemInfoCard system={system} info={SYSTEM_DETAILS[system?.id]} count={systemCount} />
 
-          <div className="grid grid-cols-2 gap-2 border-y border-slate-200/70 py-2 text-[11px] dark:border-white/10">
+          <div className="grid grid-cols-2 gap-3 border-y border-slate-200/70 py-2.5 text-xs dark:border-white/10">
             <div>
               <p className="text-slate-500 dark:text-slate-400">Mã tham chiếu</p>
-              <p className="mt-0.5 truncate font-semibold text-slate-600 dark:text-slate-300">
-                {chosen?.reference ?? structure?.id ?? chosen?.id ?? '—'}
+              <p className="mt-0.5 truncate text-[13px] font-semibold text-slate-700 dark:text-slate-200">
+                {chosen?.movement
+                  ? 'Chuyển động cơ'
+                  : (chosen?.reference ?? structure?.id ?? chosen?.id ?? '—')}
               </p>
             </div>
             <div>
               <p className="text-slate-500 dark:text-slate-400">Số mảnh đã chọn</p>
-              <p className="mt-0.5 font-semibold tabular-nums text-slate-600 dark:text-slate-300">
+              <p className="mt-0.5 text-[13px] font-semibold tabular-nums text-slate-700 dark:text-slate-200">
                 {formatNumber(selectedParts.length)}
               </p>
             </div>
@@ -858,23 +929,23 @@ function DetailPanel({
 
           {selectedParts.length > 1 && (
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
                 Cấu trúc đi kèm
               </p>
-              <div className="mt-1 space-y-0.5">
+              <div className="mt-1.5 space-y-0.5">
                 {selectedParts.slice(0, 60).map((part) => (
                   <button
                     key={part.id}
                     type="button"
                     onClick={() => onChoosePart(part.id)}
-                    className="flex w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-[11px] text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.06]"
+                    className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/[0.06]"
                   >
                     <span className="min-w-0 flex-1 truncate">{part.name}</span>
-                    <ChevronRightIcon className="h-3 w-3 shrink-0 text-slate-300" />
+                    <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-slate-300" />
                   </button>
                 ))}
                 {selectedParts.length > 60 && (
-                  <p className="px-1.5 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="px-2 pt-1 text-xs text-slate-500 dark:text-slate-400">
                     Và {formatNumber(selectedParts.length - 60)} mảnh khác.
                   </p>
                 )}
@@ -886,20 +957,20 @@ function DetailPanel({
             href="https://lifesciencedb.jp/bp3d/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-600 hover:underline dark:text-brand-300"
+            className="inline-flex items-center gap-1 text-[13px] font-semibold text-brand-600 hover:underline dark:text-brand-300"
           >
             Nguồn giải phẫu BodyParts3D
-            <ChevronRightIcon className="h-3 w-3" />
+            <ChevronRightIcon className="h-3.5 w-3.5" />
           </a>
           {structure?.source && (
             <a
               href={structure.source.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-600 hover:underline dark:text-brand-300"
+              className="inline-flex items-center gap-1 text-[13px] font-semibold text-brand-600 hover:underline dark:text-brand-300"
             >
               {structure.source.label}
-              <ChevronRightIcon className="h-3 w-3" />
+              <ChevronRightIcon className="h-3.5 w-3.5" />
             </a>
           )}
 
@@ -918,18 +989,23 @@ function DetailPanel({
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-[rgb(var(--ts-surface))] to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-[rgb(var(--ts-surface))] to-transparent"
         />
       </div>
 
-      <div className="shrink-0 space-y-1 border-t border-slate-200/70 p-2.5 max-xl:grid max-xl:grid-cols-2 max-xl:gap-1.5 max-xl:space-y-0 dark:border-white/10">
+      <div
+        className={clsx(
+          'shrink-0 space-y-1.5 border-t border-slate-200/70 p-3 dark:border-white/10 max-xl:grid max-xl:gap-2 max-xl:space-y-0',
+          structure && onAsk ? 'max-xl:grid-cols-2' : 'max-xl:grid-cols-1',
+        )}
+      >
         {structure && onAsk ? (
           <button
             type="button"
             onClick={onAsk}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-pine-200 bg-pine-50 px-3 py-2 text-[11px] font-semibold text-pine-800 transition hover:bg-pine-100 dark:border-pine-900 dark:bg-pine-950/50 dark:text-pine-200 dark:hover:bg-pine-950"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-pine-200 bg-pine-50 px-3 py-2.5 text-[13px] font-semibold text-pine-800 transition hover:bg-pine-100 dark:border-pine-900 dark:bg-pine-950/50 dark:text-pine-200 dark:hover:bg-pine-950"
           >
-            <Icon name="chat" className="h-3.5 w-3.5 shrink-0" />
+            <Icon name="chat" className="h-4 w-4 shrink-0" />
             <span className="max-md:hidden">
               Hỏi AI về {kindLabel?.toLowerCase() || 'cấu trúc'} này
             </span>
@@ -940,13 +1016,13 @@ function DetailPanel({
           type="button"
           onClick={onIsolate}
           className={clsx(
-            'flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-[11px] font-semibold transition',
+            'flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition',
             isolated
               ? 'bg-brand-600 text-white hover:bg-brand-700'
               : 'bg-slate-800 text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200',
           )}
         >
-          <FocusIcon className="h-3.5 w-3.5 shrink-0" />
+          <FocusIcon className="h-4 w-4 shrink-0" />
           <span className="max-md:hidden">
             {isolated ? 'Hiện vùng xung quanh' : 'Phóng to cấu trúc'}
           </span>
@@ -955,7 +1031,7 @@ function DetailPanel({
         <button
           type="button"
           onClick={onClear}
-          className="w-full rounded-lg py-1.5 text-[11px] font-semibold text-slate-500 max-xl:hidden dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
+          className="w-full rounded-lg py-2 text-[13px] font-semibold text-slate-500 max-xl:hidden dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
         >
           Bỏ chọn
         </button>
@@ -976,7 +1052,7 @@ function AboutDialog({ atlas, onClose }) {
       <section className="atlas-glass relative max-h-[85%] w-full max-w-md overflow-y-auto rounded-lg p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-300">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-300">
               Nguồn & phạm vi
             </p>
             <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -992,7 +1068,7 @@ function AboutDialog({ atlas, onClose }) {
             <CloseIcon className="h-4 w-4" />
           </button>
         </div>
-        <div className="mt-4 space-y-3 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+        <div className="mt-4 space-y-3 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
           <p>
             <strong className="font-semibold text-slate-800 dark:text-white">
               Nam · BodyParts3D 4.0
@@ -1010,7 +1086,7 @@ function AboutDialog({ atlas, onClose }) {
             Màu sắc và cách phân hệ được tối ưu cho việc khám phá. Hình học đã được đơn giản hóa cho
             web; phần mô tả chỉ mang tính giáo dục, không dùng để chẩn đoán hay phẫu thuật.
           </p>
-          <div className="rounded-xl bg-amber-50/80 p-3 text-[11px] text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
+          <div className="rounded-xl bg-amber-50/80 p-3 text-xs leading-relaxed text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
             Metadata 59 cơ của Exsmart được nối với Human Atlas qua FMA ID. 5 cơ trong metadata cũ
             (latissimus dorsi, rectus abdominis, internal oblique, transversus abdominis,
             multifidus) không có hình học trong nguồn BodyParts3D 4.0.
@@ -1051,18 +1127,21 @@ export default function HumanAtlasExplorer({
   onMuscleChange,
   initialSlug = '',
   onAsk,
+  focusRequest = null,
+  onFocusApplied,
+  onOpenMovement,
   compact = false,
 }) {
   const { isDark } = useTheme();
   const [atlas, setAtlas] = useState(null);
   const [state, setState] = useState(INITIAL_STATE);
   const [chosen, setChosen] = useState(null);
+  const [movementData, setMovementData] = useState(null);
   const [details, setDetails] = useState(false);
   const [panel, setPanel] = useState(null);
   const [query, setQuery] = useState('');
   const [about, setAbout] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const [systemsCollapsed, setSystemsCollapsed] = useState(false);
   const [status, setStatus] = useState({
     phase: 'loading',
     ready: false,
@@ -1076,10 +1155,20 @@ export default function HumanAtlasExplorer({
   });
   const [error, setError] = useState('');
   const sceneRef = useRef(null);
-  const shellRef = useRef(null);
-  const [shellHeight, setShellHeight] = useState(0);
   const searchRef = useRef(null);
   const chooseRef = useRef(null);
+
+  useEffect(() => {
+    let active = true;
+    loadMovementData()
+      .then((data) => {
+        if (active) setMovementData(data);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const abort = new AbortController();
@@ -1115,32 +1204,6 @@ export default function HumanAtlasExplorer({
     };
   }, [expanded]);
 
-  // Khung mô hình phải kết thúc trong màn hình: phần đầu trang (tiêu đề dài,
-  // banner offline) thay đổi theo bề rộng nên trừ cứng vào 100dvh sẽ làm cắt
-  // đáy khung và các nút điều khiển. Đo offset thực tế rồi cập nhật khi resize.
-  useLayoutEffect(() => {
-    if (compact || expanded) return undefined;
-    const node = shellRef.current;
-    if (!node) return undefined;
-    const measure = () => {
-      const top = node.getBoundingClientRect().top + window.scrollY;
-      const narrow = window.innerWidth < 768;
-      const gap = narrow ? 88 : 24;
-      const min = narrow ? 380 : 460;
-      const next = Math.max(min, Math.round(window.innerHeight - top - gap));
-      setShellHeight((current) => (Math.abs(current - next) > 1 ? next : current));
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    // Banner offline / đổi chiều cao nội dung phía trên làm lệch offset.
-    const observer = new ResizeObserver(measure);
-    observer.observe(document.body);
-    return () => {
-      window.removeEventListener('resize', measure);
-      observer.disconnect();
-    };
-  }, [compact, expanded]);
-
   const partsById = useMemo(
     () => new Map((atlas?.parts ?? []).map((part) => [part.id, part])),
     [atlas],
@@ -1175,6 +1238,24 @@ export default function HumanAtlasExplorer({
     () => structureForConcept(chosen, partsById),
     [chosen, partsById],
   );
+  const relatedMovements = useMemo(() => {
+    if (!movementData || !chosen) return [];
+    const seen = new Set();
+    const list = [];
+    const addMovements = (items) => {
+      for (const movement of items ?? []) {
+        if (list.length >= 5) break;
+        if (!movement?.id || seen.has(movement.id)) continue;
+        seen.add(movement.id);
+        list.push(movement);
+      }
+    };
+    addMovements(movementsForFma(movementData, String(chosen.id || '')));
+    if (selectedStructure?.kind === 'muscle') {
+      addMovements(movementsForMuscle(movementData, selectedStructure.slug));
+    }
+    return list;
+  }, [chosen, movementData, selectedStructure]);
 
   const visibleCount = useMemo(() => {
     if (!atlas) return 0;
@@ -1250,7 +1331,7 @@ export default function HumanAtlasExplorer({
   const closeDetails = useCallback(() => {
     setDetails(false);
     setChosen(null);
-    setState((current) => ({ ...current, selected: [], isolate: false }));
+    setState((current) => ({ ...current, selected: [], isolate: false, focusSelection: false }));
   }, []);
 
   useEffect(() => {
@@ -1259,7 +1340,7 @@ export default function HumanAtlasExplorer({
       const typing = tag === 'INPUT' || tag === 'TEXTAREA' || event.target?.isContentEditable;
       if (event.key === '/' && !typing) {
         event.preventDefault();
-        setDetails(false);
+        closeDetails();
         setPanel('search');
       }
       if (event.key === 'Escape') {
@@ -1317,11 +1398,11 @@ export default function HumanAtlasExplorer({
       highlightSelection: true,
       rotate: false,
     }));
-    setDetails(!compact);
+    setDetails(true);
     setPanel(null);
   };
 
-  const chooseConcept = (concept) => {
+  const chooseConcept = (concept, { openDetails = true } = {}) => {
     if (!concept) return;
     const primarySystem = systemForConcept(concept, partsById)?.id;
     setChosen(concept);
@@ -1337,7 +1418,7 @@ export default function HumanAtlasExplorer({
       highlightSelection: true,
       rotate: false,
     }));
-    setDetails(!compact);
+    setDetails(openDetails);
     setPanel(null);
     void sceneRef.current?.ensureParts(concept.elements);
   };
@@ -1357,8 +1438,81 @@ export default function HumanAtlasExplorer({
       .map((part) => part.id);
     if (!elements.length) return;
     restoredSlugRef.current = initialSlug;
-    chooseConcept({ id: `pt:muscle:${initialSlug}`, name: meta.en, elements });
+    // Trong modal (compact) ở màn hình nhỏ, sheet thông tin chiếm gần hết
+    // khung nên chỉ tự mở khi đủ chỗ (xl trở lên); người dùng vẫn bấm vào
+    // cấu trúc để mở bảng.
+    const wideEnough =
+      typeof window !== 'undefined' && window.matchMedia('(min-width: 1280px)').matches;
+    chooseConcept(
+      { id: `pt:muscle:${initialSlug}`, name: meta.en, elements },
+      { openDetails: !compact || wideEnough },
+    );
   }, [atlas, initialSlug, partsById]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Yêu cầu focus từ bên ngoài (vd. bấm "Xem trong Atlas" từ bảng Chuyển động cơ).
+  const appliedFocusRef = useRef({});
+  useEffect(() => {
+    if (!atlas || !focusRequest) return undefined;
+    if (appliedFocusRef.current === focusRequest.nonce) return undefined;
+    appliedFocusRef.current = focusRequest.nonce;
+
+    const movement = focusRequest.movement || null;
+    let elements = Array.isArray(focusRequest.elements)
+      ? focusRequest.elements.filter((id) => partsById.has(id))
+      : [];
+    if (!elements.length && focusRequest.fma) {
+      elements = atlas.concepts.find((concept) => concept.id === focusRequest.fma)?.elements ?? [];
+    }
+    if (!elements.length && focusRequest.slug) {
+      const keywordRow = ATLAS_MUSCLE_KEYWORDS.find((row) => row.slug === focusRequest.slug);
+      if (keywordRow) {
+        elements = atlas.parts
+          .filter((part) =>
+            (keywordRow.keywords ?? []).some((keyword) =>
+              part.name.toLowerCase().includes(keyword),
+            ),
+          )
+          .map((part) => part.id);
+      }
+    }
+
+    if (elements.length) {
+      let concept;
+      if (movement) {
+        concept = {
+          id: `pt:focus:${focusRequest.nonce}`,
+          name: focusRequest.name || movement.ten || 'Cấu trúc đang chọn',
+          elements,
+          movement,
+          reference: 'Chuyển động cơ',
+        };
+      } else if (focusRequest.fma) {
+        // Cơ cụ thể: dùng luôn concept FMA thật để DetailPanel có metadata + liên kết chuyển động.
+        const fmaConcept = atlas.concepts.find((item) => item.id === focusRequest.fma);
+        concept = fmaConcept?.elements?.length
+          ? fmaConcept
+          : {
+              id: `pt:focus:${focusRequest.nonce}`,
+              name: focusRequest.name || 'Cấu trúc đang chọn',
+              elements,
+            };
+      } else if (focusRequest.slug && MUSCLES[focusRequest.slug]) {
+        concept = {
+          id: `pt:muscle:${focusRequest.slug}`,
+          name: focusRequest.name || focusRequest.slug,
+          elements,
+        };
+      } else {
+        concept = {
+          id: `pt:focus:${focusRequest.nonce}`,
+          name: focusRequest.name || 'Cấu trúc đang chọn',
+          elements,
+        };
+      }
+      chooseConcept(concept, { openDetails: true });
+    }
+    onFocusApplied?.();
+  }, [atlas, focusRequest, partsById, onFocusApplied]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const reset = () => {
     restoredSlugRef.current = '';
@@ -1397,36 +1551,30 @@ export default function HumanAtlasExplorer({
     return registerAtlasTools(atlas, (concept) => chooseRef.current?.(concept));
   }, [atlas]);
 
-  const sceneState = useMemo(
-    () => ({
-      ...state,
-      inspectorOpen: details && selectedParts.length > 0,
-      layersOpen: compact ? false : !systemsCollapsed,
-    }),
-    [compact, details, selectedParts.length, state, systemsCollapsed],
-  );
+  const detailsOpen = details && selectedParts.length > 0;
 
   const loadingProgress =
     status.required > 0 ? Math.round((status.loaded / status.required) * 100) : 0;
 
   return (
     <div
-      ref={shellRef}
       className={clsx(
         'w-full overflow-hidden bg-paper-2 dark:bg-surface',
+        !compact && 'atlas-workspace',
+        !compact && detailsOpen && 'atlas-inspecting',
+        !compact && panel === 'systems' && 'atlas-layering',
         expanded
           ? 'fixed inset-0 z-[80] rounded-none border-0'
           : compact
             ? 'relative h-full min-h-[320px] rounded-none border-0 shadow-none'
-            : 'relative rounded-lg border border-slate-200/80 shadow-[0_20px_60px_-35px_rgba(15,23,42,0.45)] dark:border-white/[0.06]',
+            : 'relative atlas-embedded',
       )}
-      style={!compact && !expanded && shellHeight ? { height: shellHeight } : undefined}
     >
       {atlas && (
         <AtlasScene
           ref={sceneRef}
           atlas={atlas}
-          state={sceneState}
+          state={state}
           onSelect={choosePart}
           onStatus={setStatus}
           onError={setError}
@@ -1434,60 +1582,51 @@ export default function HumanAtlasExplorer({
         />
       )}
 
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_51%_43%,transparent_35%,rgba(131,145,158,0.08)_100%)]" />
-
       <>
         {!compact && (
-          <div className="atlas-identity pointer-events-none absolute left-4 top-4 z-20 max-md:left-3 max-md:top-3">
-            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-500 shadow-[0_0_12px_rgba(16,185,129,0.5)]" />
-              Interactive anatomy
-            </p>
-            <h2 className="mt-1.5 flex items-center gap-2 text-[26px] font-bold tracking-[-0.04em] text-slate-900 max-md:text-[22px] dark:text-white">
-              Human Atlas
-              <span className="rounded-md border border-slate-200 px-1.5 py-0.5 text-[11px] font-semibold tracking-normal text-slate-500 dark:text-slate-400 dark:border-white/10">
-                3D
-              </span>
-            </h2>
-            <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-500 dark:text-slate-400">
-              {atlas ? formatNumber(atlas.parts.length) : '2.234'} mảnh · BodyParts3D 4.0
-            </p>
-          </div>
-        )}
-
-        {!compact && (
-          <div className="absolute right-3 top-3 z-30 flex items-center gap-1.5">
+          <div className="atlas-tools">
+            <button
+              type="button"
+              className="atlas-glass"
+              aria-expanded={panel === 'systems'}
+              onClick={() => {
+                closeDetails();
+                setPanel((current) => (current === 'systems' ? null : 'systems'));
+              }}
+            >
+              <LayersIcon className="h-4 w-4" />
+              Hệ cơ quan
+            </button>
             {onAsk ? (
               <button
                 type="button"
                 onClick={onAsk}
-                className="inline-flex h-9 items-center gap-2 rounded-xl bg-pine-700 px-3 text-[11px] font-semibold text-white shadow-sm transition hover:bg-pine-600 dark:bg-pine-400 dark:text-pine-950 dark:hover:bg-pine-300"
+                className="atlas-glass atlas-ask"
                 aria-label="Hỏi AI về cấu trúc đang chọn"
                 title="Hỏi AI về cấu trúc đang chọn"
               >
-                <Icon name="chat" className="h-3.5 w-3.5" />
+                <Icon name="chat" className="h-4 w-4" />
                 <span className="max-md:hidden">Hỏi AI</span>
               </button>
             ) : null}
             <button
               type="button"
               onClick={() => {
-                setDetails(false);
+                closeDetails();
                 setPanel((current) => (current === 'search' ? null : 'search'));
               }}
-              className="atlas-glass inline-flex h-9 items-center gap-2 rounded-xl px-3 text-[11px] font-semibold text-slate-600 transition hover:bg-white dark:text-slate-300 dark:hover:bg-white/10"
+              className="atlas-glass inline-flex h-10 items-center gap-2 rounded-xl px-3.5 text-xs font-semibold text-slate-600 transition hover:bg-white dark:text-slate-300 dark:hover:bg-white/10"
               aria-label="Tìm cấu trúc giải phẫu"
             >
-              <SearchIcon className="h-3.5 w-3.5" />
+              <SearchIcon className="h-4 w-4" />
               <span className="max-md:hidden">Tìm cấu trúc</span>
-              <kbd className="hidden rounded border border-slate-200 px-1 text-[11px] font-normal text-slate-500 dark:text-slate-400 lg:inline dark:border-white/10">
+              <kbd className="hidden rounded border border-slate-200 px-1.5 text-xs font-normal text-slate-500 dark:text-slate-400 lg:inline dark:border-white/10">
                 /
               </kbd>
             </button>
             <IconButton
               label="Nguồn và giới hạn dữ liệu"
               onClick={() => {
-                setDetails(false);
                 setPanel(null);
                 setAbout(true);
               }}
@@ -1503,43 +1642,20 @@ export default function HumanAtlasExplorer({
           </div>
         )}
 
-        {!compact && (
-          <>
-            <div
-              className={clsx(
-                'absolute left-3 top-[8.2rem] z-30 h-[calc(100%-9.95rem)] w-[248px] max-xl:inset-x-3 max-xl:bottom-[7rem] max-xl:top-auto max-xl:h-[58%] max-xl:w-auto',
-                panel === 'systems' ? 'block' : systemsCollapsed ? 'hidden' : 'hidden xl:block',
-              )}
-            >
-              <SystemsPanel
-                counts={counts}
-                activeSystems={activeSystems}
-                visible={state.visible}
-                visibleCount={visibleCount}
-                onToggle={toggleSystem}
-                onOnly={showOnly}
-                onPreset={applyPreset}
-                onClose={() => setPanel(null)}
-                onCollapse={() => setSystemsCollapsed(true)}
-              />
-            </div>
-
-            {systemsCollapsed && (
-              <button
-                type="button"
-                onClick={() => setSystemsCollapsed(false)}
-                className="atlas-glass absolute left-3 top-[8.2rem] z-30 hidden items-center gap-2 rounded-xl px-3 py-2 text-[11px] font-semibold text-slate-600 shadow-lg transition hover:bg-white xl:flex dark:text-slate-300 dark:hover:bg-white/10"
-                aria-label="Mở lại bảng hệ cơ quan"
-                title="Mở lại bảng hệ cơ quan"
-              >
-                <LayersIcon className="h-3.5 w-3.5 text-brand-600 dark:text-brand-300" />
-                <span>Hệ cơ quan</span>
-                <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[11px] font-bold text-slate-500 dark:bg-white/10 dark:text-slate-400">
-                  {activeSystems.length}
-                </span>
-              </button>
-            )}
-          </>
+        {!compact && panel === 'systems' && (
+          <div className="atlas-systems">
+            <SystemsPanel
+              counts={counts}
+              activeSystems={activeSystems}
+              visible={state.visible}
+              visibleCount={visibleCount}
+              onToggle={toggleSystem}
+              onOnly={showOnly}
+              onPreset={applyPreset}
+              onClose={() => setPanel(null)}
+              onCollapse={() => setPanel(null)}
+            />
+          </div>
         )}
 
         {!compact && panel === 'search' && (
@@ -1562,48 +1678,29 @@ export default function HumanAtlasExplorer({
           onChangeView={changeView}
           onRotate={() => setState((current) => ({ ...current, rotate: !current.rotate }))}
           onReset={reset}
-          shifted={details && selectedParts.length > 0}
+          shifted={detailsOpen}
+          compact={compact}
         />
 
         {!compact && (
-          <p className="pointer-events-none absolute bottom-[7.5rem] left-1/2 z-10 w-[calc(100%-2rem)] -translate-x-1/2 text-center xl:left-[calc(50%-41px)] text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-500 dark:text-slate-400">
-            {state.isolate || state.focusSelection
-              ? (chosen?.name ?? 'Cấu trúc đang chọn')
-              : state.explode > 0.95
-                ? 'Danh mục giải phẫu'
-                : state.explode > 0.05
-                  ? 'Các cấu trúc đã tách'
-                  : 'Nam trưởng thành · BodyParts3D 4.0'}
-          </p>
+          <BottomDock explode={state.explode} onExplode={changeExplode} onReset={reset} />
         )}
 
         {!compact && (
-          <BottomDock
-            explode={state.explode}
-            onExplode={changeExplode}
-            onReset={reset}
-            onSystems={() => {
-              setDetails(false);
-              setPanel((current) => (current === 'systems' ? null : 'systems'));
-            }}
-          />
-        )}
-
-        {!compact && (
-          <div className="pointer-events-none absolute bottom-1.5 left-4 right-4 z-10 hidden items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 md:flex">
-            <span>Kéo để xoay · Cuộn để zoom · Bấm để xem cấu trúc</span>
+          <div className="atlas-hint">
+            <span>Kéo để xoay · Cuộn để thu phóng · Chọn để xem chi tiết</span>
             <a
               href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html"
               target="_blank"
               rel="noreferrer"
-              className="pointer-events-auto absolute left-1/2 -translate-x-1/2 font-semibold hover:text-brand-600 dark:hover:text-brand-300"
+              className="pointer-events-auto font-semibold hover:underline"
             >
               BodyParts3D · CC BY 4.0
             </a>
           </div>
         )}
 
-        {!compact && details && selectedParts.length > 0 && (
+        {detailsOpen && (
           <DetailPanel
             chosen={chosen}
             selectedParts={selectedParts}
@@ -1615,13 +1712,22 @@ export default function HumanAtlasExplorer({
             onIsolate={toggleIsolate}
             onClear={closeDetails}
             isolated={state.isolate}
-            onAsk={onAsk}
+            onAsk={compact ? undefined : onAsk}
+            relatedMovements={relatedMovements}
+            onOpenMovement={onOpenMovement}
+            compact={compact}
           />
         )}
 
         {status.ready && status.loading && (
-          <div className="atlas-glass absolute right-3 top-[3.6rem] z-20 flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold text-slate-500 dark:text-slate-300">
-            <Spinner className="h-3 w-3" />
+          <div
+            className={clsx(
+              'atlas-glass absolute right-3 top-[3.8rem] z-20 flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-slate-500 dark:text-slate-300',
+              detailsOpen &&
+                'max-xl:hidden xl:right-[384px] min-[1500px]:right-[424px] xl:top-[3.8rem]',
+            )}
+          >
+            <Spinner className="h-3.5 w-3.5" />
             Đang tải hệ…
           </div>
         )}
@@ -1630,10 +1736,10 @@ export default function HumanAtlasExplorer({
           <div className="absolute inset-0 z-50 grid place-items-center bg-white/65 p-4 backdrop-blur-sm dark:bg-slate-950/65">
             <div className="atlas-glass w-full max-w-xs rounded-lg p-4 text-center">
               <Spinner className="mx-auto h-7 w-7 text-brand-600 dark:text-brand-300" />
-              <p className="mt-3 text-xs font-semibold text-slate-800 dark:text-white">
+              <p className="mt-3 text-sm font-semibold text-slate-800 dark:text-white">
                 Đang chuẩn bị giải phẫu
               </p>
-              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                 {atlas
                   ? `${loadingProgress}% · ${status.loaded}/${status.required || '…'} nhóm hệ cơ quan`
                   : 'Đang tải danh mục 2.234 mảnh…'}
@@ -1644,7 +1750,7 @@ export default function HumanAtlasExplorer({
                   style={{ width: `${atlas ? Math.max(4, loadingProgress) : 8}%` }}
                 />
               </div>
-              <p className="mt-2 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                 Chỉ tải hình học của hệ cơ và xương trước; các hệ khác được tải khi bạn mở.
               </p>
             </div>
@@ -1658,12 +1764,12 @@ export default function HumanAtlasExplorer({
               <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
                 Không tải được mô hình 3D
               </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
                 {error}
               </p>
               <button
                 type="button"
-                className="mt-3 rounded-xl bg-slate-900 px-4 py-2 text-[11px] font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900"
+                className="mt-3 rounded-xl bg-slate-900 px-4 py-2 text-[13px] font-semibold text-white hover:bg-slate-700 dark:bg-white dark:text-slate-900"
                 onClick={() => window.location.reload()}
               >
                 Tải lại trang

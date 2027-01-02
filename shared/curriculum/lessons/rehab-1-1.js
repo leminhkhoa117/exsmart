@@ -1,213 +1,241 @@
-/**
- * Lành thương và nguyên tắc PEACE & LOVE.
- *
- * Nguồn: Dubois & Esculier 2020, BJSM 54(2):72-73 (đã kiểm chứng metadata
- * qua Europe PMC), tài liệu y học thể thao chuẩn (cite-only).
- */
 export default {
-  slug: 'rehab-1-1',
-  module: 'rehab',
-  chapter: 1,
-  chapterTitle: 'Nguyên tắc phục hồi',
-  order: 1,
-  title: 'Lành thương và nguyên tắc PEACE & LOVE',
-  subtitle:
-    'Ba giai đoạn lành mô mềm, protocol PEACE ngay sau tổn thương và LOVE cho giai đoạn sau — khung hiện đại thay cho "chườm đá nghỉ tuyệt đối".',
-  minutes: 12,
-  objectives: [
-    'Mô tả 3 giai đoạn lành thương mô mềm và đặc trưng của từng giai đoạn.',
-    'Áp dụng PEACE (Protect, Elevate, Avoid anti-inflammatories, Compression, Educate) trong những ngày đầu.',
-    'Áp dụng LOVE (Load, Optimism, Vascularisation, Exercise) cho giai đoạn tiếp theo.',
-    'Nhận diện khi nào tổn thương vượt phạm vi PT và cần chuyển hướng khách sang physio/bác sĩ.',
+  "slug": "rehab-1-1",
+  "module": "rehab",
+  "chapter": 1,
+  "chapterTitle": "Nguyên tắc phục hồi",
+  "order": 1,
+  "title": "Lành thương mô mềm: dùng PEACE & LOVE đúng lúc",
+  "subtitle": "Hết bầm chưa cho biết dây chằng chịu được bao nhiêu lực. Bài này giải thích tiến trình lành mô, cách đọc PEACE & LOVE và giới hạn của từng biện pháp.",
+  "minutes": 18,
+  "objectives": [
+    "Giải thích phản ứng viêm và giai đoạn tăng sinh qua ví dụ cụ thể.",
+    "Phân biệt tái cấu trúc mô với dẫn truyền cơ học khi đọc tình huống.",
+    "Mô tả cách thực hiện bước “đi đoạn đường bằng” và điều kiện cần kiểm tra trước đó.",
+    "Ghi nhận mức bảo vệ, cách đi lại, lần tái khám để đối chiếu giữa các lần gặp.",
+    "Nhận diện tình huống cần dừng và chuyển nhân viên y tế."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Ba giai đoạn lành thương (mốc tương đối)',
-      body: `Mô mềm (cơ, gân, dây chằng) lành qua 3 đợt chồng lấn — mốc thời gian chỉ là khung tham chiếu, tuỳ tổn thương và cá nhân:
-
-1. **Viêm (inflammatory)** — khoảng vài ngày đầu: mạch máu giãn, tế bào miễn dịch dọn dẹp, "giàn giáo" sửa chữa bắt đầu. **Đỏ, sưng, nóng, đau là một phần của chương trình sửa chữa, không phải kẻ thù cần xoá sạch.**
-2. **Tăng sinh (proliferative)** — khoảng từ ngày 3 đến tuần 2–3: cơ thể đắp collagen "mùa 1" lộn xộn, mạch máu mới mọc, mô hạt lấp vùng hỏng.
-3. **Tái tạo (remodeling)** — từ vài tuần tới nhiều tháng: collagen sắp xếp lại theo hướng lực kéo. **Đây là lý do tải trọng có kiểm soát là "liều thuốc"**: mô sắp lại theo đúng hướng bạn muốn nó chịu lực.`,
+      "heading": "Hết bầm rồi, sao chưa đá được?",
+      "body": "Sáng thứ Hai, một khách gửi ảnh cổ chân đã bớt tím và hỏi có nên giữ suất đá bóng tối thứ Sáu. Anh đã được khám, được phép đi lại có hỗ trợ và hẹn đánh giá lại. Anh đi từ giường ra bếp khá dễ nhưng phải bám tay khi xuống cầu thang. Màu da cho biết máu dưới da đã thay đổi; xuống bậc lại cần kiểm soát khối lượng cơ thể trên chân trụ. Cả hai thông tin đều có ích, nhưng chỉ thông tin thứ hai bắt đầu gợi ra khoảng cách tới một pha hãm người trên sân. Bạn cần giải thích được khoảng cách đó mà không tự đoán mức rách dây chằng.\n\nHỏi anh có đang dùng nẹp và được dặn tháo lúc nào. Nếu nẹp cho phép bước dễ hơn, cảm giác đó phản ánh cả tác dụng hỗ trợ. Chạy trên cỏ khi không có nẹp lại là điều kiện khác. Ghi rõ khác biệt này để người điều trị biết anh muốn quay lại môn nào và cần đánh giá thêm gì."
     },
     {
-      heading: 'PEACE — ngay sau tổn thương',
-      body: `Protocol do Dubois & Esculier (BJSM 2020) đề xuất thay cho RICE cổ điển, nhấn mạnh **đừng can thiệp quá mức** vào giai đoạn viêm:
-
-- **P — Protect (bảo vệ)**: giảm tải/immobilise nhẹ 1–3 ngày đầu để giảm chấn thương lặp; **không nghỉ tuyệt đối dài ngày** — bất động kéo dài làm mô yếu đi.
-- **E — Elevate (nâng cao)**: nâng chi tổn thương cao hơn tim khi tiện, giúp bớt sưng.
-- **A — Avoid anti-inflammatories (tránh kháng viêm quá mức)**: giai đoạn viêm là cần thiết cho lành thương; đừng dập tắt nó bằng thuốc kháng viêm liều cao hoặc chườm đá quá mức ngay lập tức. Đau khó chịu → hỏi ý kiến chuyên gia y tế, không tự ý "chặn viêm hết".
-- **C — Compression (ép)**: băng ép vừa đủ giảm sưng.
-- **E — Educate (giáo dục khách)**: giải thích tiến trình lành thương, tránh "điều trị phóng đại" — mô khủng hoảng làm khách sợ di chuyển, và sợ di chuyển làm lành chậm.`,
+      "heading": "Từ cầm máu đến chịu lực",
+      "body": "Khi mạch nhỏ bị tổn thương, tiểu cầu và mạng fibrin giúp hạn chế mất máu, đồng thời tạo nền tạm cho tế bào di chuyển. Tín hiệu hóa học thu hút tế bào miễn dịch. Trong lúc một số tế bào còn dọn mảnh vụn, những tế bào khác đã tạo chất nền mới. Vì các quá trình chồng lấn, không có buổi sáng nào mà toàn bộ mô cùng chuyển pha. Mô tả thường gặp về vết thương da giúp hiểu trình tự sinh học; gân, cơ và dây chằng khác nhau về tưới máu, cấu trúc và lực phải chịu, nên không lấy lịch liền da để hẹn ngày thi đấu.\n\n**Phản ứng viêm**. Mạch thay đổi tính thấm và tế bào miễn dịch tới vùng tổn thương. Dịch thoát ra có thể làm sưng, nhưng mức sưng đơn độc không cho biết độ rách. Khách thấy giày bên bị trẹo chật hơn vào cuối ngày.\n\n**Giai đoạn tăng sinh**. Các tế bào tạo mô liên kết sản xuất chất nền và những mạch nhỏ mới có thể phát triển. Mô mới còn phải thích nghi với lực kéo lặp lại. Đi trong nhà đã dễ dù khách chưa chịu được cả ca đứng bán hàng.\n\n**Tái cấu trúc mô**. Quá trình tổng hợp, phân giải và sắp xếp lại các sợi diễn ra song song. Khả năng chịu lực có thể tiếp tục thay đổi sau khi triệu chứng đã dịu. Bác sĩ cho phép tập sức mạnh nhưng chưa cho đổi hướng nhanh.\n\n**Dẫn truyền cơ học**. Tế bào chuyển biến dạng cơ học thành tín hiệu sinh học ảnh hưởng đến chất nền. Hiệu ứng phụ thuộc loại mô và liều kích thích. Chuyên viên cho tăng dần lực qua chân khi khách đã chịu được đứng hai chân."
     },
     {
-      heading: 'LOVE — giai đoạn tiếp theo',
-      body: `Khi giai đoạn cấp lắng dần (thường sau vài ngày đến 1 tuần), trọng tâm chuyển sang **kích hoạt có kiểm soát**:
-
-- **L — Load (tải trọng)**: đưa tải trọng trở lại sớm khi mức đau cho phép. Tải cơ học là tín hiệu "ra lệnh" cho collagen sắp xếp — không tải, mô lành nhưng yếu và dễ tái chấn thương.
-- **O — Optimism (lạc quan)**: tâm trạng/catastrophizing có bằng chứng ảnh hưởng tiến trình phục hồi; ngữ cảnh và kỳ vọng thực tế giúp khách bám proto hơn.
-- **V — Vascularisation (tim mạch)**: vận động aerobe không trực tiếp lên vùng tổn thương (đi bộ nhanh, đạp xe tay) tăng tuần hoàn và giảm nhu cầu thuốc giảm đau.
-- **E — Exercise (bài tập)**: ROM → sức mạnh → chức năng, từng bước. Bài tập là "vua" của phục hồi giai đoạn này.
-
-Tóm tắt cho khách một câu: *"Những ngày đầu đừng phá nó; những ngày sau đừng sợ nó."*`,
+      "heading": "PEACE trong những ngày đầu",
+      "body": "PEACE (bảo vệ, kê cao, thận trọng với biện pháp kháng viêm, ép và giáo dục) là đề xuất trong một bài bình luận chuyên môn. Bảo vệ có thể đơn giản là rời sân và tạm tránh động tác gây đau; mức chịu trọng lượng và nhu cầu nẹp do nhân viên y tế quyết định. Kê cao khi nghỉ có thể giúp dễ chịu. Băng ép cần đúng cách; tê, đổi màu hoặc lạnh đầu chi đòi hỏi xử trí ngay. Chữ A (thận trọng với kháng viêm) phản ánh lo ngại về việc ức chế viêm thường quy. Hiệu quả giảm đau ngắn hạn và tác động lên lành mô là hai câu hỏi khác nhau. Dịch vụ Y tế Quốc gia Anh (NHS) vẫn hướng dẫn làm lạnh ngắn có lớp bảo vệ trong một số ca. Đừng yêu cầu khách bỏ thuốc bác sĩ kê hoặc tuyên bố chườm lạnh chắc chắn làm chậm lành.\n\n**Tách việc cần xử trí ngay khỏi lời dặn về nhà**\n\nTrước lúc tư vấn kê cao, hãy nhìn hình dạng chi, hỏi về cảm giác bàn chân và thay đổi từ khi rời sân. **Phân loại mức khẩn** giúp chọn giữa gọi cấp cứu, đi khám khẩn và tiếp tục hướng dẫn đã được nhân viên y tế giao. Nếu chưa rõ có tổn thương xương, đừng lấy khả năng đứng làm lý do cho đi bộ thêm. Một người vẫn có thể di chuyển vài bước dù cần khám và chụp hình. Ghi lời khách kể về tiếng động lúc chấn thương nếu có, không cố bẻ lại theo hướng gây đau để tìm tiếng đó.\n\nKhi bàn giao, nói thời điểm cuối khách còn như thường, điều gì xảy ra, thay đổi quan sát được, khách đã nói gì và bạn đã hỗ trợ thế nào. Tách lời kể trực tiếp khỏi lời của người đứng xem. Nếu được nhân viên y tế cho về theo dõi, dành thời gian **dặn dò dấu hiệu trở nặng**. Hỏi lại “Nếu tối nay có triệu chứng mới vừa nói, anh sẽ liên hệ ở đâu?”. Một câu trả lời cụ thể giúp phát hiện khách đang định chờ buổi tập tuần sau hoặc chưa có phương tiện tiếp cận trợ giúp."
     },
     {
-      heading: 'Vai trò của PT trong bức tranh này',
-      body: `PT ở phòng gym **không chẩn đoán, không kê thuốc, không làm trị liệu xâm lấn**. Việc của PT nằm ở ba lớp:
-
-1. **Phòng ngừa**: khởi động chuẩn, quản lý volume (bài deload của module Sinh lý), kỹ thuật theo ROM thực tế.
-2. **Tiếp tục tập thông minh sau khi khách có chẩn đoán + phiếu tập từ physio**: giữ phần thân không tổn thương vẫn mạnh, phối hợp bài physio vào giáo án chung.
-3. **Chuyển hướng đúng lúc** — tổn thương sau đây vượt phạm vi gym:
-
-- Đau cấp kèm sưng to nhanh, không dám bước/mang vác chút nào.
-- Nghe/feel "pop" rõ ràng lúc chấn thương (nghi đứt dây chằng/cơ).
-- Đau về đêm kéo dài không liên quan tư thế, sốt.
-- Tê, yếu rõ rệt chi dưới sau cơn đau lưng (xem bài Pain & red flags).`,
+      "heading": "LOVE khi đã được phép vận động",
+      "body": "LOVE (đặt tải, giữ kỳ vọng tích cực, vận động hỗ trợ tuần hoàn và tập luyện) chuyển trọng tâm sang khả năng làm việc. Với khách này, bắt đầu bằng đi đoạn bằng phẳng theo chỉ định. Nếu được phép, đạp xe nhẹ có thể giúp duy trì thể lực; tập sức mạnh và thăng bằng giải quyết yêu cầu khác. Lạc quan có cơ sở là cho anh thấy tuần trước phải chống hai tay, hôm nay chỉ cần một tay. Nếu còn khập khiễng, đừng coi nhịp tim tốt trên xe là lý do để chạy. Trước khi trở lại sân còn phải xem khả năng nhảy, hãm, đổi hướng và hoàn thành buổi tập chuyên môn theo đánh giá của đội điều trị.\n\n**Tách yêu cầu của một lần khỏi yêu cầu cả ngày**\n\nVẽ ba cột trên giấy: trước khi đến, thời gian tập và từ lúc rời phòng đến khi đi ngủ. Đặt từng công việc vào cột tương ứng, khoanh những việc đòi hỏi cùng vùng tạo lực hoặc giữ tư thế lâu. Cách làm này giúp nhìn **tải tích lũy** mà không phải quy đổi một giờ làm việc thành số hiệp tạ. Nếu một nhiệm vụ bắt buộc diễn ra ngay sau buổi tập, hãy để khách dành sức cho nhiệm vụ đó. Bạn có thể chuyển phần tập khó sang ngày khác thay vì cố giữ đúng thứ tự trên lịch.\n\nThử so hai cách phân bố cùng mười hai lần thực hiện một bài đã quen: làm liên tiếp hoặc chia thành ba lượt bốn lần có nghỉ. Tổng số lần giống nhau, còn mức mệt ở lần cuối có thể khác. Khi ghi **khoảng hồi phục**, hỏi khách đã làm gì trong lúc được coi là nghỉ. Đứng giữ đồ cho bạn tập vẫn đòi hỏi cơ làm việc. Ví dụ này chỉ minh họa cách đọc lịch; người chưa được phép vận động không cần thực hiện để kiểm chứng. Đặc biệt tránh lấy một buổi làm tốt làm lý do tăng đồng thời cả số lần lẫn tốc độ."
     },
     {
-      heading: 'Tái chấn thương: vì sao quay lại quá sớm là lỗi phổ biến nhất',
-      body: `Cảm giác "hết đau" ≠ mô đã khỏe. Gân/dây chằng sau lành giai đoạn đầu vẫn yếu hơn xưa cả về lực lẫn khả năng chịu tải lặp; trả khách về 100% cường độ ngay khi hết đau là công thức tái chấn thương kinh điển.
-
-Khung return-to-play đơn giản để giao tiếp với physio:
-
-1. **Đau ổn định ≤ 2–3/10 trong và sau buổi, không dồn ngày hôm sau** — mốc "cho phép tăng tải".
-2. Tăng **một biến số mỗi lần** (tải 5–10%, hoặc volume, hoặc tốc độ — không tăng tất cả cùng lúc).
-3. Quay thi đấu/gym 100% khi **đã hoàn thành vài buổi ở 90% cường độ không khó chịu kéo dài**.
-
-Nếu mỗi lần tăng tải là đau tăng dồn — đó là tín hiệu dừng lại và quay lại gặp physio, không phải "thêm chút nữa cho quen".`,
-    },
+      "heading": "Thử đổi một chi tiết trong tình huống",
+      "body": "Anh hỏi: “Nếu tôi đi xe đạp hai mươi phút thấy khỏe thì coi như qua phần chạy chưa?”. Hãy để anh mô tả chân làm gì lúc ngồi đạp, rồi so với pha tranh bóng phải giữ thăng bằng trên một chân. Đạp xe có thể duy trì sức bền trong điều kiện ít va đập hơn. Nó thiếu pha tiếp đất và các chuyển hướng khó đoán, nên kết quả không trả lời câu hỏi về thi đấu.\n\nMột mục tiêu phù hợp cho buổi đầu là xác nhận anh đi đến cửa phòng tập bằng cách nào, có cần người đưa về không và có thể tiếp tục phần thân trên ở tư thế ngồi an toàn không. Không biến việc xuống cầu thang thành bài thử bắt buộc khi anh chưa được phép.\n\n**Kiểm tra cách diễn giải.** Với ghi nhận “đi xe đạp thấy khỏe”, bạn có thể nói gì khi khách hỏi về ý nghĩa của kết quả? Sức bền trên xe và khả năng hãm khi đá bóng cần được đánh giá riêng. Nếu ghi thêm vào hồ sơ, hãy tách dữ kiện quan sát được khỏi lời giải thích còn cần kiểm tra.",
+      "image": "rehab-1-1-quyet-dinh.svg"
+    }
   ],
-  applyBox: `**Gian tập thực hành — khách vừa bong gân nhẹ cổ chân (đã được khám, phiếu "tập nhẹ được"):**
-1. Ngày 1–3: bảo vệ (không chạy/nhảy), nâng chân khi ngồi, epoxy nhẹ; giữ tập tay + core như thường.
-2. Tuần 1–2: thêm đi bộ không đau, ROM cổ chân chủ động, đạp xe tay cho tuần hoàn.
-3. Tuần 2–4: tăng tải theo mốc đau ≤ 2–3/10; gắn lại bài chân bằng đạp máy trước khi squat tự do.
-4. Trước khi trả 100%: 2–3 buổi ở 90% cường độ không khó chịu kéo dài.
-Ghi tiến trình vào Sổ tay (tag "rehab") để lần tới test lại cùng tiêu chí.`,
-  safetyBox:
-    'Đây là kiến thức giáo dục về mô mềm thông thường, không áp dụng cho gãy xương, đứt dây chằng hoàn toàn, thoát vị nặng hoặc tổn thương cần can thiệp. Mọi tổn thương cấp nên được thăm khám y tế trước khi quyết định "tập tiếp được không".',
-  terms: [
+  "applyBox": "**Bài thực hành.** Tách ba quyết định: có cần chuyển khám ngay, hoạt động nào được cho phép hôm nay và ai sẽ đánh giá việc trở lại sân. Ghi một ví dụ cho mỗi quyết định.\n\n**Trình tự của ca minh họa**\n1. Xác nhận mức chịu lực.\n2. Đi đoạn đường bằng.\n3. Ghi cách xuống bậc.\n4. Hẹn đánh giá trước khi chạy.\n\n**Gợi ý trao đổi**\n> “Anh đi trong nhà dễ hơn là điều đáng mừng. Anh còn phải bám tay khi xuống bậc, nên mình sẽ báo chi tiết này trong lần đánh giá trước khi chạy. Tuần này anh có cần hỗ trợ lúc đi làm không?”\n\n**Phiếu theo dõi.** Ghi ba mục: mức bảo vệ; cách đi lại; lần tái khám. Nhờ anh nói rõ cần làm gì nếu chân chuyển lạnh hoặc tê, và xác nhận ai sẽ đánh giá trước lượt chạy đầu tiên. Không lấy kết quả đạp xe làm tiêu chuẩn duy nhất.",
+  "safetyBox": "Sau chấn thương, biến dạng, tiếng gãy kèm mất chức năng, chi tê lạnh hoặc đổi màu cần cấp cứu. Nếu không chịu được trọng lượng, đau hoặc sưng tăng nhanh, dừng và đi khám khẩn. Không tự kéo nắn, thử độ lỏng dây chằng hoặc dùng bài nhảy để loại trừ gãy xương.",
+  "terms": [
     {
-      en: 'PEACE & LOVE',
-      vi: 'PEACE & LOVE',
-      def: 'Protocol BJSM 2020: PEACE cho ngày đầu (bảo vệ, nâng, tránh kháng viêm quá mức, ép, giáo dục); LOVE giai đoạn sau (tải, lạc quan, tim mạch, bài tập).',
+      "en": "Inflammation",
+      "vi": "Phản ứng viêm",
+      "def": "Mạch thay đổi tính thấm và tế bào miễn dịch tới vùng tổn thương. Dịch thoát ra có thể làm sưng, nhưng mức sưng đơn độc không cho biết độ rách.",
+      "example": "Khách thấy giày bên bị trẹo chật hơn vào cuối ngày.",
+      "aliases": [
+        "phản ứng viêm"
+      ]
     },
     {
-      en: 'Inflammatory phase',
-      vi: 'Giai đoạn viêm',
-      def: 'Vài ngày đầu sau tổn thương: hệ miễn dịch dọn dẹp và dựng "giàn giáo" — cần thiết cho lành thương.',
+      "en": "Proliferation",
+      "vi": "Giai đoạn tăng sinh",
+      "def": "Các tế bào tạo mô liên kết sản xuất chất nền và những mạch nhỏ mới có thể phát triển. Mô mới còn phải thích nghi với lực kéo lặp lại.",
+      "example": "Đi trong nhà đã dễ dù khách chưa chịu được cả ca đứng bán hàng.",
+      "aliases": [
+        "giai đoạn tăng sinh"
+      ]
     },
     {
-      en: 'Collagen remodeling',
-      vi: 'Tái tạo collagen',
-      def: 'Giai đoạn dài: collagen sắp xếp lại theo hướng lực kéo — tải trọng có kiểm soát là tín hiệu sắp đúng hướng.',
+      "en": "Remodelling",
+      "vi": "Tái cấu trúc mô",
+      "def": "Quá trình tổng hợp, phân giải và sắp xếp lại các sợi diễn ra song song. Khả năng chịu lực có thể tiếp tục thay đổi sau khi triệu chứng đã dịu.",
+      "example": "Bác sĩ cho phép tập sức mạnh nhưng chưa cho đổi hướng nhanh.",
+      "aliases": [
+        "tái cấu trúc mô"
+      ]
     },
     {
-      en: 'Mechanotransduction',
-      vi: 'Cơ học dẫn truyền',
-      def: 'Cơ chế tế bào "đọc" lực cơ học và chuyển thành tín hiệu sửa chữa — nền tảng vì sao vận động đúng liều giúp lành.',
+      "en": "Mechanotransduction",
+      "vi": "Dẫn truyền cơ học",
+      "def": "Tế bào chuyển biến dạng cơ học thành tín hiệu sinh học ảnh hưởng đến chất nền. Hiệu ứng phụ thuộc loại mô và liều kích thích.",
+      "example": "Chuyên viên cho tăng dần lực qua chân khi khách đã chịu được đứng hai chân.",
+      "aliases": [
+        "dẫn truyền cơ học"
+      ]
     },
     {
-      en: 'Return-to-play',
-      vi: 'Tiêu chí trở lại tập/thi đấu',
-      def: 'Thang tăng tải từng bước (đau ổn định → 90% cường độ không khó chịu → 100%) trước khi trả khách về cường độ cũ.',
+      "en": "Triage",
+      "vi": "Phân loại mức khẩn",
+      "def": "Bước chọn nơi và thời điểm nhận trợ giúp dựa trên nguy cơ hiện có. Người hỗ trợ không cần biết tên bệnh mới có thể gọi cấp cứu.",
+      "example": "Nhân viên gọi cấp cứu khi thấy bàn chân lạnh và đổi màu sau ngã.",
+      "aliases": [
+        "phân loại mức khẩn"
+      ]
     },
     {
-      en: 'Catastrophizing',
-      vi: 'Khủng hoảng hoá đau',
-      def: 'Tư duy "chắc chấn thương nặng lắm" làm đau và né tránh tăng — Educate/Optimism trong LOVE nhắm vào điều này.',
+      "en": "Safety netting",
+      "vi": "Dặn dò dấu hiệu trở nặng",
+      "def": "Thỏa thuận rõ điều gì có thể thay đổi, cần liên hệ ai và khẩn đến mức nào. Dặn dò hữu ích cả khi người bệnh đã được khám lần đầu.",
+      "example": "Trước khi về, khách nhắc lại cần xử trí ngay nếu xuất hiện tê mới.",
+      "aliases": [
+        "dặn dò dấu hiệu trở nặng"
+      ]
     },
+    {
+      "en": "Cumulative load",
+      "vi": "Tải tích lũy",
+      "def": "Tổng các lần tiếp xúc với một yêu cầu trong khoảng thời gian đã chọn. Phải xem xét loại việc vì các đơn vị khác nhau không cộng trực tiếp được.",
+      "example": "Khách tính cả lượt đi cầu thang khi giao hàng vào lịch vận động chân.",
+      "aliases": [
+        "tải tích lũy"
+      ]
+    },
+    {
+      "en": "Recovery interval",
+      "vi": "Khoảng hồi phục",
+      "def": "Thời gian giữa các lượt hoặc buổi có yêu cầu đáng kể lên cùng hệ cơ thể. Hoạt động xen giữa ảnh hưởng khả năng lặp lại công việc.",
+      "example": "Hai buổi cách một ngày nhưng ở giữa là ca bốc hàng nặng.",
+      "aliases": [
+        "khoảng hồi phục"
+      ]
+    },
+    {
+      "en": "PEACE",
+      "vi": "Chăm sóc sớm sau tổn thương mô mềm",
+      "def": "Khung ghi nhớ về bảo vệ, kê cao, thận trọng với kháng viêm, ép và giáo dục. Đây là đề xuất thực hành cần đặt cạnh đánh giá chấn thương và hướng dẫn y tế.",
+      "example": "Khách tạm rời sân và được giải thích lý do phải bảo vệ chân trước khi thử chịu lực.",
+      "aliases": [
+        "PEACE"
+      ]
+    },
+    {
+      "en": "LOVE",
+      "vi": "Vận động trong giai đoạn phục hồi",
+      "def": "Khung gồm đặt tải, kỳ vọng tích cực, hoạt động hỗ trợ tuần hoàn và tập luyện. Thời điểm áp dụng phụ thuộc tổn thương và phạm vi vận động được phép.",
+      "example": "Chuyên viên cho khách đi bộ và nhón gót có hỗ trợ trước khi xem xét chạy.",
+      "aliases": [
+        "LOVE"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Giai đoạn viêm sau tổn thương mô mềm đóng vai trò gì?',
-      choices: [
-        'Một lỗi của cơ thể cần dập tắt ngay bằng đá và thuốc',
-        'Một phần chương trình sửa chữa cần thiết — dọn dỡ và dựng giàn giáo cho mô mới',
-        'Chỉ gây sưng xấu',
-        'Báo hiệu đứt hoàn toàn mô',
-      ],
-      answer: 1,
-      explain:
-        'PEACE nhấn mạnh tránh kháng viêm quá mức: viêm giai đoạn đầu là cần thiết cho lành thương, can thiệp quá mạnh có thể làm chậm tiến trình.',
-    },
-    {
-      q: 'Chữ A trong PEACE nghĩa là gì?',
-      choices: [
-        'Apply ice every hour (chườm đá mỗi giờ)',
-        'Avoid anti-inflammatories — tránh kháng viêm quá mức trong ngày đầu',
-        'Absolute rest (nghỉ tuyệt đối)',
-        'Acupuncture',
-      ],
-      answer: 1,
-      explain:
-        'Dubois & Esculier (BJSM 2020) thay RICE bằng PEACE, nhấn mạnh đừng dập tắt giai đoạn viêm cần thiết bằng thuốc/đá quá liều.',
-    },
-    {
-      q: 'Vì sao tải trọng (Load) nằm trong LOVE thay vì nghỉ tới khi hết đau?',
-      choices: [
-        'Vì tải trọng giúp collagen sắp xếp lại theo hướng chịu lực — không tải thì mô lành nhưng yếu',
-        'Vì nghỉ lâu mất khách',
-        'Vì tải nặng luôn tốt',
-        'Vì đau là ảo giác',
-      ],
-      answer: 0,
-      explain:
-        'Giai đoạn remodeling cần tín hiệu cơ học: tải có kiểm soát "ra lệnh" cho collagen sắp đúng hướng, giảm nguy cơ tái chấn thương.',
-    },
-    {
-      q: 'Mốc thực dụng "cho phép tăng tải" trong phục hồi là gì?',
-      choices: [
-        'Khách nói hết đau hoàn toàn',
-        'Đau ổn định ≤ 2–3/10 trong và sau buổi, không dồn ngày hôm sau',
-        'Đã qua 48 giờ',
-        'Cân nặng trở lại bình thường',
-      ],
-      answer: 1,
-      explain:
-        'Đau chấp nhận được và không "trả nợ" hôm sau là ngưỡng tăng tải từng bước; tăng rồi đau dồn là tín hiệu lùi lại một nấc.',
-    },
-    {
-      q: 'PT gym nhận thấy khách có "pop" rõ ràng lúc chấn thương và không mang vác được chút nào. Việc đúng là gì?',
-      choices: [
-        'Chườm đá và tập tiếp cho quen',
-        'Chuyển hướng khách đi khám y tế ngay — tổn thương có thể vượt phạm vi PT',
-        'Tự Massage sâu vùng đau',
-        'Bỏ qua vì khách còn trẻ',
-      ],
-      answer: 1,
-      explain:
-        'Tiếng pop + mất chức năng rõ là dấu hiệu tổn thương đáng kể (nghi đứt dây chằng/cơ) — cần chẩn đoán y tế trước mọi kế hoạch tập.',
-    },
-    {
-      q: '"Hết đau" nhưng khách vừa mới lành bong gân. Vì sao không trả 100% cường độ ngay?',
-      choices: [
-        'Vì hết đau là hết tổn thương',
-        'Vì mô mới lành vẫn yếu hơn trước về khả năng chịu tải lặp — cần vài buổi 90% trước khi về 100%',
-        'Vì khách sẽ tiếc tiền buổi tập',
-        'Không có lý do, cứ cho tập tối đa',
-      ],
-      answer: 1,
-      explain:
-        'Đau hết trước khi sức chịu tải hồi phục — quay đột ngột 100% là kịch bản tái chấn thương kinh điển; dùng thang return-to-play từng bước.',
-    },
+      "file": "rehab-1-1-quyet-dinh.svg",
+      "caption": "Đọc từ trên xuống: xác nhận mức chịu lực → đi đoạn đường bằng → ghi cách xuống bậc → hẹn đánh giá trước khi chạy. Cột phải là ba mục cần đối chiếu.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: ['gastrocnemius', 'soleus', 'biceps-femoris'],
-    exercises: ['plank', 'side-plank', 'nordic-curl'],
-    calculators: [],
-    conditions: ['low_back_pain', 'shoulder_pain', 'knee_pain'],
-    evidence: [],
+  "quiz": [
+    {
+      "q": "Theo PEACE, khách có nên tự ngừng thuốc kháng viêm đang dùng theo đơn không?",
+      "choices": [
+        "Giảm nửa liều trước buổi tập",
+        "Thay thuốc bằng băng ép",
+        "Trao đổi với người kê thuốc",
+        "Tự dừng thuốc ngay"
+      ],
+      "answer": 2,
+      "explain": "Khung ghi nhớ không đánh giá được chỉ định và nguy cơ của từng thuốc. Việc ngừng thuốc chỉ dựa vào một chữ viết tắt vượt phạm vi huấn luyện."
+    },
+    {
+      "q": "Sau giai đoạn tạo mô mới, mạng sợi tiếp tục được phân giải và sắp xếp lại. Quá trình nào được mô tả?",
+      "choices": [
+        "Dẫn truyền cơ học",
+        "Tái cấu trúc mô",
+        "Phản ứng viêm",
+        "Giai đoạn tăng sinh"
+      ],
+      "answer": 1,
+      "explain": "Quá trình tổng hợp, phân giải và sắp xếp lại các sợi diễn ra song song. Khả năng chịu lực có thể tiếp tục thay đổi sau khi triệu chứng đã dịu."
+    },
+    {
+      "q": "Từ dữ kiện “đi xe đạp thấy khỏe”, cách diễn giải nào phù hợp nhất?",
+      "choices": [
+        "Sức bền trên xe và khả năng hãm khi đá bóng cần được đánh giá riêng",
+        "Đã kiểm soát được đổi hướng",
+        "Đạp xe kiểm tra đủ tốc độ đổi hướng",
+        "Hết bầm cho phép bỏ qua đánh giá lại"
+      ],
+      "answer": 0,
+      "explain": "Sức bền trên xe và khả năng hãm khi đá bóng cần được đánh giá riêng. Khi ngồi đạp xe, khách không phải hãm ngang và đổi hướng bất ngờ như trên sân."
+    },
+    {
+      "q": "Tình huống nào minh họa rõ nhất cho khoảng hồi phục?",
+      "choices": [
+        "Nhân viên gọi cấp cứu khi thấy bàn chân lạnh và đổi màu sau ngã.",
+        "Trước khi về, khách nhắc lại cần xử trí ngay nếu xuất hiện tê mới.",
+        "Khách tính cả lượt đi cầu thang khi giao hàng vào lịch vận động chân.",
+        "Hai buổi cách một ngày nhưng ở giữa là ca bốc hàng nặng."
+      ],
+      "answer": 3,
+      "explain": "Thời gian giữa các lượt hoặc buổi có yêu cầu đáng kể lên cùng hệ cơ thể. Hoạt động xen giữa ảnh hưởng khả năng lặp lại công việc."
+    },
+    {
+      "q": "Một đồng nghiệp hỏi cách hiểu “Inflammation” (phản ứng viêm). Bạn chọn giải thích nào?",
+      "choices": [
+        "Quá trình tổng hợp, phân giải và sắp xếp lại các sợi diễn ra song song.",
+        "Tế bào chuyển biến dạng cơ học thành tín hiệu sinh học ảnh hưởng đến chất nền.",
+        "Mạch thay đổi tính thấm và tế bào miễn dịch tới vùng tổn thương.",
+        "Các tế bào tạo mô liên kết sản xuất chất nền và những mạch nhỏ mới có thể phát triển."
+      ],
+      "answer": 2,
+      "explain": "Mạch thay đổi tính thấm và tế bào miễn dịch tới vùng tổn thương. Dịch thoát ra có thể làm sưng, nhưng mức sưng đơn độc không cho biết độ rách. Khách thấy giày bên bị trẹo chật hơn vào cuối ngày."
+    }
+  ],
+  "related": {
+    "muscles": [
+      "gastrocnemius",
+      "soleus",
+      "biceps-femoris"
+    ],
+    "exercises": [
+      "plank",
+      "side-plank",
+      "nordic-curl"
+    ],
+    "calculators": [],
+    "conditions": [
+      "low_back_pain",
+      "shoulder_pain",
+      "knee_pain"
+    ],
+    "evidence": []
   },
-  sources: [
+  "sources": [
     {
-      label: 'Dubois & Esculier 2020 — Soft-tissue injuries simply need PEACE and LOVE (BJSM, kiểm chứng metadata)',
-      url: 'https://doi.org/10.1136/bjsports-2019-101253',
-      license: 'cite-only (nội dung tóm tắt theo editorial)',
+      "label": "Dubois & Esculier — PEACE & LOVE cho chấn thương mô mềm (bài bình luận)",
+      "url": "https://doi.org/10.1136/bjsports-2019-101253",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: 'OpenStax Anatomy & Physiology — Tissue injury & repair',
-      url: 'https://openstax.org/books/anatomy-and-physiology/pages/4-5-homeostatic-imbalances-tissue-injury-and-aging',
-      license: 'CC BY-NC-SA 4.0 (cite-only)',
+      "label": "MedlinePlus — Cách vết thương lành, mô hình sửa chữa da",
+      "url": "https://medlineplus.gov/ency/patientinstructions/000741.htm",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
-  ],
+    {
+      "label": "NHS — Bong gân, căng cơ và khi nào cần khám",
+      "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "JOSPT 2021 — Hướng dẫn phục hồi bong gân ngoài cổ chân",
+      "url": "https://doi.org/10.2519/jospt.2021.0302",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    }
+  ]
 };

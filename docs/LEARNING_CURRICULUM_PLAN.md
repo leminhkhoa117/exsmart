@@ -5,7 +5,7 @@
 
 ## 0. Mục tiêu
 
-Xây dựng **giáo trình học tập bài bản** dành cho PT trên PT Brain, phủ 5 mảng kiến thức
+Xây dựng **giáo trình học tập bài bản** dành cho PT trên Exsmart, phủ 5 mảng kiến thức
 nền tảng của nghề:
 
 1. Giải phẫu cơ, xương khớp

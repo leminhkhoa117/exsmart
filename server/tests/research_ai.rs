@@ -5,7 +5,7 @@ use bson::{doc, oid::ObjectId};
 use serde_json::{json, Value};
 use tower::ServiceExt;
 
-use pt_brain_server::app::AppState;
+use exsmart_server::app::AppState;
 
 use common::{
     call, call_raw, call_text, create_ready_summary, long_text, minimal_pdf, register,
@@ -251,7 +251,7 @@ async fn summaries_doi_paywall_and_resume() {
         .to_string();
     let user_oid = ObjectId::parse_str(&user_id_str).expect("user oid");
     let paper_id = ObjectId::new();
-    let now = pt_brain_server::auth::store::now_dt();
+    let now = exsmart_server::auth::store::now_dt();
     database
         .collection::<bson::Document>("papers")
         .insert_one(doc! {
@@ -299,10 +299,9 @@ async fn summaries_doi_paywall_and_resume() {
         })
         .await
         .expect("insert summary processing");
-    let (resumed, _failed) =
-        pt_brain_server::research::reader::resume_interrupted_summaries(&state)
-            .await
-            .expect("resume ok");
+    let (resumed, _failed) = exsmart_server::research::reader::resume_interrupted_summaries(&state)
+        .await
+        .expect("resume ok");
     assert!(resumed >= 1, "resumed={resumed}");
     common::wait_ready(&app, &cookie, &summary_id.to_hex()).await;
     let (_, _, body) = call(
@@ -395,7 +394,7 @@ async fn summaries_pdf_upload_and_source_range() {
     let pdf_bytes = minimal_pdf(&pdf_text);
     // Build multipart chuan truc tiep: helper cua common thieu dau ngoac kem
     // sau name/filename nen server khong nhan duoc truong file.
-    let boundary = "----ptbrain-test-boundary-manual";
+    let boundary = "----exsmart-test-boundary-manual";
     let mut mp: Vec<u8> = Vec::new();
     mp.extend_from_slice(
         format!(

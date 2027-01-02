@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { captureCover } from './bookMorph.js';
 import { Icon } from '../../../components/ui.jsx';
 import { bookMeta, bookPercent } from './bookMeta.js';
 
-function BookCover({ mod, index, opening = false }) {
+function BookCover({ mod, index }) {
   const meta = bookMeta(mod.key);
   const percent = bookPercent(mod);
   const done = mod.lessonCount > 0 && mod.completed === mod.lessonCount;
@@ -16,7 +16,6 @@ function BookCover({ mod, index, opening = false }) {
             backgroundColor: meta.color,
             animationDelay: index * 70 + 'ms',
             boxShadow: '7px 8px 0 rgba(30,29,27,.9)',
-            transform: opening ? 'translateY(-16px) scale(1.06) rotateY(-14deg)' : undefined,
           }}
         >
           <img
@@ -60,7 +59,6 @@ function BookCover({ mod, index, opening = false }) {
           backgroundColor: meta.color,
           animationDelay: index * 70 + 'ms',
           boxShadow: '7px 8px 0 rgba(30,29,27,.9)',
-          transform: opening ? 'translateY(-16px) scale(1.06) rotateY(-14deg)' : undefined,
         }}
       >
         <div className="absolute inset-y-0 left-0 w-9 bg-gradient-to-r from-black/30 via-black/10 to-transparent sm:w-11" aria-hidden="true" />
@@ -128,25 +126,9 @@ function BookCover({ mod, index, opening = false }) {
 }
 
 export default function BookShelf({ modules, onOpenBook }) {
-  const [openingKey, setOpeningKey] = useState('');
-  const timerRef = useRef(null);
-
-  useEffect(() => () => window.clearTimeout(timerRef.current), []);
-
-  // Bấm bìa: cuốn sách nổi lên + nghiêng mở trong nửa giây rồi mới vào trang đọc.
-  const handleOpen = (key) => {
-    if (openingKey) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      onOpenBook(key);
-      return;
-    }
-    setOpeningKey(key);
-    timerRef.current = window.setTimeout(() => {
-      onOpenBook(key);
-      // Popup đã nổi lên là bìa ở kệ hạ xuống (kệ vẫn hiện sau lớp mờ).
-      timerRef.current = window.setTimeout(() => setOpeningKey(''), 1100);
-    }, 560);
+  const handleOpen = (key, button) => {
+    captureCover(key, button.querySelector('.book-cover3d'));
+    onOpenBook(key);
   };
 
   return (
@@ -156,20 +138,19 @@ export default function BookShelf({ modules, onOpenBook }) {
           Kệ sách
         </h2>
         <p className="text-[12px] text-slate-500 dark:text-slate-400">
-          Mỗi phần học là một cuốn — bấm vào bìa để mở mục lục và đọc.
+          Chọn bìa để mở sách. Kéo mép trang hoặc dùng phím ← → để lật.
         </p>
       </div>
-      <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 min-[880px]:grid-cols-3">
         {modules.map((mod, index) => (
           <button
             key={mod.key}
             type="button"
-            onClick={() => handleOpen(mod.key)}
-            disabled={openingKey === mod.key}
+            onClick={(event) => handleOpen(mod.key, event.currentTarget)}
             className="group block w-full text-left"
             aria-label={'Mở cuốn ' + mod.vi + ': ' + mod.lessonCount + ' bài, đã học ' + mod.completed}
           >
-            <BookCover mod={mod} index={index} opening={openingKey === mod.key} />
+            <BookCover mod={mod} index={index} />
           </button>
         ))}
       </div>

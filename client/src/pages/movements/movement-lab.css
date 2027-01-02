@@ -1,0 +1,352 @@
+.mlab-container {
+  container-type: inline-size;
+  min-width: 0;
+}
+.mlab {
+  display: flex;
+  height: var(--studio-height);
+  gap: 14px;
+  color: var(--studio-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mlab [hidden] {
+  display: none;
+}
+.mlab-stage,
+.mlab-side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.mlab-stage {
+  flex: 1;
+}
+.mlab-side {
+  width: clamp(330px, 30%, 360px);
+}
+.mlab-stage[data-focus='true'] {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  border: 0;
+  border-radius: 0;
+}
+.mlab-head,
+.mlab-row,
+.mlab-phase,
+.mlab-search,
+.mlab-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mlab-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--studio-line);
+}
+.mlab-head > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mlab-head h2 {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 750;
+}
+.mlab small,
+.mlab-phase {
+  color: var(--studio-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.mlab small {
+  display: block;
+}
+.mlab :is(button, select, input[type='range']),
+.mlab-notice button {
+  cursor: pointer;
+}
+.mlab :disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.mlab :is(button, select, a, input, canvas):focus-visible {
+  outline: 2px solid currentColor !important;
+  outline-offset: -2px;
+}
+.mlab .mlab-host canvas:focus-visible {
+  color: var(--studio-active);
+}
+.mlab-btn,
+.mlab-switch button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--studio-line);
+  border-radius: 9px;
+  background: var(--studio-surface);
+  color: var(--studio-ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+.mlab-btn:hover,
+.mlab-entry:hover,
+.mlab-link:hover,
+.mlab-switch button:hover {
+  background: var(--studio-paper);
+}
+.mlab .mlab-play,
+.mlab-switch button[aria-pressed='true'],
+.mlab-entry[aria-current='true'] {
+  color: var(--studio-accent-ink);
+  background: var(--studio-active);
+}
+.mlab-play,
+.mlab-switch button[aria-pressed='true'] {
+  border-color: var(--studio-accent-ink);
+}
+.mlab-view {
+  flex: 1;
+  position: relative;
+  background: #fff;
+  min-height: 0;
+}
+.mlab-host,
+.mlab-view .mlab-notice {
+  position: absolute;
+  inset: 0;
+}
+.mlab-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: var(--studio-surface);
+  color: var(--studio-ink);
+}
+.mlab-controls {
+  min-width: 0;
+  padding: 10px 16px 14px;
+}
+.mlab-phase {
+  margin-bottom: 6px;
+  justify-content: space-between;
+}
+.mlab-phase strong {
+  color: var(--studio-ink);
+}
+.mlab-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  accent-color: var(--studio-ink);
+}
+.mlab-switch {
+  padding: 12px 14px;
+  gap: 6px;
+  border-bottom: 1px solid var(--studio-line);
+}
+.mlab-switch button {
+  flex: 1;
+}
+.mlab-catalogue {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.mlab-search {
+  margin: 14px 14px 8px;
+  padding: 0 12px;
+  border: 1px solid var(--studio-line);
+  border-radius: 9px;
+  background: var(--studio-paper);
+}
+.mlab-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  background: transparent;
+  color: inherit;
+}
+.mlab-search input::placeholder {
+  color: var(--studio-muted);
+}
+.mlab-catalogue .mlab-row {
+  margin: 0 14px 8px;
+}
+.mlab-catalogue select {
+  min-width: 0;
+  flex: 1;
+}
+.mlab-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: var(--studio-line) transparent;
+  padding: 0 14px 16px;
+}
+.mlab-catalogue h3 {
+  color: var(--studio-muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 12px 0 6px;
+}
+.mlab-entry,
+.mlab-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 9px;
+}
+.mlab-entry[aria-current] small {
+  color: inherit;
+}
+.mlab-details {
+  padding: 16px 18px 22px;
+  line-height: 1.6;
+}
+.mlab-details h3 {
+  font-size: 16px;
+  font-weight: 750;
+}
+.mlab-details > small {
+  margin: 4px 0 14px;
+}
+.mlab-details > section {
+  margin: 18px 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--studio-line);
+}
+.mlab-details h4,
+.mlab-details dt {
+  margin: 12px 0 4px;
+  font-weight: 700;
+}
+.mlab-details ol,
+.mlab-details ul {
+  padding-left: 20px;
+  list-style-type: disc;
+}
+.mlab-details ol {
+  list-style-type: decimal;
+}
+.mlab-details li {
+  margin-top: 7px;
+  padding-left: 3px;
+}
+.mlab-details li::marker {
+  font-weight: 700;
+}
+.mlab-details p + p {
+  margin-top: 5px;
+}
+.mlab-stop {
+  background: var(--studio-paper);
+  padding: 12px;
+  border-radius: 9px;
+}
+.mlab-details a,
+.mlab-link {
+  display: block;
+  padding: 7px 0;
+  text-decoration: underline;
+  text-decoration-color: var(--studio-muted);
+  text-underline-offset: 3px;
+}
+.mlab-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 7px;
+  border-radius: 50%;
+}
+.mlab-legend {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 3px 6px;
+  background: rgb(255 255 255 / 92%);
+  color: #34302b;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+@container (max-width: 830px) {
+  .mlab {
+    flex-direction: column;
+    height: auto;
+  }
+  .mlab-stage,
+  .mlab-side {
+    flex: none;
+    width: 100%;
+  }
+  .mlab-stage {
+    height: clamp(420px, 60dvh, 620px);
+  }
+  .mlab-stage[data-focus='true'] {
+    height: 100dvh;
+  }
+  .mlab-side {
+    height: clamp(420px, 68dvh, 650px);
+  }
+  .mlab-hint {
+    display: none;
+  }
+  .mlab-head {
+    padding: 10px;
+    gap: 6px;
+  }
+  .mlab-head h2 {
+    font-size: 16px;
+  }
+  .mlab-controls {
+    padding: 8px 10px 10px;
+  }
+  .mlab-controls .mlab-row {
+    gap: 6px;
+  }
+  .mlab-btn {
+    min-height: 40px;
+    padding-inline: 8px;
+  }
+  .mlab-search input {
+    font-size: 16px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .mlab-stage:not([data-focus='true']) {
+    height: max(220px, calc(100dvh - 146px));
+  }
+  .mlab-head,
+  .mlab-controls {
+    padding: 4px 10px;
+  }
+  .mlab-head small,
+  .mlab-phase {
+    display: none;
+  }
+}

@@ -15,7 +15,7 @@
 5. **Connect** → **Drivers** → copy connection string dạng:
 
    ```
-   mongodb+srv://<user>:<password>@<cluster>.mongodb.net/pt-brain?retryWrites=true&w=majority
+   mongodb+srv://<user>:<password>@<cluster>.mongodb.net/exsmart?retryWrites=true&w=majority
    ```
 
    Nếu mật khẩu có ký tự đặc biệt, hãy URL-encode (ví dụ `@` → `%40`).
@@ -30,10 +30,10 @@ Repo đã có `render.yaml` (Blueprint).
 2. Vào [dashboard.render.com](https://dashboard.render.com) → **New** → **Blueprint** → chọn repo.
 3. Render đọc `render.yaml` và hỏi các biến `sync: false`:
    - `MONGO_URI`: connection string Atlas ở trên.
-   - `CLIENT_ORIGIN`: domain Render, ví dụ `https://pt-brain.onrender.com` (có thể điền sau rồi cập nhật).
+   - `CLIENT_ORIGIN`: domain Render, ví dụ `https://exsmart.onrender.com` (có thể điền sau rồi cập nhật).
    - `AI_API_KEY`: key OpenCode Go.
    - `CONTACT_EMAIL`: email của bạn (Crossref/Unpaywall).
-> **Quan trọng (S7):** render.yaml đã đổi runtime: node → runtime: docker. Sau khi merge, phải vào Render → Blueprint → **Sync/Apply** để Render đọc cấu hình mới. Nếu không sync, Render vẫn chạy lệnh Node cũ (node server/src/index.js) trong khi thư mục Node đã bị xoá — service sẽ crash-loop và domain treo. Kiểm tra sau khi apply: /api/health trả 200, trang chủ trả SPA, log Render hiển thị dòng "PT Brain API (Rust) dang chay".
+> **Quan trọng (S7):** render.yaml đã đổi runtime: node → runtime: docker. Sau khi merge, phải vào Render → Blueprint → **Sync/Apply** để Render đọc cấu hình mới. Nếu không sync, Render vẫn chạy lệnh Node cũ (node server/src/index.js) trong khi thư mục Node đã bị xoá — service sẽ crash-loop và domain treo. Kiểm tra sau khi apply: /api/health trả 200, trang chủ trả SPA, log Render hiển thị dòng "Exsmart API (Rust) dang chay".
 
 4. Bấm **Apply**  → Render build Docker image (build client + Rust release, lần đầu lâu hơn cách cũ) rồi chạy container.
 5. Mở `https://<domain>/api/health` — phải trả `{"data":{"ok":true,...,"db":"up"}}`.
@@ -89,6 +89,6 @@ Repo đã có `render.yaml` (Blueprint).
 
 ## Ghi chú bản Rust (S7)
 
-- Backend Node cũ đã bị xoá khỏi nhánh; server/ nay là crate Rust pt-brain-server. Lệnh phát triển và kiểm tra duy nhất: npm run verify (hoặc scripts/verify.ps1).
+- Backend Node cũ đã bị xoá khỏi nhánh; server/ nay là crate Rust exsmart-server. Lệnh phát triển và kiểm tra duy nhất: npm run verify (hoặc scripts/verify.ps1).
 - Biến VITE_SENTRY_DSN trước đây được Render inject lúc build Node; Docker build không nhận runtime env làm build-arg nên Sentry client tắt trên Render cho tới khi cấu hình build-arg riêng. Sentry server cũng chưa tích hợp vào bản Rust (đã ghi trong bảng biến môi trường ở trên).
 - CLIENT_DIST_DIR mặc định trong image là /app/client/dist; chỉ cần đổi khi tự host thư mục tĩnh ở đường dẫn khác.

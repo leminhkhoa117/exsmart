@@ -1,185 +1,240 @@
-/**
- * Ca 3: nam 46 tuổi, tăng huyết áp đang điều trị, ít vận động.
- * Ghép điều kiện `hypertension` của app (tránh Valsalva/1RM) + WHO + DASH-style.
- *
- * Nguồn (đã kiểm chứng): health condition hypertension của Exsmart,
- * WHO 2020, ACSM Guidelines (cite-only).
- */
 export default {
-  slug: 'case-2-3',
-  module: 'case',
-  chapter: 2,
-  chapterTitle: 'Ca cụ thể',
-  order: 3,
-  title: 'Ca 3 — Nam 46 tuổi tăng huyết áp: tập thế nào cho "toa" thứ hai thật sự',
-  subtitle:
-    'Bệnh nền không phải dấu chấm hết — quy tắc app đã viết sẵn: không nín thở gắng sức, không set 1RM, RIR 2–3, thở đều; ăn theo hướng natri thấp.',
-  minutes: 12,
-  objectives: [
-    'Áp đúng quy tắc hypertension của app: tránh Valsalva/set tối đa, RIR 2–3, thở đều khi gắng.',
-    'Xây kế hoạch "vận động là thuốc": đi bộ nền → kháng lực máy → tăng dần theo phản ứng.',
-    'Điều chỉnh ăn theo hướng huyết áp: hạ natri từ thực phẩm chế biến, mô hình đĩa nhiều rau quả.',
-    'Xác định ranh giới phối hợp bác sĩ: duyệt trước khi tăng, báo thay đổi thuốc, đo huyết áp định kỳ.',
+  "slug": "case-2-3",
+  "module": "case",
+  "chapter": 2,
+  "chapterTitle": "Ca cụ thể",
+  "order": 3,
+  "title": "Ca 3 — Hòa, 46 tuổi: tập vừa sức khi đang điều trị tăng huyết áp",
+  "subtitle": "Hòa đã được phép tập nhẹ đến vừa. Học cách đo huyết áp nghỉ, nhận ra khi nào phải hoãn, hướng dẫn thở và chọn bữa tiếp khách ít muối.",
+  "minutes": 18,
+  "objectives": [
+    "Giải thích huyết áp tâm thu và huyết áp tâm trương qua ví dụ cụ thể.",
+    "Phân biệt nghiệm pháp Valsalva với hạ huyết áp tư thế khi đọc tình huống.",
+    "Mô tả cách thực hiện bước “đo nghỉ đúng tư thế” và điều kiện cần kiểm tra trước đó.",
+    "Ghi nhận thời điểm đo, tư thế đo, triệu chứng kèm theo để đối chiếu giữa các lần gặp.",
+    "Nhận diện tình huống cần dừng và chuyển nhân viên y tế."
   ],
-  sections: [
+  "sections": [
     {
-      heading: 'Hồ sơ khách',
-      body: `**Hoà, 46 tuổi, kế toán. 170 cm, 88 kg. Tăng huyết áp chẩn đoán 8 tháng, đang dùng thuốc (đã ổn định, bác sĩ duyệt "tập nhẹ-vừa được"). Ngồi cả ngày, chưa từng có thói quen vận động. Vòng bụng 102 cm. Ngủ khá. Ăn nhiều đồ chế biến sẵn/tiếp khách 3 bữa/tuần.**
-
-**Battery (điều chỉnh cho bệnh nền):** push-up 5 (bậc nghiêng), plank 24 giây, dặm đi 15:50/HR đích 160 (nói được câu ngắn — dừng đúng quy tắc), không test 1RM.
-
-**Mục tiêu khách nói:** "Bác sĩ bảo phải vận động. Em muốn bớt bụng, đỡ mệt leo cầu thang."
-
-Phân tích archetype: **bệnh nền tim mạch + hoàn toàn mới** — an toàn là tầng 1 (mọi bài theo quy tắc app đã mã hoá), tiến bộ thể chất là tầng 2. Hồi bắt đầu không phải "kế hoạch đẹp" mà là **danh sách rủi ro đã gỡ**.`,
+      "heading": "Bác sĩ cho tập nhẹ đến vừa, bạn sẽ quan sát điều gì?",
+      "body": "Hòa làm kế toán, cao 170 cm, nặng 88 kg, được chẩn đoán tăng huyết áp tám tháng trước. Anh uống thuốc đều và đã được bác sĩ đồng ý vận động nhẹ đến vừa. Anh thường ngồi suốt buổi, ăn đồ chế biến sẵn và có nhiều bữa tiếp khách. Hôm nay anh muốn thử nâng mức nặng nhất để biết mình đang ở đâu. Thay vì bắt đầu bằng cuộc thử sức, hãy hỏi có đổi thuốc gần đây, có choáng khi đứng lên, có được dặn mức huyết áp nào phải hoãn và hiện có đau ngực hay khó thở bất thường không. Sự đồng ý trước đây cần được hiểu trong hoàn cảnh hiện tại.\n\nĐề nghị Hòa mang theo hướng dẫn theo dõi tại nhà thay vì chỉ nhớ con số tốt nhất. Hỏi thời điểm đo so với hoạt động và lúc uống thuốc. Nếu bác sĩ yêu cầu giới hạn thấp hơn ví dụ trong bài, tuân thủ giới hạn đó. Bạn cần biết cách phản ứng khi vượt giới hạn trước khi khởi động máy chạy."
     },
     {
-      heading: 'Ba quy tắc an toàn đắt giá nhất',
-      body: `Điều kiện "hypertension" của Exsmart tự động nhắc khi lập giáo án — nhưng PT phải hiểu vì sao để giám sát bằng mắt:
-
-1. **Không nín thở gắng sức (Valsalva)** — tăng áp lực lồng ngực/ổ bụng và huyết áp đột ngột (bài Vai trò của hơi thở). Thay vào đó: **thở ra khi phát lực**, hít vào pha hạ.
-2. **Không set 1RM / RIR 0** — quy tắc RIR 2–3: mọi set "còn 2–3 rep trong túi".
-3. **Máy có tựa trước tạ tự do nặng** — kiểm soát tốt hơn khi kỹ thuật chưa có; deadlift máy/leg press/row tựa ngực.
-
-Kèm quy tắc vận hành: đo huyết áp buổi sáng các ngày tập (khách có máy nhà); **sáng nào ≥ 180/110 → không tập, liên hệ bác sĩ; 140–159/90–99 → chỉ tập nhẹ, tránh Valsalva/1RM và báo bác sĩ điều trị** — số này là hợp đồng với bác sĩ của Hoà, không phải ý kiến của PT.`,
+      "heading": "Vì sao phải xem cả cách đo lẫn cách thở?",
+      "body": "Khi gắng sức, tim tăng lượng máu bơm và mạch máu điều chỉnh sức cản theo nhu cầu từng vùng. Nâng gần tối đa kèm nín thở gồng mạnh có thể gây dao động áp lực lớn trong thời gian ngắn. Trong khi đó, số đo lúc nghỉ chịu ảnh hưởng của tư thế, nói chuyện, băng quấn và việc vừa leo cầu thang. Hai phép đo trả lời những câu hỏi khác nhau. Dùng máy bắp tay đã kiểm chuẩn, vòng bít phù hợp, ngồi yên tựa lưng, hai chân đặt trên sàn, cánh tay có đỡ ngang tim. Đo lại theo quy trình khi kết quả bất thường nếu khách ổn định, không trì hoãn cấp cứu để đo cho đủ lượt.\n\n**Huyết áp tâm thu**. Áp lực động mạch cao nhất trong chu kỳ tim, thường là số trên của kết quả đo. Cần ghi kèm điều kiện nghỉ hay gắng sức. Trong số đo nghỉ 138/84 mmHg (milimét thủy ngân), số trên là 138.\n\n**Huyết áp tâm trương**. Áp lực động mạch thấp nhất trong chu kỳ tim, thường được ghi ở vị trí thứ hai. Số dưới tăng cao cũng cần được chú ý riêng. Hòa ghi cả số dưới vào sổ thay vì chỉ báo số trên.\n\n**Nghiệm pháp Valsalva**. Gắng thở ra khi đường thoát khí đóng làm áp lực trong ngực thay đổi mạnh. Trong ca đang tập nhẹ, cần tránh gồng nín thở kéo dài. Hòa giảm mức tạ để thở ra đều khi đẩy máy.\n\n**Hạ huyết áp tư thế**. Huyết áp giảm khi đứng dậy có thể gây choáng hoặc tối sầm mắt. Cần đánh giá y tế nếu tái diễn vì có nhiều nguyên nhân kể cả thuốc. Hòa choáng lúc rời ghế nên được hỗ trợ ngồi lại an toàn."
     },
     {
-      heading: 'Giáo án "bắt đầu từ bậc thang thấp nhất"',
-      body: `Tuần 1–4 (mỗi bước nhỏ hơn kế hoạch "đẹp" nhưng Hoà sẽ còn ở lại tháng 12):
-
-- **Đi bộ**: 10 phút sau bữa tối × 5 ngày → 20 phút vào tuần 3 (sau bữa tối còn giúp đường máu — đúng mô hình WHO).
-- **2 buổi kháng lực máy** (T3/T7 buổi 30 phút): leg press nhẹ 2×12 · chest press máy 2×12 · row tựa ngực 2×12 · đạp xe 5 phút — RIR 3, thở ra khi đẩy.
-- Không bài gập–xoay thân có tải; không hít sâu nín giữ.
-
-Tuần 5–12: tăng dần theo quy tắc app (rep/tạ khi RIR ≥ 2 giữ form), thêm buổi thứ 3 khi 4 tuần liền không bỏ > 1 buổi; cardio lên 30 phút Zone 1–2 khi HR đích < 150.
-
-**Kỳ vọng 12 tuần nói trước với khách + bác sĩ:** vòng bụng −4–6 cm, dặm đi nhanh hơn 60–90 giây, push-up 5→10 bậc nghiêng, **đo huyết áp theo dõi của bác sĩ** — mọi thay đổi thuốc là quyết định y tế.`,
+      "heading": "Từ đi bộ sau giờ làm tới bài kháng lực",
+      "body": "Khởi đầu với đi chậm, tăng tới mức còn nói được thành câu rồi giảm tốc trước khi dừng. Một vòng mười phút gần cơ quan là phương án mẫu nếu anh đã đi được mức đó. Hai ngày không liền nhau, thử một lượt đứng lên ghế, đẩy tường và kéo máy nhẹ. Thở ra lúc đứng hoặc đẩy, hít vào khi quay về; nếu phải nín thở mới xong lượt, giảm sức cản. Cho thời gian chuyển từ ngồi sang đứng. Một số thuốc làm đáp ứng nhịp tim khác thường, nên tránh ép đạt vùng tính theo tuổi. Khi anh đi đều mà không có triệu chứng, tăng thêm một đoạn đường bằng trước khi tính tới dốc. Ghi lại cảm giác lúc giảm tốc vì dừng quá đột ngột có thể làm anh khó chịu.\n\n**Lập phương án nếu sức khỏe thay đổi giữa buổi**\n\nĐặt một câu hỏi trước khi rời khu tiếp đón: “Nếu hôm nay thấy khác thường, anh chị sẽ báo cho tôi bằng cách nào?”. Trong lớp đông hoặc chỗ nhiều tiếng ồn, thống nhất thêm một tín hiệu bằng tay. Khi **theo dõi triệu chứng**, hỏi về thời điểm bắt đầu, tư thế, phần việc đang làm, thuốc vừa thay đổi nếu có và diễn biến khi nghỉ. Nếu triệu chứng nặng, gọi trợ giúp trước khi hoàn tất ghi chép. Đừng để khách tự đi một mình tới phòng thay đồ trong lúc đang choáng.\n\nXem lại **kế hoạch ứng phó khẩn cấp** ở đúng nơi tập. Khi đi bộ ngoài trời, biết tên đường, lối xe có thể tiếp cận và vị trí ngồi an toàn. Tại phòng tập, phân công người gọi cấp cứu, người hướng dẫn lối vào và người có đào tạo sơ cứu. Xác định cách liên lạc với người thân theo nguyện vọng của khách. Sau một sự cố, ghi giờ, lời khách kể, quan sát và việc đã làm, tránh ghi chẩn đoán suy đoán. Xác nhận điều kiện quay lại với nhân viên y tế thay vì mặc định có thể tiếp tục lịch ngày mai."
     },
     {
-      heading: 'Ăn theo hướng huyết áp (không "chế độ ăn kiêng")',
-      body: `Hướng ăn của ca này trùng với giảm mỡ nhưng **điểm nhấn là natri và mô hình đĩa** (bài Special populations):
-
-- **Natri xuống từ đồ chế biến**: đồ ăn nhanh, mì gói, xúc xích/hộp, nước sốt — đây là nguồn natri chính, không phải muỗng muối.
-- **Đĩa kiểu DASH**: 1/2 rau-trái cây, 1/4 protein nạc, 1/4 carb toàn phần — mô hình đã có bằng chứng cho huyết áp.
-- **Calo**: deficit nhẹ ~10–15% (TDEE ~2.300 → ~2.000 kcal) + protein ~1,6 g/kg (~140 g) — tốc độ chậm an toàn cho bệnh nền.
-- **Rượu tiếp khách 3 bữa/tuần**: giảm còn 1 bữa + tính vào tuần — trao đổi thẳng như một mục tiêu SMART, không phải "cấm".
-
-Mỗi thay đổi lớn (calo, lượng muối, thêm buổi 3) → **khách báo bác sĩ ở cuộc hẹn định kỳ** — bạn là người ghi số liệu để bác sĩ đọc: huyết áp sáng, số buổi, vòng bụng.`,
+      "heading": "Đọc số đo cao và sửa bữa tiếp khách",
+      "body": "Viện Y tế và Chăm sóc Xuất sắc Anh (NICE) dùng mức phòng khám tâm thu từ 180 hoặc tâm trương từ 120 mmHg để nhận diện tăng huyết áp nặng. Đây chưa phải ngưỡng duy nhất để hoãn tập. Nếu đo nghỉ đúng cách vẫn rất cao, không cho đi bộ thay thế; liên hệ y tế ngay để được phân luồng, kể cả khi chưa thấy triệu chứng. Dưới mức đó vẫn phải theo giới hạn cá nhân. Trong bữa tiếp khách, Hòa có thể chọn cá hấp, thêm rau, để nước chấm riêng và giảm thịt chế biến sẵn. So nhãn theo cùng khối lượng sản phẩm. Muối thay thế giàu kali có thể không phù hợp với bệnh thận hoặc một số thuốc, cần hỏi bác sĩ trước khi dùng.\n\n**Giảm muối mà vẫn dùng bữa cùng đồng nghiệp**\n\nThử **phân tích nhiệm vụ** gọi món trong một bữa tiếp khách. Hòa thường tới sau, món đã được gọi chung và anh khó từ chối. Hỏi ai chọn thực đơn và anh có thể đề nghị thêm rau, một món hấp hoặc phần nước chấm riêng trước khi đến không. Nếu món chủ yếu là thịt chế biến sẵn, giảm phần ăn thường xuyên của món đó có thể thực tế hơn yêu cầu bỏ hẳn mọi bữa bên ngoài. Tránh quy toàn bộ huyết áp sáng hôm sau cho riêng một bữa ăn; nhiều yếu tố khác có thể thay đổi.\n\nMột cách **điều chỉnh môi trường** ở văn phòng là chuẩn bị sẵn phần ăn nhẹ phù hợp để không phải chọn đồ mặn từ máy bán hàng mỗi chiều. Khi so hai gói, đọc xem nhãn ghi lượng natri theo một phần hay theo 100 g. Nếu một gói chứa hai phần và Hòa ăn hết, cần tính cả hai. Đừng so số gam muối của nhãn này với số miligam natri của nhãn kia như thể cùng đại lượng. Nếu đã được kê chế độ dinh dưỡng do bệnh thận hoặc bệnh tim, giữ hướng dẫn chuyên môn lên trước."
     },
+    {
+      "heading": "Thử đổi một chi tiết trong tình huống",
+      "body": "Ví dụ Hòa ghi 146/88 mmHg sau khi đi nhanh tới nơi rồi 136/84 sau thời gian ngồi nghỉ đúng quy trình. Không lấy riêng số thấp hơn để báo bác sĩ, cũng không chẩn đoán thuốc mất tác dụng từ số đầu. Ghi rõ bối cảnh từng lần. Nếu có triệu chứng báo động, quyết định cấp cứu dựa vào tình trạng hiện tại dù lần sau có thấp hơn.\n\nHôm khác anh thấy choáng khi đứng lên sau kéo máy. Hỗ trợ anh ngồi an toàn, dừng buổi và đánh giá nhu cầu trợ giúp. Nếu tình trạng tái diễn, gửi bác sĩ thời điểm, tư thế và các số đo có sẵn. Không tự dặn dời giờ uống thuốc sang ban đêm.\n\n**Kiểm tra cách diễn giải.** Với ghi nhận “một số đo sau leo cầu thang”, bạn có thể nói gì khi khách hỏi về ý nghĩa của kết quả? Phải ghi hoàn cảnh đo và đối chiếu với dữ liệu nghỉ. Nếu ghi thêm vào hồ sơ, hãy tách dữ kiện quan sát được khỏi lời giải thích còn cần kiểm tra.",
+      "image": "case-2-3-quyet-dinh.svg"
+    }
   ],
-  applyBox: `**Checklist chuyển thể cho ca "Hoà" của bạn:**
-1. Khai đúng bệnh nền trong app Settings để mọi wizard/planner tự cảnh báo (rồi bạn vẫn phải giám sát bằng mắt: hơi thở, mặt đỏ, chóng mặt).
-2. Ba quy tắc không thương lượng: không Valsalva, RIR 2–3, máy trước tạ tự do nặng.
-3. Hợp đồng huyết áp với bác sĩ: số nào bỏ buổi, khi nào liên hệ — viết ra, không nhớ miệng.
-4. Kỳ vọng 12 tuần gửi bác sĩ trước khi gửi khách — ca bệnh nền có hai khách hàng: Hoà và bác sĩ của Hoà.`,
-  safetyBox:
-    'Mọi ca bệnh nền đang dùng thuốc: khởi đầu và tăng tải phải có duyệt y tế; thay đổi thuốc hoặc huyết áp không ổn → tất cả kế hoạch dừng chờ điều chỉnh. Bài học là minh hoạ quy trình, không thay thế y tế.',
-  terms: [
+  "applyBox": "**Bài thực hành.** Kiểm tra máy đo, cỡ vòng bít và hướng dẫn cá nhân. Luyện phân biệt kết quả vừa đi nhanh tới phòng với kết quả đo nghỉ đã chuẩn bị đúng cách.\n\n**Trình tự của ca minh họa**\n1. Kiểm tra chỉ dẫn bác sĩ.\n2. Đo nghỉ đúng tư thế.\n3. Đi ở mức còn nói được.\n4. Ghi triệu chứng khi dừng.\n\n**Gợi ý trao đổi**\n> “Với số đo nghỉ lặp lại 184/108, hôm nay mình hoãn cả đi bộ và liên hệ y tế ngay. Anh có tức ngực, khó thở, nhìn khác thường hoặc thấy yếu tay chân không?”\n\n**Phiếu theo dõi.** Ghi ba mục: thời điểm đo; tư thế đo; triệu chứng kèm theo. Trong ví dụ này, ghi cả số đo đầu và lần đo lại cùng giờ, tư thế và biểu hiện của anh. Nếu có triệu chứng cấp cứu, gọi trợ giúp ngay, không đợi đo thêm.",
+  "safetyBox": "Đau ngực, khó thở nặng, lú lẫn mới, yếu liệt, nói khó hoặc thay đổi thị giác đột ngột cần gọi cấp cứu ngay, bất kể con số đo được. Khi huyết áp rất cao kèm triệu chứng, không yêu cầu khách tự lái xe về hay uống thêm thuốc. Việc đổi liều và xác định mục tiêu điều trị thuộc bác sĩ.",
+  "terms": [
     {
-      en: 'Conditioned safety layer',
-      vi: 'Tầng an toàn theo bệnh nền',
-      def: 'Bệnh nền là tầng 1 của kế hoạch: quy tắc app (không Valsalva/1RM, RIR 2–3, máy trước) gỡ rủi ro trước khi nói tiến bộ.',
+      "en": "Systolic blood pressure",
+      "vi": "Huyết áp tâm thu",
+      "def": "Áp lực động mạch cao nhất trong chu kỳ tim, thường là số trên của kết quả đo. Cần ghi kèm điều kiện nghỉ hay gắng sức.",
+      "example": "Trong số đo nghỉ 138/84 mmHg, số trên là 138.",
+      "aliases": [
+        "huyết áp tâm thu"
+      ]
     },
     {
-      en: 'Exhale-on-effort rule',
-      vi: 'Quy tắc thở ra khi phát lực',
-      def: 'Thở ra khi đẩy, hít vào khi hạ — thay Valsalva cho khách huyết áp; mặt đỏ/chóng mặt = dừng set.',
+      "en": "Diastolic blood pressure",
+      "vi": "Huyết áp tâm trương",
+      "def": "Áp lực động mạch thấp nhất trong chu kỳ tim, thường được ghi ở vị trí thứ hai. Số dưới tăng cao cũng cần được chú ý riêng.",
+      "example": "Hòa ghi cả số dưới vào sổ thay vì chỉ báo số trên.",
+      "aliases": [
+        "huyết áp tâm trương"
+      ]
     },
     {
-      en: 'Staircase start',
-      vi: 'Bắt đầu từ bậc thấp nhất',
-      def: 'Kế hoạch nhỏ hơn kế hoạch "đẹp" (đi bộ 10′, 2 buổi máy) — khách còn ở lại tháng 12 mới là chỉ số thật.',
+      "en": "Valsalva manoeuvre",
+      "vi": "Nghiệm pháp Valsalva",
+      "def": "Gắng thở ra khi đường thoát khí đóng làm áp lực trong ngực thay đổi mạnh. Trong ca đang tập nhẹ, cần tránh gồng nín thở kéo dài.",
+      "example": "Hòa giảm mức tạ để thở ra đều khi đẩy máy.",
+      "aliases": [
+        "nghiệm pháp valsalva"
+      ]
     },
     {
-      en: 'Physician data contract',
-      vi: 'Hợp đồng số liệu với bác sĩ',
-      def: 'Số huyết áp bỏ buổi, báo thay đổi thuốc, kỳ vọng 12 tuần gửi bác sĩ — PT ghi số liệu để bác sĩ quyết định.',
+      "en": "Postural hypotension",
+      "vi": "Hạ huyết áp tư thế",
+      "def": "Huyết áp giảm khi đứng dậy có thể gây choáng hoặc tối sầm mắt. Cần đánh giá y tế nếu tái diễn vì có nhiều nguyên nhân kể cả thuốc.",
+      "example": "Hòa choáng lúc rời ghế nên được hỗ trợ ngồi lại an toàn.",
+      "aliases": [
+        "hạ huyết áp tư thế"
+      ]
     },
     {
-      en: 'Sodium-first eating',
-      vi: 'Ăn ưu tiên hạ natri',
-      def: 'Điểm nhấn ăn của ca huyết áp: hạ nguồn chế biến sẵn + mô hình đĩa DASH-style; calo nhẹ nhàng ở tầng sau.',
+      "en": "Symptom monitoring",
+      "vi": "Theo dõi triệu chứng",
+      "def": "Ghi thời điểm, bối cảnh, biểu hiện và diễn biến sau khi dừng hoạt động. Những thông tin này giúp đội chăm sóc điều chỉnh kế hoạch cá nhân.",
+      "example": "Khách ghi mình choáng lúc đứng dậy chứ không phải trong lúc ngồi tập.",
+      "aliases": [
+        "theo dõi triệu chứng"
+      ]
     },
+    {
+      "en": "Emergency action plan",
+      "vi": "Kế hoạch ứng phó khẩn cấp",
+      "def": "Phân công trước người gọi trợ giúp, địa điểm tiếp cận và cách sơ cứu theo đào tạo. Mỗi địa điểm tập cần có phương án khả thi riêng.",
+      "example": "Nhân viên trực cửa đón xe cấp cứu trong khi đồng nghiệp ở cạnh khách.",
+      "aliases": [
+        "kế hoạch ứng phó khẩn cấp"
+      ]
+    },
+    {
+      "en": "Task analysis",
+      "vi": "Phân tích nhiệm vụ",
+      "def": "Chia một việc thành các phần chuẩn bị, thực hiện và kết thúc để tìm phần quyết định độ khó. Mỗi phần có thể cần điều chỉnh khác nhau.",
+      "example": "Khách dễ kéo máy nhưng khó với tay tháo chốt ở vị trí thấp.",
+      "aliases": [
+        "phân tích nhiệm vụ"
+      ]
+    },
+    {
+      "en": "Environmental modification",
+      "vi": "Điều chỉnh môi trường",
+      "def": "Thay đổi cách bố trí vật dụng hoặc không gian để hoạt động dễ tiếp cận và ít rủi ro hơn. Cách này có thể thực hiện song song với rèn thể lực.",
+      "example": "Đặt dụng cụ hay dùng vào tầm với giúp khách tự bắt đầu buổi tập.",
+      "aliases": [
+        "điều chỉnh môi trường"
+      ]
+    },
+    {
+      "en": "Blood pressure cuff",
+      "vi": "Vòng bít đo huyết áp",
+      "def": "Bộ phận quấn quanh cánh tay và tạo áp lực khi đo huyết áp. Cỡ vòng cần phù hợp chu vi cánh tay để hạn chế sai lệch.",
+      "example": "Bạn kiểm tra dải chu vi in trên vòng trước khi đo cho Hòa.",
+      "aliases": [
+        "vòng bít"
+      ]
+    }
   ],
-  images: [],
-  quiz: [
+  "images": [
     {
-      q: 'Vì sao tạ 1RM/nín thở bị loại khỏi giáo án của Hoà?',
-      choices: [
-        'Vì anh ấy yếu',
-        'Valsalva + set tối đa làm huyết áp nhảy đột ngột — đúng rủi ro của bệnh nền; RIR 2–3 và thở ra khi đẩy là thay thế an toàn',
-        'Vì máy tốt hơn tạ mãi mãi',
-        'Vì khách không muốn',
-      ],
-      answer: 1,
-      explain:
-        'Điều kiện hypertension trong app mã hoá đúng nguyên lý này; PT giám sát thêm bằng mắt: mặt đỏ, nín thở, chóng mặt là dừng set.',
-    },
-    {
-      q: 'Sáng hôm buổi tập, Hoà đo huyết áp 165/102. Hành động đúng?',
-      choices: [
-        'Tập bình thường, "nóng rồi sẽ hạ"',
-        'Bỏ buổi nặng hôm đó → đi bộ nhẹ; nếu lặp lại, liên hệ bác sĩ — theo hợp đồng số liệu đã chốt từ đầu',
-        'Tăng gấp đôi thuốc của anh ấy',
-        'Cho tập 1RM để "vượt qua cơn"',
-      ],
-      answer: 1,
-      explain:
-        'Ngưỡng bỏ buổi là hợp đồng với bác sĩ điều trị — PT không tự phán về thuốc nhưng phải tự phán về buổi hôm đó: an toàn trước.',
-    },
-    {
-      q: 'Điểm nhấn Ăn số một của ca huyết áp này là gì?',
-      choices: [
-        'Ăn kiêng detox',
-        'Hạ natri từ thực phẩm chế biến sẵn + mô hình đĩa nhiều rau quả (DASH-style); calo nhẹ ở tầng sau',
-        'Bỏ hoàn toàn muối khỏi mọi món',
-        'Chỉ ăn trái cây',
-      ],
-      answer: 1,
-      explain:
-        'Natri "ẩn" đến từ đồ hộp/đồ nhanh/nước sốt — hạ từ nguồn đó + đĩa rau quả là hai thay đổi lớn nhất theo bằng chứng huyết áp.',
-    },
-    {
-      q: 'Vì sao kế hoạch 4 tuần đầu "nhỏ hơn kế hoạch đẹp"?',
-      choices: [
-        'Vì Hoà khó tính',
-        'Vì adherence là chỉ số thật: đi bộ 10 phút + 2 buổi máy mà khách còn ở lại tháng 12 thắng mọi template to mà bỏ giữa chừng',
-        'Vì bệnh nền cấm vận động mạnh vĩnh viễn',
-        'Vì phòng gym không có máy',
-      ],
-      answer: 1,
-      explain:
-        'Vị khách hoàn toàn mới + bệnh nền cần chuỗi thành công nhỏ để xây thói quen — bậc thang thấp rồi nâng theo dữ liệu, không phải hạ chuẩn.',
-    },
-    {
-      q: '"Ca bệnh nền có hai khách hàng" nghĩa là gì?',
-      choices: [
-        'PT phục vụ cả vợ Hoà',
-        'Hoà và bác sĩ điều trị của Hoà — kỳ vọng, số liệu và thay đổi đều qua bác sĩ; PT ghi số liệu cho bác sĩ quyết định',
-        'Phòng gym và hãng tạ',
-        'Không có nghĩa gì',
-      ],
-      answer: 1,
-      explain:
-        'Phạm vi hành nghề rõ: PT hướng dẫn vận động theo bằng chứng + tổ chức số liệu; thuốc và mức an toàn là của y tế — phối hợp đúng chỗ thì khách thắng.',
-    },
+      "file": "case-2-3-quyet-dinh.svg",
+      "caption": "Đọc từ trên xuống: kiểm tra chỉ dẫn bác sĩ → đo nghỉ đúng tư thế → đi ở mức còn nói được → ghi triệu chứng khi dừng. Cột phải là ba mục cần đối chiếu.",
+      "source": "Exsmart — hình minh hoạ tự biên soạn",
+      "sourceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "license": "CC BY 4.0"
+    }
   ],
-  related: {
-    muscles: ['quadriceps', 'pectoralis-major', 'latissimus-dorsi'],
-    exercises: ['leg-press', 'machine-chest-press', 'seated-cable-row', 'walking-lunge'],
-    calculators: ['bmr', 'tdee', 'hr-zones'],
-    conditions: ['hypertension'],
-    evidence: [],
+  "quiz": [
+    {
+      "q": "Hòa đo nghỉ lặp lại 184/108 mmHg, cảm thấy bình thường, có cho đi nhẹ không?",
+      "choices": [
+        "Tập bình thường vì số dưới chưa tới 120",
+        "Hoãn tập và liên hệ y tế ngay để được hướng dẫn",
+        "Đổi sang đi dốc",
+        "Cho uống gấp đôi thuốc"
+      ],
+      "answer": 1,
+      "explain": "Chỉ riêng số tâm thu đã ở mức rất cao. Không có triệu chứng không đủ để quyết định đi bộ an toàn."
+    },
+    {
+      "q": "“Hòa ghi cả số dưới vào sổ thay vì chỉ báo số trên.” Khái niệm nào sát nhất với ví dụ này?",
+      "choices": [
+        "Huyết áp tâm trương",
+        "Huyết áp tâm thu",
+        "Nghiệm pháp Valsalva",
+        "Hạ huyết áp tư thế"
+      ],
+      "answer": 0,
+      "explain": "Áp lực động mạch thấp nhất trong chu kỳ tim, thường được ghi ở vị trí thứ hai. Số dưới tăng cao cũng cần được chú ý riêng."
+    },
+    {
+      "q": "Từ dữ kiện “một số đo sau leo cầu thang”, cách diễn giải nào phù hợp nhất?",
+      "choices": [
+        "Chứng minh thuốc không hiệu quả",
+        "Phải tự đổi giờ dùng thuốc ngay",
+        "Cứ chọn con số thấp nhất trong ngày",
+        "Phải ghi hoàn cảnh đo và đối chiếu với dữ liệu nghỉ"
+      ],
+      "answer": 3,
+      "explain": "Phải ghi hoàn cảnh đo và đối chiếu với dữ liệu nghỉ. Vận động ngay trước khi đo có thể làm kết quả khác số nghỉ, nên không tự đổi thuốc từ một lần đo."
+    },
+    {
+      "q": "Tình huống nào minh họa rõ nhất cho phân tích nhiệm vụ?",
+      "choices": [
+        "Nhân viên trực cửa đón xe cấp cứu trong khi đồng nghiệp ở cạnh khách.",
+        "Đặt dụng cụ hay dùng vào tầm với giúp khách tự bắt đầu buổi tập.",
+        "Khách dễ kéo máy nhưng khó với tay tháo chốt ở vị trí thấp.",
+        "Khách ghi mình choáng lúc đứng dậy chứ không phải trong lúc ngồi tập."
+      ],
+      "answer": 2,
+      "explain": "Chia một việc thành các phần chuẩn bị, thực hiện và kết thúc để tìm phần quyết định độ khó. Mỗi phần có thể cần điều chỉnh khác nhau."
+    },
+    {
+      "q": "Một đồng nghiệp hỏi cách hiểu “Postural hypotension” (hạ huyết áp tư thế). Bạn chọn giải thích nào?",
+      "choices": [
+        "Gắng thở ra khi đường thoát khí đóng làm áp lực trong ngực thay đổi mạnh.",
+        "Huyết áp giảm khi đứng dậy có thể gây choáng hoặc tối sầm mắt.",
+        "Áp lực động mạch cao nhất trong chu kỳ tim, thường là số trên của kết quả đo.",
+        "Áp lực động mạch thấp nhất trong chu kỳ tim, thường được ghi ở vị trí thứ hai."
+      ],
+      "answer": 1,
+      "explain": "Huyết áp giảm khi đứng dậy có thể gây choáng hoặc tối sầm mắt. Cần đánh giá y tế nếu tái diễn vì có nhiều nguyên nhân kể cả thuốc. Hòa choáng lúc rời ghế nên được hỗ trợ ngồi lại an toàn."
+    }
+  ],
+  "related": {
+    "muscles": [
+      "quadriceps",
+      "pectoralis-major",
+      "latissimus-dorsi"
+    ],
+    "exercises": [
+      "leg-press",
+      "machine-chest-press",
+      "seated-cable-row",
+      "walking-lunge"
+    ],
+    "calculators": [
+      "bmr",
+      "tdee",
+      "hr-zones"
+    ],
+    "conditions": [
+      "hypertension"
+    ],
+    "evidence": []
   },
-  sources: [
+  "sources": [
     {
-      label: 'WHO — Guidelines on physical activity and sedentary behaviour (2020, adults with chronic conditions, URL đã kiểm chứng)',
-      url: 'https://www.who.int/publications/i/item/9789240015128',
-      license: 'cite-only',
+      "label": "NHS — Tăng huyết áp",
+      "url": "https://www.nhs.uk/conditions/high-blood-pressure/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
     {
-      label: "ACSM's Guidelines — Exercise with hypertension (cite-only)",
-      url: 'https://www.acsm.org/education-resources/books-and-multimedia-resources',
-      license: 'cite-only',
+      "label": "NICE NG136 — Đo và xử trí tăng huyết áp ở người lớn",
+      "url": "https://www.nice.org.uk/guidance/ng136/chapter/Recommendations",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
     },
-  ],
+    {
+      "label": "NHS — Hướng dẫn vận động cho người trưởng thành",
+      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "NHS — Hướng dẫn phối hợp nhóm thực phẩm Eatwell",
+      "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    },
+    {
+      "label": "NHS — Đau ngực và cấp cứu",
+      "url": "https://www.nhs.uk/conditions/chest-pain/",
+      "license": "Trích dẫn nguồn — quyền thuộc tác giả và nhà xuất bản"
+    }
+  ]
 };

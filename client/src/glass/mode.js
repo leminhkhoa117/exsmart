@@ -7,7 +7,7 @@
  *   giảm trong suốt).
  */
 
-export const GLASS_SETTINGS_KEY = 'ptbrain.glass.v1';
+export const GLASS_SETTINGS_KEY = 'exsmart.glass.v1';
 
 export const DEFAULT_GLASS_SETTINGS = Object.freeze({
   transparency: 'on',

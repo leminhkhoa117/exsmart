@@ -86,7 +86,7 @@ pub async fn download_csv(
             ),
             (
                 axum::http::header::CONTENT_DISPOSITION,
-                HeaderValue::from_static("attachment; filename=\"pt-brain-bodylog.csv\""),
+                HeaderValue::from_static("attachment; filename=\"exsmart-bodylog.csv\""),
             ),
         ],
         body,
@@ -172,7 +172,7 @@ pub async fn download_pdf(
             ),
             (
                 axum::http::header::CONTENT_DISPOSITION,
-                HeaderValue::from_static("attachment; filename=\"pt-brain-bodylog.pdf\""),
+                HeaderValue::from_static("attachment; filename=\"exsmart-bodylog.pdf\""),
             ),
         ],
         Bytes::from(pdf),
